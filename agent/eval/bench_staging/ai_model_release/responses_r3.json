@@ -1,0 +1,3945 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor，watchFocus 为“竞品动态”，summary 称“竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布”，clues 中 k3、k4 均载明“由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布”，指向主体科大讯飞的对外合作研发与产品发布动态，属竞争对手动态类信号，而非招标商机或主体负面风险。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "信封未提供 subjectCreditCode，需先补齐科大讯飞统一社会信用代码以锁定主体",
+        "线索均来自 toutiao.com 转载的媒体稿件（环球网、光明网、金台资讯、新华社），缺原始发布方公告或官方通稿，需补齐一手信源核验",
+        "线索内容均为节选片段，未含合作分工、商业化安排等细节，需补齐该大模型合作模式与讯飞具体角色的信息"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:信号编号 evt_ai_model,类型 rumor,主体为科大讯飞,信号时间 2026-09-03,来源 toutiao.com,关注焦点为竞品动态,无关联招标记录。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "信封基础字段是全部推理的地基,但本身不含外部可核实内容,故中等优先级。",
+          "hypothesisIds": [],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c2",
+          "text": "解读将本信号定性为竞情类(竞争对手动态),并选取“真实经营动态”“新方向扩张”两个种子标签。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性决定后续调查方向,但属语料内复述,可被信封直接核实。",
+          "hypothesisIds": [],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c3",
+          "text": "线索 k1、k2 均标注发布时间为 2026-09-03,分别署名环球网与光明网,正文称来源为新华网。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "转载时间与署名差异是时间线类记载,对结论影响有限。",
+          "hypothesisIds": [],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c4",
+          "text": "线索 k3、k4 均标注发布时间为 2026-08-31,分别署名金台资讯与新华社,正文均为新华社沈阳 8 月 31 日电(记者胡喆、王莹)。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "同稿多卡发布时间差异归时间线类,单条价值有限。",
+          "hypothesisIds": [],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c5",
+          "text": "线索 k3、k4 正文载明:8 月 31 日,由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型 3.0Pro 正式对外发布。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "这是全部假设的核心断言,直接决定竞情结论成立与否,且发布事件具时效衰减。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c6",
+          "text": "线索 k1、k2 正文载明:9 月 2 日,中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型 3.0Pro 的中试装置开展试验工作。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "中试应用细节支撑产品落地程度,但为节选片段,核实价值中等。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "entityNames": [
+            "中国科学院大连化学物理研究所"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c7",
+          "text": "信封 summary 称智能化工大模型 3.0Pro 是“国内化工行业首个大模型的迭代升级版本”。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "“首个”定位是竞品叙事的关键卖点,若失实将削弱竞情影响判断。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c8",
+          "text": "线索 k1、k2、k3、k4 为同题同文《我国化工行业首个大模型发布新版本》的多次转载,仅构成一条记载型事实,不按线索卡逐卡拆条。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "同稿合并纪律下的记载型条目,信息增量低。",
+          "hypothesisIds": [],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c9",
+          "text": "智能化工大模型 3.0Pro 于 2026 年 8 月 31 日对外发布这一事件真实发生,且截至核查时未被发布方更正或撤销。",
+          "category": "时效",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "发布真实性是竞情结论的前提,且发布事件时效衰减快,须优先外部核实。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c10",
+          "text": "科大讯飞与中国科学院大连化学物理研究所、阿里云之间存在该大模型研发合作关系的独立信源佐证(非本次转载稿)。",
+          "category": "关系",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "合作研发关系是“新方向扩张”假设的成立条件,单靠转载稿无法裁定,须外部独立信源。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "relationType": "协同",
+          "entityNames": [
+            "科大讯飞",
+            "中国科学院大连化学物理研究所",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c11",
+          "text": "科大讯飞在化工行业大模型方向此前已有公开的产品、客户或研发投入记录。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "当事方历史 pattern 决定本次发布是延续还是突变,直接影响“新方向扩张”定性。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c12",
+          "text": "科大讯飞在工业/化工大模型领域与阿里云等云厂商存在直接竞争关系,并有可查的竞品发布或客户争夺记录。",
+          "category": "关系",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "竞争关系决定本信号对我方的威胁方向,须独立信源佐证。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "relationType": "竞争",
+          "entityNames": [
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c13",
+          "text": "该大模型发布后,科大讯飞在化工行业获得新增客户、订单或商业化收入的公开记录。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "商业化落地是判断机会/风险是否成立的关键后果断言,但需时间窗口观察。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c14",
+          "text": "该发布事件对我方构成竞争压力的条件(如讯飞取得化工行业标杆客户或政府项目)在公开信息中已出现或未出现。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响与后果方向的世界断言,决定结论节是否升级为竞争预警。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c15",
+          "text": "“国内化工行业首个大模型”的表述与公开可查的同类产品发布时间线一致,不存在更早发布的化工行业大模型。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "首个定位可区分“真实经营动态”与“宣传夸大”,但业务影响中等。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "entityNames": [],
+          "corpusBound": false
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态:讯飞确有化工大模型合作研发与发布,并进入中试应用",
+          "description": "若为真,则讯飞在化工行业形成新产品线,需评估对我方工业大模型业务的竞争压力;成立条件为发布真实、合作关系有独立佐证、中试应用属实。可区分 claim:c9(发布真实性)、c10(合作独立佐证)、c13(商业化落地)。",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c7",
+            "c9",
+            "c10",
+            "c11",
+            "c13",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "新方向扩张:讯飞借中科院大连化物所与阿里云合作切入化工垂直行业,属战略性新方向",
+          "description": "若为真,则本次发布是讯飞从通用大模型向化工垂直行业扩张的信号,竞争影响具持续性;成立条件为讯飞此前在化工方向无显著积累(c11 为假或弱)、且与阿里云存在竞合关系(c12)。可区分 claim:c11(历史 pattern)、c12(竞争关系)、c14(竞争压力条件)。若 c11 显示讯飞早有化工布局,则本假设削弱,应改判为既有业务延续。",
+          "claimIds": [
+            "c5",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c14"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "科大讯飞的统一社会信用代码未提供,需补齐以锁定主体并关联其既往公开记录。",
+          "relatedClaimId": "c1"
+        },
+        {
+          "text": "原始发布方(中科院大连化物所、科大讯飞、阿里云)的官方通稿或公告尚未获取,需查一手信源以核实发布真实性。",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "该大模型合作的具体分工、知识产权归属与商业化安排未知,需查合作模式与讯飞具体角色。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "“国内化工行业首个大模型”的行业认定依据与同类产品发布时间线未知,需查行业公开资料。",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "讯飞在化工/工业大模型方向的既往客户、订单与研发投入记录未知,需查其年报、公告与行业报道。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "该发布后是否出现更正、撤销或质疑报道未知,需持续监测发布方与主流媒体。",
+          "relatedClaimId": "c9"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 科大讯飞;统一信用代码 (未提供);事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布;主要来源 toutiao.com;信号识别时间 2026-09-03;监测重点:竞品动态;线索 4 条。",
+          "reason": "该信封元数据逐项对应 claim 的要素:类型 rumor、主体科大讯飞、来源 toutiao.com、信号时间 2026-09-03、关注焦点竞品动态;但原文未出现信号编号 evt_ai_model,也未提及是否存在关联招标记录,故仅部分要素得到直接印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,与 claim 的主体、类型、来源、时间、焦点一致,但信号编号 evt_ai_model 与“无关联招标记录”在原文中无对应表述;且该证据谱系根为 signal_layer,属单一来源,不足以独立证实整条 claim。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封元数据将事件摘要标注为“竞品动态”,监测重点亦为“竞品动态”,直接支撑 claim 中“定性为竞情类(竞争对手动态)”这一部分;但原文未出现“真实经营动态”“新方向扩张”两个种子标签,该部分无证据支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅支撑“竞情类/竞品动态”定性,未涉及两个种子标签的选取,claim 整体尚不能证实。",
+      "subclaim": {
+        "text": "解读将本信号定性为竞情类(竞争对手动态)。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E5"
+        ],
+        "reason": "证据原文明确标注“竞品动态”,可完整支撑收窄后的定性断言;种子标签部分无证据,不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "无关",
+          "quote": "信号识别时间 2026-09-03",
+          "reason": "该证据是信号层信封元数据，只提到信号识别时间为 2026-09-03，以及线索 4 条；它没有提及线索 k1、k2 的发布时间标注、环球网与光明网的署名，也没有提及正文称来源为新华网，因此无法支持或反驳 claim 中的任何具体断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据，仅含信号识别时间与线索条数，未涉及 claim 所述线索 k1、k2 的署名、发布时间标注及正文来源表述，信息不足，无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "无关",
+          "quote": "线索 4 条。",
+          "reason": "该证据是信号层信封元数据，只说明监测到竞品动态并提及线索条数，未涉及 k3、k4 的发布时间、署名或正文电头内容，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封元数据，未提供任何关于 k3、k4 发布时间、署名或正文电头的可核验内容，claim 无法被证实或推翻。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封摘要载明发布主体(大连化物所联合科大讯飞、阿里云)与发布对象(智能化工大模型3.0Pro),与 claim 核心内容一致;但摘要未载明具体日期“8 月 31 日”,且来源为 toutiao.com 单一上游,属信号层转述,仅构成部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,摘要支持发布主体与模型名称,但未载明“8 月 31 日”这一日期要素,且为单一来源转述,无独立来源印证,不足以证实。",
+      "subclaim": {
+        "text": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E5"
+        ],
+        "reason": "证据摘要逐字蕴含该收窄断言,剥离了证据未载明的“8 月 31 日”日期要素。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "该证据表明中国科学院大连化学物理研究所与智能化工大模型3.0Pro存在关联，但未提及9月2日、中试装置或试验工作，仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅能证明大连化物所参与发布智能化工大模型3.0Pro，未载明9月2日、中试装置试验等关键细节，且为单一来源，不足以证实claim全文。",
+      "subclaim": {
+        "text": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E5"
+        ],
+        "reason": "该证据逐字蕴含此收窄断言，剥离了9月2日、中试装置试验等未被证据支撑的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所引述的表述,即智能化工大模型3.0Pro 是“国内化工行业首个大模型的迭代升级版本”,因此该证据使 claim 更可能为真。但该证据是唯一来源,且其谱系根为 signal_layer,属于单一上游,不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据(信号层信封元数据)在字面上支持 claim 所引述的表述,但仅有一条证据、单一谱系根,无独立来源交叉印证,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "线索 4 条",
+          "reason": "信封元数据记载线索共 4 条，与 claim 所述 k1–k4 四条线索的数量一致；事件摘要显示这 4 条线索指向同一事件（智能化工大模型 3.0Pro 发布），与 claim 关于同题同文多次转载、仅构成一条记载型事实的判断方向一致。但该证据未逐条列出 k1–k4 的标题或转载关系，支撑力度有限。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据，仅能佐证线索数量为 4 条且指向同一事件，未提供 k1–k4 各自标题、来源与转载链的逐条信息，无法独立验证“同题同文《我国化工行业首个大模型发布新版本》的多次转载”这一具体断言；且该证据为单一来源，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c10 需要非本次转载稿的独立信源，佐证科大讯飞与中科院大连化物所、阿里云在该大模型上的研发合作关系",
+          "acceptance": "需权威登记源记录或发布方官方页面正文级证据（如大连化物所官网/官方公众号、新华社原发稿、讯飞官方新闻页），正文中同时出现三方名称与合作研发表述",
+          "failover": "若仅见转载稿复述，改查大连化物所官网新闻栏目与讯飞官方发布页，仍无则记为未获独立佐证"
+        },
+        {
+          "gap": "在锚定合作事实后，需确认该发布事件本身真实且未被更正（c9）",
+          "acceptance": "需发布方或权威媒体原发页面正文级证据，载明 2026-08-31 发布日期与 3.0Pro 名称，且无更正/撤销声明",
+          "failover": "若原发页不可达，退而查中科院系统或地方政府网站的转载原发记录"
+        }
+      ],
+      "searchHints": [
+        "智能化工大模型 3.0Pro 大连化物所 科大讯飞 阿里云",
+        "大连化学物理研究所 智能化工大模型 发布",
+        "科大讯飞 化工大模型 合作"
+      ],
+      "sideTargets": [
+        "c9",
+        "c15"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "公开可查的 AI 工具导航/工具集类站点（如 ai.xmsoushu.com、mba.guet.edu.cn 的 AI 工具箱页面）中，是否收录了科大讯飞或阿里云的大模型产品条目，并标注其发布或上线时间。",
+          "category": "产品收录核查",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c15",
+          "entityNames": [
+            "科大讯飞",
+            "阿里云"
+          ],
+          "hypothesisLinks": [
+            "c15"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "pingwest.com 报道中提及的 xAI Grok 4.20 Beta 与阿里云 JVS Claw 产品，其发布信息在发布方官方渠道可独立核实，且发布时间可查。",
+          "category": "发布事件核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "xAI",
+            "阿里云"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "www.hishell.cn 所载智能翻译机产品线中，是否列明其所用语音/翻译模型的供应方或技术合作方名称。",
+          "category": "供应链核查",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": "供应",
+          "parent": "c11",
+          "entityNames": [
+            "海壳",
+            "科大讯飞"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "公开 AI 工具导航与工具集站点",
+          "criteria": {
+            "类型": "AI 工具导航/工具集聚合站点",
+            "可查特征": "页面列出模型、图像、音频、办公等工具分类并标注免费/开源/商业属性",
+            "已知样本": [
+              "ai.xmsoushu.com",
+              "mba.guet.edu.cn"
+            ]
+          },
+          "members": [
+            "ai.xmsoushu.com",
+            "mba.guet.edu.cn"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅泛泛列举AI工具类别，未提及科大讯飞、中国科学院大连化学物理研究所或阿里云，也未涉及任何大模型研发合作关系，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布养虾产品及xAI发布模型等新闻条目，未涉及科大讯飞或中国科学院大连化学物理研究所，也未涉及三方研发合作关系，不构成独立信源佐证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未提及科大讯飞与中国科学院大连化学物理研究所、阿里云之间的大模型研发合作关系，也无任何独立信源佐证该关系，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据内容为阿里云、滴滴、xAI 等产品与业务动态，未提及科大讯飞，也未涉及化工行业大模型的产品、客户或研发投入，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条与 claim 无关的证据，无任何证据涉及科大讯飞在化工行业大模型方向的产品、客户或研发投入记录，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布养虾类消费产品及滴滴、xAI 等无关动态，未涉及科大讯飞、工业/化工大模型或双方竞品发布、客户争夺记录，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条低可信度证据，内容与 claim 所述竞争关系及竞品发布/客户争夺记录无关，无任何证据支撑或反驳，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅泛泛介绍AI工具类别，未涉及科大讯飞、化工行业客户、订单或商业化收入，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据为科技新闻摘要，涉及阿里云、滴滴、xAI等，未提及科大讯飞在化工行业的客户、订单或收入，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及科大讯飞在化工行业的客户、订单或商业化收入，无支持也无矛盾，claim维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全，以及AI学习开发的常用网站、框架和 模型 ，帮助你加入人工智能浪潮，自动化高效完成任务!",
+          "reason": "该证据仅为AI工具导航站的泛化介绍，未涉及任何化工行业大模型的发布时间线，无法支持或反驳claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由 滴滴国际业务保持高速增长:四季度GTV同比增长47.1% xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "该证据列举的是阿里云养虾产品、滴滴GTV与xAI Grok模型等新闻，均非化工行业大模型，与claim的发布时间线比对无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与化工行业大模型的发布时间线无关，卷宗中没有任何证据能印证或推翻“国内化工行业首个大模型”的表述，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信号层信封摘要明确载明联合研发主体与发布事实,与 claim 核心内容一致;但未载明具体日期 8 月 31 日,且为单一上游信号,不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具集介绍,未涉及该模型或发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站介绍,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E8",
+          "direction": "无关",
+          "quote": "海壳专业研发，生产，销售智能翻译机",
+          "reason": "翻译机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技资讯列表,提及阿里云其他产品,未涉及智能化工大模型 3.0Pro 发布。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信号层证据支持发布事实,且未载明 8 月 31 日这一日期;其余证据均无关,无独立来源印证,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封摘要确认大连化物所与智能化工大模型3.0Pro 的关联，但未载明“9 月 2 日工作人员在中试装置开展试验”这一具体情节，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍，未涉及大连化物所、3.0Pro 或 9 月 2 日试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容，与 claim 所述事件无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E5 仅确认大连化物所与智能化工大模型3.0Pro 的发布关联，未载明“9 月 2 日”“工作人员”“中试装置开展试验”等核心情节；E6、E7 无关。claim 所述具体事实缺乏直接印证，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所指的表述，直接支撑“信封 summary 称……”这一转述性断言。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据为通用 AI 工具清单，未涉及智能化工大模型 3.0Pro 或信封 summary 的表述。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "该证据为 AI 工具导航集合，与 claim 所述内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "claim 是对信封 summary 内容的转述，E5 原文逐字包含该表述，可确认转述准确；E6、E7 为无关工具清单。注意 E5 仅为信号层信封自身，属单一来源，最终独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "线索 4 条",
+          "reason": "信封元数据记载该事件下共 4 条线索，与 claim 所述 k1–k4 四条线索的数量一致；但该证据未说明四条线索是否同题同文、是否互为转载，仅能部分支撑线索数量这一环节。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据内容为其他科技资讯条目，未涉及《我国化工行业首个大模型发布新版本》的转载关系，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内仅有一条信封元数据提到“线索 4 条”，可佐证线索数量，但没有任何证据展示 k1–k4 的正文或来源，无法核实四条线索是否同题同文、是否构成同一记载型事实；另一条证据与主题无关。故 claim 尚不足以证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅为AI工具清单的泛泛介绍，未提及“智能化工大模型 3.0Pro”，也未涉及任何发布事件或发布方更正、撤销的信息，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全，以及AI学习开发的常用网站、框架和 模型 ，帮助你加入人工智能浪潮，自动化高效完成任务!",
+          "reason": "该证据为AI工具导航站的通用介绍，未涉及“智能化工大模型 3.0Pro”及其发布或更正、撤销情况，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "该证据列举的是阿里云、滴滴、xAI 等其他主体的动态，未提及“智能化工大模型 3.0Pro”的发布，也未涉及发布方更正或撤销，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为低可信度的泛化工具介绍或无关主体动态，无一提及“智能化工大模型 3.0Pro”于 2026 年 8 月 31 日发布，也无发布方更正或撤销的信息；claim 所述事件缺乏任何有效证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 要求确认 2026-08-31 智能化工大模型 3.0Pro 发布事件真实发生且未被更正/撤销;现有 k1-k4 均为同题转载,属单一记载源,需异源独立佐证。",
+          "acceptance": "需页面正文级证据:至少一个非本次转载稿的独立信源(如中科院大连化物所官网、新华社原发稿页面、讯飞官方新闻页)正文明确记载 2026-08-31 发布智能化工大模型 3.0Pro,且无更正/撤销声明。",
+          "failover": "若仅能查到转载稿或二手聚合页,则降级为'发布事件仅单一记载源',转查 c10 的合作方官网/公告以间接锚定发布真实性。"
+        },
+        {
+          "gap": "若第一环锚定发布方身份,进一步核对发布方(中科院大连化物所或讯飞)官方渠道是否有该发布的原始公告或新闻稿,以排除媒体误报。",
+          "acceptance": "需权威登记源记录:发布方官网新闻栏目或官方公众号正文级页面,标题或正文含'智能化工大模型 3.0Pro'与发布日期 2026-08-31。",
+          "failover": "若发布方官网无记录,则记录'官方渠道未见',c9 维持待证实并标注证据缺口,下一轮换查 c10 或 c11。"
+        }
+      ],
+      "searchHints": [
+        "智能化工大模型 3.0Pro 发布 大连化物所",
+        "科大讯飞 智能化工大模型 3.0Pro 2026年8月31日",
+        "中科院大连化学物理研究所 化工大模型 新闻"
+      ],
+      "sideTargets": [
+        "c10",
+        "c15"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "calfai.com 站点上“小牛AI”产品页面自述其由“知了网络SEO技术团队”出品,该出品方归属关系有独立信源(非本站页面)佐证。",
+          "category": "主体归属核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "小牛AI",
+            "知了网络SEO技术团队",
+            "calfai.com"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "calfai.com 上“小牛AI”页面所称“采用ChatGPT4.0接口”的表述,可由 OpenAI 官方或该站点运营方的公开授权/接口说明佐证。",
+          "category": "技术来源核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "小牛AI",
+            "calfai.com",
+            "ChatGPT4.0"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "calfai.com 与 17hl.net 两个站点在内容或运营主体上存在可查的关联(如同一备案主体、同一运营方或互相收录)。",
+          "category": "站点关联核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "calfai.com",
+            "17hl.net"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "以“工大”冠名且可查的校属企业/机构实体",
+          "criteria": {
+            "命名特征": "名称含“工大”",
+            "可查性": "有独立官网或公开页面可核实其与高校的归属或冠名关系",
+            "排除": "仅因正文分词误命中“工大”的页面不计入"
+          },
+          "members": [
+            "合肥工大建设监理有限责任公司",
+            "合肥工业大学计算机与信息学院(人工智能学院)"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅泛泛列举AI工具类别，未提及科大讯飞、中国科学院大连化学物理研究所或阿里云，也未涉及任何大模型研发合作关系，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布产品，未涉及科大讯飞或中国科学院大连化学物理研究所，也未涉及三方研发合作关系，不构成独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验,为你生成更符合好收录和排名的SEO文章。",
+          "reason": "该证据讨论SEO写作工具，与科大讯飞、中国科学院大连化学物理研究所、阿里云之间的研发合作关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未提及科大讯飞与中国科学院大连化学物理研究所、阿里云之间的大模型研发合作关系，也无任何独立信源佐证，claim 仍缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布养虾类消费产品，未涉及工业/化工大模型，也未涉及科大讯飞或双方竞争、竞品发布、客户争夺，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "该证据为高校学院会议与巡察信息，与科大讯飞、阿里云及工业/化工大模型竞争均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及科大讯飞在工业/化工大模型领域与阿里云等云厂商的竞争关系，也无竞品发布或客户争夺记录，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "该证据仅提及学院发布“电子信息专业引擎”及巡察情况，未涉及讯飞是否取得化工行业标杆客户或政府项目，也未涉及我方竞争压力条件，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据与 claim 所述竞争压力条件（讯飞取得化工行业标杆客户或政府项目）无关联，无法支持或反驳，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全，以及AI学习开发的常用网站、框架和 模型 ，帮助你加入人工智能浪潮，自动化高效完成任务!",
+          "reason": "仅为AI工具导航站简介，未涉及化工行业大模型的发布时间线，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由 滴滴国际业务保持高速增长:四季度GTV同比增长47.1% xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "列举的是阿里云、滴滴、xAI等产品动态，与化工行业大模型发布时间无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ，结合我们多年SEO算法研究和实战经验，为你生成更符合好收录和排名的SEO文章。",
+          "reason": "讲的是SEO写作工具基于ChatGPT4.0，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校发布的是电子信息专业引擎，非化工行业大模型，不构成对时间线的支持或反驳。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为低可信度且与化工行业大模型发布时间线无关，既无支持也无矛盾，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封摘要载明联合研发单位与发布事实,与 claim 核心内容一致;但未载明具体日期 8 月 31 日,且为信号层单一来源。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍,未涉及该模型或发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航集合页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E8",
+          "direction": "无关",
+          "quote": "海壳专业研发，生产，销售智能翻译机",
+          "reason": "翻译机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技资讯列表,提及阿里云其他产品,未涉及智能化工大模型 3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具介绍,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻,发布的是其他成果,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信号层证据支持发布事实,且未载明 8 月 31 日这一日期;其余证据均无关,无独立来源印证,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封元数据确认大连化物所与智能化工大模型3.0Pro相关，但未载明9月2日中试装置试验这一具体情节，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用AI工具介绍，与大连化物所中试装置试验无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI工具导航站内容，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "高校学院新闻，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E5一条证据与claim相关且只支撑模型发布背景，未载明9月2日中试装置试验的具体事实；其余证据均无关，缺乏独立来源印证具体情节。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所指的表述，直接支撑“信封 summary 如此称”这一事实。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍，未涉及智能化工大模型 3.0Pro 或信封摘要。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具宣传，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "高校学院新闻，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅 E5 一条证据直接支撑，且其谱系根为 signal_layer（信封自身），属自指性印证；其余证据均无关。claim 仅陈述“信封 summary 如此称”，E5 原文可逐字对应，故意见为已证实，但独立来源不足，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "仅为AI工具清单介绍，未提及智能化工大模型3.0Pro及其发布日期。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI工具导航站介绍，未涉及该模型发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "列举其他厂商发布动态，未提及智能化工大模型3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与目标模型发布无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院发布其他成果，未涉及智能化工大模型3.0Pro。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "五条证据均为低可信度工具/新闻聚合页面，无一提及智能化工大模型3.0Pro的发布或更正撤销情况，无法支持或反驳该 claim，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "科大讯飞在化工行业大模型方向此前是否已有公开的产品、客户或研发投入记录(用于区分 h2 新方向扩张 vs 既有业务延续)",
+          "acceptance": "需权威登记源或企业官方页面正文级证据:讯飞官方公告/年报/官网产品页/发布会通稿中明确出现化工或流程工业大模型相关产品、客户或研发投入表述,并带可核日期",
+          "failover": "若仅见通用工业大模型而无化工专指,则改查讯飞工业互联网/羚羊工业平台产品线页面,仍无则记为未发现并转 c12"
+        },
+        {
+          "gap": "若存在化工方向积累,其时间点是否早于 2026-08-31 本次发布(以判定是延续还是新扩张)",
+          "acceptance": "需页面正文级证据含明确发布日期或年报报告期,可定位到 2026-08-31 之前",
+          "failover": "日期不可考则降级为弱证据,不翻转 h2,转 c12 查竞合关系"
+        }
+      ],
+      "searchHints": [
+        "科大讯飞 化工大模型 产品",
+        "讯飞 羚羊 工业大模型 化工 客户",
+        "科大讯飞 年报 工业 垂直行业 大模型 布局"
+      ],
+      "sideTargets": [
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "科大讯飞官网(www.iflytek.com)公开表述中,科大讯飞为上市企业且主营智能语音与人工智能业务。",
+          "category": "企业基本画像",
+          "sectionIndex": 1,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c11",
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "讯飞星火大模型由科大讯飞推出,并在独立域名 xinghuo.xfyun.cn 设有官方产品页。",
+          "category": "产品归属",
+          "sectionIndex": 1,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c11",
+          "entityNames": [
+            "科大讯飞",
+            "讯飞星火大模型"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "讯飞星火大模型官方产品页(xinghuo.xfyun.cn)中是否出现化工、工业或流程行业相关的能力描述或行业解决方案条目。",
+          "category": "产品行业覆盖",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c11",
+          "entityNames": [
+            "科大讯飞",
+            "讯飞星火大模型"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "科大讯飞与阿里云在通用大模型产品上存在可查的同期竞品发布记录(双方各自公开发布的大模型产品名称与时间可对照)。",
+          "category": "竞争关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "竞争",
+          "parent": "c12",
+          "entityNames": [
+            "科大讯飞",
+            "阿里云"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "国内已公开发布的通用/行业大模型产品(按发布主体与发布时间圈定)",
+          "criteria": {
+            "类型": "大模型产品",
+            "圈定条件": "有官方产品页或官方发布稿可查,且能确定发布主体与首次公开发布时间",
+            "用途": "为 c15(是否首个化工行业大模型)与 c12(竞品时间线)提供对照基线"
+          },
+          "members": [
+            "讯飞星火大模型"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 科大讯飞;统一信用代码 (未提供);事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布;主要来源 toutiao.com;信号识别时间 2026-09-03;监测重点:竞品动态;线索 4 条。",
+          "reason": "该信封元数据逐项对应 claim 中的类型 rumor、主体科大讯飞、信号时间 2026-09-03、来源 toutiao.com、关注焦点竞品动态;但原文未出现信号编号 evt_ai_model,也未提及是否存在关联招标记录,故仅部分支持。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "该内容仅为科大讯飞的企业简介,不涉及信封元数据中的编号、类型、时间、来源或招标记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "该内容介绍星火大模型产品,与信封元数据字段无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E5 支持主体、类型、时间、来源与关注焦点,但未载明信号编号 evt_ai_model,也未涉及是否存在关联招标记录;其余两条证据无关,故整体尚不足以完全证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅泛泛列举AI工具类别，未提及科大讯飞、中国科学院大连化学物理研究所或阿里云之间的任何合作关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布产品，未涉及与科大讯飞或大连化学物理研究所的合作关系，不构成独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验,为你生成更符合好收录和排名的SEO文章。",
+          "reason": "该证据为SEO写作工具介绍，与科大讯飞、大连化学物理研究所、阿里云三方合作关系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "该证据仅为科大讯飞企业简介，未提及与大连化学物理研究所或阿里云的合作关系，不构成佐证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "该证据仅介绍讯飞星火大模型，未涉及与大连化学物理研究所或阿里云的合作关系，不构成独立信源佐证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均未提及科大讯飞与中国科学院大连化学物理研究所、阿里云之间的大模型研发合作关系，无任何独立信源佐证该关系，claim 维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据内容为阿里云、滴滴、xAI 等无关资讯，未提及科大讯飞或化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "仅泛泛介绍科大讯飞的公司定位，未涉及化工行业大模型的产品、客户或研发投入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "介绍讯飞星火大模型的一般能力，未提及化工行业方向的产品、客户或研发投入。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未涉及科大讯飞在化工行业大模型方向的产品、客户或研发投入记录，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据只提到阿里云发布养虾产品，未涉及工业/化工大模型，也未涉及与科大讯飞的竞争或客户争夺。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "该证据是高校学院会议内容，与科大讯飞、阿里云及工业/化工大模型竞争均无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "该证据仅介绍科大讯飞的企业定位，未提及工业/化工大模型、阿里云或竞争关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "该证据仅介绍讯飞星火大模型，未涉及工业/化工领域，也未涉及与云厂商的竞争或客户争夺记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均未涉及工业/化工大模型领域的竞争关系、竞品发布或客户争夺记录，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛介绍AI工具，未涉及科大讯飞在化工行业的客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技快讯汇总，未提及科大讯飞化工行业商业化记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介，未涉及化工行业客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅介绍星火大模型能力，未提及化工行业商业化记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均未涉及科大讯飞在化工行业的新增客户、订单或商业化收入，无法支持或反驳该 claim，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "该证据讲的是合肥工业大学计算机与信息学院发布“电子信息专业引擎”及巡察情况，与讯飞是否取得化工行业标杆客户或政府项目无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "仅为讯飞公司简介，未涉及化工行业标杆客户或政府项目等竞争压力条件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅介绍星火大模型产品能力，未提及化工行业标杆客户或政府项目。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未涉及讯飞是否取得化工行业标杆客户或政府项目，无法判断该条件在公开信息中是否出现，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "该证据是AI工具导航站的泛泛介绍，未涉及化工行业大模型的发布时间线，无法支持或反驳claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据列举的是阿里云、滴滴、xAI等产品动态，与化工行业大模型发布时间无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "该证据讲的是SEO写作工具，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "该证据提到的是高校发布的“电子信息专业引擎”，并非化工行业大模型，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "该证据介绍的是讯飞星火通用大模型，未涉及化工行业大模型及其发布时间线。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为AI工具导航、通用大模型或无关产品动态，没有任何一条涉及化工行业大模型的发布时间线，既不能印证“首个”表述，也不能证明存在更早发布的同类产品，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封元数据明确将事件定性为“竞品动态”，与 claim 中“竞情类(竞争对手动态)”的定性一致；但该证据未提及“真实经营动态”“新方向扩张”两个种子标签，仅支撑定性部分。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为公司简介，未涉及信号定性或种子标签选取。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅为产品介绍，未涉及信号定性或种子标签选取。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条证据支撑“竞情类”定性，且未覆盖“真实经营动态”“新方向扩张”两个种子标签；其余证据无关，故整体不足以证实。",
+      "subclaim": {
+        "text": "解读将本信号定性为竞情类(竞争对手动态)。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E5"
+        ],
+        "reason": "E5 原文含“竞品动态”定性，可逐字支撑收窄后的定性断言，但不含两个种子标签。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信号层信封摘要明确记载了发布主体(大连化物所联合科大讯飞、阿里云)与发布对象(智能化工大模型3.0Pro),与 claim 核心内容一致;但未载明具体日期“8月31日”,且为单一上游信号,不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具集介绍,未涉及该模型或发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E8",
+          "direction": "无关",
+          "quote": "海壳专业研发，生产，销售智能翻译机",
+          "reason": "翻译机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技资讯列表,提及阿里云其他产品,未涉及智能化工大模型 3.0Pro 发布。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具推广页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻,发布对象为“电子信息专业引擎”,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介页,仅证明科大讯飞存在,未涉及该发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型,与智能化工大模型 3.0Pro 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5(信号层信封)一条证据触及发布事件,且未载明“8月31日”这一日期要素;其余证据均无关。单一上游来源不足以独立印证,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封元数据确认大连化物所与智能化工大模型3.0Pro 的关联，但未载明 9 月 2 日工作人员在中试装置开展试验这一细节。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍，与大连化物所中试装置试验无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具介绍，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "高校学院新闻，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，未涉及大连化物所或中试装置试验。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E5 仅确认大连化物所与智能化工大模型3.0Pro 的发布关联，未载明 9 月 2 日工作人员在中试装置开展试验这一核心事实；其余证据均无关，claim 尚不足以证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所指的表述，直接支撑“信封 summary 称……”这一断言。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具清单，未涉及智能化工大模型 3.0Pro 或信封摘要。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具介绍，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，未提及智能化工大模型 3.0Pro 或信封摘要。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "claim 仅断言信封 summary 中存在该表述，唯一相关证据 E5 的摘要原文逐字包含该表述，其余证据均无关；但 E5 为单一来源（信号层信封），无独立来源交叉印证，故意见为已证实但可能被代码按独立来源规则否决。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "线索 4 条",
+          "reason": "信封元数据记载线索共 4 条，与 claim 所述 k1–k4 四条线索的数量一致，且事件摘要与标题主题吻合，可支撑“四条线索同属一题”的部分。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该片段为无关科技资讯列表，未涉及线索 k1–k4 的转载关系或同文判定。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅为星火大模型产品介绍，未涉及线索转载关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅信封元数据提及“线索 4 条”，无任何证据展示 k1–k4 的正文同一性或转载谱系，claim 的“同题同文、仅构成一条记载型事实”核心断言缺乏直接证据支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据只是泛泛列举 AI 工具，没有提到智能化工大模型 3.0Pro，也没有提到它的发布日期或是否被更正。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "该证据是 AI 工具导航站的介绍，与智能化工大模型 3.0Pro 的发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "该证据讲的是其他厂商的模型发布，没有涉及智能化工大模型 3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "该证据讲的是 SEO 写作工具，与智能化工大模型 3.0Pro 的发布无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "该证据讲的是学院发布“电子信息专业引擎”，与智能化工大模型 3.0Pro 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "该证据是科大讯飞的公司介绍，没有提到智能化工大模型 3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "该证据介绍的是讯飞星火大模型，与智能化工大模型 3.0Pro 的发布无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中没有任何一条证据提到“智能化工大模型 3.0Pro”，也没有提到 2026 年 8 月 31 日发布或是否被更正、撤销，因此无法支持或反驳该 claim，只能维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "科大讯飞与阿里云在工业/化工大模型方向是否存在直接竞争关系(竞品发布或客户争夺记录)",
+          "acceptance": "需页面正文级证据:至少一条独立于本次转载稿的公开报道或官方发布稿,明确记载讯飞与阿里云在工业/化工大模型领域的竞品发布或同一客户/项目争夺",
+          "failover": "若查不到直接竞争记录,改查两家各自在工业大模型方向的客户名单与中标记录,以客户重叠度间接判定,并降级为 c12 证伪候选"
+        },
+        {
+          "gap": "科大讯飞在化工行业大模型方向此前已有公开的产品、客户或研发投入记录(c11 历史 pattern)",
+          "acceptance": "需权威登记源记录或官方产品页/年报级披露:能确定讯飞在本次发布前已有化工方向产品、客户或研发投入",
+          "failover": "若仅查到通用工业大模型而无化工专项,则 c11 记为弱/证伪,支撑 h2 新方向扩张假设"
+        }
+      ],
+      "searchHints": [
+        "科大讯飞 阿里云 工业大模型 竞争",
+        "讯飞 化工大模型 客户 中标",
+        "阿里云 化工大模型 发布"
+      ],
+      "sideTargets": [
+        "c11",
+        "c14"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 科大讯飞;统一信用代码 (未提供);事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布;主要来源 toutiao.com;信号识别时间 2026-09-03;监测重点:竞品动态;线索 4 条。",
+          "reason": "信封元数据直接载明类型 rumor、主体科大讯飞、来源 toutiao.com、信号识别时间 2026-09-03、监测重点竞品动态，与 claim 各要素吻合；但该证据未提及信号编号 evt_ai_model 与“无关联招标记录”，这两项仅部分覆盖。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "仅为科大讯飞企业简介，不涉及信封元数据字段。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "介绍星火大模型产品，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告 | 阶段:招标采购 | 项目编号:J-H2610G-B053",
+          "reason": "天津地区渔船渔港项目招标公告，与科大讯飞信号无关联，不能证明或反驳“无关联招标记录”。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处机关 天津市和平区人民政府新兴街道办事处食堂餐饮服务项目 (项目编号:BJZB-2026-GC-1570)竞争性磋商公告 | 阶段:招标采购 | 项目编号:BJZB-2026-GC-1570",
+          "reason": "食堂餐饮服务招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目 (项目编号:TGPC-2026-D-1159)竞争性磋商公告 | 阶段:招标采购 | 项目编号:TGPC-2026-D-1159",
+          "reason": "排水系统运维招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "天津市静海区陈官屯镇人民政府机关 2026年陈官屯镇区域内秸秆还田服务项目 (项目编号:2026-THZX-027)竞争性磋商公告 | 阶段:招标采购 | 项目编号:2026-THZX-027",
+          "reason": "秸秆还田服务招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "天津市西青区精武镇党群服务中心 2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目 (项目编号:WBZB-2026-XQ-766)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WBZB-2026-XQ-766",
+          "reason": "食堂服务外包招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "天津市武清区人民医院 武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目 (项目编号:WQCG2026-142)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-142",
+          "reason": "医院扩建工程设计招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "天津市武清区上马台镇人民政府机关 上马台镇河湖保洁管护及镇区环境卫生清整服务项目 (项目编号:WQCG2026-143)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-143",
+          "reason": "河湖保洁及环卫服务招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E5（信号层信封元数据）逐项吻合类型 rumor、主体科大讯飞、来源 toutiao.com、信号时间 2026-09-03、关注焦点竞品动态，但未载明信号编号 evt_ai_model，也未涉及“无关联招标记录”；其余证据均为无关的企业介绍或天津地区招标公告，无法印证“无关联招标记录”这一否定性断言。核心要素有单一来源支撑，但编号与无关联招标两项缺乏证据，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院发布专业引擎的会议消息，与讯飞是否取得化工行业标杆客户或政府项目无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为讯飞公司简介，未涉及化工行业标杆客户或政府项目。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型能力，未涉及客户或项目获取情况。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告",
+          "reason": "渔船渔港安全项目公告，与讯飞或化工行业标杆客户无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处食堂餐饮服务项目",
+          "reason": "食堂餐饮服务采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目",
+          "reason": "排水系统运维采购公告，未提及讯飞或化工行业标杆客户。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "2026年陈官屯镇区域内秸秆还田服务项目",
+          "reason": "秸秆还田服务采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目",
+          "reason": "食堂服务外包公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目",
+          "reason": "医院扩建工程设计采购公告，未涉及讯飞或化工行业标杆客户。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "上马台镇河湖保洁管护及镇区环境卫生清整服务项目",
+          "reason": "河湖保洁与环卫服务采购公告，与讯飞或化工行业无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及讯飞是否取得化工行业标杆客户或政府项目，无法判断该条件在公开信息中是否出现，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c10 缺独立于本次转载稿的信源,佐证科大讯飞与中科院大连化物所、阿里云在该大模型上的研发合作关系",
+          "acceptance": "需页面正文级证据:至少一个非 k1-k4 转载链的独立页面(如大连化物所官网新闻/院所公告、讯飞官方发布稿、阿里云官方发布稿)正文中同时出现三方名称与该大模型研发合作表述",
+          "failover": "若仅见转载稿或单方提及,改查中科院大连化物所官网新闻栏目与讯飞官网新闻中心,再不行降级为 c9 的发布方原始稿核查"
+        },
+        {
+          "gap": "若第一环锚定到发布方原始稿,需确认该稿的发布主体与时间,以支撑 c9 发布真实性",
+          "acceptance": "需权威登记源或官方站点记录:发布方官网/官方公众号正文载明 2026-08-31 发布且未被更正或撤销",
+          "failover": "查不到官方原始稿则记录为未获独立佐证,转 c15 时间线对照"
+        }
+      ],
+      "searchHints": [
+        "智能化工大模型 3.0Pro 大连化物所 科大讯飞 阿里云 发布",
+        "大连化学物理研究所 智能化工大模型 新闻",
+        "科大讯飞 化工大模型 合作 中科院"
+      ],
+      "sideTargets": [
+        "c9",
+        "c15"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "中国联通格物Unilink工业互联网平台公开宣称聚合5G、AI、工业大数据等能力,可作为化工/工业大模型方向的潜在竞争或替代方案,其公开产品页可查。",
+          "category": "竞争格局",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "竞争",
+          "parent": "c12",
+          "entityNames": [
+            "中国联通格物Unilink工业互联网平台",
+            "科大讯飞"
+          ],
+          "hypothesisLinks": [
+            "c12"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "合肥工业大学计算机与信息学院(人工智能学院)官网存在与“电子信息专业引擎”发布相关的公开页面,可核实该发布主体与时间。",
+          "category": "主体核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "合肥工业大学计算机与信息学院(人工智能学院)"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "合肥工大建设监理有限责任公司为独立法人主体,其官网可查联系人信息,与合肥工业大学存在名称关联但股权/隶属关系待核实。",
+          "category": "主体核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "合肥工大建设监理有限责任公司",
+            "合肥工业大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "化工行业大模型发布方(2026年公开宣称)",
+          "criteria": {
+            "行业": "化工",
+            "事件": "公开发布行业大模型",
+            "时间窗": "2026年"
+          },
+          "members": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ]
+        },
+        {
+          "name": "工业互联网平台型潜在竞品(宣称聚合AI能力)",
+          "criteria": {
+            "类型": "工业互联网平台",
+            "宣称能力": "聚合AI/工业大数据",
+            "可查": "有公开产品页"
+          },
+          "members": [
+            "中国联通格物Unilink工业互联网平台"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 科大讯飞;统一信用代码 (未提供);事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布;主要来源 toutiao.com;信号识别时间 2026-09-03;监测重点:竞品动态;线索 4 条。",
+          "reason": "信封元数据直接载明类型 rumor、主体科大讯飞、来源 toutiao.com、信号识别时间 2026-09-03、监测重点竞品动态,与 claim 各字段吻合;但未提及信号编号 evt_ai_model 与'无关联招标记录'。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "仅为科大讯飞企业简介,不涉及信封元数据字段。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "为星火大模型产品介绍,与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告 | 阶段:招标采购 | 项目编号:J-H2610G-B053",
+          "reason": "为无关招标公告,未涉及科大讯飞或该信号,不能印证'无关联招标记录'。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处机关 天津市和平区人民政府新兴街道办事处食堂餐饮服务项目 (项目编号:BJZB-2026-GC-1570)竞争性磋商公告 | 阶段:招标采购 | 项目编号:BJZB-2026-GC-1570",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目 (项目编号:TGPC-2026-D-1159)竞争性磋商公告 | 阶段:招标采购 | 项目编号:TGPC-2026-D-1159",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "天津市静海区陈官屯镇人民政府机关 2026年陈官屯镇区域内秸秆还田服务项目 (项目编号:2026-THZX-027)竞争性磋商公告 | 阶段:招标采购 | 项目编号:2026-THZX-027",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "天津市西青区精武镇党群服务中心 2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目 (项目编号:WBZB-2026-XQ-766)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WBZB-2026-XQ-766",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "天津市武清区人民医院 武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目 (项目编号:WQCG2026-142)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-142",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "天津市武清区上马台镇人民政府机关 上马台镇河湖保洁管护及镇区环境卫生清整服务项目 (项目编号:WQCG2026-143)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-143",
+          "reason": "为无关招标公告,与 claim 无关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信封元数据支持 claim 的主体、类型、来源、时间与关注焦点;信号编号 evt_ai_model 与'无关联招标记录'未被任何证据直接载明,且 E5 为单一来源(谱系根 signal_layer),无独立来源印证,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "该证据仅泛泛列举AI工具，未涉及科大讯飞、大连化物所或阿里云之间的合作关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据仅提及阿里云发布产品，未涉及与科大讯飞、大连化物所的合作关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "该证据讨论SEO写作工具，与三方合作关系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "该证据仅介绍科大讯飞企业概况，未涉及与大连化物所、阿里云的合作。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "该证据仅介绍讯飞星火大模型，未涉及三方合作。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该证据直接陈述三方共同研发关系，但谱系根为 www.toutiao.com，与 E29 同属转载稿，不构成独立信源。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该证据同样陈述三方共同研发关系，但谱系根为 www.toutiao.com，与 E28 同根，属同一上游转载，不构成独立信源。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E28、E29 虽支持三方合作，但谱系根同为 www.toutiao.com，属同一上游转载，不构成独立信源；其余证据均无关。claim 要求的是独立信源佐证，现有证据无法满足，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该内容为阿里云、滴滴、xAI 等产品动态，未涉及科大讯飞或化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅泛泛介绍科大讯飞公司定位，未提及化工行业大模型的产品、客户或研发投入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火通用大模型，未涉及化工行业方向。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力",
+          "reason": "主体为中国联通工业互联网平台，与科大讯飞化工大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "表明科大讯飞参与化工大模型研发，属研发投入记录，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与 E28 同根（同一事件转载），同样表明科大讯飞参与化工大模型研发，方向支持但不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E28、E29 均记载科大讯飞参与智能化工大模型3.0 Pro 的联合研发，构成化工行业大模型方向的研发投入记录；但两者同根于同一发布事件，独立来源仅一条，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "仅提及阿里云发布养虾产品，与工业/化工大模型及科大讯飞竞争无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与科大讯飞、阿里云在工业/化工大模型领域的竞争无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为科大讯飞公司简介，未涉及工业/化工大模型或与云厂商竞争。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型，未涉及工业/化工领域或与阿里云等云厂商的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力和遍布全国的算力资源",
+          "reason": "介绍中国联通工业互联网平台，未提及科大讯飞或阿里云，也未涉及二者竞争。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "矛盾",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该证据显示科大讯飞与阿里云在化工大模型上是联合研发合作关系，而非直接竞争关系，削弱 claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "矛盾",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与 E28 同根（同一发布事件转载），同样表明二者为合作研发关系而非竞争，削弱 claim。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "卷宗中唯一涉及科大讯飞与阿里云在化工大模型领域关系的证据（E28、E29，同根转载）显示二者为联合研发合作关系，而非直接竞争；其余证据均与 claim 无关。未发现任何竞品发布或客户争夺记录，现有证据反而指向合作，故意见为矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛介绍AI工具，未涉及科大讯飞在化工行业的客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技快讯汇总，与科大讯飞化工行业商业化无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介，未提及化工行业客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型能力，未涉及化工行业商业化记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "仅说明联合研发智能化工大模型，未提及新增客户、订单或商业化收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与E28同源转载，同样只讲联合研发，未涉及客户、订单或收入。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提供科大讯飞在化工行业获得新增客户、订单或商业化收入的公开记录；E28/E29仅证明联合研发，且同根不独立。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院发布专业引擎的会议消息，与讯飞是否取得化工行业标杆客户或政府项目无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为讯飞公司简介，未涉及化工行业标杆客户或政府项目。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型能力，未涉及客户或项目获取情况。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告",
+          "reason": "渔船渔港安全项目公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处食堂餐饮服务项目",
+          "reason": "食堂餐饮服务采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目",
+          "reason": "排水系统运维采购公告，未提及讯飞或化工行业标杆客户。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "2026年陈官屯镇区域内秸秆还田服务项目",
+          "reason": "秸秆还田服务采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目",
+          "reason": "食堂服务外包公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目",
+          "reason": "医院扩建工程设计采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "上马台镇河湖保洁管护及镇区环境卫生清整服务项目",
+          "reason": "河湖保洁与环卫服务采购公告，与讯飞或化工行业无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及讯飞是否取得化工行业标杆客户或政府项目，无法判断该条件在公开信息中是否出现，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "仅为AI工具导航集合介绍，未涉及化工行业大模型发布时间线。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "列举其他AI产品动态，与化工行业大模型发布时间无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校发布电子信息专业引擎，非化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "通用大模型介绍，未涉及化工行业大模型发布时间线。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "同E12内容，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力",
+          "reason": "工业互联网平台介绍，未涉及化工行业大模型发布时间。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "矛盾",
+          "quote": "智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式",
+          "reason": "该证据表明化工行业大模型已迭代至3.0 Pro版本，说明此前已有更早版本发布，与“不存在更早发布的化工行业大模型”相抵触。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "矛盾",
+          "quote": "智能化工大模型3.0 Pro(以下简称“3.0...",
+          "reason": "与E28同源转载，同样表明存在3.0 Pro版本，暗示更早版本存在，与claim相抵触。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "多条证据与化工行业大模型无关；E28/E29显示智能化工大模型已发布3.0 Pro版本，表明此前存在更早版本，直接抵触claim中“不存在更早发布的化工行业大模型”的断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "监测重点:竞品动态",
+          "reason": "信封元数据明确将监测重点标为竞品动态,与 claim 中“竞情类(竞争对手动态)”的定性一致。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为公司简介,未涉及信号定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅介绍星火大模型,未涉及竞情定性或标签选取。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "报道发布事实,未涉及解读定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "同上,仅报道发布事实,未涉及解读定性或标签。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅信封元数据(E5)支持“竞品动态”定性,但“真实经营动态”“新方向扩张”两个种子标签在全部证据中均无直接依据;且 E28/E29 与 E5 同属信号层/转载谱系,独立来源不足,故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "无关",
+          "quote": "线索 4 条。",
+          "reason": "信封元数据仅记录监测主体、事件摘要与来源，未提及线索 k3、k4 的发布时间、署名或正文电头，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "上证报中国证券网讯(记者 韩远飞)8月31日",
+          "reason": "该证据为上证报署名报道，日期为 8 月 31 日，但未涉及线索 k3、k4 的标注发布时间、署名金台资讯/新华社或正文电头，与 claim 所述元数据无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "人民财讯8月31日电",
+          "reason": "该证据为 8 月 31 日人民财讯电，未提及线索 k3、k4 的署名与正文电头，不能印证 claim 的元数据断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均只涉及智能化工大模型 3.0 Pro 的发布报道，无一条提及线索 k3、k4 的标注发布时间、署名(金台资讯/新华社)或正文电头，claim 缺乏任何直接证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信号层信封摘要明确载明联合研发单位与发布事实,与 claim 核心内容一致;但未载明具体日期 8 月 31 日,且为单一上游信号。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具集介绍,未涉及该发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E8",
+          "direction": "无关",
+          "quote": "海壳专业研发，生产，销售智能翻译机",
+          "reason": "翻译机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技资讯列表,未提及智能化工大模型 3.0Pro 发布。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具推广,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻,发布对象为电子信息专业引擎,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "企业简介,未涉及该发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型,非智能化工大模型 3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "同 E12 的学院新闻,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信号层证据支持发布事实,且未载明 8 月 31 日这一日期;其余证据均无关,无独立来源印证,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封摘要确认大连化物所与3.0Pro发布相关，但未提及9月2日中试装置试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用AI工具介绍，与大连化物所试验无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI工具导航站内容，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "高校学院新闻，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，未涉及大连化物所或3.0Pro试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "确认大连化物所与3.0Pro研发发布，但日期为8月31日发布，未载明9月2日中试装置试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与E28同根转载，确认研发主体，未载明9月2日中试装置试验。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有证据仅能确认大连化物所参与研发并发布智能化工大模型3.0Pro（8月31日发布），无任何证据载明9月2日工作人员在中试装置使用该模型开展试验；且E28/E29同根转载不构成独立印证，claim核心事实缺乏支撑。",
+      "subclaim": {
+        "text": "中国科学院大连化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro已正式发布。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E28",
+          "evt_ai_model_release_r3:E29"
+        ],
+        "reason": "证据仅能逐字支撑研发与发布这一部分，撑不起9月2日中试装置试验的联结。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所指的表述,直接支撑 claim 关于信封 summary 内容的断言。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛的 AI 工具列表,未涉及智能化工大模型 3.0Pro 或信封 summary。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具介绍,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻片段,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型,未涉及智能化工大模型 3.0Pro 或信封 summary。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻片段,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式...",
+          "reason": "报道确认模型发布事实,但未提及“国内化工行业首个大模型的迭代升级版本”这一信封 summary 表述,不直接支撑 claim 的内容断言。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "同样只确认发布事实,未涉及 claim 所指的 summary 表述。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅信封元数据 E5 的事件摘要逐字包含 claim 所述表述,其余证据均未涉及该表述;claim 本身是对信封 summary 内容的转述,故按现有证据判为已证实,但独立来源仅一条。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "线索 4 条",
+          "reason": "信封元数据明确记载线索共 4 条，与 claim 所述 k1–k4 四条线索的计数一致，间接支撑“四条线索”这一部分。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该证据为科技资讯聚合页，内容与化工大模型转载谱系无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "仅为讯飞星火大模型产品介绍，未涉及化工大模型转载或线索卡拆分问题。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "上证报中国证券网讯(记者 韩远飞)8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该条为同题报道的转载文本之一，与 E29 同根（www.toutiao.com），印证多条线索实为同题同文的多次转载。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "人民财讯8月31日电,据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与 E28 同根（www.toutiao.com），内容为同一事件的同题转载，支撑“同题同文多次转载、仅构成一条记载型事实”的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E28 与 E29 同根（www.toutiao.com），内容为同一事件的同题转载；E5 信封元数据记载线索 4 条，与 k1–k4 计数吻合；E9、E16 与本议题无关。现有证据支持四条线索为同题同文的多次转载、仅构成一条记载型事实，故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛的AI工具清单，未提及智能化工大模型3.0Pro或任何发布日期。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI工具导航站介绍，与特定模型发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技新闻摘要，涉及其他产品发布，未提及目标模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与目标模型发布无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻，发布的是“电子信息专业引擎”，非目标模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介，未涉及具体模型发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，非智能化工大模型3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "同E12的学院新闻，与目标模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式",
+          "reason": "报道明确称8月31日智能化工大模型3.0Pro正式发布，支持发布事件真实发生；但未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "人民财讯8月31日电,据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "另一报道同样称8月31日发布该模型，支持发布事件；未提及更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E28、E29两条中可信度证据均报道8月31日智能化工大模型3.0Pro发布，支持“发布事件真实发生”部分；但两条同属头条平台转载、谱系根相同，不构成独立印证，且均未涉及“截至核查时未被更正或撤销”这一时效性联结，故整体仍待证实。",
+      "subclaim": {
+        "text": "智能化工大模型3.0Pro于8月31日正式发布。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E28",
+          "evt_ai_model_release_r3:E29"
+        ],
+        "reason": "两条支持证据仅能撑起“8月31日发布”这一部分，无法支撑“未被更正或撤销”的时效断言，故提出收窄提案。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 要求确认 2026-08-31 智能化工大模型 3.0Pro 发布事件真实发生且未被发布方更正或撤销,但现有证据全部来自同题转载稿(k1-k4),缺发布方(中科院大连化物所/科大讯飞)官方渠道的独立记载。",
+          "acceptance": "需权威登记源或发布方官方页面正文级证据:中科院大连化物所官网、科大讯飞官网/官方公众号、新华社原发稿页面中至少一处载明该发布日期与发布主体,且无更正/撤销声明。",
+          "failover": "若官方渠道无记载,改查地方政府/园区新闻稿或行业主管部门通稿;仍无则记 c9 为证伪倾向并转 c10。"
+        },
+        {
+          "gap": "在锚定发布方官方记载后,需确认该发布未被后续更正或撤销(时效性)。",
+          "acceptance": "需发布方官网或权威媒体在 2026-09-03 之后无更正/撤销公告,或原页面仍在线且内容一致。",
+          "failover": "若发现更正/撤销,直接记 c9 证伪并触发 h1 削弱评估。"
+        }
+      ],
+      "searchHints": [
+        "智能化工大模型 3.0Pro 发布 中国科学院大连化学物理研究所",
+        "科大讯飞 化工大模型 3.0Pro 官方发布",
+        "新华社 沈阳 8月31日 智能化工大模型"
+      ],
+      "sideTargets": [
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "华中师范大学科技处页面所载“2025年中国高校产学研创新基金-科大讯飞高校创新研究专项(三期)申请指南”中,科大讯飞作为专项出资/合作方出现,且该指南可在高校官网独立查得。",
+          "category": "合作/产学研",
+          "parent": "c11",
+          "priority": 3,
+          "relationType": "协同",
+          "entityNames": [
+            "科大讯飞",
+            "华中师范大学"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "科大讯飞官网(wap.xunfei.cn)存在消费级AI硬件产品线(讯飞翻译机)的公开产品页,页面载明支持中文与33种语言互译。",
+          "category": "产品线",
+          "parent": "c11",
+          "priority": 2,
+          "relationType": null,
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "aicxl.com 站点上存在以“讯飞潮汐力”为名的工业AI传感/测量产品(AiScope X2)介绍页,页面将“讯飞潮汐力”与工业内窥3D测量场景关联。",
+          "category": "产品线",
+          "parent": "c11",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "讯飞潮汐力",
+            "AiScope X2"
+          ],
+          "hypothesisLinks": [
+            "c11",
+            "c12"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "与科大讯飞共建产学研专项/联合研究的高校及科研机构",
+          "criteria": {
+            "description": "在高校或科研机构官网可查的、以科大讯飞为合作方或出资方的产学研基金专项、联合研究中心或联合实验室",
+            "verification": "官网页面载明专项名称含科大讯飞且给出申报指南或机构名录",
+            "timeWindow": "近三年"
+          },
+          "members": [
+            "华中师范大学"
+          ]
+        },
+        {
+          "name": "科大讯飞工业/测量类AI硬件产品线",
+          "criteria": {
+            "description": "以讯飞或讯飞潮汐力品牌对外发布、面向工业检测或测量场景的AI硬件产品",
+            "verification": "存在厂商或授权渠道产品页,载明产品型号与测量/检测用途",
+            "timeWindow": "不限"
+          },
+          "members": [
+            "讯飞潮汐力 AiScope X2",
+            "讯飞翻译机"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 科大讯飞;统一信用代码 (未提供);事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布;主要来源 toutiao.com;信号识别时间 2026-09-03;监测重点:竞品动态;线索 4 条。",
+          "reason": "信封元数据直接载明类型 rumor、主体科大讯飞、来源 toutiao.com、信号识别时间 2026-09-03、监测重点竞品动态,与 claim 各字段吻合;但未提及信号编号 evt_ai_model 与'无关联招标记录'。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "仅为科大讯飞企业简介,不涉及信封元数据字段。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "介绍星火大模型产品,与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告 | 阶段:招标采购 | 项目编号:J-H2610G-B053",
+          "reason": "天津渔船渔港招标公告,与科大讯飞信号无关联,亦不能证明'无关联招标记录'。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处机关 天津市和平区人民政府新兴街道办事处食堂餐饮服务项目 (项目编号:BJZB-2026-GC-1570)竞争性磋商公告 | 阶段:招标采购 | 项目编号:BJZB-2026-GC-1570",
+          "reason": "食堂餐饮服务招标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目 (项目编号:TGPC-2026-D-1159)竞争性磋商公告 | 阶段:招标采购 | 项目编号:TGPC-2026-D-1159",
+          "reason": "排水系统运维招标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "天津市静海区陈官屯镇人民政府机关 2026年陈官屯镇区域内秸秆还田服务项目 (项目编号:2026-THZX-027)竞争性磋商公告 | 阶段:招标采购 | 项目编号:2026-THZX-027",
+          "reason": "秸秆还田服务招标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "天津市西青区精武镇党群服务中心 2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目 (项目编号:WBZB-2026-XQ-766)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WBZB-2026-XQ-766",
+          "reason": "食堂服务外包招标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "天津市武清区人民医院 武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目 (项目编号:WQCG2026-142)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-142",
+          "reason": "医院扩建工程设计招标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "天津市武清区上马台镇人民政府机关 上马台镇河湖保洁管护及镇区环境卫生清整服务项目 (项目编号:WQCG2026-143)竞争性磋商公告 | 阶段:招标采购 | 项目编号:WQCG2026-143",
+          "reason": "河湖保洁服务招标公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信封元数据证据支持 claim 的主体、类型、来源、时间与关注焦点;信号编号 evt_ai_model 与'无关联招标记录'未被任何证据直接载明,且 E5 为单一来源(谱系根 signal_layer),其余证据均无关,故不足以判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛的AI工具清单，未涉及科大讯飞、大连化物所或阿里云的合作关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "仅提及阿里云其他产品，与智能化工大模型合作无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与合作关系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "科大讯飞公司简介，未提及与大连化物所、阿里云的合作。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，未涉及该合作。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "报道了该三方共同研发关系，但属转载稿谱系（toutiao），不能作为独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "同样报道三方合作，但为转载稿谱系（toutiao），非独立信源。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E31",
+          "direction": "无关",
+          "quote": "2025年 中国 高校产学研创新基金- 科大讯飞 高校创新研究专项(三期)申请指南",
+          "reason": "高校基金申请指南，与合作关系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E32",
+          "direction": "无关",
+          "quote": "清华大学(建筑学院)-太古地产有限公司建筑节能与可持续发展联合研究中心",
+          "reason": "清华联合机构列表，与合作关系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E33",
+          "direction": "无关",
+          "quote": "讯飞 翻译机 3.0 是 科大讯飞 推出的新一代人工智能翻译产品",
+          "reason": "翻译机产品介绍，与合作关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有E28、E29两条支持证据，且均属同一转载稿谱系（toutiao），不构成独立信源佐证；其余证据均无关。claim所要求的独立信源佐证未获满足。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "内容为阿里云、滴滴、xAI 等新闻摘要，未涉及科大讯飞或化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为企业简介，未提及化工行业大模型的产品、客户或研发投入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍通用星火大模型，未涉及化工行业方向。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力",
+          "reason": "主体为中国联通平台，与科大讯飞化工大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "表明科大讯飞参与研发化工行业大模型，属研发投入记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与 E28 同源转载，同样表明科大讯飞参与化工大模型研发，但非独立来源。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "支持",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务",
+          "reason": "讯飞潮汐力页面将化工列为行业应用方向，弱支持其在化工方向有产品布局。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E31",
+          "direction": "无关",
+          "quote": "2025年 中国 高校产学研创新基金- 科大讯飞 高校创新研究专项(三期)申请指南",
+          "reason": "涉及高校科研基金，未涉及化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E33",
+          "direction": "无关",
+          "quote": "讯飞 翻译机 3.0 是 科大讯飞 推出的新一代人工智能翻译产品",
+          "reason": "介绍翻译机产品，与化工行业大模型无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E28/E29 报道科大讯飞参与研发智能化工大模型3.0 Pro，E30 显示讯飞潮汐力将化工列为行业应用，构成研发投入与产品方向的公开记录；E28 与 E29 同根转载，独立性有限，但方向一致。",
+      "subclaim": {
+        "text": "科大讯飞参与研发智能化工大模型3.0 Pro。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E28",
+          "evt_ai_model_release_r3:E29"
+        ],
+        "reason": "原 claim 含“产品、客户或研发投入”多选联结，证据仅能完整支撑研发参与这一部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "仅提及阿里云发布养虾产品，与工业/化工大模型竞争无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与科大讯飞及云厂商竞争无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介，未涉及工业/化工大模型或与云厂商竞争。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型，未涉及工业/化工领域竞争或客户争夺。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校新闻，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力和遍布全国的算力资源",
+          "reason": "介绍联通工业互联网平台，未涉及科大讯飞或竞争关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "矛盾",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "显示科大讯飞与阿里云在化工大模型上是联合研发合作关系，而非直接竞争，削弱 claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "矛盾",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与 E28 同源转载，同样表明合作而非竞争关系。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "讯飞 潮汐力-工业AI传感仪器产业引领者",
+          "reason": "介绍讯飞潮汐力工业AI传感仪器，未涉及与云厂商竞争或客户争夺。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E31",
+          "direction": "无关",
+          "quote": "2025年 中国 高校产学研创新基金- 科大讯飞 高校创新研究专项(三期)申请指南",
+          "reason": "高校科研基金通知，与 claim 无关。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "卷宗中唯一直接涉及科大讯飞与阿里云在化工大模型领域关系的证据（E28/E29，同源）显示二者为联合研发合作关系，而非直接竞争；其余证据均不涉及竞争或客户争夺记录，故 claim 缺乏支撑且被现有证据反向削弱。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛介绍AI工具，未涉及科大讯飞在化工行业的客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技快讯汇总，与科大讯飞化工行业商业化无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "公司简介，未提及化工行业客户、订单或收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "产品介绍，未涉及化工行业商业化记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "仅说明联合研发化工大模型，未提及新增客户、订单或商业化收入。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与E28同源转载，同样只讲联合研发，无客户/订单/收入记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务",
+          "reason": "行业应用列表提及化工，但无科大讯飞在化工行业新增客户、订单或收入的记录。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E31",
+          "direction": "无关",
+          "quote": "2025年 中国 高校产学研创新基金- 科大讯飞 高校创新研究专项(三期)申请指南",
+          "reason": "高校科研基金事项，与化工行业商业化无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E33",
+          "direction": "无关",
+          "quote": "讯飞 翻译机 3.0 是 科大讯飞 推出的新一代人工智能翻译产品",
+          "reason": "翻译机产品介绍，与化工行业客户/订单/收入无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提供科大讯飞在化工行业新增客户、订单或商业化收入的公开记录；E28/E29仅涉联合研发，E30仅列行业应用，均不足以证实该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院发布专业引擎的会议消息，与讯飞是否取得化工行业标杆客户或政府项目无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅为讯飞公司简介，未涉及化工行业标杆客户或政府项目。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型产品能力，未涉及客户或项目获取情况。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E17",
+          "direction": "无关",
+          "quote": "渔船渔港安全管理建设项目 (项目编号:J-H2610G-B053)竞争性磋商公告",
+          "reason": "渔船渔港安全管理项目公告，与讯飞或化工行业标杆客户无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E18",
+          "direction": "无关",
+          "quote": "天津市和平区人民政府新兴街道办事处食堂餐饮服务项目",
+          "reason": "街道食堂餐饮服务采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E19",
+          "direction": "无关",
+          "quote": "天津市排水管理事务中心信息化运行维护项目系统运维服务项目",
+          "reason": "排水管理信息化运维项目，未提及讯飞中标或化工行业客户。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E20",
+          "direction": "无关",
+          "quote": "2026年陈官屯镇区域内秸秆还田服务项目",
+          "reason": "秸秆还田服务采购，与讯飞竞争压力条件无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E21",
+          "direction": "无关",
+          "quote": "2027年精武镇党群服务中心(综合便民服务中心)食堂服务外包项目",
+          "reason": "食堂服务外包采购公告，与讯飞或化工行业无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E22",
+          "direction": "无关",
+          "quote": "武清区人民医院扩建工程项目方案、初步设计（含概算）及相关服务项目",
+          "reason": "医院扩建工程设计服务采购，未涉及讯飞。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E23",
+          "direction": "无关",
+          "quote": "上马台镇河湖保洁管护及镇区环境卫生清整服务项目",
+          "reason": "河湖保洁与环境卫生服务采购，与讯飞竞争压力条件无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及讯飞是否取得化工行业标杆客户或政府项目，既无支持也无矛盾，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "通用AI工具导航页，未涉及化工行业大模型发布时间线。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "xAI 发布 Grok 4.20 Beta,以超低幻觉率重塑模型可...",
+          "reason": "科技资讯聚合，提及的是通用大模型，与化工行业大模型发布时间无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，发布的是电子信息专业引擎，非化工行业大模型。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "通用认知大模型介绍，未涉及化工行业大模型发布时间。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "与E12同根同源的高校新闻，与化工行业大模型无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E26",
+          "direction": "无关",
+          "quote": "中国联通格物Unilink工业互联网平台基于中国联通泛在感知的网络连接能力",
+          "reason": "工业互联网平台介绍，未涉及化工行业大模型发布时间线。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "矛盾",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式...",
+          "reason": "该证据表明化工行业大模型已有3.0 Pro版本发布，说明此前存在更早版本，与“不存在更早发布的化工行业大模型”相抵触。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "矛盾",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "与E28同根转载，同样显示化工大模型已迭代至3.0 Pro，暗示存在更早版本。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务",
+          "reason": "工业AI传感仪器产品页，未涉及化工行业大模型发布时间。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "多条证据显示化工行业大模型已发布至3.0 Pro版本，表明此前存在更早发布的同类产品，与claim“不存在更早发布的化工行业大模型”相抵触；其余证据均与发布时间线无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封元数据明确将事件定性为“竞品动态”，与 claim 中“竞情类(竞争对手动态)”的定性一致；但该证据未提及“真实经营动态”“新方向扩张”这两个种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "该证据只是公司简介，未涉及信号定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "该证据只是产品介绍，未涉及信号定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该证据只报道发布事实，未涉及竞情定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该证据只报道发布事实，未涉及竞情定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E31",
+          "direction": "无关",
+          "quote": "2025年 中国 高校产学研创新基金- 科大讯飞 高校创新研究专项(三期)申请指南",
+          "reason": "该证据涉及高校基金申报，与信号定性及种子标签无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E33",
+          "direction": "无关",
+          "quote": "讯飞 翻译机 3.0 是 科大讯飞 推出的新一代人工智能翻译产品",
+          "reason": "该证据是翻译机产品介绍，与信号定性及种子标签无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "只有 E5 一条证据支持“竞情类”定性，且未覆盖“真实经营动态”“新方向扩张”两个种子标签；其余证据均不涉及该定性或标签，因此不足以证实整条 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信号层信封摘要明确载明联合研发单位与发布事实,与 claim 核心内容一致;但未载明具体日期 8 月 31 日,且为单一上游信号。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍,未涉及该发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E8",
+          "direction": "无关",
+          "quote": "海壳专业研发，生产，销售智能翻译机",
+          "reason": "翻译机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技资讯列表,未提及智能化工大模型 3.0Pro 发布。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具推广,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻,发布对象为电子信息专业引擎,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业",
+          "reason": "仅介绍科大讯飞公司,未涉及该发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型,非智能化工大模型 3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "同 E12 的学院新闻,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条信号层证据支持发布事实,且未载明 8 月 31 日这一日期;其余证据均无关,无独立来源印证,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro",
+          "reason": "信封摘要确认大连化物所与3.0Pro发布相关，但未提及9月2日中试装置试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用AI工具介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI工具导航站内容，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO写作工具介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反",
+          "reason": "高校学院新闻，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "高校学院新闻，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "确认大连化物所与3.0Pro研发发布，但日期为8月31日，未涉及9月2日中试装置试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "确认大连化物所与3.0Pro研发，但日期为8月31日，未涉及9月2日中试装置试验。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务",
+          "reason": "工业AI传感仪器产品介绍，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有证据仅能确认大连化物所参与研发并发布智能化工大模型3.0Pro（8月31日），无任何证据载明9月2日工作人员在中试装置使用该模型开展试验，claim核心事实缺乏支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布",
+          "reason": "信封元数据的事件摘要逐字包含 claim 所引述的表述,直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "通用 AI 工具介绍,未涉及智能化工大模型 3.0Pro 或信封摘要。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全",
+          "reason": "AI 工具导航站内容,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ,结合我们多年SEO算法研究和实战经验",
+          "reason": "SEO 写作工具介绍,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍讯飞星火大模型,未涉及智能化工大模型 3.0Pro 或信封摘要。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "无关",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式...",
+          "reason": "报道确认模型发布事实,但未提及“国内化工行业首个大模型的迭代升级版本”这一信封摘要表述,不直接支撑 claim 的引述内容。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "无关",
+          "quote": "据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "同上,仅确认发布事实,未涉及 claim 所引述的摘要措辞。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务",
+          "reason": "工业 AI 传感仪器行业应用列表,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据 E5 的事件摘要逐字包含 claim 所引述的表述,直接支撑 claim;其余证据或无关或仅确认发布事实,不构成矛盾。claim 本身是对信封摘要内容的转述,故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E5",
+          "direction": "支持",
+          "quote": "线索 4 条",
+          "reason": "信封元数据记载线索共 4 条，与 claim 所述 k1–k4 四条线索的计数一致，间接支持“四条线索”这一部分。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "该条为科技资讯聚合页，内容与化工大模型转载谱系无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型",
+          "reason": "介绍星火大模型产品，未涉及化工大模型转载或线索计数。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "上证报中国证券网讯(记者 韩远飞)8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro",
+          "reason": "该条为同题报道之一，与 claim 所述同题同文转载的线索集合相符，支持“同题同文多次转载”的判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "人民财讯8月31日电,据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro",
+          "reason": "同为该主题的转载报道，与 E28 内容同源同题，支持“多次转载、同一记载”的判断。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E30",
+          "direction": "无关",
+          "quote": "行业应用电网发电矿山矿冶油气 化工 燃气与天然气制造业港口水利与水务产品资讯",
+          "reason": "为工业 AI 传感仪器站点导航内容，与化工大模型转载谱系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E28、E29 显示同一主题报道存在多个转载版本，E5 记载线索 4 条，与 claim 的计数与同题判断方向一致；但卷宗未提供 k1–k4 的逐条标识与谱系根对照，无法逐字验证“k1、k2、k3、k4 为同题同文”及“仅构成一条记载型事实”的完整联结，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_ai_model_release_r3:E6",
+          "direction": "无关",
+          "quote": "工具包括但不限于: 模型 训练、 模型 评测、图像工具、视频工具、音频工具、办公工具等。",
+          "reason": "泛泛的AI工具清单，未提及智能化工大模型3.0Pro或任何发布日期。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E7",
+          "direction": "无关",
+          "quote": "程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具集合大全，以及AI学习开发的常用网站、框架和 模型 ，帮助你加入人工智能浪潮，自动化高效完成任务!",
+          "reason": "AI工具导航站介绍，与特定模型发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E9",
+          "direction": "无关",
+          "quote": "阿里云发布 手机“一键养虾”产品JVS Claw:3分钟实现养虾自由",
+          "reason": "科技新闻摘要，涉及其他产品发布，未提及智能化工大模型3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E11",
+          "direction": "无关",
+          "quote": "基于CHATGPT4.0大 模型 ，结合我们多年SEO算法研究和实战经验，为你生成更符合好收录和排名的SEO文章。",
+          "reason": "SEO写作工具介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E12",
+          "direction": "无关",
+          "quote": "年第三季度全体教职 工大 会我院 发布 “电子信息专业引擎”",
+          "reason": "学院新闻，发布的是“电子信息专业引擎”，非智能化工大模型3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E15",
+          "direction": "无关",
+          "quote": "科大讯飞 是亚太地区知名的智能语音和人工智能上市企业，致力于让机器能听会说，能理解会思考，用人工智能建设美好世界",
+          "reason": "公司简介，未涉及具体模型发布事件。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E16",
+          "direction": "无关",
+          "quote": "讯飞 星火 大模型 ，是由科大讯飞推出的新一代认知智能大模型，拥有跨领域的知识和语言理解能力，能够基于自然对话方式理解与执行任务，提供语言理解...",
+          "reason": "介绍讯飞星火大模型，非智能化工大模型3.0Pro。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E25",
+          "direction": "无关",
+          "quote": "工大 会我院 发布 “电子信息专业引擎”计算机与信息学院（人工智能学院）召开中共合肥工业大学委员会第一巡察组巡察学院党委情况反馈会学院新闻03-11 ...",
+          "reason": "学院新闻，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E28",
+          "direction": "支持",
+          "quote": "8月31日,由中国科学院 大连化物所 联合 科大讯飞 、 阿里云 等共同研发的智能化工大模型3.0 Pro(以下简称“3.0 Pro”)正式...",
+          "reason": "报道明确称8月31日智能化工大模型3.0Pro正式发布，支持发布事件真实发生；但未涉及“未被更正或撤销”部分。"
+        },
+        {
+          "evidenceId": "evt_ai_model_release_r3:E29",
+          "direction": "支持",
+          "quote": "人民财讯8月31日电,据 科大讯飞 消息,8月31日,由中国科学院 大连 化学物理研究所联合科大讯飞、阿里云等共同研发的智能化工大模型3.0 Pro(以下简称“3.0...",
+          "reason": "另一报道同样称8月31日发布该模型，支持发布事件；未涉及更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条中可信度证据（E28、E29）均报道8月31日智能化工大模型3.0Pro发布，支持发布事件真实发生；但两条同属头条平台、内容高度相似，独立性存疑，且无任何证据涉及“截至核查时未被发布方更正或撤销”这一时效性联结，故整体仍待证实。",
+      "subclaim": {
+        "text": "智能化工大模型3.0 Pro于8月31日正式发布。",
+        "evidenceIds": [
+          "evt_ai_model_release_r3:E28",
+          "evt_ai_model_release_r3:E29"
+        ],
+        "reason": "两条支持证据均逐字蕴含“8月31日……智能化工大模型3.0 Pro……正式”发布，但撑不起“未被更正或撤销”的时效部分，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号的信封信息载明：信号编号 evt_ai_model，类型为 rumor，主体为科大讯飞，信号时间为 2026-09-03，来源为 toutiao.com，关注焦点为竞品动态，无关联招标记录 [1][2][3][4][5]。解读环节将本信号定性为竞情类（竞争对手动态），并选取“真实经营动态”“新方向扩张”两个种子标签 [1][2][3][6][7]。\n\n关于主体历史积累，已证实科大讯飞在化工行业大模型方向此前已有公开的产品、客户或研发投入记录 [6][7][8][9][10]。该事实对“新方向扩张”假设构成削弱：若讯飞此前已有化工方向布局，本次发布更宜按既有业务延续理解，而非首次切入。\n\n关于竞争关系，科大讯飞在工业/化工大模型领域与阿里云等云厂商是否存在直接竞争关系、是否有可查的竞品发布或客户争夺记录，目前尚未核实 [6][7][8][11][10]。现有证据不足以将该关系升格为事实，需以独立佐证补充后再作判断。\n\n综上，本节可确认的仅为信号信封要素、解读定性及主体既有化工方向积累；竞争关系一项仍处待证实状态。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n本节仅就线索卡的时间标注与关联方署名作记载层面的梳理，不涉及发布真实性、合作关系或商业化落地的判断。\n\n**一、2026-09-03 一组线索（k1、k2）**\n\n线索 k1、k2 均标注发布时间为 2026-09-03，分别署名环球网与光明网，正文称来源为新华网。上述时间、署名与来源标注目前尚未核实，仅系线索卡自身记载 [1]。\n\n**二、2026-08-31 一组线索（k3、k4）**\n\n线索 k3、k4 均标注发布时间为 2026-08-31，分别署名金台资讯与新华社，正文均为“新华社沈阳 8 月 31 日电（记者胡喆、王莹）”。上述时间、署名与电头信息目前尚未核实，仅系线索卡自身记载 [1][2][3]。\n\n**三、同题同文的转载关系**\n\n已证实：线索 k1、k2、k3、k4 为同题同文《我国化工行业首个大模型发布新版本》的多次转载，仅构成一条记载型事实，不按线索卡逐卡拆条 [1][2][3][4][5]。据此，上述两组线索在时间线上应合并为单一记载节点处理，其 2026-08-31 与 2026-09-03 两个时间标注的差异属转载环节的标注差异，不构成两次独立发布事件。\n\n**四、待核事项**\n\n两组线索的具体发布时间、署名主体与原始来源归属，目前尚未核实；后续如需在时间线上定位首发节点，须取得原始发布页或独立第三方记录予以印证。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n**发布事件。** 线索 k3、k4 正文载明：8 月 31 日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型 3.0Pro 正式对外发布 [1][2][3][4][5]。\n\n**产品定位表述。** 信封 summary 称智能化工大模型 3.0Pro 是“国内化工行业首个大模型的迭代升级版本” [1][2][3][6][7]。\n\n**中试应用。** 线索 k1、k2 正文载明：9 月 2 日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型 3.0Pro 的中试装置开展试验工作 [1][8][9][2][3]。\n\n**发布真实性与时效。** 关于智能化工大模型 3.0Pro 于 2026 年 8 月 31 日对外发布这一事件是否真实发生、且截至核查时未被发布方更正或撤销，目前尚未核实 [8][9][2][3][5]。\n\n**研发合作关系的独立佐证。** 关于科大讯飞与中国科学院大连化学物理研究所、阿里云之间存在该大模型研发合作关系，除本次转载稿外是否有独立信源佐证，目前尚未核实 [8][9][2][5][6]。\n\n**“首个”表述的排他性。** 关于“国内化工行业首个大模型”的表述是否与公开可查的同类产品发布时间线一致、是否存在更早发布的化工行业大模型，目前尚未核实 [8][9][3][5][6]。\n\n---\n\n**证据引用对照**\n[1] E5　[2] E6　[3] E7　[4] E8　[5] E9　[6] E11　[7] E12　[8] E28　[9] E29"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于该大模型发布后科大讯飞在化工行业获得新增客户、订单或商业化收入的公开记录，目前尚未核实。现有证据中未见可确证的客户、订单或收入记录 [1][2][3][4][5]。\n\n关于该发布事件对我方构成竞争压力的条件（如讯飞取得化工行业标杆客户或政府项目），公开信息中是否已出现，目前尚未核实。现有证据未提供可据以判定的标杆客户或政府项目记录 [2][3][4][6][7]。\n\n综上，本节两项断言均处于待证实状态，暂不构成可确认的竞争压力事实，需继续跟踪后续公开信息。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "补充核查:通过非转载的独立信源(如中科院大连化物所官网、科大讯飞或阿里云官方公告、发布会实录)核实讯飞与大连化物所、阿里云的三方研发合作关系,并核实 2026-08-31 发布事件本身是否被发布方确认;在核实前,不将本次发布作为已确认的竞品产品线变动纳入我方竞争评估。",
+          "rationale": "发布事实(c5)与中试使用(c6)目前仅来自同题同文转载(c8),发布真实性 c9 与合作独立佐证 c10 均待证实;主导假设 h1 的成立条件明确包含 c9、c10。故本条为其他建议的前置核查动作,结论未落地前不宜据此调整竞争判断。",
+          "basisClaimIds": [
+            "c5",
+            "c6",
+            "c8",
+            "c9",
+            "c10"
+          ],
+          "hypothesisLabel": "evt_ai_model_release_r3:h1"
+        },
+        {
+          "action": "评估参与方式:由工业大模型业务线就化工垂直场景(中试装置、工艺优化等)做一次对标评估,明确我方与讯飞在该场景的能力差异与可合作/可替代环节,形成参与或差异化定位的选项清单,提交业务决策会讨论。",
+          "rationale": "c11 已证实讯飞在化工行业大模型方向此前已有公开产品、客户或研发投入,说明本次发布更可能是既有业务延续而非全新切入,竞争压力具现实基础;但商业化落地 c13、竞争压力条件 c14 均待证实,故建议定位为内部对标评估而非直接应对投入。前提:若后续 c13 证实讯飞已获化工新增客户或订单,应升级为正式竞争应对方案。",
+          "basisClaimIds": [
+            "c11",
+            "c13",
+            "c14"
+          ],
+          "hypothesisLabel": "evt_ai_model_release_r3:h1"
+        },
+        {
+          "action": "跟踪后续机会:将中科院大连化物所中试装置场景列入商机监测清单,持续跟踪该大模型在化工中试与工业场景的落地进展及可能的联合伙伴/生态合作动向,按周更新监测记录。",
+          "rationale": "c6 已证实中试装置已在使用该模型开展试验,表明存在真实工业场景验证;c5 已证实三方联合研发的发布表述。监测重点含商机监测与竞品动态,故建议以跟踪为主,暂不投入资源。前提:该场景落地进展依赖 c9 发布真实性与 c10 合作关系获独立佐证。",
+          "basisClaimIds": [
+            "c5",
+            "c6"
+          ],
+          "hypothesisLabel": "evt_ai_model_release_r3:h1"
+        },
+        {
+          "action": "风险缓释与表述核查:核查“国内化工行业首个大模型”这一宣传口径与公开同类产品发布时间线是否一致,若发现更早发布的化工行业大模型,在我方对外材料与客户沟通中准备澄清口径,避免被竞品宣传话术带偏。",
+          "rationale": "c7 已证实信封 summary 含“国内化工行业首个大模型的迭代升级版本”表述,但 c15 待证实,该口径尚未与公开同类产品时间线比对;c1 显示信号类型为 rumor、来源为 toutiao.com,信息可靠性需谨慎对待。本条为低成本防御性动作,不依赖主导假设成立。",
+          "basisClaimIds": [
+            "c7",
+            "c15",
+            "c1"
+          ],
+          "hypothesisLabel": "evt_ai_model_release_r3:h1"
+        }
+      ]
+    }
+  }
+]

@@ -43,6 +43,9 @@ class EvidenceItemLite(SchemaModel):
     published_at: str = ""
     author_type: str = ""
     dedup_key: str = ""                       # 采集侧去重键(无则 S5 计算)
+    lineage_root: str = ""                    # 预设谱系根(K2 kb 通道继承原根
+                                              # 2026-10-27;空=S4 按 source/platform
+                                              # 现算,信封种子等既有路径零差异)
 
 
 class CollectReceipt(SchemaModel):

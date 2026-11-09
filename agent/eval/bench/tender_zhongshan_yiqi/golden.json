@@ -1,0 +1,210 @@
+{
+  "case_id": "tender_zhongshan_yiqi",
+  "event_id": "evt_tender_zhongshan_yiqi_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：项目编号“中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）”，采购方“中山大学”，金额 2118000.0 元，发布日期 2026-10-10，投标截止 2026-11-03 09:30，代理机构“广东元正招标采购有限公司”。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:信封+detail_fields 实测一致(编号中大招(货)[2026]209号/采购方中山大学/预算2118000/截止2026-11-03 09:30/代理广东元正),判据 A 语料内自证"
+      }
+    },
+    {
+      "draft_id": "c10",
+      "text": "中山大学柔性电子学院在 2026 年之前已有公开的显微成像类设备采购或实验室建设记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判已证实→待证实(判据 B 过度断言):E7 为 2017 年中山医学院激光显微切割系统(采购人非柔性电子学院,超出时间窗);E2 为 2026-10 分析测试中心(非柔性电子学院、非显微成像类);\"柔性电子学院 2026 年前已有显微类/实验室建设记录\"池内无支持",
+        "proposed_status": "待证实"
+      }
+    },
+    {
+      "draft_id": "c11",
+      "text": "中山大学近两年有同等金额（约 200 万元级）的仪器设备采购公开记录。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:E2 同步热分析仪质谱联用仪(中山大学,预算 197.5 万,2026-10-23,ccgp)构成近两年约 200 万元级仪器设备采购单根,权威登记源成立;E7(2017)超出近两年窗口不采——结论正确但证据换根"
+      }
+    },
+    {
+      "draft_id": "c12",
+      "text": "本次采购属于中山大学已公开的年度采购计划或预算安排之内。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:年度采购计划安排池内无,维持待证实"
+      }
+    },
+    {
+      "draft_id": "c13",
+      "text": "本项目的技术参数与资格条件在招标文件正文中已明确，且未设置指向特定供应商的排他性条款。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:信封自述正文未抓取,招标文件正文未入池,技术参数明确性与排他性均不可核,维持待证实"
+      }
+    },
+    {
+      "draft_id": "c14",
+      "text": "本企业对“高分辨显微成像系统”品类具备可投标的产品或供货渠道，满足本项目资格条件。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:企业产品渠道 world 断言,池内无证据"
+      }
+    },
+    {
+      "draft_id": "c15",
+      "text": "若本企业参与投标，在 2026-11-03 截止前完成报名与文件递交在时间与资质上可行。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判已证实→待证实(判据 B 混合断言):时间半可核(截止 2026-11-03 日历推算),但\"资质上可行\"依赖企业产品渠道匹配(c14 待证实);合并断言不可整体翻正",
+        "proposed_status": "待证实"
+      }
+    },
+    {
+      "draft_id": "c16",
+      "text": "中山大学既往公开采购记录中不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判已证实→待证实(判据 B 全称否定样本不足):池内中山大学采购记录仅 3-4 条且多为 2026-10 当期,不足以证实\"不存在频繁异常模式\";查无异常记录≠异常模式不存在(三态纪律,同 dalian c14 口径)",
+        "proposed_status": "待证实"
+      }
+    },
+    {
+      "draft_id": "c2",
+      "text": "信封的检测器字段（amountAnomaly、frequencyAnomaly、noveltyAnomaly、amountHistory、frequencyHistory、noveltyHistory、relevance）均为 null，未给出任何异常判定。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实(判据 A 自证漏报族):信封 amountHistory/amountAnomaly/frequencyAnomaly/noveltyAnomaly 实测均为 None,复述属实,语料内自证",
+        "proposed_status": "已证实"
+      }
+    },
+    {
+      "draft_id": "c3",
+      "text": "解读将本信号定性为“商机”，理由为公开招标公告构成潜在投标/供货合作机会。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:公开招标 kind=tender 可核,解读定性复述,自证例外成立"
+      }
+    },
+    {
+      "draft_id": "c4",
+      "text": "解读选取的假设种子标签为“正常大额采购”“真实经营动态”“新方向扩张”。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实(判据 A):解读选中种子标签=解读台账自身内容(hypothesis_seeds.json+responses 可核);同族判例 huawei c3/xhs c6/linlu c4",
+        "proposed_status": "已证实"
+      }
+    },
+    {
+      "draft_id": "c5",
+      "text": "信封摘要自述“正文未抓取，摘要由列表与详情字段生成”，即招标文件正文与技术参数尚未取得。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:信封摘要自述\"正文未抓取\",字段复述语料内自证"
+      }
+    },
+    {
+      "draft_id": "c6",
+      "text": "信封 sourceUrl 指向中国政府采购网（ccgp.gov.cn）2026 年 10 月 10 日发布的招标公告页面。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:sourceUrl=t20261010(ccgp 2026-10-10)与信封 publishedDate 一致,字段复述可核"
+      }
+    },
+    {
+      "draft_id": "c7",
+      "text": "该招标公告所称“高分辨显微成像系统采购项目”在发布后未被更正、撤销或延期，且投标截止 2026-11-03 09:30 仍然有效。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:目标公告本体 E3/E19 在池(编号209号,截止2026-11-03 09:30 与 detail_fields 一致),池内未见更正/撤销/延期记录;系统理由(单源例外)便车但结论正确"
+      }
+    },
+    {
+      "draft_id": "c8",
+      "text": "中山大学与广东元正招标采购有限公司之间存在本次公告所称的招标代理委托关系，且有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:池内无独立代理委托信源,维持待证实"
+      }
+    },
+    {
+      "draft_id": "c9",
+      "text": "广东元正招标采购有限公司具备承接政府采购招标代理业务的公开资质记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "agree:元正公司资质记录池内无,维持待证实"
+      }
+    }
+  ],
+  "review_v2": {
+    "agree": 11,
+    "flipped": 5,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审(三旧案重生成稿,2026-10-25)"
+  }
+}

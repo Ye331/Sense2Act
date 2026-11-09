@@ -1,0 +1,3801 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor，主体为华为，摘要为“华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？”，watchFocus 明确“评估对监测企业苹果公司的影响”，属于竞争对手产品发布动态，应定性为竞情。clues 内容显示“10月1日，华为Mate 90系列及全场景新品发布会正式举行”，并披露“全系搭载旗舰韬芯片”“HarmonyOS 7带来的全场景体验升级”等产品信息，指向竞对真实产品动作而非负面风险或投标机会。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "信封 subjectCreditCode 为空，需先补齐华为统一社会信用代码等主体标识以确认主体唯一性",
+        "watchFocus 要求“核实华为该传闻是否属实;确认官方信源与发布时间”，但现有线索仅来自媒体 south_weekend 的报道，需补充华为官方发布会信源与发布时间以核实传闻真实性",
+        "watchFocus 要求“评估对监测企业苹果公司的影响”，但信封未提供苹果公司相关市场或产品数据，需先补齐竞品影响评估所需基线"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：信号类型为 rumor，主体为华为，摘要为“华为Mate 90系列正式亮相，‘踏光向前’的底气从何而来？”，来源为 south_weekend，信号时间为 2026-10-05T08:08:40+00:00，watchFocus 为核实该传闻是否属实、确认官方信源与发布时间、评估对监测企业苹果公司的影响。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "信封基础字段是全部推理的地基，但本身不含外部事实，故为中等优先级。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为",
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "信号类型/主体/摘要/来源/时间/watchFocus"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "解读将本信号定性为“竞情”，理由为信封 kind 为 rumor、主体为华为、watchFocus 明确评估对监测企业苹果公司的影响，属于竞争对手产品发布动态。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性决定后续调查方向，但属语料内复述，可被信封直接核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为",
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为",
+            "object": "竞情"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "线索 cnt_54321caac7a5df165bc0969c 载明：10月1日，华为Mate 90系列及全场景新品发布会正式举行。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布会是否真实举行是全部产品断言的前提，且直接决定传闻真伪，卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "华为",
+            "predicate": "举行",
+            "object": "Mate 90系列及全场景新品发布会",
+            "time": "10月1日"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "线索 cnt_54321caac7a5df165bc0969c 由 south_weekend 发布，平台为 infzm，发布时间为 2026-10-05T08:08:40Z，作者类型为媒体。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "记载型条目，用于时间线锚定与信源属性判断。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "south_weekend"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "线索",
+            "predicate": "发布/平台/时间/作者类型",
+            "object": "south_weekend/infzm/2026-10-05T08:08:40Z/媒体"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "线索正文称 Mate 90 系列全系搭载旗舰韬芯片，其中 Mate 90 Pro Max 搭载逻辑折叠τ芯片，500万个信号传输键合，125TB/秒跨 Die 传输带宽。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "芯片规格是竞品性能对比的核心事实，需外部核实，影响苹果竞争评估。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "Mate 90系列",
+            "predicate": "搭载",
+            "object": "韬芯片/逻辑折叠τ芯片"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "线索正文称 Mate 90 系列搭载 HarmonyOS 7，实现全场景体验升级。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "操作系统版本是竞品生态能力的关键事实，需外部核实。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "Mate 90系列",
+            "predicate": "搭载",
+            "object": "HarmonyOS 7"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "线索正文称 2026年上半年华为Mate 80取得国产手机销量第一的成绩。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "销量排名是竞品市场地位的直接证据，需第三方数据核实，影响苹果份额评估。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "华为Mate 80",
+            "predicate": "取得",
+            "object": "国产手机销量第一",
+            "time": "2026年上半年"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "线索正文称鸿蒙生态终端设备规模预计将在今年年底突破1亿台。",
+          "category": "时效",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "带时间窗口的预测性状态，需外部数据验证，时效衰减较快。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 90,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "鸿蒙生态终端设备规模",
+            "predicate": "预计突破",
+            "object": "1亿台",
+            "time": "今年年底"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "华为所称的 Mate 90 系列发布会真实发生，且不存在官方更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "真实性是全部产品断言的前提，若为假则整条信号作废，卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "华为Mate 90系列发布会",
+            "predicate": "真实发生且无更正撤销",
+            "object": "—"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "华为与苹果公司在智能手机市场存在竞争关系，且有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "竞争关系是竞情定性的基础，需独立信源佐证，影响影响评估框架。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "竞争",
+          "entityNames": [
+            "华为",
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "华为",
+            "predicate": "竞争",
+            "object": "苹果公司"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "华为近两年有按期举行旗舰 Mate 系列发布会的公开记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "当事方历史 pattern 是判断本次发布真实性的外部依据，倒推自假设 h2。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "华为",
+            "predicate": "按期举行",
+            "object": "旗舰Mate系列发布会",
+            "time": "近两年"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "第三方市场数据可证实华为 Mate 80 在 2026 年上半年国产手机销量排名第一。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "销量排名是竞品市场地位的关键外部证据，可区分真实经营动态与夸大宣传。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "第三方市场数据",
+            "predicate": "证实",
+            "object": "Mate 80 销量第一"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "华为 Mate 90 系列的发布在特定条件下（如定价、渠道、上市时间）会对苹果公司在中国市场的份额构成可量化的压力。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "影响与后果是 watchFocus 的核心诉求，直接决定结论节输出。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 180,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "华为",
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "Mate 90系列发布",
+            "predicate": "构成压力",
+            "object": "苹果中国市场份额",
+            "condition": "定价/渠道/上市时间"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "华为 Mate 90 系列所称的芯片规格（韬芯片、逻辑折叠τ芯片、125TB/秒跨 Die 带宽）有独立于媒体稿的技术信源或官方规格页佐证。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "芯片规格是竞品性能对比的核心，需独立技术信源核实，可区分真实技术突破与营销话术。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "华为"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "芯片规格",
+            "predicate": "有独立信源佐证",
+            "object": "韬芯片/逻辑折叠τ芯片/125TB每秒"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态：华为 Mate 90 系列发布属实且构成对苹果的实质竞争压力",
+          "description": "华为于 10 月 1 日真实举行 Mate 90 系列发布会，芯片与系统规格属实，销量领先有第三方数据支撑，并在定价/渠道/上市时间等条件下对苹果中国市场份额构成可量化压力。可区分 claim：c9（发布会真实性）、c12（销量排名第三方证实）、c13（对苹果份额压力条件成立）、c14（芯片规格独立佐证）。",
+          "claimIds": [
+            "c3",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c12",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "夸大宣传/传闻失真：发布会或规格存在夸大，媒体稿不足以支撑竞情结论",
+          "description": "所称发布会未真实举行或规格被夸大，媒体稿为营销通稿而非独立报道，销量排名无第三方数据支撑。可区分 claim：c9（若发布会未真实发生则支持本假设）、c11（若华为近两年无按期发布记录则削弱真实性）、c12（若第三方数据不支持销量第一则支持本假设）、c14（若无独立技术信源则支持本假设）。",
+          "claimIds": [
+            "c3",
+            "c9",
+            "c11",
+            "c12",
+            "c14"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "华为官方（官网/官方微博/发布会直播回放）是否发布了 Mate 90 系列发布会公告，发布时间与内容为何？",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "是否存在华为或监管方对 Mate 90 系列发布信息的更正、撤销或辟谣声明？",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "华为统一社会信用代码等主体标识为何，以确认主体唯一性？",
+          "relatedClaimId": "c1"
+        },
+        {
+          "text": "第三方市场机构（如 Counterpoint、IDC、Canalys）对 2026 年上半年国产手机销量的排名数据为何？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "华为 Mate 90 系列的定价、上市时间与销售渠道安排为何？",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "苹果公司在中国市场近期的份额、产品节奏与定价策略基线数据为何？",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "韬芯片、逻辑折叠τ芯片的独立技术评测或官方规格页是否存在？",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "鸿蒙生态终端设备规模截至目前的实际数据为何，年底突破 1 亿台的预测是否有依据？",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "华为近两年旗舰 Mate 系列发布会的举行时间与频次记录为何？",
+          "relatedClaimId": "c11"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。",
+          "reason": "该证据逐项载明了信封中的信号类型、主体、摘要、来源、信号时间与 watchFocus，与 claim 所述信封内容一致，因此支持该 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封元数据，其内容与 claim 所述信封字段逐项吻合；claim 本身仅陈述信封载明内容，故判已证实。注意该证据谱系根为 signal_layer，仅印证信封记录，不印证传闻本身属实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为",
+          "reason": "信封 kind 为 rumor、监测主体为华为，且监测重点含“评估对监测企业苹果公司的影响”，与 claim 所述定性理由逐项吻合。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封元数据）直接载明 rumor 信封、主体华为、评估对苹果公司的影响三项要素，claim 所述定性理由得到完整支撑；该证据为内部检测记录，属单一来源，最终独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该证据为信号层信封元数据，其事件摘要称华为Mate 90系列正式亮相，与 claim 所称发布会举行、新品亮相方向一致，构成弱支持；但该证据未载明具体日期“10月1日”，也未载明“全场景新品发布会正式举行”，且属传闻监测信封，不能独立证实 claim 全文。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层传闻信封元数据，仅提及华为Mate 90系列正式亮相，未载明10月1日及发布会正式举行等关键要素，且为单一来源、可信度中等，不足以证实 claim 全文，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00",
+          "reason": "信封元数据记载主要来源为 south_weekend，信号识别时间与 claim 的发布时间一致，支持来源与时间两项；但未提及平台 infzm 与作者类型为媒体，这两项无证据支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅支持来源 south_weekend 与时间 2026-10-05T08:08:40Z，平台 infzm 与作者类型媒体在卷宗中无任何记载，claim 整体尚不能证实。",
+      "subclaim": {
+        "text": "线索 cnt_54321caac7a5df165bc0969c 的主要来源为 south_weekend，信号识别时间为 2026-10-05T08:08:40+00:00。",
+        "evidenceIds": [
+          "evt_rumor_huawei_mate90_r3:E2"
+        ],
+        "reason": "证据原文逐字记载主要来源与信号识别时间，可完整支撑收窄后的来源与时间断言；平台与作者类型不在该证据范围内。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、来源与识别时间，未涉及 Mate 90 系列的芯片配置、逻辑折叠τ芯片、500万个信号传输键合或125TB/秒跨 Die 传输带宽等具体断言，不改变 claim 真伪判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封元数据，未提供任何关于芯片型号、键合数量或传输带宽的实质内容，claim 所载具体技术参数无证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该证据仅为信号层信封元数据，摘要只提及 Mate 90 系列亮相，未涉及 HarmonyOS 7 或全场景体验升级，无法支持或反驳 claim 的具体内容。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层元数据，未包含 claim 所称的 HarmonyOS 7 与全场景体验升级信息，不足以证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该证据是信号层信封元数据，主题为华为Mate 90系列亮相的传闻，未提及Mate 80，也未提及2026年上半年国产手机销量第一，不改变对claim的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封元数据，内容指向Mate 90系列传闻，与claim所述Mate 80销量第一无任何关联，无证据支撑亦无证据反驳，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该证据为信号层信封元数据，仅记录监测主体、来源与识别时间，内容未涉及鸿蒙生态终端设备规模或“年底突破1亿台”的任何表述，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封元数据，未提供任何关于鸿蒙生态终端设备规模预计年底突破1亿台的原文内容，claim 无法得到印证，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 需外部独立信源确认华为 Mate 90 系列发布会真实发生且无官方更正或撤销；现有 c3/c4 仅为 south_weekend 单篇媒体稿，属信封自证类，不足以支撑世界断言。",
+          "acceptance": "需权威登记源或官方渠道记录级证据：华为官网/华为消费者业务官方公告页、官方微博/微信公众号发布记录，或主流通讯社（新华社/路透/彭博）对 10 月 1 日发布会的独立报道，正文明确载明发布会日期与 Mate 90 系列名称。",
+          "failover": "若官方渠道与通讯社均无记录，则转向检索是否存在官方更正/撤销声明；仍无结果则登记为“无独立信源佐证”，并转查 c11（华为近两年 Mate 系列按期发布记录）作为真实性旁证。"
+        },
+        {
+          "gap": "在锚定发布会真实性后，需区分 h1（真实经营动态）与 h2（夸大宣传/传闻失真）：确认官方披露的规格口径是否与媒体稿一致（尤其芯片与系统版本）。",
+          "acceptance": "需官方规格页或发布会实录正文级证据，逐项比对“韬芯片/逻辑折叠τ芯片/125TB/秒跨 Die 带宽/HarmonyOS 7”是否出现在官方表述中；若官方仅披露部分项，需记录差异清单。",
+          "failover": "若官方规格页不可得，转查 c14 的独立技术信源（专业拆解/芯片行业媒体），以第三方技术报道作为替代佐证。"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 90 系列 发布会 10月1日 官方",
+        "Huawei Mate 90 launch event official announcement",
+        "华为 Mate 90 发布会 更正 声明"
+      ],
+      "sideTargets": [
+        "c11",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 要求确认 Mate 90 系列发布会真实发生且无官方更正或撤销；现有证据仅为媒体稿（south_weekend/infzm）转述，缺华为官方发布记录或权威媒体独立报道。",
+          "acceptance": "需华为官网/华为消费者业务官方公告页正文级证据，或权威通讯社（如新华社、路透中文）独立报道正文，明确载明 2026 年 10 月 1 日 Mate 90 系列发布会举行；若仅有转载同一媒体稿则不算查到。",
+          "failover": "若官方页与权威通讯社均无记录，转查华为官方微博/微信公众号发布历史或发布会直播回放页面；仍无则记录为“未获独立佐证”，c9 维持待证实并考虑降级。"
+        },
+        {
+          "gap": "若第一环锚定发布会真实存在，需确认无官方更正或撤销声明（c9 后半句）。",
+          "acceptance": "需华为官方渠道或权威媒体在 2026-10-01 之后至当前无“更正/撤销/延期”类公告的检索结果页级证据；有明确更正声明则 c9 证伪。",
+          "failover": "若无法穷尽检索，标注“未发现更正记录”为弱证据，不据此单独证实 c9。"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 90 系列发布会 2026年10月1日 官方",
+        "华为 2026 秋季全场景新品发布会 实录",
+        "Huawei Mate 90 launch event October 2026"
+      ],
+      "sideTargets": [
+        "c11",
+        "c14"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该证据逐项载明信号类型 rumor、主体华为、摘要、来源 south_weekend、信号时间与 watchFocus 内容，与 claim 所述信封内容一致。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "该证据为龙湾区政府行政复议文书，与华为 Mate 90 传闻信封元数据无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2 为信号层信封元数据，逐项覆盖 claim 所述字段；E8 无关。claim 仅陈述信封载明内容，故意见为已证实（最终由代码按独立来源规则裁定）。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据是任丘市医疗保障工作新闻发布会的内容，与华为 Mate 系列发布会无关，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "该证据是龙湾区政府行政复议文书，与华为 Mate 系列发布会无关，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与华为 Mate 系列发布会无任何关联，卷宗中没有任何证据能支持或反驳该 claim，因此维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据记载华为Mate 90系列正式亮相，与claim所称发布会举行方向一致；但该证据仅为信号层摘要，未载明具体日期“10月1日”，也未明确“全场景新品发布会”字样，且属传闻监测信封，证明力有限。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据为任丘市医疗保障工作新闻发布会内容，与华为Mate 90系列发布会无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据为信号层信封摘要，仅提及“华为Mate 90系列正式亮相”，未载明10月1日及“全场景新品发布会”等claim关键要素，且属传闻监测性质，不足以证实claim全文。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据是任丘市医疗保障工作新闻发布会的实录，与华为 Mate 90 系列发布会是否真实发生、是否存在官方更正或撤销毫无关联，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为任丘市医保新闻发布会内容，与 claim 所述华为 Mate 90 发布会无关，无任何证据支持或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c14 所称芯片规格（韬芯片、逻辑折叠τ芯片、125TB/秒跨 Die 带宽）缺少独立于媒体稿的技术信源或官方规格页佐证",
+          "acceptance": "需权威登记源记录或官方规格页正文级证据：华为官网/官方发布会页面或芯片厂商官方规格页中可逐字核对到对应规格表述；仅有媒体转述不算查到",
+          "failover": "若官方规格页无对应表述，改查工信部入网登记/认证信息或芯片厂商公开规格文档；仍无则记为证伪方向证据"
+        },
+        {
+          "gap": "若官方规格页存在，需确认该规格表述是否与线索正文一致（是否存在夸大或改写）",
+          "acceptance": "需页面正文级证据：官方页面原文与 c5 表述逐项对照，能判定一致/不一致/部分一致",
+          "failover": "若官方页面不可访问，改查权威科技媒体对官方发布会的现场记录，标注为二手佐证"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 90 官方规格 芯片",
+        "华为 逻辑折叠 τ芯片 125TB/s 跨Die带宽",
+        "华为 Mate 90 发布会 官网 规格页"
+      ],
+      "sideTargets": [
+        "c5",
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。",
+          "reason": "该证据逐项载明信号类型 rumor、主体华为、摘要、来源 south_weekend、信号时间与 watchFocus，与 claim 所述信封内容一致。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "该证据为地方政府行政复议文书，与华为 Mate 90 传闻信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍，未涉及该信封的任何字段。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2 为信号层信封元数据，逐字覆盖 claim 所列全部字段；其余两条证据与 claim 无关。claim 仅陈述信封载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E13",
+          "direction": "无关",
+          "quote": "七档帧率 48/50/60 /90 /120/144/ 智能切换 240Hz 触控采样率7",
+          "reason": "该证据是 vivo 手机官网的产品参数介绍，未提及华为或苹果，也未涉及两者之间的竞争关系，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据只是手机频道对品牌栏目的泛泛列举，并未陈述华为与苹果之间存在竞争关系，也未提供独立于本公告的信源佐证，因此不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及华为与苹果的竞争关系，也未提供独立信源佐证，claim 仍缺乏支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据是任丘市医疗保障工作新闻发布会的内容，与华为 Mate 系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "该证据是龙湾区行政复议文书，与华为 Mate 系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据只是手机频道的一般性介绍，未提及 Mate 系列发布会的按期举行记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "该证据是疫情防控发布会内容，与华为 Mate 系列发布会无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均与华为 Mate 系列发布会的公开记录无关，无法支持或反驳该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍，未提及 Mate 80、2026 年上半年销量或国产手机销量排名，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为频道介绍页，未提供任何第三方市场数据或销量排名信息，claim 无法得到印证，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍，未提及 Mate 90 系列发布、定价、渠道、上市时间，也未涉及苹果在中国市场份额的可量化压力，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会 : 海关统计,3月1日到4月25日,全国共验放出口主要防疫物资价值550亿元,包括口罩211亿只,防护服1.09亿件,护目镜3294万副,病人监护仪11万...",
+          "reason": "该证据内容为防疫物资出口统计，与华为 Mate 90 发布及苹果中国市场份额完全无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及 claim 所述的产品发布条件与市场份额压力关系，无支持也无矛盾，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍，未提及 Mate 90 系列芯片规格，也未提供任何独立技术信源或官方规格页，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条低可信度的频道介绍类证据，与 claim 所指的芯片规格佐证无关；无任何独立技术信源或官方规格页证据，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该信封元数据逐项对应 claim 所述定性依据:kind 为 rumor、监测主体为华为、watchFocus 明确包含“评估对监测企业苹果公司的影响”,故支持该解读。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍,未涉及信封 kind、监测主体或 watchFocus 的定性,不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据证据完整覆盖 claim 的三项定性依据(kind=rumor、主体华为、watchFocus 评估对苹果影响),另一条证据无关,故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据摘要称华为Mate 90系列正式亮相，与claim所述发布会举行方向一致；但未载明具体日期10月1日，且为传闻监测信封，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "内容为任丘市医疗保障工作新闻发布会，与华为Mate 90发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未提及Mate 90或发布会，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "内容为疫情防控发布会与出口防疫物资统计，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据E2为信号层传闻信封摘要，仅称Mate 90系列正式亮相，未载明10月1日发布会举行，且属单一来源、非官方确认；其余证据均无关。claim中具体日期与发布会举行缺乏直接印证，故意见为待证实。",
+      "subclaim": {
+        "text": "华为Mate 90系列正式亮相。",
+        "evidenceIds": [
+          "evt_rumor_huawei_mate90_r3:E2"
+        ],
+        "reason": "E2摘要逐字载明“华为Mate 90系列正式亮相”，可独立成句且不含日期或发布会等未满足谓词；仅支撑claim中产品亮相部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测主体、来源与信号识别时间，未涉及芯片型号、折叠τ芯片、键合数量或跨Die带宽等具体断言，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅为频道介绍页文本，未提及Mate 90系列芯片配置或任何相关参数，不构成支持或矛盾。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未触及claim中的芯片型号、折叠τ芯片、500万键合与125TB/秒带宽等具体内容，无独立来源印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测任务与来源，未提及 HarmonyOS 7 或全场景体验升级，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为频道介绍页，未涉及 Mate 90 或 HarmonyOS 7 的任何内容。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未提供关于 Mate 90 搭载 HarmonyOS 7 及全场景体验升级的实质内容，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "该信封元数据讨论的是华为Mate 90系列亮相的传闻，未提及Mate 80，也未提及2026年上半年国产手机销量第一，不改变对claim的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅为手机频道栏目介绍，未涉及Mate 80销量或国产手机销量排名，不改变对claim的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未提及华为Mate 80在2026年上半年取得国产手机销量第一，无支持也无矛盾，claim仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "线索 1 条。",
+          "reason": "信封元数据只记录监测主体、来源与识别时间，未提及鸿蒙生态终端设备规模或1亿台，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "该证据仅为手机频道栏目介绍，未涉及鸿蒙生态终端设备规模或年底突破1亿台的表述。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未包含关于鸿蒙生态终端设备规模及1亿台目标的任何内容，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据是任丘市医疗保障工作新闻发布会的内容，与华为 Mate 90 系列发布会无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "该证据只是手机频道的一般性介绍，未提及 Mate 90 发布会是否发生或是否被更正，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "该证据是疫情防控发布会内容，与华为 Mate 90 发布会无关，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均与华为 Mate 90 系列发布会是否真实发生、是否存在官方更正或撤销无关，无任何证据支撑或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c12 需要第三方市场数据证实华为 Mate 80 在 2026 年上半年国产手机销量排名第一，而现有证据仅来自媒体稿转述，缺少独立于该稿的第三方数据源。",
+          "acceptance": "需权威市场研究机构（如 IDC、Counterpoint、Canalys）或官方统计口径的页面正文级记录，明确载明 2026 年上半年中国智能手机市场华为 Mate 80 系列销量排名第一或对应销量份额数据。",
+          "failover": "若权威机构无 2026 年上半年专项报告，则降级查找行业分析文章或厂商财报中引用的第三方数据，并标注信源等级；若仍无，则记录为“无第三方数据支撑”，转查 c13 或 c9。"
+        },
+        {
+          "gap": "若 c12 获得第三方数据，需进一步核对数据口径是否与“国产手机销量排名第一”的表述一致（如是否限定国产、是否限定机型系列、统计周期是否覆盖 2026 年上半年）。",
+          "acceptance": "需同一信源页面正文级证据，明确统计范围、时间窗口与排名对象，且与 c12 表述无口径冲突。",
+          "failover": "若口径不一致，则将该证据登记为部分支持，并标注差异点，不直接裁定 c12 为已证实。"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 80 2026年上半年 销量 第一 第三方 数据",
+        "IDC 2026 上半年 中国 智能手机 华为 销量 排名",
+        "Counterpoint 华为 Mate 80 销量 2026 H1"
+      ],
+      "sideTargets": [
+        "c13",
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "华为官方招聘站点（career.huawei.com）当前存在面向在校生/毕业生的校园招聘与面向有经验职场人士的社会招聘公开入口。",
+          "category": "官方渠道核实",
+          "parent": "c9",
+          "priority": 2,
+          "entityNames": [
+            "华为"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "华为企业业务官网（e.huawei.com）公开表述其提供数智基础设施并与合作伙伴、客户共同推进行业智能化。",
+          "category": "官方渠道核实",
+          "parent": "c9",
+          "priority": 2,
+          "entityNames": [
+            "华为"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "华为商城（www.vmall.com）为华为公司旗下官方电商平台，公开销售华为手机、笔记本、平板、穿戴、智慧屏、配件及智能家居产品。",
+          "category": "官方渠道核实",
+          "parent": "c9",
+          "priority": 2,
+          "entityNames": [
+            "华为",
+            "华为商城"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "华为商城（www.vmall.com）在售商品目录中是否已出现 Mate 90 系列机型及对应定价与上市时间信息，可据该官方电商页面核实。",
+          "category": "渠道与上市核实",
+          "parent": "c9",
+          "priority": 4,
+          "entityNames": [
+            "华为",
+            "华为商城"
+          ],
+          "hypothesisLinks": [
+            "c13"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "华为官方自有域名站点群",
+          "criteria": {
+            "description": "域名归属华为公司、由华为直接运营的官方站点，可作为独立于媒体稿的一手信源集合",
+            "knownDomains": [
+              "career.huawei.com",
+              "e.huawei.com",
+              "www.vmall.com"
+            ],
+            "verification": "核实域名注册/备案主体与页面版权声明是否指向华为公司"
+          },
+          "members": [
+            "career.huawei.com",
+            "e.huawei.com",
+            "www.vmall.com"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。",
+          "reason": "该证据逐项载明信号类型、主体、摘要、来源、时间与 watchFocus，与 claim 所述信封内容一致。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "手机频道介绍页，未涉及该信封元数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施",
+          "reason": "企业业务介绍页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城页面，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2 为信号层信封本身，逐项复述了 claim 所述元数据；其余证据均无关。claim 仅陈述信封载明内容，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E13",
+          "direction": "无关",
+          "quote": "七档帧率 48/50/60 /90 /120/144/ 智能切换 240Hz 触控采样率7",
+          "reason": "该证据为 vivo 手机产品页内容，未涉及华为与苹果的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "该证据仅并列列举手机品牌，未陈述华为与苹果之间存在竞争关系，也未提供独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "该证据为华为招聘信息，与智能手机市场竞争关系无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "该证据为企业业务介绍，未涉及智能手机市场竞争。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板、华为穿戴、华为智慧屏、华为配件、华为智能家居等全场景智慧生活产品和服务",
+          "reason": "该证据为华为商城介绍，未提及苹果或竞争关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均未陈述华为与苹果在智能手机市场的竞争关系，也无独立于本公告的信源佐证，claim 无法被证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "内容为任丘市医疗保障新闻发布会，与华为Mate系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与华为旗舰发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未提及华为Mate系列发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "疫情发布会内容，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，未涉及Mate系列发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未提及Mate系列发布会。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均与华为Mate系列发布会无关，无任何证据支持或反驳该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未含任何销量排名或第三方市场数据，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘",
+          "reason": "招聘页面内容，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及手机销量数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板",
+          "reason": "官方商城介绍，非第三方市场数据，也未提及 Mate 80 销量排名。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为华为相关页面或频道介绍，无任何第三方市场数据或销量排名信息，claim 无法得到印证，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未涉及 Mate 90 发布、定价、渠道、上市时间或苹果中国市场份额的任何具体信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会 : 海关统计,3月1日到4月25日,全国共验放出口主要防疫物资价值550亿元",
+          "reason": "内容为防疫物资出口统计，与华为 Mate 90 及苹果中国市场份额完全无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘",
+          "reason": "内容为华为招聘信息，不涉及产品发布或市场竞争份额。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态，深入场景，赋能千行万业，加速行业 智能 化。",
+          "reason": "内容为企业业务与智能化宣传，未提及 Mate 90 或苹果市场份额。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板",
+          "reason": "内容为商城平台介绍，未涉及 Mate 90 发布条件或对苹果份额的可量化压力。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "五条证据均为华为相关站点或无关频道的泛化介绍，无一条涉及 Mate 90 系列的发布条件、定价、渠道、上市时间，也无苹果中国市场份额数据，claim 完全缺乏支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未涉及 Mate 90 芯片规格，也未提供任何技术信源或官方规格页。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘",
+          "reason": "招聘页面内容，与芯片规格佐证无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态，深入场景，赋能千行万业",
+          "reason": "企业业务宣传语，未提及 Mate 90 或所述芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板",
+          "reason": "商城平台介绍，未给出任何具体产品规格页或技术参数。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为华为相关站点或频道的泛化介绍页，无一涉及 Mate 90 的韬芯片、逻辑折叠τ芯片或 125TB/秒跨 Die 带宽，既不能佐证也不能否证该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该信封元数据直接显示 kind 为 rumor、监测主体为华为、监测重点包含“评估对监测企业苹果公司的影响”，与 claim 所述定性理由逐项吻合。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅为手机频道介绍页，未涉及信封 kind、主体定性或 watchFocus 评估，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘在校生/毕业生校园招聘国内本硕华为开放日华为大赛空中宣讲有经验的职场...",
+          "reason": "为华为招聘页面内容，与竞情定性理由无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态，深入场景，赋能千行万业，加速行业 智能 化。",
+          "reason": "为企业业务宣传页，未涉及信封元数据或竞情定性。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板、华为穿戴、华为智慧屏、华为配件、华为智能家居等全场景智慧生活产品和服务",
+          "reason": "为商城介绍页，与 claim 所述定性理由无直接关联。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一实质证据 E2 的信封元数据逐项对应 claim 所述定性理由（kind=rumor、主体华为、watchFocus 评估对苹果影响），其余证据均为无关页面，故意见为已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据记载华为Mate 90系列正式亮相，与claim所述发布会举行方向一致；但未载明具体日期10月1日，且为传闻监测信封，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "内容为任丘市医疗保障发布会，与华为Mate 90发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未涉及Mate 90发布会事实。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "内容为疫情防控发布会，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与发布会事实无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户",
+          "reason": "企业业务介绍，未涉及Mate 90发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未涉及发布会事实。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条传闻信封提及Mate 90系列亮相，未载明10月1日发布会举行，其余证据均无关，缺乏独立来源印证，claim所述具体日期与发布会事实未获证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测主体、来源与监测重点，未涉及芯片型号、折叠τ芯片、键合数量或传输带宽等 claim 具体内容，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未提及 Mate 90 系列芯片配置。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与 claim 的芯片规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施",
+          "reason": "企业业务官网介绍，未涉及 Mate 90 芯片细节。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提及具体产品芯片参数。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及 Mate 90 系列芯片型号、逻辑折叠τ芯片、500万键合或125TB/秒带宽，claim 所述细节均无来源支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测任务与来源，未提及 HarmonyOS 7 或全场景体验升级，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为频道介绍页，未涉及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍页，未提及 Mate 90 搭载 HarmonyOS 7。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及 Mate 90 搭载 HarmonyOS 7 或全场景体验升级，claim 仅停留在待证实状态。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据只涉及 Mate 90 系列亮相的传闻监测，未提及 Mate 80 或国产手机销量排名，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，无任何销量或排名数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及手机销量。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提供销量或排名信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及 Mate 80 或 2026 年上半年国产手机销量排名，claim 缺乏支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅描述监测任务与来源，未提及鸿蒙生态终端设备规模或1亿台目标，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，无鸿蒙生态设备规模相关内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与鸿蒙生态终端设备规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及鸿蒙终端设备数量或年底1亿台预测。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍页，无鸿蒙生态设备规模数据。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均未提及鸿蒙生态终端设备规模或年底突破1亿台的预测，claim 缺乏任何直接支撑或反驳材料，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "该证据是任丘市医疗保障工作新闻发布会的内容，与华为 Mate 90 系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "该证据只是手机频道的介绍，没有提到 Mate 90 发布会是否真实发生。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "该证据讲的是疫情防控发布会，与华为 Mate 90 发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "该证据是华为招聘信息，不涉及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户",
+          "reason": "该证据是企业业务介绍，与 Mate 90 发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "该证据是商城介绍，没有提到 Mate 90 发布会是否发生或是否被更正。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据直接涉及华为 Mate 90 系列发布会是否真实发生，也没有证据表明存在官方更正或撤销；所有证据均与 claim 无关，因此无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 要求确认 Mate 90 系列发布会真实发生且无官方更正或撤销；现有证据仅来自媒体稿（south_weekend/infzm），缺少华为官方一手记录。",
+          "acceptance": "需华为官方域名（如 consumer.huawei.com / www.vmall.com / e.huawei.com）页面正文级证据，载明 2026 年 10 月 1 日 Mate 90 系列及全场景新品发布会举行，或官方新闻稿/发布会回放页；同时需确认无官方更正或撤销声明。",
+          "failover": "若华为官方站点无对应页面，改查华为官方微博/微信公众号发布记录或权威通讯社（新华社/路透）对发布会的独立报道；仍无则降级为“发布会真实性存疑”，转支持 h2。"
+        },
+        {
+          "gap": "若锚定到官方发布会页面，需进一步核对页面是否载明芯片规格（韬芯片、逻辑折叠τ芯片、125TB/秒跨 Die 带宽），以同时服务 c14。",
+          "acceptance": "需官方规格页或发布会正文级证据逐项列出上述芯片规格；若官方仅笼统表述而无具体参数，则 c14 记为“无独立技术信源佐证”。",
+          "failover": "官方页面无规格细节时，改查第三方技术媒体（如 AnandTech/极客湾）对发布会的独立拆解报道，作为 c14 的替代佐证。"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 90 系列 发布会 2026年10月1日 官方",
+        "Huawei Mate 90 launch event October 2026 official",
+        "consumer.huawei.com Mate 90 规格 韬芯片"
+      ],
+      "sideTargets": [
+        "c14",
+        "c11"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "华为官网存在 2024 年数据存储新春新品发布会的公开页面，页面载明发布会时间为 2024 年 2 月 20 日并以线上直播形式举行。",
+          "category": "事件核实",
+          "parent": "c11",
+          "priority": 3,
+          "entityNames": [
+            "华为"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "华为官网存在网络人工智能引擎（NAIE）商用发布的公开页面，页面载明发布时间为 2019 年 9 月 19 日、地点为中国上海，并提及中国电信等运营商与企业合作方。",
+          "category": "事件核实",
+          "parent": "c11",
+          "priority": 3,
+          "entityNames": [
+            "华为",
+            "中国电信"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "OPPO 官网存在秋季新品发布会与 Find X7 系列发布会的公开页面，页面载明发布会时间分别为 9 月 16 日 18:00 与当日 14:30。",
+          "category": "事件核实",
+          "parent": "c10",
+          "priority": 2,
+          "entityNames": [
+            "OPPO"
+          ],
+          "hypothesisLinks": [
+            "c10"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "华为与 OPPO 均在自有官网发布智能手机新品发布会页面，二者在智能手机产品发布上存在可对照的公开活动记录。",
+          "category": "竞争关系",
+          "relationType": "竞争",
+          "parent": "c10",
+          "priority": 3,
+          "entityNames": [
+            "华为",
+            "OPPO"
+          ],
+          "hypothesisLinks": [
+            "c10"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "在自有官网设有新品发布会专页的智能手机厂商",
+          "criteria": {
+            "condition": "厂商官网存在独立的新品发布会页面，且页面载明具体发布时间",
+            "observedIn": [
+              "consumer.huawei.com",
+              "www.huawei.com",
+              "www.oppo.com"
+            ]
+          },
+          "members": [
+            "华为",
+            "OPPO"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该证据逐项载明信号类型 rumor、主体华为、摘要、来源 south_weekend、信号时间与 watchFocus，与 claim 所述信封内容一致。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "手机频道首页介绍，未涉及该信封或 Mate 90 传闻。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "华为招聘页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务官网介绍，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城页面介绍，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未提及 Mate 90 或该信封。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会  9月16日18:00 全网直播",
+          "reason": "OPPO 发布会页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 产品页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会页面，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "claim 仅陈述信封所载元数据，E2 逐项载明信号类型、主体、摘要、来源、时间与 watchFocus，内容吻合；其余证据均与该信封无关。E2 为唯一实质证据，其谱系根为 signal_layer，无独立第二来源，故最终认定由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E13",
+          "direction": "无关",
+          "quote": "七档帧率 48/50/60 /90 /120/144/ 智能切换 240Hz 触控采样率7",
+          "reason": "vivo 手机产品页，未涉及华为与苹果的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅并列罗列品牌，未陈述华为与苹果之间的竞争关系，也未提供独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘",
+          "reason": "华为招聘页面，与智能手机市场竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "华为企业业务介绍，未涉及智能手机市场竞争。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机",
+          "reason": "华为商城介绍，未提及苹果或竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠鸿蒙 AI 趣玩",
+          "reason": "华为新品发布会页面，未涉及与苹果的竞争。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 发布会页面，与华为、苹果竞争关系无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会",
+          "reason": "华为数据存储发布会，与智能手机市场无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "华为网络 AI 引擎发布，与智能手机市场竞争无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未陈述华为与苹果在智能手机市场的竞争关系，也无独立于本公告的信源佐证，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "任丘市医疗保障新闻发布会，与华为 Mate 系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与华为发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道首页概述，未提及 Mate 系列发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "疫情防疫物资发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与旗舰 Mate 发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及 Mate 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城页面，未提供发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "该发布会页面提及 nova Flip、MatePad Pro 等，未涉及 Mate 系列旗舰发布会，不能支撑或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO 发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会",
+          "reason": "OPPO Find X7 发布会，与华为 Mate 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及华为 Mate 系列发布会的公开记录，无支持也无矛盾，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未含任何销量排名或第三方市场数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘信息，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提供销量或排名数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未涉及 Mate 80 销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络AI引擎发布，与手机销量排名无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为华为相关页面或频道介绍，无一条提供第三方市场数据或 Mate 80 销量排名信息，claim 无法被证实也无法被证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未涉及 Mate 90 发布、定价或苹果中国份额的任何内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "全国共验放出口主要防疫物资价值550亿元",
+          "reason": "疫情物资出口统计，与华为手机发布及苹果市场份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，不涉及产品发布或市场竞争影响。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户",
+          "reason": "企业业务介绍，与消费手机发布及苹果份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提及 Mate 90 或对苹果份额的影响。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面提及 nova Flip、MatePad Pro 等，未涉及 Mate 90 或苹果份额。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会,与您相见。",
+          "reason": "OPPO 发布会页面，与华为 Mate 90 及苹果份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机发布及市场份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年网络 AI 引擎发布，与 Mate 90 及苹果中国份额无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为无关页面（频道介绍、招聘、企业业务、商城、其他发布会等），无一条涉及 Mate 90 发布条件或苹果中国市场份额的可量化影响，claim 无法得到任何支撑或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未涉及 Mate 90 芯片规格或任何技术信源。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与芯片规格佐证无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务概述，未提及 Mate 90 或相关芯片参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，无具体产品规格页内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠",
+          "reason": "发布会页面提及的是 nova Flip 与 MatePad Pro，未涉及 Mate 90 芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 发布会内容，与华为 Mate 90 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，未涉及手机芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年网络 AI 引擎发布，与 Mate 90 芯片规格无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为华为/OPPO 官网栏目或发布会页面的一般性介绍，无一条提及 Mate 90 的韬芯片、逻辑折叠τ芯片或 125TB/秒跨 Die 带宽，也未提供独立技术信源或官方规格页，claim 仍无佐证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "信封 kind 为 rumor、主体为华为、watchFocus 明确含“评估对监测企业苹果公司的影响”，与 claim 所述定性理由逐项吻合。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅为手机频道介绍页，未涉及信封 kind、主体定性或 watchFocus 评估。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘在校生/毕业生校园招聘国内本硕华为开放日华为大赛空中宣讲有经验的职场...",
+          "reason": "招聘页面，与竞情定性无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态，深入场景，赋能千行万业，加速行业 智能 化。",
+          "reason": "企业业务宣传页，不涉及本信号的信封元数据或竞情定性。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板、华为穿戴、华为智慧屏、华为配件、华为智能家居等全场景智慧生活产品和服务",
+          "reason": "商城介绍页，与定性理由无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠鸿蒙 AI 趣玩后置5000 万悬停自拍HUAWEI MatePad Pro 12.2\"12.2 英寸双层 OLED 云晰柔光...",
+          "reason": "发布会页面片段，未涉及信封 kind 或 watchFocus 评估。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会 2024年2月20日线上直播直播回放直播将于迪拜时间 10月22日 09:00 开始全场景闪存普惠让每bit数据更快...",
+          "reason": "数据存储发布会页面，与竞情定性无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为 迈出了坚实的一步。2019年11月[中国,上海,2019年9月19日] 在HUAWEI CONNECT 2019期间, 华为正式商用发布网络人工智能引擎(NAIE),中国电信等运营商、企业合...",
+          "reason": "旧年发布会报道，与信封元数据定性无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E2（信号层信封元数据）逐项载明 rumor 信封、监测主体华为、watchFocus 含评估对苹果公司的影响，与 claim 所述定性理由一致；其余证据均为无关页面，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信号层信封摘要提到华为Mate 90系列正式亮相，与 claim 中发布会举行、Mate 90系列发布的方向一致；但未载明具体日期“10月1日”，也未载明“全场景新品发布会”这一名称，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "内容为任丘市医疗保障工作新闻发布会，与华为Mate 90发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未涉及Mate 90发布会事实。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "内容为疫情防控发布会，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 招聘-找工作-求职-最新招聘信息- 华为 招聘官方网站",
+          "reason": "招聘页面，与发布会事实无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 企业业务官网-加速行业 智能化",
+          "reason": "企业业务介绍页，未涉及Mate 90发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍页，未涉及发布会事实。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会  -  华为 官网",
+          "reason": "标题提及华为全场景新品发布会，但正文为nova Flip、MatePad Pro等产品，未提及Mate 90系列，也未载明10月1日，无法支撑 claim 的具体断言。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO发布会，与华为Mate 90无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会,与您相见。",
+          "reason": "OPPO Find X7发布会，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据为信号层信封摘要（E2），仅提及华为Mate 90系列正式亮相，未载明“10月1日”与“全场景新品发布会”名称，且属单一来源、无独立印证；其余证据均与 claim 无关。故不足以证实 claim 全文。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00",
+          "reason": "信封元数据给出主要来源 south_weekend 与时间 2026-10-05T08:08:40+00:00，与 claim 的来源和发布时间一致；但该证据未提及平台 infzm 与作者类型为媒体，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "该证据为华为数据存储发布会内容，与线索发布者、平台、发布时间、作者类型均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅信封元数据一条证据支撑来源与时间，平台 infzm 与作者类型为媒体无证据覆盖，且证据谱系单一，不足以证实全部字段。",
+      "subclaim": {
+        "text": "线索 cnt_54321caac7a5df165bc0969c 的主要来源为 south_weekend，信号识别时间为 2026-10-05T08:08:40+00:00。",
+        "evidenceIds": [
+          "evt_rumor_huawei_mate90_r3:E2"
+        ],
+        "reason": "该证据逐字给出主要来源与信号识别时间，可完整支撑收窄后的来源与时间断言，但不含平台与作者类型。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测主体与来源，未涉及芯片型号、折叠τ芯片、键合数量或传输带宽等 claim 具体内容，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为频道介绍页，未提及 Mate 90 系列或任何芯片参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及手机芯片参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城首页介绍，未提及 Mate 90 或芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠鸿蒙 AI 趣玩",
+          "reason": "发布会页面提及 nova Flip 与 MatePad Pro，未涉及 Mate 90 系列芯片。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机芯片 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络 AI 引擎发布，与 claim 内容无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及 Mate 90 系列的芯片型号、逻辑折叠τ芯片、500万键合或125TB/秒带宽；E2 仅确认存在该传闻线索，其余均为无关页面，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测任务与来源，未提及 HarmonyOS 7 或全场景体验升级，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为频道介绍页，未涉及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未提及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面提及全场景新品，但未涉及 Mate 90 或 HarmonyOS 7，无法支撑或反驳。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会内容，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年 NAIE 发布内容，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及 Mate 90 搭载 HarmonyOS 7 或全场景体验升级，claim 仅源自线索正文转述，缺乏独立印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据只涉及 Mate 90 系列亮相的传闻监测，未提及 Mate 80 或国产手机销量排名，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，无任何销量或排名数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提供销量或排名信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未涉及 Mate 80 销量第一的表述。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会内容，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络 AI 引擎发布旧闻，与手机销量无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及 Mate 80 或 2026 年上半年国产手机销量排名，claim 缺乏任何支撑或反驳材料，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "线索 1 条。",
+          "reason": "信封元数据仅记录监测主体、来源与识别时间，未提及鸿蒙生态终端设备规模或1亿台目标，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，无鸿蒙生态设备规模数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面内容，与鸿蒙生态终端设备规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施",
+          "reason": "企业业务宣传，未涉及鸿蒙终端设备数量。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，无设备规模数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面标题，未给出鸿蒙生态终端设备规模或年底1亿台的说法。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会内容，与鸿蒙终端规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为 网络人工智能引擎(NAIE)正式商用发布",
+          "reason": "2019年NAIE发布内容，与鸿蒙生态终端设备规模无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及鸿蒙生态终端设备规模或年底突破1亿台，claim 无法被印证也无法被否证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "任丘市医保发布会，与华为 Mate 90 发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未提及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "疫情防疫物资发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "华为招聘页面，未涉及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城平台介绍，未提及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "该发布会为享界 S9 及全场景新品，内容提及 nova Flip、MatePad Pro，未提及 Mate 90 系列发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO 发布会，与华为 Mate 90 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会",
+          "reason": "OPPO Find X7 发布会，与华为 Mate 90 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "华为数据存储发布会，非 Mate 90 系列发布会。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及华为 Mate 90 系列发布会，既无支持也无矛盾，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c13 要求“特定条件（定价、渠道、上市时间）下对苹果中国市场份额构成可量化压力”，但台账中无任何定价/上市时间/渠道铺货的一手或第三方数据，无法量化压力。",
+          "acceptance": "需页面正文级证据：华为官方或权威渠道（如 vmall 商品页、官方发布会专页）载明 Mate 90 系列具体定价与上市时间，或第三方机构（Counterpoint/IDC/Canalys 类）报告正文给出份额影响测算。",
+          "failover": "若官方定价页不可得，退而查权威科技媒体对发布会定价环节的现场报道正文（需含具体价格数字），仍无则记为查不到并转 c12 的第三方销量数据作为间接压力证据。"
+        },
+        {
+          "gap": "在拿到定价/上市时间后，需判断该定价区间是否与苹果在华主力机型（如 iPhone 同价位段）形成直接价格带重叠，从而构成可量化竞争压力。",
+          "acceptance": "需权威登记源或第三方报告记录：明确列出华为 Mate 90 定价区间与苹果在华在售机型价格带的重叠区间及份额影响估计。",
+          "failover": "若无第三方测算，则仅登记价格带重叠事实，将 c13 降级为“条件性成立”并标注缺口，不再追加调用。"
+        }
+      ],
+      "searchHints": [
+        "华为 Mate 90 系列 价格 上市时间 官方",
+        "Mate 90 定价 iPhone 17 价格带 对比 中国市场份额",
+        "Counterpoint 中国智能手机 2026 Q4 份额 华为 苹果"
+      ],
+      "sideTargets": [
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "有公开信源称华为 Mate 90 系列于 2026 年 10 月 1 日（国庆当天）开卖。",
+          "category": "事件时间线",
+          "parent": "c9",
+          "priority": 4,
+          "entityNames": [
+            "华为",
+            "Mate 90 系列"
+          ],
+          "hypothesisLinks": [
+            "c9"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "有公开信源称一加16于 2026 年 10 月 12 日发布，起售价 5199 元（国补后）。",
+          "category": "竞品定价与发布",
+          "parent": "c13",
+          "priority": 3,
+          "entityNames": [
+            "一加16"
+          ],
+          "hypothesisLinks": [
+            "c13"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "有公开信源将华为 Mate 90 系列与 iPhone 17 Pro Max、一加16 置于同一价格区间进行对比（文中出现 6999 元与 9999 元两个价位）。",
+          "category": "竞争关系",
+          "relationType": "竞争",
+          "parent": "c10",
+          "priority": 3,
+          "entityNames": [
+            "华为 Mate 90 系列",
+            "iPhone 17 Pro Max",
+            "一加16"
+          ],
+          "hypothesisLinks": [
+            "c10",
+            "c13"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "ZOL 对比页显示 HUAWEI Mate 70（12GB/512GB）到手价 4799 元、苹果 iPhone 17 到手价 5999 元。",
+          "category": "竞品定价",
+          "parent": "c10",
+          "priority": 2,
+          "entityNames": [
+            "HUAWEI Mate 70",
+            "苹果 iPhone 17"
+          ],
+          "hypothesisLinks": [
+            "c10"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "2026 年秋季中国旗舰手机同期竞品",
+          "criteria": {
+            "时间窗": "2026 年 9-10 月",
+            "市场": "中国",
+            "条件": "在该窗口内发布或开卖、且被公开信源与华为 Mate 90 系列做价格或性能对比的旗舰机型"
+          },
+          "members": [
+            "华为 Mate 90 系列",
+            "iPhone 17 Pro Max",
+            "一加16",
+            "HUAWEI Mate 70",
+            "苹果 iPhone 17"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该证据逐项载明信号类型 rumor、主体华为、摘要、来源 south_weekend、信号时间与 watchFocus，与 claim 所述信封内容一致。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "手机频道首页介绍，未涉及该信封元数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "华为招聘页面，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施",
+          "reason": "华为企业业务介绍，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未涉及 rumor 信封元数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会  9月16日18:00 全网直播",
+          "reason": "OPPO 发布会页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会页面，与信封元数据无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "claim 仅陈述信封所载元数据，E2 逐项载明信号类型、主体、摘要、来源、时间与 watchFocus，内容一致；其余证据均不涉及该信封，不构成独立印证但也不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E13",
+          "direction": "无关",
+          "quote": "七档帧率 48/50/60 /90 /120/144/ 智能切换 240Hz 触控采样率7",
+          "reason": "vivo 手机产品页，未涉及华为与苹果的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅并列罗列品牌，未陈述华为与苹果之间的竞争关系，也未提供独立信源佐证。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "华为招聘页面，与智能手机市场竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，不涉及手机市场竞争。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机",
+          "reason": "华为自有商城，未提及苹果或竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠",
+          "reason": "华为新品发布会页面，未涉及与苹果的竞争。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 发布会页面，与华为、苹果竞争关系无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与智能手机市场无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络 AI 引擎发布，与手机市场竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "华为手机产品介绍，未提及苹果或竞争关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为低可信度页面，且无一条陈述华为与苹果在智能手机市场的竞争关系，更无独立于本公告的信源佐证；claim 两项联结均无支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "任丘市医保工作发布会，与华为Mate系列发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E8",
+          "direction": "无关",
+          "quote": "温龙政复〔2023〕 90 号",
+          "reason": "行政复议文书，与华为发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "手机频道首页泛泛介绍，未提及Mate系列发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "疫情发布会内容，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与发布会记录无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施",
+          "reason": "企业业务介绍，未涉及Mate发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城页面，未提供发布会记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "该页面为享界S9及全场景新品发布会，内容提及nova Flip、MatePad Pro，未提及Mate系列旗舰发布会，不能支撑claim。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会",
+          "reason": "OPPO Find X7发布会，与华为Mate系列无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及华为Mate系列发布会的公开记录，无一条能支持或反驳该claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未涉及 Mate 80 销量或排名数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年华为 面向全球招聘",
+          "reason": "招聘页面，与手机销量排名无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户",
+          "reason": "企业业务介绍，无销量数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未提供销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未涉及 Mate 80 销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络AI引擎发布，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列",
+          "reason": "产品选购页，未提供销量或排名数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E27",
+          "direction": "无关",
+          "quote": "助你快速了解手机 市场 行情。",
+          "reason": "频道页摘要，未涉及 Mate 80 销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "讨论的是 Mate 90 系列开卖与价格对比，未提供 Mate 80 在 2026 年上半年国产手机销量排名第一的第三方市场数据。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何第三方市场数据涉及 Mate 80 在 2026 年上半年国产手机销量排名，全部证据与 claim 无关，无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未涉及 Mate 90 发布、定价或苹果在华份额的任何内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "海关统计,3月1日到4月25日,全国共验放出口主要防疫物资价值550亿元",
+          "reason": "疫情防疫物资出口统计，与华为手机发布及苹果市场份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年华为 面向全球招聘",
+          "reason": "华为招聘信息，不涉及 Mate 90 或市场竞争影响。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务宣传，与消费手机发布及苹果份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机",
+          "reason": "商城平台介绍，未提及 Mate 90 发布条件或对苹果份额的影响。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面提及 nova Flip、MatePad Pro 等，未涉及 Mate 90 或苹果在华份额。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 发布会页面，与华为 Mate 90 及苹果份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机市场无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年网络 AI 引擎发布，与 Mate 90 及苹果份额无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "仅泛泛介绍华为手机系列，未提及 Mate 90 发布条件或对苹果在华份额的可量化压力。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为品牌频道、招聘、发布会或商城介绍页，无一条涉及 Mate 90 发布对苹果中国市场份额的可量化影响，claim 缺乏任何实质支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未涉及 Mate 90 芯片规格或任何技术信源。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与芯片规格佐证无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务宣传，未涉及 Mate 90 芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城首页介绍，未给出任何芯片规格或技术佐证。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠",
+          "reason": "发布会页面内容为 nova Flip、MatePad Pro 等，未涉及 Mate 90 芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO 发布会页面，与华为 Mate 90 芯片规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，未涉及 Mate 90 芯片规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年 NAIE 发布，与 Mate 90 芯片规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "手机选购引导页，未给出 Mate 90 芯片规格或技术信源。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "媒体实测稿，仅提及开卖与价格，未提供独立技术信源或官方规格页佐证芯片规格。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提供独立于媒体稿的技术信源或官方规格页来佐证韬芯片、逻辑折叠τ芯片、125TB/秒跨 Die 带宽等规格；多数证据与 claim 无关，唯一涉及 Mate 90 的 E29 亦为媒体稿且未涉芯片规格，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 华为;统一信用代码 (未提供);事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？;主要来源 south_weekend;信号识别时间 2026-10-05T08:08:40+00:00;监测重点:核实华为该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该信封元数据直接显示 kind 为 rumor、监测主体为华为、监测重点含“评估对监测企业苹果公司的影响”，与 claim 所述定性理由逐项吻合。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道,包括热门品牌苹果,小米, 华为 ,三星,oppo,vivio等,助你快速了解手机市场行情。",
+          "reason": "仅为手机频道介绍页，未涉及信封 kind、主体或 watchFocus 的定性依据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年华为 面向全球招聘华为校招研发类面试流程大揭秘在校生/毕业生校园招聘国内本硕华为开放日华为大赛空中宣讲有经验的职场...",
+          "reason": "招聘页面，与竞情定性无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "面对 智能 时代的机遇与挑战， 华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态，深入场景，赋能千行万业，加速行业 智能 化。",
+          "reason": "企业业务介绍，不涉及信封元数据或竞情定性。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台,提供HUAWEI华为手机、华为笔记本、华为平板、华为穿戴、华为智慧屏、华为配件、华为智能家居等全场景智慧生活产品和服务",
+          "reason": "商城介绍页，与定性理由无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠鸿蒙 AI 趣玩后置5000 万悬停自拍HUAWEI MatePad Pro 12.2\"12.2 英寸双层 OLED 云晰柔光...",
+          "reason": "发布会页面片段，未涉及信封 kind 或 watchFocus。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会 2024年2月20日线上直播直播回放直播将于迪拜时间 10月22日 09:00 开始全场景闪存普惠让每bit数据更快...",
+          "reason": "数据存储发布会页面，与竞情定性无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为 迈出了坚实的一步。2019年11月[中国,上海,2019年9月19日] 在HUAWEI CONNECT 2019期间, 华为正式商用发布网络人工智能引擎(NAIE),中国电信等运营商、企业合...",
+          "reason": "旧年发布会报道，与信封元数据定性无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件,体验鸿蒙 AI 、影像、通信等功能。",
+          "reason": "产品选购页，不涉及定性理由。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖、 iPhone  17 Pro Max仍在热销、一加16在10月12日发布并把起售价拉到5199元(国补后)。",
+          "reason": "报道涉及华为与苹果产品动态，但未涉及信封 kind、watchFocus 或竞情定性本身。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据证据 E2 逐项呈现 rumor kind、主体华为、watchFocus 含评估对苹果影响，直接支撑 claim 的定性理由；其余证据均不涉及该定性，不构成反证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "支持",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信号层信封摘要称华为Mate 90系列正式亮相，与claim中“华为Mate 90系列……发布会正式举行”方向一致，但未载明具体日期“10月1日”，也未载明“全场景新品发布会”这一名称，仅能部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "内容为任丘市医疗保障工作新闻发布会，与华为Mate 90发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道栏目介绍，未涉及Mate 90发布会事实。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "内容为疫情防控发布会，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 招聘-找工作-求职-最新招聘信息- 华为 招聘官方网站",
+          "reason": "招聘页面，与发布会事实无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 企业业务官网-加速行业 智能化",
+          "reason": "企业业务介绍，未涉及Mate 90发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未涉及发布会事实。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会  -  华为 官网",
+          "reason": "标题提及华为全场景新品发布会，但正文为nova Flip与MatePad Pro等产品，未提及Mate 90，也未载明10月1日，无法支撑claim具体断言。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  大师影像 更有分量",
+          "reason": "OPPO Find X7发布会，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条信号层摘要提及华为Mate 90系列正式亮相，方向支持但未载明“10月1日”与“全场景新品发布会”名称，且为单一来源、无独立印证；其余证据均无关。claim中具体日期与发布会名称缺乏证据支撑，故意见为待证实。",
+      "subclaim": {
+        "text": "华为Mate 90系列正式亮相。",
+        "evidenceIds": [
+          "evt_rumor_huawei_mate90_r3:E2"
+        ],
+        "reason": "E2摘要原文“华为Mate 90系列正式亮相”逐字蕴含该收窄断言，去掉了日期与发布会名称等未被证据满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测主体与来源，未涉及芯片型号、折叠τ芯片或带宽参数，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "频道介绍页，无 Mate 90 芯片规格内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，无手机芯片信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城首页描述，未涉及 Mate 90 规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "重磅登场 HUAWEI  nova Flip6.88 mm 轻薄可靠鸿蒙 AI 趣玩",
+          "reason": "发布会页面提及 nova Flip 等产品，未涉及 Mate 90 芯片。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "存力激活数据资产潜能2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与手机芯片无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年网络 AI 引擎发布，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "产品线导航文案，未给出任何芯片或带宽参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "仅确认 Mate 90 系列开卖与价格对比，未提及韬芯片、折叠τ芯片或 125TB/秒带宽，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据给出 Mate 90 系列的芯片型号、折叠τ芯片或 500 万键合/125TB/秒带宽等具体参数；E29 仅涉开卖与价格，其余为无关页面，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据仅记录监测任务与来源，未提及 HarmonyOS 7 或全场景体验升级，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "频道介绍页，无 Mate 90 或 HarmonyOS 7 内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及 Mate 90 或 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未提及具体机型系统版本。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面提及鸿蒙与全场景，但未涉及 Mate 90 搭载 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "数据存储发布会，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019 年 NAIE 发布，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件,体验鸿蒙 AI 、影像、通信等功能。",
+          "reason": "仅泛称 Mate 系列与鸿蒙 AI，未提及 Mate 90 搭载 HarmonyOS 7。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "提及 Mate 90 开卖与价格，但未涉及 HarmonyOS 7 或全场景体验升级。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及 Mate 90 搭载 HarmonyOS 7 或全场景体验升级，claim 缺乏任何直接支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "事件摘要:华为Mate 90系列正式亮相，“踏光向前”的底气从何而来？",
+          "reason": "信封元数据只涉及 Mate 90 系列亮相与监测安排，未提及 Mate 80 或销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为频道介绍，无任何销量或排名信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，未涉及销量排名。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面，未提及 Mate 80 销量。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "存储产品发布会，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "网络AI引擎发布，与手机销量无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "产品选购页，未提及 Mate 80 或销量第一。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "讨论 Mate 90 与竞品价格实测，未涉及 Mate 80 上半年销量排名。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及 Mate 80 在 2026 年上半年的销量排名，无任何支持或反驳材料，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E2",
+          "direction": "无关",
+          "quote": "线索 1 条。",
+          "reason": "信封元数据仅描述监测任务与来源，未提及鸿蒙生态终端设备规模或1亿台目标。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "频道介绍页，无鸿蒙设备规模数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "拖着世界往前走 华为 面向全球招募天才少 年",
+          "reason": "招聘页面，与鸿蒙终端规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户，使能百模千态",
+          "reason": "企业业务介绍，未涉及终端设备数量。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍，无规模预测数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "发布会页面标题，未含1亿台或年底突破的表述。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "存储发布会，与鸿蒙终端规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E25",
+          "direction": "无关",
+          "quote": "华为正式商用发布网络人工智能引擎(NAIE)",
+          "reason": "2019年NAIE发布，与鸿蒙终端规模无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E26",
+          "direction": "无关",
+          "quote": "探索并选购华为最新手机,了解  Mate  系列、Pura 系列、Pocket 系列、nova 系列、畅享系列及相关配件",
+          "reason": "产品选购页，无设备规模数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E29",
+          "direction": "无关",
+          "quote": "2026年10月的机圈热闹非凡:华为 Mate   90 系列国庆当天开卖",
+          "reason": "讨论Mate 90与iPhone 17对比，未提及鸿蒙生态终端设备规模或1亿台。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及鸿蒙生态终端设备规模或年底突破1亿台的表述，claim无法被印证或反驳，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E12",
+          "direction": "无关",
+          "quote": "任丘市2023年医疗保障工作新闻发布会",
+          "reason": "任丘市医保发布会，与华为 Mate 90 发布会无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E15",
+          "direction": "无关",
+          "quote": "太平洋科技手机频道,提供专业的手机评测,手机行情,手机新品报道",
+          "reason": "仅为手机频道介绍页，未提及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E16",
+          "direction": "无关",
+          "quote": "国务院联防联控机制 发布会",
+          "reason": "疫情防疫物资发布会，与华为无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E18",
+          "direction": "无关",
+          "quote": "华为 面向全球招募天才少 年",
+          "reason": "华为招聘页面，未涉及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E19",
+          "direction": "无关",
+          "quote": "华为 引领数智基础设施，携手合作伙伴和客户",
+          "reason": "企业业务介绍，未涉及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E20",
+          "direction": "无关",
+          "quote": "华为 商城是 华为 公司旗下官方电商平台",
+          "reason": "商城介绍页，未提及 Mate 90 发布会。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E21",
+          "direction": "无关",
+          "quote": "鸿蒙智行享界 S9 及 华为 全场景新品 发布会",
+          "reason": "该发布会为享界 S9 及全场景新品，非 Mate 90 系列发布会，不能证明亦不能否证。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E22",
+          "direction": "无关",
+          "quote": "OPPO 秋季新品 发布会",
+          "reason": "OPPO 发布会，与华为 Mate 90 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E23",
+          "direction": "无关",
+          "quote": "Find X7  系列  今日 14:30 发布会",
+          "reason": "OPPO Find X7 发布会，与华为 Mate 90 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_huawei_mate90_r3:E24",
+          "direction": "无关",
+          "quote": "2024 华为 数据存储新春新品 发布会",
+          "reason": "华为数据存储发布会，非 Mate 90 系列发布会。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及 Mate 90 系列发布会，既无支持也无矛盾，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号的信封信息已获证实：信号类型为 rumor，主体为华为，摘要为“华为Mate 90系列正式亮相，‘踏光向前’的底气从何而来？”，来源为 south_weekend，信号时间为 2026-10-05T08:08:40+00:00，watchFocus 为核实该传闻是否属实、确认官方信源与发布时间、评估对监测企业苹果公司的影响 [1][2][3][4][5]。\n\n解读环节将本信号定性为“竞情”，理由为信封 kind 为 rumor、主体为华为、watchFocus 明确评估对监测企业苹果公司的影响，属于竞争对手产品发布动态 [1][3][4][5][6]。\n\n关于华为与苹果公司在智能手机市场存在竞争关系，目前尚未核实；现有材料中尚无独立于本公告的信源对该竞争关系作出佐证 [1][2][3][4][5]。\n\n需说明的是，本节仅呈现主体与事件背景层面的台账内容，不涉及发布会真实性、产品规格、销量排名及市场份额影响等其他节次的判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n线索 cnt_54321caac7a5df165bc0969c 载明：10月1日，华为Mate 90系列及全场景新品发布会正式举行 [1][2][3][4][5]。该线索由 south_weekend 发布，平台为 infzm，发布时间为 2026-10-05T08:08:40Z，作者类型为媒体 [1][6]。\n\n关于华为近两年有按期举行旗舰 Mate 系列发布会的公开记录，目前尚未核实 [2][7][3][4][5]。\n\n### 引用证据\n[1] E2\n[2] E12\n[3] E15\n[4] E16\n[5] E18\n[6] E24\n[7] E8"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本节仅就线索所涉核心事实的可核实状态作如实记录，不作跨节推断。\n\n**发布会真实性。** 关于华为所称 Mate 90 系列发布会是否真实发生、且不存在官方更正或撤销，目前尚未核实 [1][2][3][4][5]。现有材料未提供可独立确认该发布会举行的记录，亦未见官方更正或撤销的记载。\n\n**芯片规格。** 线索正文称 Mate 90 系列全系搭载旗舰韬芯片，其中 Mate 90 Pro Max 搭载逻辑折叠τ芯片，500 万个信号传输键合，125TB/秒跨 Die 传输带宽 [6][2][3][4][5]。上述规格是否有独立于媒体稿的技术信源或官方规格页佐证，目前尚未核实 [2][3][4][5][6]。\n\n**系统与生态。** 线索正文称 Mate 90 系列搭载 HarmonyOS 7，实现全场景体验升级 [6][2][3][4][5]；并称鸿蒙生态终端设备规模预计将在今年年底突破 1 亿台 [6][2][3][4][5]。两项表述均源自线索正文，目前尚未核实 [2][3][4][5][6]。\n\n**销量排名。** 线索正文称 2026 年上半年华为 Mate 80 取得国产手机销量第一的成绩 [6][2][3][4][5]。该排名能否由第三方市场数据证实，目前尚未核实 [2][3][4][5][6]。\n\n**证据状态说明。** 上述各项均处于待证实状态，现有给定证据中未见相互矛盾的双口径记录，亦未见可将其升格为事实的独立佐证。相关研判结论有待进一步核实后作出。\n\n---\n\n**引用证据索引**\n[1] E12\n[2] E15\n[3] E16\n[4] E18\n[5] E19\n[6] E2\n[7] E20\n[8] E21"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于华为 Mate 90 系列发布对苹果公司在中国市场份额的影响，目前尚未核实。现有材料仅提出一项待证实判断：该系列发布在特定条件下（如定价、渠道、上市时间）会对苹果公司在中国市场的份额构成可量化的压力 [1][2][3][4][5]。上述条件是否成立、压力是否可量化，均缺乏已核实证据支撑，本节不作事实认定。\n\n需并列说明的是，围绕同一事件的两种研判口径均处于未裁决状态：一为“真实经营动态”假设，认为发布属实并构成对苹果的实质竞争压力；二为“夸大宣传/传闻失真”假设，认为发布会或规格存在夸大、媒体稿不足以支撑竞情结论。两者均无已证实或已否证的可区分 claim，故本结论维持待证实口径，待定价、渠道、上市时间及第三方销量数据补齐后再行研判。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "补充核查：优先向华为官方渠道（官网发布会页面、官方规格页、官方公告）核实 Mate 90 系列发布会是否真实举行及是否存在官方更正或撤销，并同步检索独立技术信源对韬芯片、逻辑折叠τ芯片、125TB/秒跨 Die 带宽的佐证，形成核查结论后再决定是否将本信号升级为已确认竞情。",
+          "rationale": "发布会真实性（c9）与芯片规格（c5、c14）均处于待证实状态，而这两项是区分 h1（真实经营动态）与 h2（夸大宣传/传闻失真）的关键可区分 claim；在核查完成前，任何竞情结论都只是前提性判断。",
+          "basisClaimIds": [
+            "c9",
+            "c5",
+            "c14",
+            "c1"
+          ],
+          "hypothesisLabel": "真实经营动态：华为 Mate 90 系列发布属实且构成对苹果的实质竞争压力"
+        },
+        {
+          "action": "跟踪后续机会：建立对第三方市场数据（如季度/半年度国产手机销量排名）的定期监测，核实 Mate 80 上半年销量第一（c7/c12）是否成立，并据此评估 Mate 90 上市后的销量走势与对苹果中国市场份额的可量化压力（c13），将结果纳入竞品动态与商机监测清单。",
+          "rationale": "销量排名与份额压力目前仅有媒体稿单方表述（c7），第三方数据支撑（c12）与份额压力条件（c13）均待证实；若后续第三方数据不支持，则倾向支持 h2，需相应下调竞情权重。",
+          "basisClaimIds": [
+            "c7",
+            "c12",
+            "c13",
+            "c2"
+          ],
+          "hypothesisLabel": "真实经营动态：华为 Mate 90 系列发布属实且构成对苹果的实质竞争压力"
+        },
+        {
+          "action": "评估参与方式与联合伙伴：围绕 HarmonyOS 7 与鸿蒙生态终端规模预期（c6、c8），评估企业自身产品/服务接入鸿蒙生态的可行性与合作路径，同时梳理关键元器件与渠道伙伴，识别供应链风险敞口并制定缓释预案。",
+          "rationale": "c6、c8 均为待证实，本建议以鸿蒙生态扩张预期成立为前提；watchFocus 明确包含供应链风险与商机监测，故在核实前先做情景化评估，不替代企业最终决策。",
+          "basisClaimIds": [
+            "c6",
+            "c8",
+            "c2"
+          ],
+          "hypothesisLabel": "真实经营动态：华为 Mate 90 系列发布属实且构成对苹果的实质竞争压力"
+        },
+        {
+          "action": "风险缓释：在发布会真实性与规格未获独立佐证前，对内部引用该信号（含芯片规格、销量第一等表述）的竞情简报加注“待证实”标签，避免将媒体稿表述直接用于定价或市场策略决策；待 c9、c12、c14 核查结论出来后统一更新。",
+          "rationale": "h2（夸大宣传/传闻失真）同样处于 emerged 且未裁决状态，c5、c7、c9、c12、c14 均待证实，存在媒体稿为营销通稿的风险；本建议为过渡性缓释措施，不预设 h1 或 h2 成立。",
+          "basisClaimIds": [
+            "c5",
+            "c7",
+            "c9",
+            "c12",
+            "c14",
+            "c4"
+          ],
+          "hypothesisLabel": "夸大宣传/传闻失真：发布会或规格存在夸大，媒体稿不足以支撑竞情结论"
+        }
+      ]
+    }
+  }
+]

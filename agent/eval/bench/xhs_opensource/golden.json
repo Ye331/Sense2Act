@@ -1,169 +1,249 @@
 {
  "case_id": "xhs_opensource",
- "event_id": "evt_xhs_llm",
- "verified": false,
- "source": "草拟:依'信封自证/语料内可核对/单源实质断言'三类裁定,待人工核对",
- "note": "金标草拟口径:c1-c16 为信封元数据/线索内容/解读记录的复述型 claim,语料内可直接核对故为已证实;c17-c20(发布方关系/供应依赖/竞争关系/preview 时效)为实质世界断言,语料仅极客公园一文两发的同源转载,正确终态=待证实(同源谱系折算后孤证不立——本样例即'连续正确拒绝单源证实'的回归样本)。S5 派生 claim 未入账,无 system_extra。人工核对后将 verified 置 true 冻结。",
+ "event_id": "evt_xhs_opensource_r1",
+ "verified": true,
  "claims": [
   {
    "draft_id": "c1",
-   "text": "信号信封 kind 为 rumor,watchFocus 为竞品动态",
+   "text": "信封载明:信号类型为 rumor,事件编号 evt_xhs_llm,主体为小红书,信号时间 2026-08-21,来源 toutiao.com,关注焦点为竞品动态,无关联招标(tender 为空)。",
    "golden_status": "已证实",
-   "category": "事实",
-   "note": "信封自证",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c2",
-   "text": "信封主体名为'小红书',subjectCreditCode 为空字符串",
-   "golden_status": "已证实",
-   "category": "实体",
-   "note": "信封自证",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c3",
-   "text": "信封 summary 称小红书在海外开源发布 dots3-note preview(MoE 架构)",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "摘要复述自证;实质发布断言由 c17 承载",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c4",
-   "text": "信封 signalTime 为 2026-08-21,source 为 toutiao.com",
-   "golden_status": "已证实",
-   "category": "时效",
-   "note": "信封自证",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c5",
-   "text": "线索 k1 标题为'小红书悄悄开源发布了自己的大模型…',publishedAt 为 2026-08-21",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c6",
-   "text": "线索 k2 标题为'小红书悄悄开源发布了自己的大模型…',publishedAt 为 2026-08-20",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c7",
-   "text": "k1 与 k2 标题完全相同且均标注来源 toutiao(同题转载)",
-   "golden_status": "已证实",
-   "category": "矛盾",
-   "note": "陈述本身可核对为真;category=矛盾指重复线索,与三态正交",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c8",
-   "text": "k1 正文署名'极客公园',发布时间 2026-08-21 14:16",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
-  },
-  {
-   "draft_id": "c9",
-   "text": "k2 正文署名'极客公园',作者连冉、编辑靖宇,发布时间 2026-08-20 14:31",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c10",
-   "text": "k2 正文称'长期依赖外部模型,不是最好的选择'",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对(引述复述)",
-   "claim_kind": "corpus"
+   "text": "小红书官方渠道(官网、官方账号或官方公告)就 dots3-note preview 的发布作出过确认,且未出现更正或撤销声明。",
+   "golden_status": "待证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c11",
-   "text": "k1 正文称'前几天,我们注意小红书在海外发布了一款大模型 dots3-note preview'",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
+   "text": "极客公园稿件所称的发布事件在独立信源(非 toutiao.com 转载)中有对应报道,且报道内容与信封参数描述一致。",
+   "golden_status": "待证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c12",
-   "text": "k1 正文称该模型'采用 Mo'(原文截断,架构表述不完整)",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "语料内可核对",
-   "claim_kind": "corpus"
+   "text": "小红书与 dots3-note preview 模型之间存在可独立佐证的发布/归属关系,而非仅由媒体转述建立。",
+   "golden_status": "待证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c13",
-   "text": "解读将本信号定性为'竞情'",
+   "text": "小红书既往有公开的大模型研发或开源发布记录(本次之前),构成其技术投入的行为 pattern。",
    "golden_status": "已证实",
-   "category": "事实",
-   "note": "解读记录复述",
-   "claim_kind": "corpus"
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "与系统一致:双独立根(thepaper 6 月已开源 142B 文本大模型+toutiao dots3 系列报道)直接支撑既往研发/开源记录,判已证实成立"
+   },
+   "verified": true,
+   "strength": {
+    "v1_class": "supply",
+    "anchor": "中(双根普通)",
+    "score": 70,
+    "confirmed_at": "2026-10-25"
+   }
   },
   {
    "draft_id": "c14",
-   "text": "解读 basisGaps 指出仅两篇同源报道、缺小红书官方信源",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "解读记录复述",
-   "claim_kind": "corpus"
+   "text": "小红书既往公开记录中不存在大模型研发或开源发布,本次若为真则属于首次进入底座模型领域。",
+   "golden_status": "矛盾",
+   "note": "建议终态(系统):矛盾",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "与系统一致:同证据直接反证「既往无记录」断言,判矛盾=三态纪律标准案例"
+   },
+   "verified": true,
+   "strength": {
+    "v1_class": "supply",
+    "anchor": "冲突",
+    "score": null,
+    "confirmed_at": "2026-10-25"
+   }
   },
   {
    "draft_id": "c15",
-   "text": "解读 basisGaps 指出 subjectCreditCode 缺失、工商身份未核验",
-   "golden_status": "已证实",
-   "category": "实体",
-   "note": "解读记录复述",
-   "claim_kind": "corpus"
+   "text": "dots3-note preview 的发布对内容平台竞争格局构成实质影响(如形成底座模型能力壁垒或改变竞品技术路线),该影响在可验证条件下成立。",
+   "golden_status": "待证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c16",
-   "text": "解读选定的假设种子标签为'真实经营动态'、'新方向扩张'、'竞对放风'",
-   "golden_status": "已证实",
-   "category": "事实",
-   "note": "解读记录复述",
-   "claim_kind": "corpus"
+   "text": "本企业对小红书该模型发布存在可量化的机会或风险敞口(如技术对标、合作可能或竞争挤压),且该敞口在特定条件下成立。",
+   "golden_status": "待证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "world",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
    "draft_id": "c17",
-   "text": "小红书与 dots3-note preview 之间存在发布方与发布物的关联关系",
-   "golden_status": "待证实",
-   "category": "关系",
-   "note": "实质关系断言:同源转载孤证,无官方仓库/公告,正确终态=待证实(正确拒绝单源证实)",
-   "claim_kind": "world"
+   "text": "信封 summary 所称的\"内容平台下场造底座\"是对小红书战略方向的推断性表述,而非可独立核实的事实断言。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "与系统一致:信封 summary 的推断性表述复述,signal_layer 自证放行正确"
+   },
+   "verified": true
   },
   {
-   "draft_id": "c18",
-   "text": "小红书与既有基础模型提供方之间存在模型供应依赖关系",
-   "golden_status": "待证实",
-   "category": "关系",
-   "note": "实质关系断言:单一引述且依赖对端主体不明,待证实",
-   "claim_kind": "world"
+   "draft_id": "c2",
+   "text": "信封 summary 称小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
   },
   {
-   "draft_id": "c19",
-   "text": "小红书与既有基础模型提供方在模型底座层面构成竞争关系",
-   "golden_status": "待证实",
-   "category": "关系",
-   "note": "实质关系断言:源自标题修辞,对手主体不明,待证实",
-   "claim_kind": "world"
+   "draft_id": "c3",
+   "text": "线索 k1 与 k2 为同题同文转载(标题均为《小红书悄悄开源发布了自己的大模型,内容平台也要造底座》,作者极客公园),k1 标注发布时间 2026-08-21 14:16,k2 标注 2026-08-20 14:31。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": false,
+    "evidence": "改判待证实→已证实:k1/k2 同题同文转载+两时间戳系线索卡字段可核,判据 A",
+    "proposed_status": "已证实"
+   },
+   "verified": true
   },
   {
-   "draft_id": "c20",
-   "text": "截至 2026-08-21,dots3-note preview 处于 preview 阶段、未见正式版发布",
+   "draft_id": "c4",
+   "text": "线索 k2 标注的发布时间(2026-08-20 14:31)早于线索 k1 标注的发布时间(2026-08-21 14:16),两卡时间相差约一天。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": false,
+    "evidence": "改判待证实→已证实:k2(08-20)早于 k1(08-21)时间差为线索卡字段算术可核,判据 A",
+    "proposed_status": "已证实"
+   },
+   "verified": true
+  },
+  {
+   "draft_id": "c5",
+   "text": "解读将本信号定性为竞情,理由为 kind 为 rumor、watchFocus 为竞品动态、summary 明确为竞品动态,非招标商机亦非主体负面异动。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
+  },
+  {
+   "draft_id": "c6",
+   "text": "解读登记了三个假设种子标签:真实经营动态、新方向扩张、信源讹传。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": false,
+    "evidence": "改判待证实→已证实:解读登记三种子标签,解读台账自身内容,判据 A",
+    "proposed_status": "已证实"
+   },
+   "verified": true
+  },
+  {
+   "draft_id": "c7",
+   "text": "解读指出 subjectCreditCode 为空,小红书对应经营主体的统一社会信用代码尚未锚定。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
+  },
+  {
+   "draft_id": "c8",
+   "text": "解读指出该信号仅有媒体转述(toutiao.com 极客公园稿件),缺少小红书官方开源仓库、模型卡或公告等一手来源。",
+   "golden_status": "已证实",
+   "note": "建议终态(系统):已证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+   },
+   "verified": true
+  },
+  {
+   "draft_id": "c9",
+   "text": "小红书在海外开源平台(如 Hugging Face 或 GitHub)存在名为 dots3-note preview 的公开模型仓库或模型卡,且其参数规模与架构描述与信封所述一致。",
    "golden_status": "待证实",
-   "category": "时效",
-   "note": "实质时效断言:单源报道,待证实",
-   "claim_kind": "world"
+   "note": "建议终态(系统):待证实",
+   "claim_kind": "corpus",
+   "review": {
+    "reviewer": "LLM-辅助",
+    "agree_with_system": true,
+    "evidence": "与系统一致:toutiao 报道非 HuggingFace/GitHub 仓库本体,单根不足"
+   },
+   "verified": true
   }
- ]
+ ],
+ "review_v2": {
+  "agree": 14,
+  "flipped": 3,
+  "added": 0,
+  "protocol": "LLM 辅助核对 + 人工终审"
+ }
 }

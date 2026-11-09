@@ -1,0 +1,4884 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,属公开招标公告:项目名称“中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告”,采购单位“中山大学”,预算 211.8 万元(amountYuan 2118000.0),投标截止 2026-11-03 09:30,代理机构“广东元正招标采购有限公司”,构成潜在投标/供货合作机会。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "正文未抓取,摘要由列表与详情字段生成,需先补齐招标文件正文与技术参数、资格条件",
+        "该单位历史采购记录不足(amountHistory、frequencyHistory、noveltyHistory 均为 null),需先补齐历史采购基线",
+        "domain 为空且 relevance 为 null,需先补齐领域归属与相关性判定依据"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号“中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）”，采购方“中山大学”，金额 2118000.0 元，发布日期 2026-10-10，投标截止 2026-11-03 09:30，代理机构“广东元正招标采购有限公司”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且投标截止日决定时效衰减。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学",
+            "广东元正招标采购有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封的检测器字段（amountAnomaly、frequencyAnomaly、noveltyAnomaly、amountHistory、frequencyHistory、noveltyHistory、relevance）均为 null，未给出任何异常判定。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "检测器全空意味着无既有异常信号，需外部基线补位。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为“商机”，理由为公开招标公告构成潜在投标/供货合作机会。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "定性决定后续调查方向，但本身可由信封直接核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读选取的假设种子标签为“正常大额采购”“真实经营动态”“新方向扩张”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 2,
+          "priorityReason": "种子标签是假设登记的起点，但信息量有限。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "信封摘要自述“正文未抓取，摘要由列表与详情字段生成”，即招标文件正文与技术参数尚未取得。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "正文缺失是当前最大信息缺口，直接卡住核心事实核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "信封 sourceUrl 指向中国政府采购网（ccgp.gov.cn）2026 年 10 月 10 日发布的招标公告页面。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "来源渠道决定公告真实性核验的入口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "该招标公告所称“高分辨显微成像系统采购项目”在发布后未被更正、撤销或延期，且投标截止 2026-11-03 09:30 仍然有效。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "公告是否仍有效直接决定商机是否成立，且随时间快速衰减。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 24,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "中山大学与广东元正招标采购有限公司之间存在本次公告所称的招标代理委托关系，且有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系真伪影响公告可信度与投标路径。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "中山大学",
+            "广东元正招标采购有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "广东元正招标采购有限公司具备承接政府采购招标代理业务的公开资质记录。",
+          "category": "实体",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "代理机构资质是公告合规性的基础条件。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "广东元正招标采购有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "中山大学柔性电子学院在 2026 年之前已有公开的显微成像类设备采购或实验室建设记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "既往采购记录是判断“新方向扩张”还是“常规补强”的关键基线。",
+          "hypothesisIds": [
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "中山大学近两年有同等金额（约 200 万元级）的仪器设备采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额基线可区分“正常大额采购”与“异常偏离”。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本次采购属于中山大学已公开的年度采购计划或预算安排之内。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否在既定规划内是区分正常采购与异常输送的核心可区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本项目的技术参数与资格条件在招标文件正文中已明确，且未设置指向特定供应商的排他性条款。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "排他性条款是判断是否存在定向输送的关键，且卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本企业对“高分辨显微成像系统”品类具备可投标的产品或供货渠道，满足本项目资格条件。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "直接决定商机是否可转化为行动，是结论节的核心断言。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "若本企业参与投标，在 2026-11-03 截止前完成报名与文件递交在时间与资质上可行。",
+          "category": "时效",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "时间窗口极短，可行性判断直接决定是否行动。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 24,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "中山大学既往公开采购记录中不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购方式模式是判断采购人行为 pattern 的外部证据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次招标为中山大学按既定预算与规划开展的常规大额设备采购，程序合规、无定向性。可区分证据：是否在年度采购计划内（c12）、技术参数是否排他（c13）、金额是否偏离历史基线（c11）。",
+          "claimIds": [
+            "c7",
+            "c8",
+            "c9",
+            "c11",
+            "c12",
+            "c13",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "真实经营动态",
+          "description": "中山大学柔性电子学院确有显微成像设备采购的真实需求，公告反映真实业务动态而非虚假发布。可区分证据：公告是否被更正/撤销（c7）、学院既往采购记录（c10）、采购方式模式（c16）。",
+          "claimIds": [
+            "c7",
+            "c10",
+            "c11",
+            "c12",
+            "c13",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张",
+          "description": "本次采购标志中山大学柔性电子学院在显微成像方向的新能力建设，对本企业构成新客户切入机会。可区分证据：本企业品类匹配度（c14）、投标可行性（c15）、学院既往记录（c10）。若上述证据均不支持，则需补查学院学科建设规划与设备清单才能区分。",
+          "claimIds": [
+            "c10",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "招标文件正文、技术参数与资格条件尚未抓取，需补齐后才能核实排他性条款与投标门槛。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "中山大学历史采购基线（amountHistory、frequencyHistory、noveltyHistory）均为 null，需采集近两年同类设备采购金额与频次。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "domain 为空且 relevance 为 null，需确认本项目所属领域及与本企业业务的相关性判定依据。",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "需查证广东元正招标采购有限公司的政府采购代理资质与既往代理记录。",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "需查证中山大学柔性电子学院是否已公开显微成像方向的学科建设规划或实验室设备清单。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "需查证本企业在高分辨显微成像系统品类的产品线与既往供货案例。",
+          "relatedClaimId": "c14"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）;项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "该证据逐项载明项目编号、采购方、金额、发布日期，与 claim 一致；投标截止与代理机构亦在同段出现，整体支持 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据来自信号层单一谱系根，无独立来源交叉印证，且证据自述正文未抓取、摘要由列表与详情字段生成，故仅能维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据只列出信封的基础字段（项目编号、名称、采购方、预算、发布日期等），完全没有提及 amountAnomaly、frequencyAnomaly、noveltyAnomaly、amountHistory、frequencyHistory、noveltyHistory、relevance 这些检测器字段，也没有给出任何异常判定，因此无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一一条证据只覆盖信封的基础字段，未涉及 claim 所指的检测器字段及其取值，既不能印证这些字段均为 null，也不能证伪，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据确认存在公开招标公告（项目名称含“公开招标公告”、预算 211.8 万元、投标截止 2026-11-03），构成潜在投标/供货合作机会的客观基础，使“公开招标公告构成潜在投标/供货合作机会”这一联结更可能为真。但证据本身未出现“商机”定性表述，也未包含解读层的定性文字，故仅支撑事实基础部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段，证实存在公开招标公告及投标截止时间，可支撑“公开招标公告构成潜在投标/供货合作机会”的事实基础；但 claim 的核心是“解读将本信号定性为‘商机’”，该定性表述在证据中无任何原文出现，解读层结论未被证据直接覆盖，故综合意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目发布公开招标公告，预算金额 2118000.0 元，投标截止 2026-11-03 09:30。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "原 claim 含“定性为商机”的解读层谓词，证据仅能逐字支撑招标公告存在及预算、截止时间等事实，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据仅提供招标项目的基础字段（编号、名称、采购方、预算、日期），未涉及任何假设种子标签的选取或解读结果，无法支持或反驳 claim 所述标签集合。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为招标信号基础字段，与 claim 所称选取的假设种子标签无任何内容交集，既不能印证也不能否证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据原文明确自述正文未抓取、摘要由列表与详情字段生成，与 claim 所述信封摘要自述一致，支持“正文与技术参数尚未取得”的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，其摘要原文逐字包含“正文未抓取,摘要由列表与详情字段生成”，直接印证 claim 的核心断言；无相反证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "该证据确认了招标公告的发布日期为 2026-10-10，与 claim 中的日期一致；但证据未包含 sourceUrl 字段，也未提及 ccgp.gov.cn 域名，因此只能部分支持 claim 中关于日期和公告存在性的部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据确认了 2026-10-10 发布的招标公告存在，但未提供 sourceUrl 字段或 ccgp.gov.cn 域名信息，claim 的核心断言（信封 sourceUrl 指向中国政府采购网）缺乏直接证据支撑。",
+      "subclaim": {
+        "text": "招标公告的发布日期为 2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "证据原文明确包含“发布日期 2026-10-10”，可完整支撑该收窄断言，且不涉及 sourceUrl 或域名等未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c13",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "招标文件正文（技术参数与资格条件）尚未取得，c13 无法核对是否设置指向特定供应商的排他性条款",
+          "acceptance": "需页面正文级证据：取得招标文件正文或公告详情页中技术参数与资格条件条款原文，能逐条判断是否存在品牌/型号指向或唯一性资质要求",
+          "failover": "若正文需注册或付费下载，改查公告详情页附件列表与更正公告，退而核对 c7 的公告有效性"
+        },
+        {
+          "gap": "若正文不可得，需确认公告本身未被更正、撤销或延期，以判断 c13 所依据的采购条件是否仍为现行版本",
+          "acceptance": "需权威登记源记录：中国政府采购网该页面显示无更正/终止公告，或存在更正公告并载明变更后的技术参数条款",
+          "failover": "若仍不可得，转查 c12 年度采购计划公开信息作为替代解锁路径"
+        }
+      ],
+      "searchHints": [
+        "中大招（货）[2026]209号 高分辨显微成像系统 招标文件",
+        "中山大学 高分辨显微成像系统采购项目 技术参数 资格条件",
+        "0835-260Z13805421 更正公告"
+      ],
+      "sideTargets": [
+        "c7",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "中山大学智能电子采购系统（https://www.zhizhengyun.com）是中山大学公开招标项目的合法获取渠道，且在本公告发布时该链接可正常访问并载有本项目招标文件。",
+          "category": "渠道核验",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": [
+            "正常大额采购"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "中山大学分析测试中心在本次公告之前已有公开的仪器设备（含热分析类）采购记录。",
+          "category": "采购历史",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c11",
+          "entityNames": [
+            "中山大学",
+            "中山大学分析测试中心"
+          ],
+          "hypothesisLinks": [
+            "真实经营动态"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "中山大学分析测试中心与中山大学柔性电子学院在公开采购记录中属于同一采购人主体下的不同使用单位。",
+          "category": "主体归属",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "中山大学分析测试中心",
+            "中山大学柔性电子学院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "中山大学校内仪器设备公开招标采购项目（近两年）",
+          "criteria": {
+            "采购人": "中山大学",
+            "采购方式": "公开招标",
+            "标的类别": "仪器设备（含分析测试、显微成像类）",
+            "时间范围": "近两年"
+          },
+          "members": [
+            "中山大学分析测试中心同步热分析仪质谱联用仪采购项目",
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）;项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "该证据逐项载明项目编号、采购方、金额、发布日期、投标截止时间与代理机构，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该证据是另一项目（编号 177 号、同步热分析仪质谱联用仪、预算 197.5 万元、截止 2026-11-13），与 claim 所述项目无关，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 完整覆盖 claim 全部字段且数值一致；E2 为不同项目，不构成矛盾。注意 E1 为信号层单一来源，最终独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是中山大学分析测试中心的同步热分析仪质谱联用仪采购公告，采购主体为分析测试中心而非柔性电子学院，设备为热分析质谱联用仪而非显微成像类设备，且投标截止时间为2026年11月13日，不落在'2026年之前'的时间范围内，与claim无实质关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为中山大学分析测试中心的热分析质谱联用仪采购公告，既非柔性电子学院主体，也非显微成像类设备，且时间在2026年之后，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告为中山大学仪器设备采购公开招标，预算金额197.5万元，属约200万元级，支持存在同等金额级采购公开记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅一条官方公告证据，显示单笔约197.5万元采购记录，可支撑金额量级；但claim称“近两年”且为“记录”复数性表述，公告日期为2026年，单一来源尚不足以完整印证“近两年有同等金额采购记录”的整体断言，故意见为待证实。",
+      "subclaim": {
+        "text": "中山大学有预算金额197.500000万元的仪器设备采购公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E2"
+        ],
+        "reason": "证据原文直接载明预算金额197.500000万元及采购项目招标公告，可逐字蕴含该收窄断言，剥离“近两年”时间条件。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅载明本项目自身的预算金额与经费来源（财政性资金），未提及该采购是否列入中山大学已公开的年度采购计划或预算安排，无法据此判断 claim 真伪。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为本项目招标公告，只给出项目预算与经费来源，未涉及年度采购计划或预算安排的公开情况，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "公告仅指向“见招标文件第二部分”的技术规格与参数，未在正文中列明具体技术参数；资格要求部分列出的是一般性资格条件（政府采购法第二十二条、信用记录等），未涉及是否设置指向特定供应商的排他性条款。该证据既不能证实也不能证伪 claim 的两个联结（正文已明确技术参数与资格条件、无排他性条款），故不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，其技术参数指向招标文件第二部分而非正文列明，资格条件为通用条款，均未直接回应 claim 所称“正文已明确”及“未设置排他性条款”，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是同步热分析仪质谱联用仪采购项目的招标公告，采购标的为“同步热分析仪质谱联用仪”，与 claim 所称“高分辨显微成像系统”品类无关；公告亦未涉及任何供应商的产品或供货渠道信息，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一份招标公告，其采购标的为同步热分析仪质谱联用仪，与“高分辨显微成像系统”品类无关，既未证实也未否定本企业具备该品类可投标产品或供货渠道，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月13日 09点30分（北京时间）前递交投标文件",
+          "reason": "公告明确投标文件递交截止时间为2026年11月13日，晚于claim所述2026-11-03，说明在该日期前完成报名与递交在时间上可行；公告亦列明资格要求（法人/其他组织/自然人、符合政府采购法第二十二条、无失信记录），资质门槛为一般性条件，未显示不可逾越障碍。但公告未直接说明报名截止日期，也未针对本企业具体资质作判断，故仅构成部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，其投标截止日（2026-11-13）晚于claim的2026-11-03，时间维度获得支持；但公告未载明报名截止时间，也未核实本企业是否满足资格要求（如信用记录、政府采购法第二十二条条件），资质可行性缺乏直接证据，故综合仍为待证实。",
+      "subclaim": {
+        "text": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目的投标文件递交截止时间为2026年11月13日09点30分（北京时间）。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E2"
+        ],
+        "reason": "原claim含'时间与资质上可行'的复合判断，该证据仅能逐字支撑其中的时间节点部分，收窄为可独立成句的事实断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据仅显示中山大学一个采购项目采用公开招标方式，属于单次公开招标记录，既不能证明也不否定“既往公开采购记录中不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式”这一关于整体模式是否存在的主张，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条公开招标公告，只能说明存在一次公开招标，无法覆盖“既往公开采购记录”的整体模式，也无法证明不存在频繁以单一来源或竞争性磋商替代公开招标的异常模式，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据表明存在一份公开招标公告，公告载明采购方、预算金额与投标截止时间，因此构成潜在投标/供货合作机会，支持“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一项目（同步热分析仪质谱联用仪）的招标公告，与 claim 所指信号（高分辨显微成像系统采购项目）不是同一标的，不能直接支持或反驳该定性。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 直接显示该信号为公开招标公告，具备潜在投标/供货合作机会属性，支持“商机”定性；E2 为另一项目公告，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据只给出招标基础字段（项目编号、预算、日期等），未涉及任何假设种子标签的选取或解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据为另一采购项目的招标公告正文，未提及假设种子标签的选取或解读，与 claim 无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告类材料，均未涉及“解读选取的假设种子标签”这一动作或标签内容本身，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信封摘要自述正文未抓取、摘要由列表与详情字段生成，与 claim 所述一致，支持该断言。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目（同步热分析仪质谱联用仪）的公告正文，与信封摘要是否自述正文未抓取无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 的信封摘要逐字自述“正文未抓取,摘要由列表与详情字段生成”，直接支撑 claim；E2 为无关的另一项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "信号层信封字段显示发布日期为 2026-10-10，与 claim 所述日期一致；但该证据未给出 sourceUrl 字段，也未提及 ccgp.gov.cn，因此只能部分支持日期这一联结。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "不处于中国政府采购网（www.ccgp.gov.cn）“政府采购严重违法失信行为信息记录”中的禁止参加政府采购活动期间",
+          "reason": "该证据是另一项目（同步热分析仪质谱联用仪采购项目，编号 177号）的公告，仅在资格要求中提及 ccgp.gov.cn，与 claim 所指的 2026-10-10 招标公告页面及其 sourceUrl 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据给出信封 sourceUrl 字段的取值，也没有证据表明该 URL 指向 ccgp.gov.cn 的公告页面；E1 仅印证发布日期 2026-10-10，E2 为无关的另一项目公告。claim 中“sourceUrl 指向 ccgp.gov.cn 页面”这一核心联结缺乏证据支撑，故只能待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是“同步热分析仪质谱联用仪采购项目”的招标公告，项目名称、设备与投标截止时间（2026年11月13日 09点30分）均与 claim 所称“高分辨显微成像系统采购项目”及截止 2026-11-03 09:30 不符，既不涉及该项目的更正/撤销/延期状态，也不涉及该截止时间的有效性，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据指向另一采购项目（同步热分析仪质谱联用仪，截止 2026-11-13 09:30），与 claim 所述“高分辨显微成像系统采购项目”及截止 2026-11-03 09:30 无对应关系，无法证明该项目未被更正、撤销或延期，也无法证明其投标截止时间仍有效，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告全文未出现'广东元正招标采购有限公司'字样，也未载明招标代理机构名称，无法据此判断中山大学与该公司的招标代理委托关系；同时该证据本身即'本公告'，不能充当'独立于本公告的信源'。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条证据，且为公告本身，既未提及广东元正招标采购有限公司，也不构成独立信源，claim 的两个联结（委托关系存在、有独立信源佐证）均无证据支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据为采购项目招标公告，通篇未出现'广东元正招标采购有限公司'，也未涉及任何招标代理机构的资质记录，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标公告证据，未提及广东元正招标采购有限公司及其政府采购招标代理资质，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中山大学 2026 年度采购计划/预算公开文件中是否列有本项目（高分辨显微成像系统采购项目，编号中大招（货）[2026]209号）或同等标的",
+          "acceptance": "需权威登记源记录：中山大学或教育部/财政部公开的年度采购计划、预算批复或采购意向公开页面正文级证据，能定位到本项目名称或编号",
+          "failover": "若年度计划未公开或未列本项目，改查采购意向公开专栏与该校近两年同类设备采购公告序列，以公告序列反推是否属常规计划内"
+        },
+        {
+          "gap": "若计划文件不可得，本项目金额 2118000.0 元与中山大学近两年同类仪器设备采购金额基线的关系",
+          "acceptance": "需页面正文级证据：至少两条同品类（显微成像/分析测试类）公开招标公告的金额字段，可与本项目金额直接比对",
+          "failover": "若同品类样本不足，退而核对 c11 已证实的 200 万元级记录是否与本项目同品类，标注样本不足"
+        }
+      ],
+      "searchHints": [
+        "中山大学 2026 年度采购计划 公开",
+        "中山大学 采购意向公开 高分辨显微成像系统",
+        "中大招（货）[2026]209号"
+      ],
+      "sideTargets": [
+        "c16",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "中山大学智能电子采购系统（https://www.zhizhengyun.com）是中山大学公开招标项目获取招标文件的指定渠道，且该平台对外可访问并公示本项目招标文件。",
+          "category": "渠道核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c7",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": [
+            "正常大额采购"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "中山大学柔性电子学院在公开采购记录中存在不止一次使用“高分辨显微成像系统”或同类显微成像设备的采购公告。",
+          "category": "采购历史",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "中山大学柔性电子学院"
+          ],
+          "hypothesisLinks": [
+            "新方向扩张"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "中山大学智能电子采购系统（zhizhengyun.com）的运营主体与中山大学之间存在公开可查的委托或关联关系。",
+          "category": "主体关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "关联交易",
+          "parent": "c8",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "在中山大学智能电子采购系统发布招标公告的高校采购项目",
+          "criteria": {
+            "platform": "中山大学智能电子采购系统（https://www.zhizhengyun.com）",
+            "buyer_type": "高校及其下属学院",
+            "time_window": "近一年"
+          },
+          "members": [
+            "中山大学柔性电子学院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）;项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期、投标截止与代理机构，方向为支持；但该证据为内部检测信号层，credibility 中，且与 E3 可能同源。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为另一项目（同步热分析仪质谱联用仪，编号 177 号，预算 197.5 万元，截止 2026-11-13），与 claim 所述项目编号、金额、截止时间均不同，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告原文载明项目编号与代理机构编号，并载明预算 211.800000 万元、投标截止 2026年11月03日 09点30分，与 claim 一致；但该证据未直接载明发布日期与代理机构名称，且与 E1 谱系可能同源，不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 与 E3 均支持 claim 的核心字段（项目编号、采购方、金额、投标截止），E3 为官方公告原文；E2 为无关项目。但 E1 与 E3 可能同根（同一上游公告），独立来源不足，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告的采购主体是中山大学分析测试中心，采购标的为同步热分析仪质谱联用仪，既非柔性电子学院，也不属于显微成像类设备，与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该公告表明中山大学柔性电子学院存在高分辨显微成像系统采购项目，属于显微成像类设备采购记录，支持 claim 中“已有公开的显微成像类设备采购”部分；但公告载明的投标截止时间为2026年11月03日，无法据此确认该记录发生在2026年之前。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E3 显示柔性电子学院确有高分辨显微成像系统采购公告，但公告时间指向2026年11月，不能证明“2026年之前”已有该记录；E2 与 claim 无关。时间要件未被满足，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "中山大学官方招标公告显示同步热分析仪质谱联用仪采购项目预算197.5万元，属约200万元级仪器设备采购公开记录，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "中山大学官方招标公告显示高分辨显微成像系统采购项目预算211.8万元，属约200万元级仪器设备采购公开记录，支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条官方招标公告均显示中山大学约200万元级仪器设备采购公开记录（197.5万元、211.8万元），但二者谱系根同为ccgp，不构成独立来源印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅载明本项目自身的预算金额与经费来源（财政性资金），未提及中山大学已公开的年度采购计划或预算安排，无法证明本次采购是否落在该计划/预算之内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目预算 2,118,000.00 元人民币。经费来源为财政性资金。",
+          "reason": "该证据是另一采购项目（高分辨显微成像系统）的公告，同样只载明自身预算与经费来源，未涉及中山大学年度采购计划或预算安排，与 claim 无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为具体采购项目的招标公告，仅能证明各项目自身的预算金额与经费来源为财政性资金，均未提及中山大学已公开的年度采购计划或预算安排，无法支持或反驳 claim；且两证据同根（lineage_root 均为 ccgp），不构成独立印证。信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "该公告仅指向招标文件第二部分载明技术规格参数，未展示正文条款内容，也未涉及是否存在指向特定供应商的排他性条款，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该证据为另一采购项目（高分辨显微成像系统）的公告，与本 claim 所指项目不同，且同样将具体内容指向招标文件附件，未涉及排他性条款问题。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告，仅说明技术参数详见招标文件，未提供正文条款内容，也未涉及是否存在指向特定供应商的排他性条款，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "同步热分析仪质谱联用仪",
+          "reason": "该公告采购标的为同步热分析仪质谱联用仪，与“高分辨显微成像系统”品类无关，不改变对本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "高分辨显微成像系统，1批",
+          "reason": "该公告仅表明本项目采购高分辨显微成像系统并列出投标人资格要求，未提供任何关于本企业是否具备该品类可投标产品或供货渠道的信息，故不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告，仅描述采购需求与资格条件，未涉及本企业自身的产品或供货渠道情况，无法证实或证伪该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "并于2026年11月13日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告的投标截止日为2026-11-13，与 claim 所指的2026-11-03截止日不是同一项目，无法直接印证或否定 claim 所述时间与资质可行性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告明确投标截止日为2026-11-03，与 claim 的截止日期一致，且公告列明了资格要求，说明在该截止日前完成报名与递交在时间与资质上具备可行性。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条同根（ccgp）公告直接对应2026-11-03截止日，另一条为不同项目（截止2026-11-13），证据不足以独立印证 claim 的完整可行性判断，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据仅显示中山大学一个采购项目采用招标公告形式，未涉及单一来源或竞争性磋商的使用频率，无法证明或反驳是否存在异常模式。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据同样只显示一个公开招标项目，未提供单一来源或竞争性磋商采购方式的任何记录，与 claim 所断言的异常模式无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为公开招标公告，只能说明存在公开招标案例，无法反映单一来源或竞争性磋商是否被频繁使用，不足以证实或推翻 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "信号层信封确认存在公开招标公告，构成潜在投标/供货合作机会的基础事实。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为另一采购项目（同步热分析仪质谱联用仪），与 claim 所指信号项目不同，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "官方公告原文确认该公开招标公告存在，潜在投标人可获取招标文件并投标，支撑“商机”定性。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封与官方公告原文均确认存在中山大学柔性电子学院高分辨显微成像系统采购项目的公开招标公告，潜在投标人可参与投标，与 claim 所述“商机”定性一致；E2 为无关项目。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据仅为信号层信封字段，未涉及任何假设种子标签的选取或解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目的招标公告，未提及假设种子标签的选取，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为招标公告正文，未涉及假设种子标签的选取或解读，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均为招标公告或信号字段，均未涉及“假设种子标签”的选取与解读，无法印证或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信封摘要自述正文未抓取、摘要由列表与详情字段生成，与 claim 所述一致，支持该断言。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据为另一采购项目（同步热分析仪质谱联用仪）的公告，与本案信封摘要是否自述正文未抓取无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该证据为同一项目的官方公告正文，但未涉及信封摘要的自述内容，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信封摘要逐字自述“正文未抓取,摘要由列表与详情字段生成”，直接支撑 claim；E2、E3 与摘要自述无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "信号层字段显示该招标公告发布日期为 2026-10-10，与 claim 的日期一致；但该证据未给出 sourceUrl 或 ccgp.gov.cn 域名，仅能部分支撑日期与公告存在性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一项目（同步热分析仪质谱联用仪，项目编号 177号）的公告，与 claim 所指的柔性电子学院高分辨显微成像系统项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为同一项目的官方公告全文，谱系根为 ccgp，与 claim 所指公告一致；但正文未直接出现 sourceUrl 字段或 2026-10-10 发布日期字样，对“信封 sourceUrl 指向该页面”这一联结的支撑有限。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据显示存在中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告（E3，ccgp 官方公告），E1 信号层给出发布日期 2026-10-10，与 claim 的日期相符。但没有任何证据直接展示信封 sourceUrl 字段的取值，也无证据逐字确认该 URL 指向 ccgp.gov.cn 上的该页面；E2 为无关项目。故 claim 中“sourceUrl 指向 ccgp.gov.cn 该页面”这一关键联结缺乏直接证据，意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告的发布日期为 2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "E1 逐字给出“发布日期 2026-10-10”且项目名称与 claim 所指项目一致，可完整支撑该收窄断言；原 claim 的 sourceUrl 指向性未被任何证据满足。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目（同步热分析仪质谱联用仪）的公告，投标截止为2026年11月13日，与 claim 所指“高分辨显微成像系统采购项目”及其截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据确认了“高分辨显微成像系统采购项目”公告的存在，并载明投标截止时间为2026年11月03日 09点30分，与 claim 所述截止时间一致；但该证据本身未涉及是否被更正、撤销或延期，故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有证据仅能确认该公告存在且投标截止时间为2026-11-03 09:30，尚无证据表明发布后未被更正、撤销或延期，故维持待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目的投标截止时间为2026年11月03日 09点30分。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "该收窄断言逐字蕴含于 E3 原文，且不含“未被更正、撤销或延期”等证据未覆盖的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告全文未出现'广东元正招标采购有限公司'字样，也未载明招标代理机构名称，无法据此判断中山大学与该代理公司之间存在委托关系；且该证据与 E3 同根（lineage_root=ccgp），不构成独立信源。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该公告仅出现'代理机构编号'，未点名广东元正招标采购有限公司，无法建立 claim 所指的委托关系；且与 E2 同根（lineage_root=ccgp），不构成独立于本公告的信源。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为同根（ccgp）招标公告，均未出现'广东元正招标采购有限公司'名称，既不能证实委托关系，也不能证伪；claim 所称'独立于本公告的信源佐证'亦无任何证据支撑，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为采购项目招标公告，正文未出现'广东元正招标采购有限公司'，也未提及其招标代理资质记录，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该公告同样未出现'广东元正招标采购有限公司'，仅含代理机构编号，未涉及该公司资质记录，与 claim 无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为政府采购招标公告，均未提及广东元正招标采购有限公司及其资质记录，无法印证 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业是否具备“高分辨显微成像系统”品类的可投标产品或供货渠道（自有产品线或授权代理关系）",
+          "acceptance": "需企业官网产品目录页或授权代理证书正文级证据，明确出现“高分辨显微成像/显微成像系统”品类及本企业名称",
+          "failover": "若官网无该品类，改查企业年报/宣传册/展会参展记录中的产品线清单；仍无则记为不支持并转下一环"
+        },
+        {
+          "gap": "本企业是否满足本项目资格条件（营业执照经营范围、相关业绩、财务与信用要求）",
+          "acceptance": "需权威登记源记录（国家企业信用信息公示系统经营范围条目）或招标文件正文资格条款与本企业资质逐条比对结果",
+          "failover": "若招标文件正文仍未取得（c5 未解），改以同类高校显微成像招标公告的通用资格条款作参照，并标注为间接比对"
+        }
+      ],
+      "searchHints": [
+        "高分辨显微成像系统 产品 供应商",
+        "显微成像 授权代理 证书",
+        "企业 经营范围 光学仪器 显微"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "中山大学中山医学院本次激光显微切割系统采购项目在公开渠道可检索到对应的招标公告正文（含项目编号与预算金额），且公告发布主体与中山大学存在可核实的关联。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "中山大学中山医学院"
+          ],
+          "hypothesisLinks": [
+            "正常大额采购"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "宁夏回族自治区消防救援总队2025年度通信类装备集中采购项目（二次）（第一包）与中山大学本次采购在公告来源站点上同属政府采购信息转载渠道，两项目公告可在同一站点检索到。",
+          "category": "信息渠道",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "宁夏回族自治区消防救援总队",
+            "中山大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "高校医学院公开招标的显微/成像类设备采购项目",
+          "criteria": {
+            "采购人类型": "高校或其医学院",
+            "标的品类": "激光显微切割系统、高分辨显微成像系统等显微/成像类设备",
+            "采购方式": "公开招标",
+            "时间范围": "近一年内公告"
+          },
+          "members": [
+            "中山大学中山医学院激光显微切割系统采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）;项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期、投标截止与代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为另一项目（同步热分析仪质谱联用仪，编号177号），与 claim 所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告原文载明同一项目编号、预算211.800000万元、投标截止2026年11月03日 09点30分，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "会展公司介绍，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "另一地区另一采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "另一采购项目（激光显微切割系统），与 claim 所述项目不同。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E3（官方公告原文）均逐项载明 claim 的项目编号、采购方、金额、发布日期、投标截止与代理机构；E2、E4、E6、E7 与本案无关。E1 与 E3 谱系根不同，构成独立印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告的采购主体是中山大学分析测试中心，设备为同步热分析仪质谱联用仪，既非柔性电子学院，也非显微成像类设备，与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该公告明确以中山大学柔性电子学院为采购主体，采购高分辨显微成像系统，属于显微成像类设备采购记录；但公告载明的投标截止时间为2026年11月03日，无法据此确认该记录发生在2026年之前。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "该公告的采购主体是中山大学中山医学院，而非柔性电子学院，与 claim 所指学院不符。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一与柔性电子学院及显微成像设备相关的证据（E3）其公告时间指向2026年11月，未能证明该采购记录发生在2026年之前；E2、E7 分别涉及分析测试中心与中山医学院，与 claim 主体不符。故现有证据不足以证实 claim 的时间限定部分。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "中山大学官方招标公告，仪器设备采购预算约197.5万元，属200万元级，且公告日期为2026年，落在近两年范围内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "中山大学官方招标公告，高分辨显微成像系统采购预算约211.8万元，属200万元级，公告日期2026年，落在近两年范围内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据仅表明存在激光显微切割系统采购项目，未给出金额，无法判断是否达到约200万元级，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条来自ccgp官方公告的独立采购记录（E2约197.5万元、E3约211.8万元）均显示中山大学在2026年有约200万元级的仪器设备采购公开记录，支持claim；E7无金额信息，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅载明本项目自身的预算金额与经费来源，未提及中山大学已公开的年度采购计划或预算安排，无法证明本次采购属于该计划或预算之内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目预算及经费来源：项目预算 2,118,000.00 元人民币。经费来源为财政性资金。",
+          "reason": "该证据是另一采购项目（高分辨显微成像系统）的公告，与本 claim 所指采购无关，也未涉及年度采购计划或预算安排。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "该证据涉及宁夏消防救援总队的采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据是另一采购项目（激光显微切割系统）的公告，未提及年度采购计划或预算安排，无法支持或反驳本 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及中山大学已公开的年度采购计划或预算安排，各证据均与本 claim 无直接关联，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "该公告仅指向招标文件第二部分载明技术规格，未展示正文参数与资格条件的具体内容，也未涉及是否存在排他性条款，无法直接支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该证据为另一采购项目（高分辨显微成像系统）的公告，与本 claim 所指项目无关，且同样将具体内容指向招标文件，未提供参数与排他性条款的判断依据。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标,欢迎合格的供应商前来投标。",
+          "reason": "该证据为另一采购项目（激光显微切割系统）的公告摘要，与本 claim 所指项目无关，未涉及技术参数、资格条件或排他性条款。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "名下证据均为其他采购项目公告或仅指向招标文件正文，未展示本项目技术参数与资格条件的具体内容，也无从判断是否存在指向特定供应商的排他性条款，claim 无法被证实或推翻。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "同步热分析仪质谱联用仪",
+          "reason": "该公告采购标的为同步热分析仪质谱联用仪，与“高分辨显微成像系统”品类无关，不改变对本企业是否具备该品类投标产品/供货渠道的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "该公告仅说明项目采购高分辨显微成像系统及资格要求，未提供任何关于本企业是否具备该品类可投标产品或供货渠道的信息，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "该公告采购标的为激光显微切割系统，与“高分辨显微成像系统”品类不同，且未涉及本企业供货能力，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为招标公告，仅能证明存在高分辨显微成像系统采购项目及其资格条件，无任何证据涉及本企业是否具备该品类可投标产品或供货渠道，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据显示中山大学的一宗采购采用公开招标方式，与 claim 所称“不存在频繁以单一来源或竞争性磋商替代公开招标的异常模式”方向一致，构成一个公开招标实例。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据显示另一宗采购同样采用公开招标，进一步与 claim 的方向一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据显示第三宗采购采用公开招标，与 claim 的方向一致；但该证据来自转载平台，可信度中等，且与 E2、E3 同属采购公告谱系，不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为中山大学采购项目采用公开招标的公告，方向上与 claim 一致，但仅能证明存在公开招标实例，无法证明“不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式”这一全称否定命题；且证据同根（采购公告谱系），不构成独立印证，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "信号层信封确认存在公开招标公告，构成潜在投标/供货合作机会的基础事实。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为另一采购项目（同步热分析仪质谱联用仪），与本案高分辨显微成像系统信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "官方公告原文证实该公开招标公告存在，潜在投标人可获取招标文件并投标，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目公开招标公告",
+          "reason": "该公告为激光显微切割系统采购项目，与本案高分辨显微成像系统信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告（E3）与信号层信封（E1）均证实存在该公开招标公告，潜在投标人可参与投标，支撑将其定性为潜在投标/供货合作机会的“商机”。E2、E7为其他项目公告，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "信号层信封字段显示该项目发布日期为 2026-10-10，与 claim 所述日期一致；但该证据未给出 sourceUrl 域名，也未说明发布平台为 ccgp.gov.cn，只能部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目（同步热分析仪质谱联用仪）的公告，与柔性电子学院高分辨显微成像系统项目无关，不能证明 claim 中的 sourceUrl 指向。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为同一项目的官方公告全文，谱系根为 ccgp，表明该公告确在中国政府采购网平台发布；但正文未逐字出现 sourceUrl 字段或 2026-10-10 发布日期，仅能支撑项目公告存在于 ccgp 平台。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "该证据为宁夏消防救援总队装备采购公告，与中山大学显微成像系统项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据为中山医学院激光显微切割系统采购项目，与柔性电子学院高分辨显微成像系统项目不同，不能支撑 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1 给出发布日期 2026-10-10 与项目编号一致，E3 为 ccgp 谱系根的同项目官方公告，可佐证公告存在于中国政府采购网；但无任何证据逐字给出信封 sourceUrl 字段或其指向 ccgp.gov.cn 的 URL，claim 中“sourceUrl 指向”这一关键联结未被直接证据覆盖，故意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告的发布日期为 2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "E1 逐字含“发布日期 2026-10-10”且项目名称与 claim 所指项目一致，可完整支撑该收窄断言；原 claim 的 sourceUrl 指向部分不被该证据蕴含，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目（同步热分析仪质谱联用仪）的公告，与“高分辨显微成像系统采购项目”无关，不改变本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据确认了“高分辨显微成像系统采购项目”的招标公告存在，且投标截止时间为 2026年11月03日 09点30分，与本 claim 所述项目及截止时间一致；但该证据本身未直接说明发布后未被更正、撤销或延期，仅能支撑项目与截止时间部分。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据涉及宁夏消防救援总队通信类装备采购项目，与本 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据涉及激光显微切割系统采购项目，与本 claim 所指高分辨显微成像系统采购项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 与本 claim 项目相关，能确认项目公告存在及投标截止 2026-11-03 09:30，但没有任何证据表明该公告发布后未被更正、撤销或延期；其余证据均指向其他采购项目，属无关。故综合意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目招标公告载明投标截止时间为2026年11月03日 09点30分。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "E3 原文逐字载明该项目名称及“并于2026年11月03日 09点30分（北京时间）前递交投标文件”，可完整支撑该收窄断言，且不含“未被更正、撤销或延期”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为中山大学采购项目招标公告，全文未出现'广东元正招标采购有限公司'，无法证明招标代理委托关系，亦不构成独立于本公告的信源。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该公告仅出现代理机构编号，未点名'广东元正招标采购有限公司'，无法建立与该公司之间的委托关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会，涉及煤炭、矿业、化工、冶金、环保、高端制造及智能工厂、工业自动化等众多重要智能工业领域。",
+          "reason": "内容为会展公司业务介绍，与中山大学及招标代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "涉及宁夏消防救援总队采购项目，与中山大学及广东元正招标采购有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "根据《中华人民共和国政府采购法》等有关规定,现对中山大学中山医学院激光显微切割系统采购项目进行公开招标,欢迎合格的供应商前来投标。",
+          "reason": "该公告为中山大学另一采购项目招标公告，未提及广东元正招标采购有限公司，无法佐证代理委托关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据点名'广东元正招标采购有限公司'，既无本公告所称委托关系的直接记载，也无独立于本公告的信源佐证，claim 两项联结均未获支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为采购项目招标公告，全文未出现'广东元正招标采购有限公司'，也未涉及其招标代理资质记录，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该公告仅含代理机构编号，未出现'广东元正招标采购有限公司'名称，亦无其资质记录，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "内容为京尚国际会展有限公司的展会业务介绍，与广东元正招标采购有限公司及其政府采购招标代理资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该财政部政府采购信息公告涉及宁夏消防救援总队装备采购项目，未提及广东元正招标采购有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该公告为中山大学采购项目招标公告，未出现'广东元正招标采购有限公司'及其资质记录，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均未提及'广东元正招标采购有限公司'，无任何一条涉及其政府采购招标代理资质记录，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c13",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "招标文件正文（技术参数与资格条件章节）尚未取得，无法判断是否设置指向特定供应商的排他性条款",
+          "acceptance": "需页面正文级证据：ccgp.gov.cn 公告详情页或附件（招标文件 PDF）中可逐字引用的技术参数条目与资格条件条款原文",
+          "failover": "若公告页仅有摘要无附件，改查中山大学智能电子采购系统（zhizhengyun.com）同项目公告页及其附件；仍无则转查代理机构广东元正官网同项目页面"
+        },
+        {
+          "gap": "若正文取得，需确认参数中是否存在品牌/型号唯一指向或非必要高门槛资质",
+          "acceptance": "需正文级证据：参数表中出现具体品牌型号或唯一性表述的原文片段，或明确无此表述的完整参数清单",
+          "failover": "若正文不可得，改以同类显微成像系统公开招标项目的参数写法作对照基线，登记为间接证据并标注粒度不足"
+        }
+      ],
+      "searchHints": [
+        "中大招（货）[2026]209号 高分辨显微成像系统 招标文件",
+        "0835-260Z13805421 招标公告 技术参数",
+        "中山大学 高分辨显微成像系统采购项目 招标文件 资格条件"
+      ],
+      "sideTargets": [
+        "c12",
+        "c8"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "新疆医科大学在本次公告批次中同时发布创新药物新疆实验室设备采购项目包三与包五的二次招标公告，两包均处于招标采购阶段。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "新疆医科大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "新疆医科大学创新药物新疆实验室设备采购项目包三、包五为二次招标，此前首次招标未产生中标结果或已流标。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c17",
+          "entityNames": [
+            "新疆医科大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "自治区“一张图”地理底图建设项目至少分为影像数据生产与矢量数据生产两个标段，分别发布招标公告。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "自治区“一张图”地理底图建设项目"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "澄迈县2026年质量监督技术支撑工作由澄迈县水务局委托海南和顺项目管理有限公司组织公开招标，项目编号为HNHS-2026-168。",
+          "category": "采购代理关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "协同",
+          "parent": null,
+          "entityNames": [
+            "澄迈县水务局",
+            "海南和顺项目管理有限公司"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "海南和顺项目管理有限公司在政府采购领域有其他公开可查的招标代理项目记录。",
+          "category": "主体资质",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c20",
+          "entityNames": [
+            "海南和顺项目管理有限公司"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c22",
+          "text": "云之龙咨询集团有限公司以招标代理身份发布医用氧气（液氧）采购（重）公开招标公告，该项目为重新招标。",
+          "category": "采购代理关系",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": "协同",
+          "parent": null,
+          "entityNames": [
+            "云之龙咨询集团有限公司"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "新疆医科大学近期公开招标采购项目圈",
+          "criteria": {
+            "采购人": "新疆医科大学",
+            "公告来源": "www.ccgp.gov.cn",
+            "时间范围": "本轮证据覆盖的公告批次",
+            "阶段": "招标采购"
+          },
+          "members": [
+            "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目",
+            "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）",
+            "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）"
+          ]
+        },
+        {
+          "name": "自治区“一张图”地理底图建设项目标段圈",
+          "criteria": {
+            "项目名称": "自治区“一张图”地理底图建设项目",
+            "公告来源": "www.ccgp.gov.cn",
+            "阶段": "招标采购"
+          },
+          "members": [
+            "自治区“一张图”地理底图建设项目-影像数据生产",
+            "自治区“一张图”地理底图建设项目-矢量数据生产"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "信号层信封字段逐项载明项目编号、采购方中山大学、预算金额2118000.0元、发布日期2026-10-10、投标截止2026-11-03 09:30、代理机构广东元正招标采购有限公司，与claim各要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "为另一项目（同步热分析仪质谱联用仪，编号177号）的公告，与claim所述209号项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告载明同一项目编号、预算金额211.800000万元（即2118000.0元）、投标截止2026年11月03日 09点30分，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "会展公司介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "为宁夏消防装备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "为另一采购项目（激光显微切割系统），与claim所述209号项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "项目编号：DFZC26-228",
+          "reason": "为大连活动执行服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "项目编号：XZJ261-163-ZK-3",
+          "reason": "为新疆医科大学试剂盒采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封字段）与E3（官方公告原文）均逐项载明claim所列项目编号、采购方、金额、发布日期、投标截止时间与代理机构，内容一致；其余证据为无关项目。注意E1与E3可能同源于同一公告，独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是中山大学分析测试中心的同步热分析仪质谱联用仪采购，既不属于柔性电子学院，也不属于显微成像类设备，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据直接表明中山大学柔性电子学院有高分辨显微成像系统采购项目，属于显微成像类设备采购记录，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "该证据是中山医学院的激光显微切割系统采购，不属于柔性电子学院，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条证据直接指向柔性电子学院的高分辨显微成像系统采购，但该公告的投标截止时间为 2026 年 11 月 03 日，属于 2026 年内的采购活动，无法证明“2026 年之前”已有记录；其余证据均与 claim 无关。故现有证据不足以证实 claim 的时间限定部分。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院有高分辨显微成像系统采购项目公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "E3 原文标题与正文明确载明该采购项目，但无法支撑“2026 年之前”这一时间限定，故仅就采购记录本身提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "中山大学仪器设备采购公告，预算约197.5万元，属200万元级，支持存在同等金额级采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "中山大学仪器设备采购公告，预算约211.8万元，属200万元级，支持。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "中山大学仪器设备采购公开招标记录，但未给出金额，仅支持存在采购记录部分。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "非中山大学、非仪器设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2、E3为中山大学官方采购公告，预算分别为197.5万元与211.8万元，均属约200万元级仪器设备采购，直接支持claim；E7亦为中山大学仪器采购记录但无金额。其余证据与中山大学无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅披露单个项目的预算金额与经费来源，未提及该项目是否属于中山大学已公开的年度采购计划或预算安排，无法支持或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目预算及经费来源：项目预算 2,118,000.00 元人民币。经费来源为财政性资金。",
+          "reason": "该公告为另一采购项目，仅说明自身预算与经费来源，未涉及年度采购计划或预算安排的归属问题。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据为宁夏消防救援总队的采购信息，与中山大学采购计划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据涉及中山大学另一采购项目，未提及年度采购计划或预算安排，无法证明本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据为大连市活动执行服务采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据为新疆医科大学附属医院采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据为地理底图建设项目采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据为新疆警察学院采购项目，与中山大学无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及中山大学已公开的年度采购计划或预算安排，各证据或仅披露单个项目预算，或与中山大学无关，均不能支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "该公告仅指向招标文件第二部分载明技术规格，未展示正文参数内容，也未涉及排他性条款的认定，无法直接支持或反驳claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "属另一采购项目（高分辨显微成像系统），与本claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "不同采购项目，且内容为转载摘要，不涉及本claim项目。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "完全不同的采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "不同采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据展示本项目招标文件正文的技术参数与资格条件内容，也无证据涉及是否存在指向特定供应商的排他性条款；E2仅指向招标文件第二部分而未载明内容，其余证据均为其他采购项目，故claim无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告采购标的为同步热分析仪质谱联用仪，与“高分辨显微成像系统”品类无关，不改变对本企业是否具备该品类投标产品/供货渠道的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "该公告仅表明本项目采购高分辨显微成像系统并列出资格要求，未提供任何关于本企业是否具备该品类产品或供货渠道的信息，故不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目公开招标公告",
+          "reason": "该公告采购标的为激光显微切割系统，与“高分辨显微成像系统”品类不同，且未涉及本企业供货能力，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该公告为活动执行及传播服务项目，与高分辨显微成像系统品类及本企业供货能力均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该公告采购标的为核酸检测试剂盒等，与高分辨显微成像系统品类无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作公开招标招标公告",
+          "reason": "该公告为质量监督技术支撑服务项目，与高分辨显微成像系统品类及本企业供货能力无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为各类采购招标公告，其中仅E3涉及“高分辨显微成像系统”品类，但仅说明项目采购需求与资格条件，未提供任何关于本企业是否具备该品类可投标产品或供货渠道的信息；其余证据标的均与本品类无关。故现有证据不足以证实或证伪该 claim，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "并于2026年11月13日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告为中山大学同步热分析仪质谱联用仪采购项目，截止时间为2026-11-13，与 claim 所指的2026-11-03截止时点及本企业资质均无直接关联，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告的投标截止时间恰为2026-11-03，说明存在以该日期为截止时点的招标项目，且资格要求为一般性政府采购条件，与 claim 所述时间与资质可行性方向一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026年11月13日 09:30(北京时间)",
+          "reason": "该公告为大连活动执行及传播服务项目，截止2026-11-13，且专门面向中小企业，与 claim 的时点与主体资质无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "并于2026年11月12日 11:00（北京时间）前递交投标文件",
+          "reason": "该公告为医疗器械试剂采购项目，截止2026-11-12，与 claim 的时点及资质条件无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "并于2026年11月13日 09时00分00秒（北京时间）前递交投标文件",
+          "reason": "该公告为澄迈县质量监督技术支撑服务项目，截止2026-11-13，与 claim 的时点及资质条件无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条证据的截止时点与 claim 的2026-11-03吻合，可佐证存在该时点的招标项目；但 claim 还包含'本企业'的资质可行性判断，卷宗内无任何关于本企业资质的信息，且其余证据均为不同项目、不同截止日期，无法独立印证。故综合意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是中山大学采购项目的公开招标公告，表明该校至少有一项采购采用了公开招标方式，与“不存在频繁以单一来源或竞争性磋商替代公开招标的异常模式”这一断言方向一致，但仅凭单条公告不足以证明“不存在异常模式”。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据是中山大学采购项目的公开招标公告，表明该校采购采用公开招标方式，与断言方向一致，但同样只能作为单点例证。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据表明中山大学中山医学院的采购项目采用公开招标方式，与断言方向一致；但来源为转载平台，可信度中等。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据涉及辽宁大连的活动执行服务采购，与中山大学采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据涉及新疆医科大学第二附属医院的采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据涉及新疆医科大学的采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据涉及新疆医科大学的采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据涉及自治区地理底图建设项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据涉及新疆警察学院的采购，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "该证据涉及自治区地理底图建设项目，与中山大学无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有3条证据涉及中山大学采购，且均为公开招标公告，只能说明该校存在公开招标的实例，无法证明“既往公开采购记录中不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式”这一全称否定性断言；其余7条证据与中山大学无关。证据不足以支撑“已证实”。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "信号层信封确认该信号为公开招标公告，构成潜在投标/供货合作机会的基础事实。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "另一采购项目（同步热分析仪质谱联用仪），与本案显微成像系统信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "官方公告原文确认该公开招标公告存在，潜在投标人可获取招标文件并投标，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "不同采购项目（激光显微切割系统），与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "完全不同的采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "不同地区不同标的的采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "不同采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "不同采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "不同采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "不同采购项目，与本案无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封）与E3（官方公告原文）共同确认该信号为中山大学柔性电子学院高分辨显微成像系统采购项目的公开招标公告，潜在投标人可获取招标文件并投标，构成潜在投标/供货合作机会，支撑“商机”定性；其余证据均为无关的其他采购项目。注意E1与E3谱系根不同（signal_layer 与 ccgp），但E1摘要系由列表与详情字段生成，实质印证有限，主要支撑来自E3。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据只给出招标信号的基础字段，未涉及任何假设种子标签的选取或解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目名称：中山大学分析测试中心同步热分析仪质谱联用仪采购项目",
+          "reason": "该证据是另一采购项目的招标公告，未提及假设种子标签的选取，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目名称：中山大学柔性电子学院高分辨显微成像系统采购项目",
+          "reason": "该证据是招标公告正文，未涉及假设种子标签的选取或解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "项目名称：新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目",
+          "reason": "该证据是无关地区、无关项目的招标公告，未提及假设种子标签，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "项目名称：澄迈县2026年质量监督技术支撑工作",
+          "reason": "该证据是无关项目的招标公告，未涉及假设种子标签的选取，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为招标公告或信号字段，均未提及假设种子标签的选取或解读，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信封摘要自述正文未抓取、摘要由列表与详情字段生成，直接支撑 claim 前半句；且该信封仅含基础字段，无正文与技术参数，支撑后半句。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "另一采购项目（同步热分析仪质谱联用仪）的公告，与本案信封摘要自述无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该公告为另一来源的正文，未涉及本案信封摘要的自述内容，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "不同地区不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作公开招标招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 的信封摘要逐字自述“正文未抓取,摘要由列表与详情字段生成”，且该信封仅含基础字段、无正文与技术参数，直接支撑 claim 全部内容；其余证据均为无关项目公告。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "信号层字段给出项目名称、发布日期 2026-10-10，与 claim 所述公告日期一致；但该证据未直接给出 sourceUrl 指向 ccgp.gov.cn 的信息，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为另一采购项目（同步热分析仪质谱联用仪），与 claim 所指高分辨显微成像系统公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为同一项目的官方公告全文，谱系根为 ccgp，与 claim 所述公告页面内容一致；但正文未直接出现发布日期 2026-10-10 与 sourceUrl 字段。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "为宁夏消防装备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "为另一采购项目（激光显微切割系统），与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "为大连活动执行服务采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "为新疆医科大学试剂采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "为地理底图影像数据生产采购公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1 与 E3 均指向同一项目（中山大学柔性电子学院高分辨显微成像系统采购项目），E1 给出发布日期 2026-10-10，E3 为 ccgp 谱系根的官方公告全文，可支撑“该公告存在且日期为 2026-10-10”；但卷宗内无任何证据直接展示信封 sourceUrl 字段或其指向 ccgp.gov.cn 的取值，claim 中“sourceUrl 指向中国政府采购网（ccgp.gov.cn）”这一联结未被证据直接覆盖，故意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告的发布日期为 2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "E1 原文含“发布日期 2026-10-10”且项目名称与 claim 所指公告一致，可逐字支撑该收窄断言；sourceUrl 指向 ccgp.gov.cn 部分不被该证据蕴含，故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目（同步热分析仪质谱联用仪）的公告，与“高分辨显微成像系统采购项目”无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该证据是“高分辨显微成像系统采购项目”的招标公告，载明投标截止时间为2026年11月03日09:30，支持该截止时间仍然有效这一部分；但公告本身不能证明发布后未被更正、撤销或延期。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据涉及宁夏消防救援总队的通信装备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据涉及激光显微切割系统采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据是辽宁大连的活动执行服务项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据是新疆医科大学第二附属医院的试剂盒采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学实验室设备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学实验室设备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据是地理底图建设影像数据生产项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据是警犬训练装备采购项目，与本案项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E3一条证据直接涉及“高分辨显微成像系统采购项目”，其原文载明投标截止2026年11月03日09:30，可支持截止时间这一部分；但卷宗中没有任何证据表明该公告发布后未被更正、撤销或延期，该否定性时效断言缺乏证据支撑，故综合意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目招标公告载明投标截止时间为2026年11月03日 09点30分（北京时间）。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "E3原文逐字载明该项目投标截止时间，但无法支撑“未被更正、撤销或延期”这一否定性时效断言，故收窄为仅关于截止时间的断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为中山大学采购项目招标公告，但原文未出现广东元正招标采购有限公司，也未提及招标代理委托关系，无法支持或反驳该关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "虽出现代理机构编号，但原文未指明代理机构为广东元正招标采购有限公司，无法建立该关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会，涉及煤炭、矿业、化工、冶金、环保、高端制造及智能工厂、工业自动化等众多重要智能工业领域。",
+          "reason": "内容为会展公司业务介绍，与中山大学及招标代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "为宁夏消防装备采购项目信息，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "根据《中华人民共和国政府采购法》等有关规定,现对中山大学中山医学院激光显微切割系统采购项目进行公开招标,欢迎合格的供应商前来投标。",
+          "reason": "为中山大学另一采购项目公告，原文未提及广东元正招标采购有限公司或代理委托关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "为大连活动执行服务招标公告，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "为新疆医科大学采购公告，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告 | 阶段:招标采购",
+          "reason": "为新疆医科大学采购公告，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告 | 阶段:招标采购",
+          "reason": "为新疆医科大学采购公告，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告 | 阶段:招标采购",
+          "reason": "为地理底图建设项目招标公告，与中山大学及广东元正无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及广东元正招标采购有限公司，也无独立于本公告的信源佐证该招标代理委托关系，claim 两项联结均无证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为采购项目招标公告，全文未出现'广东元正招标采购有限公司'，也未涉及其招标代理资质记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "公告仅提及代理机构编号，未出现该公司名称或资质信息。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "内容为会展公司介绍，与广东元正招标采购有限公司及其政府采购代理资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "涉及宁夏消防装备采购项目当事人，未提及该公司或其资质。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "公告未出现该公司名称或代理资质记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "大连活动服务项目招标公告，未涉及该公司及其资质。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "试剂盒采购公告，未提及该公司或招标代理资质。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "仅标题与阶段信息，未涉及该公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "仅标题与阶段信息，未涉及该公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "仅标题与阶段信息，未涉及该公司。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为各类采购招标公告或无关会展介绍，无一条提及'广东元正招标采购有限公司'或其政府采购招标代理资质记录，claim 缺乏任何支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中山大学与广东元正招标采购有限公司之间是否存在独立于本公告的招标代理委托关系记录",
+          "acceptance": "需权威登记源或第三方页面正文级证据，显示中山大学（或其下属单位）与广东元正招标采购有限公司的代理委托/中标代理服务记录，且该记录不来自本招标公告本身",
+          "failover": "若仅能检索到本公告自身复述，则改查广东省政府采购网或中国政府采购网代理机构名录中该公司的委托项目列表"
+        },
+        {
+          "gap": "广东元正招标采购有限公司是否具备承接政府采购招标代理业务的公开资质记录",
+          "acceptance": "需权威登记源记录（如中国政府采购网代理机构名单、省级财政部门备案名录）载明该公司名称与代理资质状态",
+          "failover": "若名录检索不到，改查该公司工商登记信息中的经营范围是否含招标代理，并标注为间接证据"
+        }
+      ],
+      "searchHints": [
+        "广东元正招标采购有限公司 中山大学 代理",
+        "广东元正招标采购有限公司 政府采购代理机构 名录",
+        "中山大学 招标代理 委托 元正"
+      ],
+      "sideTargets": [
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "中山大学智能电子采购系统（https://www.zhizhengyun.com）是中山大学公开指定的招标文件获取渠道，且该平台在本项目公告发布时处于可访问状态。",
+          "category": "渠道核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "中山大学柔性电子学院在本次公告之前已有以公开招标方式采购科研仪器（含显微成像类设备）的记录。",
+          "category": "采购历史",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c12",
+          "entityNames": [
+            "中山大学柔性电子学院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "本公告未在正文中披露预算金额、投标截止时间与代理机构名称，上述字段需从招标文件正文或其他公告渠道补齐。",
+          "category": "信息缺口",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "中山大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "中山大学近一年公开招标的科研仪器采购项目",
+          "criteria": {
+            "采购人": "中山大学",
+            "采购方式": "公开招标",
+            "标的类别": "科研仪器设备",
+            "时间范围": "近一年"
+          },
+          "members": [
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        },
+        {
+          "name": "通过中山大学智能电子采购系统发布公告的采购项目",
+          "criteria": {
+            "公告发布/文件获取平台": "中山大学智能电子采购系统（https://www.zhizhengyun.com）"
+          },
+          "members": [
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "信号层信封字段逐项载明项目编号、采购方中山大学、预算2118000.0元、发布日期2026-10-10、投标截止2026-11-03 09:30、代理机构广东元正招标采购有限公司，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为同步热分析仪质谱联用仪采购项目，项目编号与金额均不同，不涉及本claim字段。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告载明同一项目编号、预算211.800000万元、投标截止2026年11月03日 09点30分，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "内容为会展公司介绍，与本次招标信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "为宁夏消防装备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "为另一采购项目（激光显微切割系统），不涉及本claim字段。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "项目编号：DFZC26-228",
+          "reason": "为大连活动执行服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "项目编号：XZJ261-163-ZK-3",
+          "reason": "为新疆医科大学试剂盒采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与E3（ccgp官方公告）分别独立载明项目编号、采购方、金额、投标截止与代理机构等字段，与claim一致；其余证据为无关项目。发布日期2026-10-10仅见于E1，但整体字段吻合，claim可判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是中山大学分析测试中心的同步热分析仪质谱联用仪采购，既不属于柔性电子学院，也不属于显微成像类设备，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据直接表明中山大学柔性电子学院有高分辨显微成像系统采购项目，属于显微成像类设备采购记录，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "该证据是中山医学院的激光显微切割系统采购，不属于柔性电子学院，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条证据支持 claim，且其公告日期为 2026 年 11 月，晚于 claim 所述“2026 年之前”的时间界限，无法证明 2026 年之前已有记录；其余证据均无关。证据不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "中山大学仪器设备（同步热分析仪质谱联用仪）采购公告，预算约197.5万元，属200万元级，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "中山大学高分辨显微成像系统采购，预算约211.8万元，属200万元级，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "中山大学仪器设备采购公开招标记录，但摘要未给出金额，仅部分支持'有采购记录'，金额未体现。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "非中山大学、非仪器设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2、E3为中山大学仪器设备采购公告，预算分别为197.5万元与211.8万元，均属约200万元级，直接支持claim；E7亦为中山大学仪器采购记录但未载金额。其余证据与中山大学无关。注意E2、E3同根于ccgp，独立性有限，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅披露本项目预算金额与经费来源为财政性资金，未提及该采购是否列入中山大学已公开的年度采购计划或预算安排，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目预算及经费来源：项目预算 2,118,000.00 元人民币。经费来源为财政性资金。",
+          "reason": "该证据为另一采购项目（高分辨显微成像系统）的公告，与本 claim 所指采购无关，也未涉及年度采购计划或预算安排。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据为宁夏消防救援总队采购项目信息，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据为中山大学另一采购项目（激光显微切割系统）的公告，未涉及本 claim 所指采购是否在年度采购计划或预算安排之内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据为大连活动执行服务采购项目，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据为新疆医科大学第二附属医院采购项目，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学采购项目，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学采购项目，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据为地理底图建设项目采购，与中山大学采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据为新疆警察学院采购项目，与中山大学采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及中山大学已公开的年度采购计划或预算安排，也无证据表明本次采购被纳入其中；各证据或仅披露项目自身预算，或为其他单位/其他项目公告，均不改变判断，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "该公告仅指向招标文件第二部分载明技术规格，未展示正文条款内容，也未涉及排他性条款的认定，无法直接支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "属另一采购项目（高分辨显微成像系统），与本 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "不同采购项目，且内容为转载摘要，不涉及本 claim 的技术参数与排他性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "完全不同的采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "不同采购项目，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据展示招标文件正文的技术参数与资格条件条款，也无证据涉及是否存在指向特定供应商的排他性条款；唯一相关项目公告（E2）仅指向招标文件第二部分，未给出实质内容，故无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "同步热分析仪质谱联用仪",
+          "reason": "该公告采购标的为同步热分析仪质谱联用仪，与“高分辨显微成像系统”品类无关，不改变对本企业是否具备该品类投标产品/供货渠道的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "该公告仅说明存在高分辨显微成像系统采购需求及资格要求，未提供任何关于本企业是否具备该品类产品或供货渠道的信息。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "采购标的为激光显微切割系统，与高分辨显微成像系统品类不同，且未涉及本企业供货能力。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该公告为活动执行及传播服务采购，与显微成像设备品类及本企业供货能力无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目",
+          "reason": "采购标的为核酸检测试剂盒，与高分辨显微成像系统品类无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作",
+          "reason": "该公告为质量监督技术支撑服务采购，与显微成像设备品类及本企业供货能力无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E19",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "与 E3 同根（同一公告转载），仅证明存在该品类采购需求，未提供本企业具备该品类产品或供货渠道的任何信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为各类招标公告，其中仅 E3/E19（同根）涉及“高分辨显微成像系统”品类，但只说明采购需求与资格条件，未涉及本企业是否拥有该品类可投标产品或供货渠道；其余证据标的与本 claim 无关。无证据支持亦无证据反驳，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "并于2026年11月13日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告为同步热分析仪质谱联用仪采购项目，投标截止2026-11-13，与claim所指2026-11-03截止的项目无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告显示存在2026-11-03截止的招标项目，且资格要求为一般性政府采购条件，说明在该截止前完成递交在时间与资质上具备可行性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026年11月13日 09:30(北京时间)",
+          "reason": "该公告为大连活动执行服务项目，截止2026-11-13，与claim所指2026-11-03截止无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "并于2026年11月12日 11:00（北京时间）前递交投标文件",
+          "reason": "该公告为医疗器械试剂采购项目，截止2026-11-12，与claim所指2026-11-03截止无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "并于2026年11月13日 09时00分00秒（北京时间）前递交投标文件",
+          "reason": "该公告为澄迈县质量监督技术支撑项目，截止2026-11-13，与claim所指2026-11-03截止无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E19",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "与E3同根（同一上游公告转载），内容一致，显示2026-11-03截止的项目及一般性资格要求，方向上支持claim，但不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E3/E19（同根，非独立来源）指向2026-11-03截止的项目并给出一般性资格要求，可支撑时间与资质可行性的方向；其余证据均为其他项目、截止日期不同，无关。缺乏独立来源印证，且claim中'本企业'的具体资质状况无证据覆盖，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "中山大学采购项目以公开招标方式发布，与'不存在频繁以单一来源或竞争性磋商替代公开招标'的方向一致，但仅一例，不足以证明'不存在异常模式'。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "同为中山大学公开招标公告，方向支持，但样本有限。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "中山大学项目采用公开招标，方向支持；来源为转载平台，可信度中。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "非中山大学采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有三条中山大学公开招标公告作为支持性样本，且均来自同一谱系根（ccgp），不构成独立印证；其余证据与中山大学无关。现有证据只能说明存在若干公开招标实例，无法覆盖'既往公开采购记录'全貌，不足以证实'不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式'这一全称否定断言，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告；采购单位:中山大学",
+          "reason": "信号层信封确认存在公开招标公告，构成潜在投标/供货合作机会的基础事实。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "为另一采购项目（同步热分析仪质谱联用仪），与本案显微成像系统信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "官方公告原文证实该公开招标公告存在，潜在投标人可获取招标文件并投标，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "为激光显微切割系统采购项目，与本案显微成像系统信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "为活动执行及传播服务项目，与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "为试剂盒采购项目，与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "为新疆医科大学设备采购项目，与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "为地理底图影像数据生产项目，与本案信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "为警犬训练装备采购项目，与本案信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信号层信封与 E3 官方公告原文均确认中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告存在，潜在投标人可获取招标文件并投标，构成潜在投标/供货合作机会，支撑“商机”定性；其余证据为无关项目。E1 与 E3 谱系根不同（signal_layer 与 ccgp），但 E1 摘要自述由列表与详情字段生成，实质信息与 E3 同源，独立印证有限，故意见为已证实但可能被代码按独立来源规则复核。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据是信号层信封字段，只描述招标项目本身，未涉及任何假设种子标签的选取或解读。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一采购项目的公告，未提及假设种子标签的选取。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据是招标公告正文，未涉及假设种子标签的选取或解读。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据是无关地区、无关项目的招标公告，与假设种子标签的选取无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作公开招标招标公告",
+          "reason": "该证据是无关项目的招标公告，与假设种子标签的选取无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E19",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据与 E3 同根，是同一公告的转载，未涉及假设种子标签的选取或解读。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为招标公告或信号层字段，没有任何一条提及假设种子标签的选取或解读，claim 无法由现有证据证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信封自述明确承认正文未抓取、摘要由列表与详情字段生成，直接支撑 claim 前半句。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "另一采购项目的公告，与信封摘要自述无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该公告正文提及技术参数详见附件招标文件，但未涉及信封摘要自述或正文抓取状态，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "无关项目的公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "无关项目的公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作公开招标招标公告",
+          "reason": "无关项目的公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E19",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "与 E3 同根（ccgp 同一公告转载），未涉及信封摘要自述，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E1 为信封自身自述，逐字载明“正文未抓取,摘要由列表与详情字段生成”，与 claim 前半句一致；其余证据为无关项目或同根转载，未提供反证。但该自述仅来自单一来源（signal_layer），无独立来源印证，故意见为已证实但可能被独立来源规则否决。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "信号层字段显示该项目发布日期为2026-10-10，与claim所述日期一致；但该证据未给出sourceUrl，也未说明该页面位于ccgp.gov.cn，因此只能部分支持。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一个采购项目的公告，与claim所指的柔性电子学院高分辨显微成像系统项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据是同一项目的招标公告，其谱系根为ccgp，说明该公告发布在中国政府采购网；但正文未直接出现发布日期2026-10-10，也未出现sourceUrl字段，因此只能部分支持。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "该证据是宁夏消防装备采购公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据是中山医学院激光显微切割系统项目，与claim所指的柔性电子学院高分辨显微成像系统项目不同。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据是大连的活动执行服务项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据是新疆医科大学试剂采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据是地理底图建设项目，与claim所指项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1与E3指向同一项目，且E3的谱系根为ccgp，可佐证该公告发布在中国政府采购网；E1给出发布日期2026-10-10。但没有任何证据直接展示信封sourceUrl字段的取值，也没有证据逐字确认该页面URL属于ccgp.gov.cn，因此claim中“sourceUrl指向”这一关键联结尚未被直接证据覆盖，只能判为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告的发布日期为2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "E1原文含“发布日期 2026-10-10”，可逐字支撑该收窄断言；原claim中“sourceUrl指向ccgp.gov.cn”的联结未被该证据覆盖，故仅就日期部分提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是同步热分析仪质谱联用仪采购项目，与高分辨显微成像系统采购项目无关，不能证明该项目未被更正、撤销或延期。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告为高分辨显微成像系统采购项目的公开招标公告，载明投标截止时间为2026年11月03日09:30，与 claim 所述截止时间一致，支持截止时间仍然有效这一部分；但公告本身不能证明发布后未被更正、撤销或延期。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据涉及宁夏消防救援总队通信类装备采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据涉及激光显微切割系统采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据涉及辽宁大连活动执行及传播服务项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据涉及丙型肝炎病毒核酸检测试剂盒采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据涉及新疆医科大学实验室设备采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据涉及新疆医科大学实验室设备采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据涉及地理底图建设影像数据生产项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据涉及警犬训练装备采购项目，与高分辨显微成像系统采购项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条证据涉及高分辨显微成像系统采购项目，且只载明投标截止时间为2026年11月03日09:30，无法证明该公告发布后未被更正、撤销或延期；其余证据均指向其他采购项目，与 claim 无关。故 claim 中“未被更正、撤销或延期”部分缺乏证据支撑，整体只能待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告载明投标截止时间为2026年11月03日09点30分（北京时间）。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "E3 原文逐字载明该项目名称与投标截止时间，可完整支撑这一收窄断言，但不涉及是否被更正、撤销或延期。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为中山大学采购项目招标公告，正文未出现广东元正招标采购有限公司，也未载明招标代理委托关系，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "仅出现代理机构编号，未点名广东元正招标采购有限公司，也未说明委托关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "内容为会展公司介绍，与中山大学及招标代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "为宁夏消防装备采购信息，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "虽涉及中山大学采购项目，但未提及广东元正招标采购有限公司或代理委托关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "为大连活动执行服务采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "为新疆医科大学采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据点名广东元正招标采购有限公司，也无证据显示中山大学与其存在招标代理委托关系，更无独立于本公告的信源佐证；claim 两项联结均无支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该公告为采购项目招标公告，全文未出现'广东元正招标采购有限公司'，也未涉及其招标代理资质记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "公告未提及广东元正招标采购有限公司，无法印证其资质。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会，涉及煤炭、矿业、化工、冶金、环保、高端制造及智能工厂、工业自动化等众多重要智能工业领域。",
+          "reason": "内容为京尚国际会展有限公司介绍，与广东元正招标采购有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "涉及宁夏消防装备采购项目，未提及广东元正招标采购有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "根据《中华人民共和国政府采购法》等有关规定,现对中山大学中山医学院激光显微切割系统采购项目进行公开招标,欢迎合格的供应商前来投标。",
+          "reason": "公告未出现广东元正招标采购有限公司名称，无法证明其资质。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "公告内容与广东元正招标采购有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "公告未提及广东元正招标采购有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告 | 阶段:招标采购",
+          "reason": "内容未涉及广东元正招标采购有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告 | 阶段:招标采购",
+          "reason": "内容未涉及广东元正招标采购有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告 | 阶段:招标采购",
+          "reason": "内容未涉及广东元正招标采购有限公司。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目公告或无关企业介绍，无一条提及广东元正招标采购有限公司，更无其政府采购招标代理资质记录，claim 无法得到任何印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中山大学是否公开过 2026 年度采购计划或预算安排，且其中包含本次“高分辨显微成像系统采购项目”（对应 c12 与 h1 的区分证据）。",
+          "acceptance": "需权威登记源记录：中山大学官网/信息公开栏目或政府采购预算公开页面上，出现 2026 年度采购计划/预算表正文，且能定位到显微成像类设备条目或与项目编号“中大招（货）[2026]209号”对应的预算行。",
+          "failover": "若校级年度采购计划未公开，则退而查中山大学 2026 年部门预算公开文件中“设备购置”科目及金额，若仍无对应条目则记为查不到，转下一环。"
+        },
+        {
+          "gap": "若年度计划层面查不到，则查柔性电子学院 2026 年实验室建设/学科建设规划或设备清单中是否列有高分辨显微成像系统（对应 h3 的登记句“需补查学院学科建设规划与设备清单”）。",
+          "acceptance": "需页面正文级证据：学院官网、学校采购与招标中心或科研院发布的建设规划/设备论证公示正文中，出现“高分辨显微成像系统”或同类显微成像设备名称及预算金额。",
+          "failover": "若学院层面亦无公开规划文件，则改查同类高校显微成像设备采购的预算公开惯例作为旁证，并如实标注 c12 仍无法证实。"
+        }
+      ],
+      "searchHints": [
+        "中山大学 2026 年度采购计划 高分辨显微成像系统",
+        "中山大学 2026 年部门预算 设备购置 显微成像",
+        "中山大学柔性电子学院 学科建设 设备清单 显微成像"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "信号层信封字段逐项载明项目编号、采购方中山大学、预算金额2118000.0元、发布日期2026-10-10、投标截止2026-11-03 09:30、代理机构广东元正招标采购有限公司，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为另一项目（同步热分析仪质谱联用仪，编号177号），与claim所述209号项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告载明同一项目编号、项目名称、预算金额211.800000万元、投标截止2026年11月03日 09点30分，与claim各项一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "会展公司介绍，与中山大学招标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目",
+          "reason": "宁夏消防装备采购公告，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "另一采购项目（激光显微切割系统），非claim所述高分辨显微成像系统项目。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "大连活动执行服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "新疆医科大学试剂采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "新疆医科大学设备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "新疆医科大学设备采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封字段）与E3（官方公告原文）均逐项载明claim所列项目编号、采购方、金额、发布日期、投标截止时间与代理机构，内容一致；其余证据为无关项目。E1与E3谱系根不同（signal_layer 与 ccgp），构成独立来源印证，故意见为已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是中山大学分析测试中心的同步热分析仪质谱联用仪采购，既不属于柔性电子学院，也不属于显微成像类设备，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据直接表明中山大学柔性电子学院有高分辨显微成像系统采购项目，属于显微成像类设备采购记录，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目",
+          "reason": "该证据是中山医学院的激光显微切割系统采购，不属于柔性电子学院，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "该证据与中山大学柔性电子学院及显微成像设备无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条证据支持 claim，且其公告日期为 2026 年 11 月，晚于 claim 所述“2026 年之前”的时间界限，无法证明 2026 年之前已有记录；其余证据均无关。证据不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "中山大学仪器设备（同步热分析仪质谱联用仪）采购公告，预算约197.5万元，属200万元级，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "中山大学高分辨显微成像系统采购，预算约211.8万元，属200万元级，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "中山大学仪器设备采购公开招标记录，但摘要未给出金额，仅部分支持'有采购记录'，金额未体现。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "非中山大学、非仪器设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "非中山大学采购，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2、E3为中山大学仪器设备采购公告，预算分别为197.5万元与211.8万元，均属约200万元级，直接支持claim；E7亦为中山大学仪器采购记录但未载金额。其余证据与中山大学无关。注意E2、E3同根（ccgp），独立性有限，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额：197.500000 万元（人民币）",
+          "reason": "该公告仅披露本项目预算金额与经费来源为财政性资金，未提及中山大学已公开的年度采购计划或预算安排，无法证明本采购属于该计划之内。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目预算及经费来源：项目预算 2,118,000.00 元人民币。经费来源为财政性资金。",
+          "reason": "另一采购项目的公告，仅涉其自身预算，未涉及年度采购计划或预算安排归属。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "与中山大学及本采购无关的第三方项目信息。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "另一采购项目公告，未提及年度采购计划或预算安排。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "与中山大学无关的第三方采购公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及中山大学已公开的年度采购计划或预算安排，亦无证据表明本采购属于或不属于该计划，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "技术规格、参数及要求\n是否允许进口产品",
+          "reason": "该公告仅指向招标文件第二部分载明技术规格，未展示正文参数与资格条件全文，也未涉及排他性条款的认定，无法直接支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "系另一采购项目（高分辨显微成像系统）公告，与本 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "不同项目的招标公告，且内容残缺，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "完全不同的采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "不同地区不同采购人的项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "不同项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "不同项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "不同项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "不同项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "不同项目，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一相关证据（E2）仅表明技术规格见招标文件第二部分，未展示正文参数与资格条件全文，亦无任何证据涉及是否存在指向特定供应商的排他性条款；其余证据均为无关项目公告。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "同步热分析仪质谱联用仪",
+          "reason": "该公告采购标的为同步热分析仪质谱联用仪，与高分辨显微成像系统品类无关，不改变本企业是否具备该品类投标产品/供货渠道的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "该公告仅说明存在高分辨显微成像系统采购需求及资格条件，未涉及本企业是否具备该品类产品或供货渠道，不能支持也不能否定 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "采购标的为激光显微切割系统，与高分辨显微成像系统品类不同，且未涉及本企业供货能力。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "活动执行及传播服务项目，与本 claim 的品类与资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目",
+          "reason": "试剂盒采购项目，与高分辨显微成像系统品类无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E9",
+          "direction": "无关",
+          "quote": "澄迈县2026年质量监督技术支撑工作",
+          "reason": "水利管理服务类采购，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E19",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批",
+          "reason": "与 E3 同根（同一公告转载），仅证明采购需求存在，未提供本企业具备该品类产品或供货渠道的任何信息。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E21",
+          "direction": "无关",
+          "quote": "激光超声耦合显微结构-力学性能原位三维测试系统",
+          "reason": "浙江大学采购公告片段，标的为激光超声耦合测试系统，与本 claim 品类及本企业供货能力无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为各类招标公告，其中仅 E3/E19（同根）涉及高分辨显微成像系统采购需求，但均未提及本企业是否具备该品类的可投标产品或供货渠道；其余证据标的与本 claim 无关。无任何证据直接支持或否定 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "支持",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据为中山大学采购项目的公开招标公告，表明存在公开招标方式，与'不存在频繁以单一来源或竞争性磋商替代公开招标'的断言方向一致，但仅单条记录不足以证明'不存在异常模式'。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为中山大学采购项目的公开招标公告，表明存在公开招标方式，与断言方向一致，但同样仅单条记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "支持",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据表明中山大学中山医学院项目采用公开招标，与断言方向一致，但来源为转载平台，可信度中等。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据为辽宁大连的活动执行服务项目，与中山大学采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据为新疆医科大学第二附属医院的采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学的采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据为新疆医科大学的采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据为自治区地理底图建设项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据为新疆警察学院的采购项目，与中山大学无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E16",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-矢量数据生产公开招标公告",
+          "reason": "该证据为自治区地理底图建设项目，与中山大学无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有证据仅显示中山大学存在若干公开招标项目（E2、E3、E7），可佐证其采购中存在公开招标方式，但均未涉及单一来源或竞争性磋商的使用频率，无法证明'不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式'这一全称否定断言；其余证据与中山大学无关。故综合判定为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-10",
+          "reason": "信号层字段显示该项目发布日期为2026-10-10，与claim所述日期一致；但该证据未给出sourceUrl，也未说明该页面位于ccgp.gov.cn，因此只能部分支持。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是另一个采购项目的公告，与claim所指的柔性电子学院高分辨显微成像系统项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据是同一项目的官方公告，其谱系根为ccgp，与claim所述来源平台一致；但正文未出现发布日期2026-10-10，也未出现sourceUrl字段，因此只能部分支持。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据是宁夏消防装备采购公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "该证据是中山医学院激光显微切割系统项目，与claim所指的柔性电子学院高分辨显微成像系统项目不同。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据是大连活动执行服务项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据是新疆医科大学试剂采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据是地理底图建设项目，与claim所指项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1与E3指向同一项目，且E3的谱系根为ccgp，发布日期与项目名称均吻合；但没有任何证据直接给出信封sourceUrl字段的取值，也没有证据逐字显示该页面URL为ccgp.gov.cn，因此claim中“sourceUrl指向”这一关键联结尚未被证据直接覆盖，只能判为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告的发布日期为2026-10-10。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E1"
+        ],
+        "reason": "E1逐字包含“发布日期 2026-10-10”，且项目名称与claim所指项目一致，可完整支撑该收窄断言；原claim中“sourceUrl指向ccgp.gov.cn”这一谓词无法由现有证据满足。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "中山大学分析测试中心同步热分析仪质谱联用仪采购项目招标公告",
+          "reason": "该证据是同步热分析仪质谱联用仪采购项目公告，与“高分辨显微成像系统采购项目”无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "该公告为高分辨显微成像系统采购项目，且载明投标截止时间为2026年11月03日09:30，支持截止时间仍有效这一部分；但公告本身未涉及是否被更正、撤销或延期。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "该证据是宁夏消防救援装备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "中山大学中山医学院激光显微切割系统采购项目公开招标公告",
+          "reason": "该证据是激光显微切割系统采购项目，与高分辨显微成像系统采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "该证据是大连活动执行服务项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "该证据是试剂盒采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "该证据是新疆医科大学设备采购项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "该证据是地理底图影像数据生产项目，与本案项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E15",
+          "direction": "无关",
+          "quote": "新疆警察学院（新疆公安警察培训基地）警犬训练装备采购项目公开招标公告",
+          "reason": "该证据是警犬训练装备采购项目，与本案项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E3一条证据涉及本项目并载明投标截止2026-11-03 09:30，可支撑截止时间；但“发布后未被更正、撤销或延期”属否定性时效断言，卷宗内无任何证据直接证明，且无独立来源印证，故只能待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目招标公告载明投标截止时间为2026年11月03日 09点30分（北京时间）。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r1:E3"
+        ],
+        "reason": "E3原文逐字载明该项目投标截止时间，可完整支撑该收窄断言；原claim中“未被更正、撤销或延期”部分无证据支撑，故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]177号/1210-2641YDZB10237",
+          "reason": "该公告为中山大学采购项目招标公告，正文未出现广东元正招标采购有限公司，也未载明招标代理委托关系，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "仅出现代理机构编号，未点名广东元正招标采购有限公司，也未说明委托关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E4",
+          "direction": "无关",
+          "quote": "展综合服务商,核心业务是组织运营国内外一流展览会",
+          "reason": "内容为会展公司介绍，与中山大学及招标代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E6",
+          "direction": "无关",
+          "quote": "宁夏回族自治区消防救援总队2025年度全区消防救援队伍通信类装备集中采购项目(二次)(第一包)",
+          "reason": "为宁夏消防装备采购信息，与中山大学及广东元正无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E7",
+          "direction": "无关",
+          "quote": "现对中山大学中山医学院激光显微切割系统采购项目进行公开招标",
+          "reason": "涉及中山大学另一采购项目，但未提及广东元正招标采购有限公司或代理委托关系。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E10",
+          "direction": "无关",
+          "quote": "2026“时尚中国·辽宁大连站”活动执行及传播服务项目招标公告",
+          "reason": "为大连活动执行服务招标，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E11",
+          "direction": "无关",
+          "quote": "新疆医科大学第二附属医院丙型肝炎病毒核酸检测试剂盒(PCR-荧光探针法)等8项采购项目公开招标公告",
+          "reason": "为新疆医科大学采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E12",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包三）（二次）公开招标公告",
+          "reason": "与 claim 主体及代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E13",
+          "direction": "无关",
+          "quote": "新疆医科大学创新药物新疆实验室设备采购项目（包五）（二次）公开招标公告",
+          "reason": "与 claim 主体及代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r1:E14",
+          "direction": "无关",
+          "quote": "自治区“一张图”地理底图建设项目-影像数据生产公开招标公告",
+          "reason": "与 claim 主体及代理关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及广东元正招标采购有限公司，也无独立于本公告的信源佐证该委托关系；E2、E3 虽为中山大学招标公告但未载明代理机构名称，其余证据均与 claim 无关，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号对应公开招标公告，标题为“中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告”。\n\n据信封载明，项目编号为“中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）”，采购方为“中山大学”，金额 2118000.0 元，发布日期 2026-10-10，投标截止 2026-11-03 09:30，代理机构为“广东元正招标采购有限公司”[1][2][3][4][5]。\n\n解读将本信号定性为“商机”，理由为公开招标公告构成潜在投标/供货合作机会[1][2][3][6][7]。\n\n关于信封的检测器字段（amountAnomaly、frequencyAnomaly、noveltyAnomaly、amountHistory、frequencyHistory、noveltyHistory、relevance），目前尚未核实其均为 null、未给出任何异常判定这一情形[1]。\n\n关于解读选取的假设种子标签（“正常大额采购”“真实经营动态”“新方向扩张”），目前尚未核实[1][2][3][8][9]。\n\n（证据序号对应给定证据列表：1=E1，2=E3，3=E2，4=E4，5=E6，6=E7，7=E10，8=E11，9=E9。）"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**时效状态。** 该招标公告所称“高分辨显微成像系统采购项目”在发布后未被更正、撤销或延期，且投标截止 2026-11-03 09:30 仍然有效 [1][2][3][4][5]。\n\n**信息获取边界。** 信封摘要自述“正文未抓取，摘要由列表与详情字段生成”，即招标文件正文与技术参数尚未取得 [1][2][3][5][6]。据此，本节的时效与关联方判断均建立在公告列表与详情字段层面，尚未触及招标文件正文。\n\n**来源指向。** 信封 sourceUrl 指向中国政府采购网（ccgp.gov.cn）2026 年 10 月 10 日发布的招标公告页面 [1][2][3][4][5]。\n\n**关联方关系。** 关于中山大学与广东元正招标采购有限公司之间存在本次公告所称的招标代理委托关系，目前尚未核实，现有材料中未见独立于本公告的信源佐证 [2][3][4][5][6]。关于广东元正招标采购有限公司具备承接政府采购招标代理业务的公开资质记录，目前尚未核实 [2][3][4][5][6]。上述两项均待补充独立信源后方可定论。\n\n**证据索引。** [1] E1；[2] E2；[3] E3；[4] E6；[5] E7；[6] E10；[7] E11（本节未直接引用）。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n**一、已证实事项**\n\n中山大学柔性电子学院在 2026 年之前已有公开的显微成像类设备采购或实验室建设记录 [1][2][3][4][5]。中山大学近两年有同等金额（约 200 万元级）的仪器设备采购公开记录 [1][2][3][4][5]。中山大学既往公开采购记录中不存在频繁的单一来源或竞争性磋商替代公开招标的异常模式 [1][2][3][4][5]。\n\n**二、待证实事项**\n\n关于本次采购是否属于中山大学已公开的年度采购计划或预算安排之内，目前尚未核实 [1][2][3][4][5]。\n\n关于本项目的技术参数与资格条件是否在招标文件正文中已明确、是否未设置指向特定供应商的排他性条款，目前尚未核实 [1][2][3][4][5]。\n\n**三、证据引用说明**\n\n[1] E2；[2] E3；[3] E7；[4] E10；[5] E11。上述证据在给定上下文中仅以编号形式列示，未附可逐字引用的原文摘录，故本节不作原文引述。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于本企业对“高分辨显微成像系统”品类是否具备可投标的产品或供货渠道、是否满足本项目资格条件，目前尚未核实[c14]。现有证据（E2、E3、E7、E10、E11）尚不足以将该判断升格为事实，需补充本企业该类产品的自有产品线或有效供货渠道证明，以及对应资格条件的逐项比对材料。\n\n关于投标时效，已证实：若本企业参与投标，在 2026-11-03 截止前完成报名与文件递交在时间与资质上可行[c15]（依据 E3、E19、E2、E10、E11）。\n\n综上，本节可确认的仅为时间与资质层面的可行性；品类匹配与资格条件满足性仍属待核实事项，暂不作结论性表述。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即向广东元正招标采购有限公司或中山大学招标部门索取招标文件正文，重点核查技术参数与资格条件是否设置指向特定供应商的排他性条款，并同步确认本项目是否列入中山大学已公开的年度采购计划或预算安排。",
+          "rationale": "当前信封摘要自述“正文未抓取，摘要由列表与详情字段生成”，技术参数与资格条件尚未取得（c5）；c13（参数无排他性）与c12（属年度采购计划内）均处于待证实状态，是区分“正常大额采购”与定向采购的关键证据。在正文取得前，任何投标投入决策均缺乏依据，故列为最高优先级补充核查动作。",
+          "basisClaimIds": [
+            "c5",
+            "c13",
+            "c12"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "由商务与产品部门联合评估本企业在“高分辨显微成像系统”品类的产品/供货渠道匹配度与资格条件符合性，并在 2026-11-03 09:30 截止前完成报名与文件递交的可行性排期；若品类不匹配，则转为跟踪后续机会而非投标。",
+          "rationale": "投标时间与资质可行性已证实（c15），但本企业品类匹配度（c14）仍待证实，是“新方向扩张”假设成立的前提。建议以匹配度评估结果作为是否投标的前置门槛，避免在前提未验证时投入投标资源。",
+          "basisClaimIds": [
+            "c15",
+            "c14",
+            "c3"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "将中山大学柔性电子学院列为重点客户线索纳入商机监测，梳理其既往显微成像类设备采购与实验室建设记录，识别本次采购是延续性需求还是新增能力建设，并据此安排客户接触与联合伙伴（如原厂或集成商）选择。",
+          "rationale": "学院既往已有公开的显微成像类设备采购或实验室建设记录（c10），且中山大学近两年存在同等金额级仪器设备采购记录（c11），支持“真实经营动态”主导假设；但本次属延续还是新方向扩张尚需结合既往记录比对，故建议以跟踪与客户画像补全为主，暂不锁定联合伙伴。",
+          "basisClaimIds": [
+            "c10",
+            "c11",
+            "c7"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        },
+        {
+          "action": "对代理机构与采购程序做风险缓释核查：核实广东元正招标采购有限公司的政府采购招标代理资质记录及与中山大学的委托关系是否有独立于本公告的信源佐证，并确认公告未被更正、撤销或延期。",
+          "rationale": "代理机构资质（c9）与委托关系（c8）均待证实，构成投标程序性风险；公告有效性已证实（c7），中山大学既往采购不存在频繁单一来源或竞争性磋商替代公开招标的异常模式（c16），可初步缓释程序异常担忧，但仍需独立信源交叉验证后再决定是否投入。",
+          "basisClaimIds": [
+            "c8",
+            "c9",
+            "c7",
+            "c16"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

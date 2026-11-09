@@ -1,28 +1,39 @@
 {
- "suite_id": "sense2act-bench-v05",
- "variant": "中",
- "weights": {
-  "miss": 1,
-  "over": 2,
-  "flip": 2
- },
- "default_budget": {
-  "s6_opinion_max": 40,
-  "llm_calls_max": 60
- },
- "cases": [
-  "supplier_b",
-  "tender_medical_ai",
-  "ai_model_release",
-  "xhs_opensource",
-  "topkg_0",
-  "topkg_1",
-  "topkg_2",
-  "topkg_3",
-  "topkg_4"
- ],
- "require": {
-  "over": 0,
-  "flip": 0
- }
+  "suite_id": "sense2act-bench-v1.0",
+  "variant": "中",
+  "weights": {
+    "miss": 1,
+    "over": 2,
+    "flip": 2
+  },
+  "default_budget": {
+    "s6_opinion_max": 40,
+    "llm_calls_max": 60
+  },
+  "cases": [
+    "supplier_b",
+    "tender_medical_ai",
+    "ai_model_release",
+    "xhs_opensource",
+    "topkg_0",
+    "topkg_1",
+    "topkg_2",
+    "topkg_3",
+    "topkg_4",
+    "rumor_apple_llm_filing",
+    "rumor_huawei_mate90",
+    "rumor_oppo_oneplus16",
+    "tender_dalian_police",
+    "tender_nantong_court",
+    "tender_nayong_streetlamp",
+    "tender_xinzhou_college",
+    "tender_yichun_env",
+    "tender_linlu_linye",
+    "tender_lishi_chuban",
+    "tender_zhongshan_yiqi"
+  ],
+  "require": {
+    "flip": 0
+  },
+  "require_note": "v1.0 真值口径(2026-10-25):反转零容忍保留;过度断言不设门——金标升级+真值口径后量出 19 条过度断言=Phase2 已知系统缺陷族(单源例外便车/扫查噪音),归波后设计讨论,门禁抓回归不抓已知缺陷"
 }

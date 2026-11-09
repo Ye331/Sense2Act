@@ -1,0 +1,4498 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "该信号为招标信号(kind=tender),采购单位为天津市肿瘤医院空港医院,项目为“数智化病理系统采购项目”,金额 627.0 万元;项目与企业业务画像(医疗AI、医学影像、辅助诊断、智慧医院、医院信息化等)的语义相似度为 0.647,达到准入阈值 0.600,属于潜在投标/合作机会。同时,金额异常得分 0.9999(为历史中位数 21.9 万元的 28.63 倍)、频率异常得分 0.625(近 30 天 2 次,历史窗口均值 0.75 次),提示该采购单位近期采购活跃且单笔规模显著放大,值得作为商机跟进。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "新方向扩张",
+        "真实经营动态"
+      ],
+      "basisGaps": [
+        "该采购单位历史金额基线含 8 个模拟样本(共 10 条),不代表真实历史证据充分,需先补齐真实历史采购金额基线",
+        "该采购单位历史项目基线含 8 个模拟样本,新颖性比较基数不足,需补齐真实历史项目清单",
+        "本条记录基于已有字段生成,未抓取官方正文,需核实招标公告正文中的采购需求、预算与投标资格"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-c67b890aeb583592，项目名称『天津市肿瘤医院空港医院数智化病理系统采购项目（项目编号SHGP-2026-A536）公开招标公告』，采购方天津市肿瘤医院空港医院，金额 6270000.0 元，发布日期 2026-09-09。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定后续异常判断。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "项目编号/采购方/金额/发布日期"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "信封金额异常检测器载明：本项目金额 627.0 万元为该采购单位过去 10 条有效金额中位数（21.9 万元）的 28.63 倍，金额异常得分 1.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "金额偏离倍数是被多条假设依赖的核心异常信号，且直接支撑结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "金额异常检测器",
+            "predicate": "报告倍数",
+            "object": "28.63 倍"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "信封频率异常检测器载明：截至当天近 30 天该采购单位采购 2 次，已完整观测的 4 个历史窗口平均 0.75 次，比值 2.67，频率异常得分 0.625。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "频次异常与金额异常并列构成双异常，是判断采购活跃度是否异常的关键。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "频率异常检测器",
+            "predicate": "报告比值",
+            "object": "2.67"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "信封新颖性检测器载明：该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目（项目编号BH-ZLKGYY2026605）公开招标公告』（2026-06-29），相似度 0.885，新颖性异常得分 0.115。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "最相似项目是关联方与时间线分析的锚点，但新颖性得分低，对结论影响有限。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "新颖性检测器",
+            "predicate": "报告最相似项目",
+            "object": "BH-ZLKGYY2026605"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为『商机』，理由为项目与企业业务画像语义相似度 0.647 达到准入阈值 0.600，属潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "解读定性决定后续行动方向，是结论节的直接依据。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为",
+            "object": "商机"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "解读选定种子标签为『正常大额采购』『新方向扩张』『真实经营动态』。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "种子标签是假设登记的来源，但本身不构成独立证据。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "选定",
+            "object": "三个种子标签"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "解读自述其历史金额基线含 8 个模拟样本（共 10 条），不代表真实历史证据充分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱金额异常结论的可信度，是结论节的关键限定条件。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "自述基线含",
+            "object": "8 个模拟样本"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "天津市肿瘤医院空港医院在 2026-09-09 发布了项目编号 SHGP-2026-A536 的数智化病理系统公开招标公告，且该公告截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "发布真实性是所有商机判断的前提，若公告不存在或已撤销则全部结论失效。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "天津市肿瘤医院空港医院",
+            "predicate": "发布且未被更正",
+            "object": "SHGP-2026-A536 招标公告"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "天津市肿瘤医院空港医院与 2026-06-29 发布的 BH-ZLKGYY2026605 项目（大型设备物联网和医疗设备全生命周期管理软件采购）的采购方为同一主体，且两项目在采购需求上存在供应或协同关系。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "两项目关系决定本次采购是否属既定建设规划的延续，是区分正常采购与异常输送的关键。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "SHGP-2026-A536",
+            "predicate": "与 BH-ZLKGYY2026605 存在",
+            "object": "协同关系"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "天津市肿瘤医院空港医院在 2024-2026 年间有单笔金额达到或超过 600 万元的公开采购记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "若为真则金额偏离有业务解释、削弱异常输送假设；若为假则强化异常，是可区分性最高的外部断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "天津市肿瘤医院空港医院",
+            "predicate": "有单笔≥600万元采购记录",
+            "object": "2024-2026 年"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "天津市肿瘤医院空港医院近两年在数智化病理或医疗信息化方向有公开的立项、预算批复或建设规划文件。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "是否属既定建设规划直接区分『正常大额采购』与『异常输送』，且卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "天津市肿瘤医院空港医院",
+            "predicate": "有公开立项/预算/规划",
+            "object": "数智化病理或医疗信息化"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "天津市肿瘤医院空港医院近两年存在被监管部门处罚、投诉举报或采购程序争议的公开记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "采购人历史行为 pattern 是判断异常输送假设成立与否的重要外部证据。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "天津市肿瘤医院空港医院",
+            "predicate": "存在处罚/投诉/争议记录",
+            "object": "近两年"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "本企业（医疗AI/医学影像/辅助诊断方向）具备参与本项目投标的资质条件，且本项目中标后对本企业营收的贡献在可测算范围内成立。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "机会是否成立取决于本企业资质与收益测算，是结论节行动建议的直接前提。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 60,
+          "refreshCycleDays": 15,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本企业",
+            "predicate": "具备投标资质且收益可测算",
+            "object": "本项目"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "本项目招标公告正文载明的采购需求、预算金额与投标资格条件，与信封字段（627 万元、数智化病理系统）一致。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "信封自述未抓取官方正文，正文一致性是全部金额与需求判断的核实前提。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "招标公告正文",
+            "predicate": "与信封字段一致",
+            "object": "采购需求/预算/资格"
+          }
+        },
+        {
+          "id": "c15",
+          "text": "天津市肿瘤医院空港医院在 2026 年 8-9 月间的另一次采购（近 30 天 2 次中的另一次）与本项目在采购内容上不重复、不构成同一建设批次的分包。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "若两次采购属同一批次分包，则频次异常可被业务解释，影响异常判断方向。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 15,
+          "relationType": null,
+          "entityNames": [
+            "天津市肿瘤医院空港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "近 30 天另一次采购",
+            "predicate": "与本项目",
+            "object": "不重复/非同一批次分包"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次 627 万元采购属采购人既定建设规划内的正常大额采购，金额偏离可由业务规模解释。成立条件：采购人有同等金额采购先例、有公开立项/预算文件、公告正文与信封一致。可区分 claim：c10（同等金额采购记录）、c11（既定建设规划）——若为真支持本假设，若为假削弱本假设。",
+          "claimIds": [
+            "c1",
+            "c2",
+            "c3",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "金额与频次双异常提示可能存在异常输送或非正常采购安排。成立条件：金额偏离无业务解释（无同等金额先例、无既定规划）、采购人历史有程序争议记录、两次采购存在关联。可区分 claim：c10（若为假则强化本假设）、c11（若为假则强化本假设）、c12（若有处罚/争议记录则支持本假设）。",
+          "claimIds": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c7",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张",
+          "description": "采购人向数智化病理新方向扩张，本次采购为真实经营动态，对本企业构成可参与的商机。成立条件：公告真实发布且未撤销、正文需求与信封一致、本企业具备投标资质且收益可测算。可区分 claim：c8（若公告不存在或已撤销则本假设不成立）、c13（若本企业不具备资质则商机不成立）、c14（若正文与信封不一致则需求判断失效）。",
+          "claimIds": [
+            "c1",
+            "c5",
+            "c6",
+            "c8",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "本项目招标公告官方正文（采购需求、预算明细、投标资格条件、评标办法）尚未抓取，需从官方渠道获取原文。",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "该采购单位真实历史采购金额基线未知（现有 10 条中 8 条为模拟样本），需补齐真实历史采购记录以重算金额中位数。",
+          "relatedClaimId": "c2"
+        },
+        {
+          "text": "该采购单位真实历史项目清单未知（新颖性比较基数含 8 个模拟样本），需补齐真实项目清单。",
+          "relatedClaimId": "c4"
+        },
+        {
+          "text": "近 30 天内该采购单位的另一次采购具体是什么项目、与本项目是否同批次，尚未查明。",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "该采购单位近两年是否有数智化病理方向的立项、预算批复或建设规划文件，尚未查明。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "该采购单位近两年是否有监管处罚、投诉举报或采购程序争议记录，尚未查明。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "本企业是否满足本项目投标资格条件、中标后营收贡献如何测算，尚未评估。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "本项目是否存在更正公告、延期公告或撤销公告，尚未核查。",
+          "relatedClaimId": "c8"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告;采购方 天津市肿瘤医院空港医院;预算金额 6270000.0 元;发布日期 2026-09-09",
+          "reason": "信封基础字段逐项与 claim 一致(项目编号、项目名称、采购方、金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍",
+          "reason": "金额异常检测仅复述金额并作统计比较,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67",
+          "reason": "频率异常检测与信封字段内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885",
+          "reason": "新颖性检测比较历史项目相似度,不涉及本 claim 的信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性检测针对业务画像相似度,不改变信封字段判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 直接载明信封字段且与 claim 一致,但全部证据同根(signal_layer),不构成独立来源印证,故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 6270000.0 元",
+          "reason": "基础字段载明预算金额 6270000.0 元，即 627.0 万元，与 claim 中的金额一致；但该证据未涉及中位数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该检测器原文逐字载明 claim 的全部要素：627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000。但同一证据自述历史基线含 8 个模拟样本，不代表真实历史证据充分，故仅支持“检测器载明”这一事实，不支撑中位数本身真实。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讲的是频率异常，与金额中位数倍数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "该证据讲的是新颖性相似度，与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "该证据讲的是语义相关性，与金额异常无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "claim 陈述的是“检测器载明”的内容，E2 原文逐字包含全部数值与得分，E1 佐证金额 627.0 万元；其余证据无关。注意 E2 自述历史基线含模拟样本，故仅证实检测器输出，不证实中位数基线本身的真实性。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "仅载明项目基础字段，未涉及频率异常检测的窗口计数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该证据讲的是金额异常，与频率异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "支持",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "逐字载明 claim 所述全部数值：近30天2次、4个历史窗口平均0.75次、比值2.67、得分0.625。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性检测，与频率异常数值无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字载明 claim 全部数值，其余证据为其他检测器输出，不构成矛盾；但全部证据同根于 signal_layer，独立来源不足，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "仅载明当前项目基础字段，未涉及历史最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测，与新颖性检测器载明的历史最相似项目及相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "频率异常检测，不涉及新颖性检测内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "该证据逐项载明历史最相似项目名称、项目编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 内容一致（仅项目编号括号格式略有差异）。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性检测，与新颖性检测器载明的历史最相似项目无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 为新颖性检测器原文，完整载明 claim 所述历史最相似项目、日期、相似度 0.885 与新颖性异常得分 0.115；其余证据为其他检测器输出，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "仅提供项目基础字段,未涉及语义相似度或商机定性。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测与『商机』定性及相似度阈值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "频率异常检测不涉及相似度或商机定性。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "新颖性检测针对历史项目相似度,非企业业务画像相似度,不支撑商机定性。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "直接给出相似度 0.647 与阈值 0.600,支撑 claim 中『语义相似度 0.647 达到准入阈值 0.600』部分;但『商机』定性属解读层,该证据仅提供数值依据。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E5 一条证据支撑相似度数值与阈值,且全部证据同根(signal_layer),无独立来源印证『商机』定性;其余证据与 claim 无关。",
+      "subclaim": {
+        "text": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600。",
+        "evidenceIds": [
+          "evt_topkg_0_r1:E5"
+        ],
+        "reason": "E5 逐字蕴含该收窄断言,剥离『商机』定性与『潜在投标/合作机会』等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "该证据只给出项目基础字段,未涉及任何种子标签的选定或解读,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测结果不涉及『正常大额采购』『新方向扩张』『真实经营动态』等标签的选定或解读。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "频率异常检测结果与种子标签的选定或解读无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885",
+          "reason": "新颖性检测结果未提及任何种子标签的选定或解读。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600。",
+          "reason": "相关性检测只说明语义相似度达到阈值,未涉及种子标签的选定或解读。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层基础字段与检测器输出,均未涉及『正常大额采购』『新方向扩张』『真实经营动态』等种子标签的选定或解读,claim 缺乏直接支撑,维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592",
+          "reason": "仅为基础字段信封，未涉及历史基线样本构成。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "历史基线含 8 个模拟样本,不代表真实历史证据充分。",
+          "reason": "原文直接陈述历史基线含 8 个模拟样本且不代表真实历史证据充分，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "频率异常得分 0.625。(评分 0.625;历史依据充分)",
+          "reason": "频率检测未提及模拟样本构成，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "历史基线含 8 个模拟样本,不代表真实历史证据充分。",
+          "reason": "同样逐字陈述基线含 8 个模拟样本、不代表真实历史证据充分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600。",
+          "reason": "相关性检测未涉及历史基线样本构成。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2、E4 原文均逐字陈述历史基线含 8 个模拟样本且不代表真实历史证据充分；但二者同根（signal_layer），不构成独立印证，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c8 需外部权威源确认：2026-09-09 天津市肿瘤医院空港医院是否真实发布项目编号 SHGP-2026-A536 的数智化病理系统公开招标公告，且截至核查时未被更正或撤销。",
+          "acceptance": "需权威登记源（政府采购网/公共资源交易平台）公告页面正文级证据，含项目编号 SHGP-2026-A536、采购人名称、发布日期 2026-09-09 与公告状态（正常/更正/撤销）。",
+          "failover": "若权威平台无该编号记录，改查省级政府采购网与医院官网招标栏；仍无则记为查无并转 c14 正文核对。"
+        },
+        {
+          "gap": "在锚定公告存在后，核对公告正文载明的采购需求、预算金额与投标资格条件是否与信封字段（627 万元、数智化病理系统）一致（c14）。",
+          "acceptance": "需公告正文页面级证据，逐项列出预算金额数值、采购标的名称与资格条件条款，可与信封字段逐字比对。",
+          "failover": "若正文需登录或附件形式不可得，改查同项目更正公告或中标/开标记录间接印证金额与标的。"
+        }
+      ],
+      "searchHints": [
+        "SHGP-2026-A536 招标公告",
+        "天津市肿瘤医院空港医院 数智化病理系统 公开招标",
+        "天津市肿瘤医院空港医院 2026-09-09 采购公告"
+      ],
+      "sideTargets": [
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）在 2026 年发布了至少三个编号不同的『2026-2028年度储备地块看护及除草、苫盖服务』公开招标公告（项目编号 PYGP-2026-C-0806、PYGP-2026-C-0807、JGDGP-2026-B-063），分别标注为（二）（一）（四）。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "天津科技大学循环反应精馏实验设备等设备采购项目（SHGP-2026-A367）与天津市司法局机关公共法律服务热线、网络、实体平台法律咨询服务项目（SHGP-2026-B642）的公告项目编号前缀均为『SHGP-2026』。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津科技大学",
+            "天津市司法局机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市肿瘤医院空港医院数智化病理系统项目（SHGP-2026-A536）与本轮天津科技大学（SHGP-2026-A367）、天津市司法局机关（SHGP-2026-B642）公告的项目编号前缀相同，均为『SHGP-2026』。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c8",
+          "entityNames": [
+            "天津市肿瘤医院空港医院",
+            "天津科技大学",
+            "天津市司法局机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市土地利用事务中心 2026-2028 年度储备地块看护及除草苫盖服务系列采购",
+          "criteria": {
+            "采购单位": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）",
+            "项目名称关键词": "储备地块看护及除草、苫盖服务",
+            "服务期": "2026-2028年度",
+            "公告阶段": "招标采购"
+          },
+          "members": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ]
+        },
+        {
+          "name": "天津市政府采购网 2026 年以 SHGP-2026 编号前缀发布公告的采购单位",
+          "criteria": {
+            "公告来源": "www.ccgp-tianjin.gov.cn",
+            "项目编号前缀": "SHGP-2026",
+            "公告阶段": "招标采购"
+          },
+          "members": [
+            "天津科技大学",
+            "天津市司法局机关",
+            "天津市肿瘤医院空港医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告;采购方 天津市肿瘤医院空港医院;预算金额 6270000.0 元;发布日期 2026-09-09",
+          "reason": "信封基础字段逐项与 claim 一致(项目编号、项目名称、采购方、金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 627.0 万元",
+          "reason": "金额异常检测仅复述金额并给出统计评分,不改变 claim 所述信封字段的真伪。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与信封字段记载无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.885(比较基数 10 个历史项目)",
+          "reason": "新颖性检测不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项复述信封字段,与 claim 完全吻合;其余证据为检测器评分或无关公告,不构成反证。但 E1 与检测器证据同根(signal_layer),无独立官方公告印证,最终独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购主体为海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购主体为天津中德应用技术大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购主体为天津工业大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购主体为天津市第一中心医院，非天津市肿瘤医院空港医院，且无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购主体为河东区机关事务服务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购主体为天津科技大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购主体为天津市司法局机关，与 claim 主体无关，无金额信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据的采购主体均非天津市肿瘤医院空港医院，且均未披露采购金额，无法支持或反驳该 claim；无任何证据涉及该院 600 万元以上采购记录。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告涉及道口看护服务，与天津市肿瘤医院空港医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "该公告涉及高校保健站医疗服务，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "该公告涉及储备地块看护及除草、苫盖服务，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "该公告涉及储备地块看护及除草、苫盖服务，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "该公告涉及高校科研平台设备购置，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "该公告涉及储备地块看护及除草、苫盖服务，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "该公告涉及天津市第一中心医院病理科基础设备租赁，主体并非天津市肿瘤医院空港医院，且未涉及数智化病理或医疗信息化立项、预算批复或建设规划。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "该公告涉及车辆购置，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "该公告涉及高校实验设备采购，与目标医院及数智化病理、医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "该公告涉及公共法律服务咨询，与目标医院及数智化病理、医疗信息化无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购招标公告，涉及道口看护、高校设备、地块看护、车辆购置、法律服务及他院病理设备租赁等，无一涉及天津市肿瘤医院空港医院，亦无任何数智化病理或医疗信息化方向的立项、预算批复或建设规划内容，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，不涉及该院的处罚、投诉或采购争议。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购人为天津中德应用技术大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购人为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购人为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购人为天津工业大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购人为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购人为天津市第一中心医院，并非天津市肿瘤医院空港医院。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购人为河东区机关事务服务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购人为天津科技大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购人为天津市司法局机关，与目标医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为其他单位的招标采购公告，无一条涉及天津市肿瘤医院空港医院的处罚、投诉举报或采购程序争议，既不能支持也不能否定该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告 | 阶段:招标采购 | 项目编号:JJZC-2026-1005",
+          "reason": "该证据为高校保健站医疗服务项目的招标公告，与本企业（医疗AI/医学影像/辅助诊断方向）的投标资质条件及中标后营收贡献均无关联，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条与claim无关的招标公告，既未涉及本企业资质条件，也未涉及中标后营收贡献的可测算性，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告为看护服务项目，未涉及病理系统、627万元预算或本项目采购需求与资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "医疗服务项目，与本项目采购需求、预算及资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "储备地块看护服务，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "储备地块看护服务，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "设备购置项目，未涉及病理系统或627万元预算。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "储备地块看护服务，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备租赁，但为不同项目，未载明本项目采购需求、627万元预算或数智化病理系统，也未载明投标资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "法律咨询服务项目，与本项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为其他项目的招标公告标题与编号，无一条载明本项目的采购需求、预算金额（627万元）、数智化病理系统或投标资格条件，无法印证或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，采购内容为道口看护服务，与天津市肿瘤医院空港医院的采购无关，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告的采购人是天津中德应用技术大学，采购内容为保健站医疗服务，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该公告的采购人是土地利用事务中心，采购内容为储备地块看护及除草、苫盖服务，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该公告的采购人是土地利用事务中心，采购内容为储备地块看护及除草、苫盖服务，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该公告的采购人是天津工业大学，采购内容为科研平台等设备购置，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "该公告的采购人是土地利用事务中心，采购内容为储备地块看护及除草、苫盖服务，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告的采购人是天津市第一中心医院，采购内容为病理科基础设备租赁，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告的采购人是河东区机关事务服务中心，采购内容为车辆购置，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告的采购人是天津科技大学，采购内容为实验设备采购，与天津市肿瘤医院空港医院的采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "该公告的采购人是天津市司法局机关，采购内容为法律咨询服务，与天津市肿瘤医院空港医院的采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他采购人的招标公告，无一条涉及天津市肿瘤医院空港医院 2026 年 8-9 月的采购，既不能证明也不能反驳该院另一次采购与本项目在采购内容上不重复、不构成同一建设批次的分包，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 6270000.0 元",
+          "reason": "官方信号层基础字段载明预算金额 6270000.0 元，即 627.0 万元，与 claim 中金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000。",
+          "reason": "该检测器原文逐字载明 claim 的全部数值要素（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "该证据讲的是频率异常，与金额异常检测器的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测，不涉及金额异常数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600。",
+          "reason": "该证据讲的是相关性检测，与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "其他采购单位的公告，与 claim 所述项目及金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字载明 claim 的全部数值（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），E1 独立佐证预算金额 6270000.0 元；其余证据与金额异常无关。注意 E2 自述历史基线含 8 个模拟样本，但 claim 仅陈述检测器载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "仅载明本项目基础字段，未涉及历史最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "频率异常检测，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "该证据逐项载明历史最相似项目名称、编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 内容一致（仅括号与空格排版略有差异）。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性检测，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 为新颖性检测器输出，逐项载明 claim 所述历史最相似项目、编号、日期、相似度 0.885 与新颖性异常得分 0.115，直接支持该 claim；其余证据为其他检测器输出或其他单位公告，不改变判断。注意 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购单位、项目名称、项目编号均与 claim 不符，不涉及天津市肿瘤医院空港医院或 SHGP-2026-A536。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但采购单位为天津市第一中心医院、项目编号为 GLZB2026-F-170，与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "项目编号前缀 SHGP-2026-A 相近但编号为 A367 而非 A536，采购单位亦不同，不能支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "项目编号为 SHGP-2026-B642，与 claim 的 SHGP-2026-A536 不符，采购单位亦不同。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他采购单位、其他项目编号的招标公告，无一条提及天津市肿瘤医院空港医院或项目编号 SHGP-2026-A536，也未涉及该公告是否被更正或撤销；claim 缺乏任何直接证据，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告涉及海洋科技园道口看护服务，与天津市肿瘤医院空港医院、BH-ZLKGYY2026605 项目及大型设备物联网采购均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告涉及高校保健站医疗服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该公告涉及储备地块看护除草服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该公告涉及储备地块看护除草服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该公告涉及高校科研平台设备购置，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "该公告涉及储备地块看护除草服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及另一家医院（天津市第一中心医院）的病理科设备租赁，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及车辆购置，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及高校实验设备采购，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "该公告涉及法律咨询服务，与 claim 所述主体及项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为天津市政府采购平台上其他单位（海洋科技园、中德应用技术大学、土地利用事务中心、工业大学、第一中心医院、河东区机关事务服务中心、科技大学、司法局）的招标公告，无一条提及天津市肿瘤医院空港医院、BH-ZLKGYY2026605 项目或大型设备物联网/医疗设备全生命周期管理软件采购，既不能支持也不能反驳 claim 的两项联结（采购方同一主体、采购需求供应或协同关系），故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "锚定本项目招标公告正文：项目编号 SHGP-2026-A536 的公告页面是否存在、是否载明采购需求为『数智化病理系统』、预算金额是否为 627 万元、投标资格条件为何",
+          "acceptance": "需页面正文级证据：公告详情页正文逐字载明项目编号、项目名称、预算金额与采购需求描述，可与信封字段逐项比对",
+          "failover": "若公告详情页不可达，退而取省级政府采购网公告列表页或中标/更正公告页的正文级字段；若仅有标题级列表，则转 c8 的公告存续性核查"
+        },
+        {
+          "gap": "核对公告正文与信封字段的一致性差异（金额、需求名称、资格条件三项逐项比对）",
+          "acceptance": "需正文级逐项比对结论：三项字段各自一致/不一致的明确判定，不一致处需引用正文原文片段",
+          "failover": "若正文仅披露部分字段，则对已披露字段逐项判定，未披露字段标注为不可核对并回填 c14 的缺口说明"
+        }
+      ],
+      "searchHints": [
+        "SHGP-2026-A536 数智化病理系统 招标公告",
+        "天津市肿瘤医院空港医院 数智化病理系统 627万",
+        "ccgp-tianjin.gov.cn SHGP-2026-A536"
+      ],
+      "sideTargets": [
+        "c8",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "天津市肿瘤医院空港医院是否存在单笔金额≥600万元的公开采购记录（用于区分 h1 正常大额采购与 h2 异常输送：c10 为真则支持 h1、为假则强化 h2）",
+          "acceptance": "需权威登记源记录：在天津市政府采购网或中国政府采购网检索到该采购单位作为采购人、单笔中标/预算金额≥600万元的公告条目，含项目名称、金额、日期字段的页面正文级证据",
+          "failover": "若仅检索到该单位小额记录或检索无结果，则记录为『未发现同等金额先例』，转下一环查 c11 立项/预算文件，以规划文件补足 h1 的成立条件"
+        },
+        {
+          "gap": "该单位近两年在数智化病理或医疗信息化方向是否有公开立项、预算批复或建设规划文件（c11，h1 与 h2 的第二区分点）",
+          "acceptance": "需权威登记源记录：卫健委/医院官网/政府采购意向公开中载明该单位数智化病理或医疗信息化建设立项、预算批复或采购意向的页面正文级证据，含文件名称与日期",
+          "failover": "若无公开规划文件，则 c11 记为未证实，h1 的『既定建设规划』成立条件落空，h2 相对强化；不再重复查同类复述型条目"
+        }
+      ],
+      "searchHints": [
+        "天津市肿瘤医院空港医院 中标公告 600万",
+        "天津市肿瘤医院空港医院 政府采购 预算",
+        "天津市肿瘤医院空港医院 数智化病理 立项"
+      ],
+      "sideTargets": [
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "天津医科大学第二医院在 2026 年发布了项目编号 ZCZBZC-GK-2026070475 的医保智能审核系统建设项目中标公告，该项目采购内容属于医疗信息化/智能审核方向。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c11",
+          "entityNames": [
+            "天津医科大学第二医院"
+          ],
+          "hypothesisLinks": [
+            "医疗信息化需求扩散"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "天津市肿瘤医院在 2026 年发布了项目编号 BH-ZLYY2026887 的设备采购项目中标公告，其项目编号前缀 BH-ZLYY 与天津市肿瘤医院空港医院项目编号前缀 BH-ZLKGYY 不同。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c9",
+          "entityNames": [
+            "天津市肿瘤医院",
+            "天津市肿瘤医院空港医院"
+          ],
+          "hypothesisLinks": [
+            "同系统医院采购主体区分"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "天津市武清区中医医院、天津市第一医院在 2026 年发布了政府采购意向公告，公告标题未载明具体采购品目与预算金额。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市武清区中医医院",
+            "天津市第一医院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市属/区属医院 2026 年有公开采购公告（中标或意向）的医疗机构",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医院",
+            "timeWindow": "2026年",
+            "signal": "在 ccgp-tianjin.gov.cn 发布中标公告或采购意向公告"
+          },
+          "members": [
+            "天津市滨海新区卫生健康委员会本级（滨海新区中医医院二期项目）",
+            "天津医科大学第二医院",
+            "天津市武清区中医医院",
+            "天津市肿瘤医院",
+            "天津市第一医院"
+          ]
+        },
+        {
+          "name": "天津市 2026 年有医疗信息化/智能系统类采购公告的医疗机构",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医院",
+            "timeWindow": "2026年",
+            "signal": "公告标题含信息化、智能审核、系统建设等字样"
+          },
+          "members": [
+            "天津医科大学第二医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告;采购方 天津市肿瘤医院空港医院;预算金额 6270000.0 元;发布日期 2026-09-09",
+          "reason": "信封基础字段逐项与 claim 一致（项目编号、项目名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 627.0 万元",
+          "reason": "金额异常检测仅复述金额并给出统计评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.885(比较基数 10 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "相关性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明项目编号、项目名称、采购方、金额与发布日期，与 claim 完全吻合；其余证据为检测器评分或无关公告，不构成反证。但 E1 与检测器证据同根（signal_layer），独立来源印证有限，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购主体为海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购主体为天津中德应用技术大学，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购主体为土地利用事务中心，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购主体为土地利用事务中心，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购主体为天津工业大学，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购主体为土地利用事务中心，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购主体为天津市第一中心医院，非天津市肿瘤医院空港医院，且未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购主体为河东区机关事务服务中心，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购主体为天津科技大学，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购主体为天津市司法局机关，与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他单位的采购公告，无一条涉及天津市肿瘤医院空港医院，也无任何金额信息，既不能支持也不能反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告涉及道口看护服务，与天津市肿瘤医院空港医院及数智化病理/医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学保健站医疗服务项目",
+          "reason": "主体为天津中德应用技术大学，与目标医院及数智化病理/信息化方向无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "土地储备看护服务，与claim主题无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "土地储备看护服务，与claim主题无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "主体为天津工业大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "土地储备看护服务，与claim主题无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "虽涉及病理科设备，但主体为天津市第一中心医院，非天津市肿瘤医院空港医院，且非数智化病理或信息化立项/预算/规划文件。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "车辆购置，与claim主题无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "主体为天津科技大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "法律服务项目，与claim主题无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位（高校、土地中心、司法局、第一中心医院等）的招标采购公告，无一条涉及天津市肿瘤医院空港医院，更无其在数智化病理或医疗信息化方向的立项、预算批复或建设规划文件，故无法支持或反驳claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，不涉及该院的处罚、投诉或采购争议。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "该公告的采购人是天津中德应用技术大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "该公告的采购人是天津工业大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "该公告的采购人是天津市第一中心医院，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "该公告的采购人是天津市河东区机关事务服务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "该公告的采购人是天津科技大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "该公告的采购人是天津市司法局机关，与天津市肿瘤医院空港医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为其他单位的招标采购公告，无一条涉及天津市肿瘤医院空港医院的处罚、投诉举报或采购程序争议记录，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告为保健站医疗服务项目招标，未涉及医疗AI/医学影像/辅助诊断方向，也未涉及本企业资质或营收，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置中标公告，未提及本企业、投标资质或营收贡献，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E20",
+          "direction": "无关",
+          "quote": "天津医科大学第二医院 天津医科大学第二医院医保智能审核系统建设项目 (项目编号:ZCZBZC-GK-2026070475)中标公告",
+          "reason": "医保智能审核系统项目中标公告，虽属医疗信息化，但未涉及本企业资质条件或营收测算，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E22",
+          "direction": "无关",
+          "quote": "天津市西青区文化和旅游局机关 第30届杨柳青灯展活动策划及执行服务项目 (项目编号:ZZZX2026ZB032)中标公告",
+          "reason": "灯展活动策划执行项目，与本企业医疗AI方向及投标资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E24",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026887)中标公告",
+          "reason": "设备采购中标公告，未提及本企业资质或营收贡献，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "五条证据均为天津市政府采购公告标题级信息，无一提及本企业的资质条件、医疗AI/医学影像/辅助诊断业务能力或中标后营收贡献，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告为道口看护服务项目，与病理系统采购、627万元预算及投标资格条件均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "医疗服务项目，不涉及数智化病理系统或627万元预算。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "储备地块看护服务，与claim所述采购需求、预算、资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "同上，储备地块看护服务，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "无人系统设备购置项目，非病理系统，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "储备地块看护服务，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但为租赁项目，标题未载明数智化病理系统、627万元预算或投标资格条件，无法支持或反驳claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "法律咨询服务项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为其他项目的招标公告标题与编号，无一条载明本项目招标公告正文的采购需求、预算金额（627万元）或投标资格条件，也无“数智化病理系统”字样，无法印证或推翻claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，采购内容为道口看护服务，与天津市肿瘤医院空港医院的采购无关，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购人为天津中德应用技术大学，采购内容为保健站医疗服务，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护除草苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护除草苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购人为天津工业大学，内容为科研平台设备购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护除草苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购人为天津市第一中心医院，并非天津市肿瘤医院空港医院，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购人为河东区机关事务服务中心，内容为车辆购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购人为天津科技大学，内容为实验设备采购，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购人为天津市司法局机关，内容为法律咨询服务，与天津市肿瘤医院空港医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他采购人（海洋科技园、中德应用技术大学、土地利用事务中心、工业大学、第一中心医院、河东区机关事务服务中心、科技大学、司法局）的招标公告，无一条涉及天津市肿瘤医院空港医院 2026 年 8-9 月的采购，也未提供任何关于采购内容是否重复、是否构成同一建设批次分包的信息，故 claim 无法被证实或证伪，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 6270000.0 元",
+          "reason": "官方信号层基础字段载明预算金额 6270000.0 元，即 627.0 万元，与 claim 中金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该检测器原文逐字载明 claim 的全部数值要素（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "该证据讲的是频率异常，与金额异常检测器的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "该证据讲的是新颖性检测，与 claim 的金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "该证据讲的是相关性检测，与 claim 的金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "这是另一采购单位的公告，与 claim 所述项目及金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "这是另一采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "这是另一采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "这是另一采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "这是另一采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字载明 claim 的全部数值（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），E1 独立佐证金额 6270000.0 元；其余证据与 claim 无关。注意 E1 与 E2 同根（signal_layer），不构成独立印证，且 E2 自述历史基线含 8 个模拟样本。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "该证据只给出本项目的基础字段，未涉及历史最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "该证据逐项载明了历史最相似项目名称、项目编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 内容一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明历史最相似项目名称、编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 一致；其余证据或为其他检测器输出，或为无关公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符，不涉及天津市肿瘤医院空港医院或 SHGP-2026-A536。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但采购人为天津市第一中心医院、项目编号为 GLZB2026-F-170，与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购人与项目编号均与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "项目编号前缀 SHGP-2026-A 相近但编号为 A367 而非 A536，采购人为天津科技大学，与 claim 所指不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "项目编号前缀相同但编号为 B642，采购人为天津市司法局机关，与 claim 所指不符。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他采购人、其他项目编号的招标公告，无一条提及天津市肿瘤医院空港医院或项目编号 SHGP-2026-A536，也未涉及该公告是否被更正或撤销；claim 缺乏任何直接证据，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告涉及海洋科技园道口看护服务，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告涉及高校保健站医疗服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该公告涉及高校科研平台设备购置，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及另一家医院（天津市第一中心医院）的设备租赁项目，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及车辆购置，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及高校实验设备采购，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "该公告涉及法律咨询服务，与 claim 主体及项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为天津市政府采购平台的其他项目公告，无一涉及天津市肿瘤医院空港医院或 BH-ZLKGYY2026605 项目，既不能支持也不能否定 claim 中的主体同一性与采购需求协同关系，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "天津市肿瘤医院空港医院近两年在数智化病理或医疗信息化方向是否存在公开的立项、预算批复或建设规划文件",
+          "acceptance": "需权威登记源记录级证据：天津市卫健委/发改委/财政局公开的立项批复、预算公开文件或医院官网/政府采购网发布的建设规划公告，正文中可定位到该院名称与数智化病理/医疗信息化关键词",
+          "failover": "若权威登记源无记录，改查该院近两年政府采购意向公告与招标公告标题序列，以公告标题级证据判断是否存在同方向建设轨迹"
+        },
+        {
+          "gap": "若存在规划文件，其预算规模是否与 627 万元量级匹配（用于区分 h1 正常大额采购与 h2 异常输送）",
+          "acceptance": "需页面正文级证据：规划/批复文件中载明的投资额或预算金额字段，可与 627 万元比对",
+          "failover": "若仅有方向性表述无金额，则登记为方向性证据，c11 部分证实，金额匹配缺口转由 c10 承担"
+        }
+      ],
+      "searchHints": [
+        "天津市肿瘤医院空港医院 数智化病理 立项",
+        "天津市肿瘤医院空港医院 信息化 建设规划 预算",
+        "天津市肿瘤医院空港医院 政府采购意向 2026"
+      ],
+      "sideTargets": [
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "天津市疾病预防控制中心在 2026 年有项目编号 TGPC-2026-A-0324 的『现代化疾病预防控制体系信息化建设项目』第2包合同签订记录。",
+          "category": "采购动态",
+          "parent": "c11",
+          "priority": 3,
+          "entityNames": [
+            "天津市疾病预防控制中心"
+          ],
+          "hypothesisLinks": [
+            "新方向扩张"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "天津市宝坻区疾病预防控制中心（天津市宝坻区卫生监督所）在 2026 年有项目编号 ZXHT-2026-0801（第1包变更）的微生物、理化相关专用材料采购合同签订记录，且该项目存在第1包变更。",
+          "category": "采购动态",
+          "parent": "c11",
+          "priority": 3,
+          "entityNames": [
+            "天津市宝坻区疾病预防控制中心（天津市宝坻区卫生监督所）"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市高级人民法院机关在 2026 年有项目编号 XCSD-2026-C-303 的『信息化安全服务项目』中标成交记录。",
+          "category": "采购动态",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津市高级人民法院机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津师范大学在 2026 年有项目编号 TGPC-2026-A-0360 的『气体及生态在线监测设备购置项目』终止废标记录。",
+          "category": "采购动态",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津师范大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市疾病预防控制中心（TGPC-2026-A-0324）与天津师范大学（TGPC-2026-A-0360）两个项目的项目编号均以『TGPC-2026-A-』为前缀。",
+          "category": "编号规律",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津市疾病预防控制中心",
+            "天津师范大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市疾控体系信息化采购单位",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "疾病预防控制中心",
+            "keyword": "信息化建设",
+            "timeRange": "2026年"
+          },
+          "members": [
+            "天津市疾病预防控制中心",
+            "天津市宝坻区疾病预防控制中心（天津市宝坻区卫生监督所）"
+          ]
+        },
+        {
+          "name": "天津市政法系统信息化安全服务采购单位",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "法院/检察院/公安/司法行政",
+            "keyword": "信息化安全服务",
+            "timeRange": "2026年"
+          },
+          "members": [
+            "天津市高级人民法院机关",
+            "天津市津南区人民检察院机关",
+            "天津市女子强制隔离戒毒所"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告;采购方 天津市肿瘤医院空港医院;预算金额 6270000.0 元;发布日期 2026-09-09",
+          "reason": "信封基础字段逐项与 claim 一致(项目编号、项目名称、采购方、金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍",
+          "reason": "金额异常检测仅复述金额并作统计比较,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885",
+          "reason": "新颖性检测不涉及 claim 所列信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 直接支持信封字段,其余证据为同根信号层检测器输出或无关公告;无独立第二来源印证,故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购主体为海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购主体为天津中德应用技术大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购主体为天津工业大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购主体为天津市第一中心医院，非天津市肿瘤医院空港医院，且无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购主体为河东区机关事务服务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购主体为天津科技大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购主体为天津市司法局机关，与 claim 主体无关，无金额信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他单位的招标公告，无一条涉及天津市肿瘤医院空港医院，也无任何金额信息，既不能支持也不能反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告涉及道口看护服务，与天津市肿瘤医院空港医院及数智化病理/医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学保健站医疗服务项目",
+          "reason": "主体为天津中德应用技术大学，非天津市肿瘤医院空港医院，且非数智化病理/信息化立项。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "储备地块看护除草服务，与claim主体和主题均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "同上，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "主体为天津工业大学，主题为无人系统科研平台，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "虽涉及病理科设备，但主体为天津市第一中心医院，非天津市肿瘤医院空港医院，不能支持或反驳claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "车辆购置，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "主体与主题均与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "法律服务咨询项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购平台上其他单位（高校、机关事务中心、土地利用事务中心、第一中心医院等）的招标公告，无一条涉及天津市肿瘤医院空港医院，也无一条涉及数智化病理或医疗信息化立项/预算/规划，故不能支持也不能反驳claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，不涉及该院的处罚、投诉或采购争议。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "该公告的采购人是天津中德应用技术大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "该公告的采购人是天津工业大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "该公告的采购人是天津市土地利用事务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "该公告的采购人是天津市第一中心医院，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "该公告的采购人是天津市河东区机关事务服务中心，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "该公告的采购人是天津科技大学，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "该公告的采购人是天津市司法局机关，与天津市肿瘤医院空港医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为其他单位的招标采购公告，无一条涉及天津市肿瘤医院空港医院的处罚、投诉举报或采购程序争议，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告为保健站医疗服务项目招标，与医疗AI/医学影像/辅助诊断方向及本企业投标资质、营收贡献均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置中标公告，未涉及本企业资质或营收测算。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E20",
+          "direction": "无关",
+          "quote": "天津医科大学第二医院 天津医科大学第二医院医保智能审核系统建设项目 (项目编号:ZCZBZC-GK-2026070475)中标公告",
+          "reason": "医保智能审核系统项目中标公告，未提及本企业参与或中标，无法支撑或反驳本企业资质与营收贡献。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E22",
+          "direction": "无关",
+          "quote": "天津市西青区文化和旅游局机关 第30届杨柳青灯展活动策划及执行服务项目 (项目编号:ZZZX2026ZB032)中标公告",
+          "reason": "灯展活动策划执行项目，与本企业医疗AI方向无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E24",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026887)中标公告",
+          "reason": "设备采购中标公告，未涉及本企业资质或营收贡献信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E27",
+          "direction": "无关",
+          "quote": "天津市高级人民法院机关 天津市高级人民法院信息化安全服务项目 (项目编号:XCSD-2026-C-303)中标公告",
+          "reason": "信息化安全服务项目中标公告，与本企业医疗AI投标资质及营收测算无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内六条证据均为其他项目的招标/中标公告，无一条涉及本企业的投标资质条件或中标后营收贡献测算，claim 缺乏任何直接支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告为看护服务项目，与病理系统采购、627万元预算及投标资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "医疗服务项目，与 claim 所述采购需求、预算、资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "储备地块看护服务，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "储备地块看护服务，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "设备购置项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "储备地块看护服务，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但为租赁项目，未载明627万元预算、数智化病理系统或投标资格条件，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "法律咨询服务项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为其他项目的招标公告标题与编号，无一条载明本项目招标公告正文的采购需求、预算金额（627万元）、数智化病理系统或投标资格条件，无法印证或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，采购内容为道口看护服务，与天津市肿瘤医院空港医院的采购无关，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购人为天津中德应用技术大学，采购内容为保健站医疗服务，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护及除草、苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护及除草、苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购人为天津工业大学，内容为科研平台设备购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护及除草、苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购人为天津市第一中心医院，并非天津市肿瘤医院空港医院，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购人为河东区机关事务服务中心，内容为车辆购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购人为天津科技大学，内容为实验设备采购，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购人为天津市司法局机关，内容为法律咨询服务，与天津市肿瘤医院空港医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他采购人（海洋科技园、中德应用技术大学、土地利用事务中心、天津工业大学、第一中心医院、河东区机关事务服务中心、天津科技大学、司法局）的招标公告，无一条涉及天津市肿瘤医院空港医院 2026 年 8-9 月的采购，也无任何关于采购内容是否重复、是否构成同一建设批次分包的信息，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 6270000.0 元",
+          "reason": "官方信号层基础字段载明预算金额 6270000.0 元，即 627.0 万元，支撑 claim 中金额部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000。",
+          "reason": "该检测器原文逐字包含 claim 的全部数值与结论，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与金额中位数倍数、金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.115",
+          "reason": "新颖性检测不涉及金额异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "相关性检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "其他采购单位公告，与本案金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "其他采购单位公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "其他采购单位公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "其他采购单位公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "其他采购单位公告，无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字载明 claim 全部数值（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），E1 独立佐证金额 6270000.0 元；其余证据无关。注意 E2 自述历史基线含 8 个模拟样本，但 claim 仅陈述检测器载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "该证据只给出本项目的基础字段，未涉及历史最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该证据讨论金额异常，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "该证据讨论频率异常，不涉及新颖性检测结果。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "该证据逐项载明历史最相似项目名称、项目编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 内容一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "该证据讨论业务相关性，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 所述新颖性检测结果无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明历史最相似项目、项目编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 完全吻合；其余证据或为其他检测器结果，或为无关公告，不构成反证。注意 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符，不涉及天津市肿瘤医院空港医院或 SHGP-2026-A536。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但采购单位为天津市第一中心医院，项目编号 GLZB2026-F-170，与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购单位与项目编号均与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "项目编号前缀 SHGP-2026-A 相近但编号为 A367 而非 A536，采购单位为天津科技大学，与 claim 不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "项目编号前缀 SHGP-2026-B 与 claim 的 A 系列不同，采购单位亦不符。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为天津市其他单位的公开招标公告，无一条涉及天津市肿瘤医院空港医院或项目编号 SHGP-2026-A536，既不能支持也不能反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告涉及海洋科技园道口看护服务，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告涉及高校保健站医疗服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该公告涉及高校科研平台设备购置，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及另一家医院（天津市第一中心医院）的病理科设备租赁，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及车辆购置，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及高校实验设备采购，与 claim 所述主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "该公告涉及法律服务咨询，与 claim 所述主体及项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为其他主体（海洋科技园、中德应用技术大学、土地利用事务中心、天津工业大学、第一中心医院、河东区机关事务服务中心、天津科技大学、司法局）的招标公告，无一条提及天津市肿瘤医院空港医院或项目编号 BH-ZLKGYY2026605，既不能支持也不能否定 claim 关于采购方同一性及采购需求协同关系的断言，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c8 未决：需确认 2026-09-09 天津市肿瘤医院空港医院是否在权威采购公告源发布了项目编号 SHGP-2026-A536 的数智化病理系统公开招标公告，且截至核查时未被更正或撤销。",
+          "acceptance": "需权威登记源（天津市政府采购网 www.ccgp-tianjin.gov.cn）页面正文级证据：公告标题、项目编号 SHGP-2026-A536、采购人、发布日期 2026-09-09 同页可见，且页面无更正/撤销/终止公告标记。",
+          "failover": "若权威源检索不到该编号公告，改查同源站内检索与公告列表页快照；仍无则记录为『公告不可核验』，转下一环核对 c14 正文一致性。"
+        },
+        {
+          "gap": "若公告存在，需核对公告正文载明的采购需求、预算金额与投标资格条件是否与信封字段（627 万元、数智化病理系统）一致（c14 搭车）。",
+          "acceptance": "需公告正文段落级证据：预算/最高限价金额与 6270000.0 元一致或可解释差异，采购标的含『数智化病理系统』字样。",
+          "failover": "若正文金额或标的与信封不符，登记为 c14 证伪线索并回写假设 h3 的削弱依据。"
+        }
+      ],
+      "searchHints": [
+        "SHGP-2026-A536 天津市肿瘤医院空港医院 数智化病理系统 公开招标公告",
+        "ccgp-tianjin.gov.cn SHGP-2026-A536",
+        "天津市肿瘤医院空港医院 数智化病理系统 627万 招标"
+      ],
+      "sideTargets": [
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c14",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c14 需要招标公告正文级证据：正文载明的采购需求、预算金额、投标资格条件是否与信封字段（627 万元、数智化病理系统）一致。",
+          "acceptance": "需页面正文级证据：公告详情页正文中同时出现预算/最高限价金额（627 万元或 6,270,000 元）与采购需求描述（数智化病理系统相关表述），并可见投标资格条件段落。",
+          "failover": "若详情页正文不可得或仅有标题摘要，则退为记录『正文不可核』，转查 c8 的公告存续状态（更正/撤销公告）作为替代锚点。"
+        },
+        {
+          "gap": "若正文可得，需确认该公告截至核查时未被更正或撤销（与 c8 联动，但本轮只作搭车核验，不驱动规划）。",
+          "acceptance": "需权威登记源记录：同一项目编号 SHGP-2026-A536 在 ccgp-tianjin.gov.cn 上无更正公告、废标/终止公告记录。",
+          "failover": "若发现更正公告，则记录更正内容并回填 c14 的一致性判断为『部分不一致』。"
+        }
+      ],
+      "searchHints": [
+        "SHGP-2026-A536 招标公告 正文",
+        "天津市肿瘤医院空港医院 数智化病理系统 预算 627",
+        "ccgp-tianjin.gov.cn SHGP-2026-A536 更正 终止"
+      ],
+      "sideTargets": [
+        "c8"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "吉林省人民医院在 2026 年发布了『毛发提取动力系统等设备采购项目』的公开招标公告，公告载明的采购人名称与吉林省人民医院一致。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "吉林省人民医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "吉林省信广达招标代理有限公司在 2026 年发布了『2026年度医疗系统医疗设备统采项目』的公开招标公告，公告载明的投标截止时间为 2026年11月17日 09:00。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "吉林省信广达招标代理有限公司"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "保定市第一中心医院在 2026 年发布了『射线装置及工作场所检测和放射工作人员个人剂量计检测项目』的二次公开招标公告，公告标题含『二次』字样。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "保定市第一中心医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "海东市公共就业服务能力提升示范项目『智』汇服务工程信息化建设实施全过程监理服务在 2026 年处于公开招标阶段，公告阶段字段为『招标采购』。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "海东市公共就业服务能力提升示范项目"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "2026年发布医疗设备/医疗信息化公开招标公告的公立医院",
+          "criteria": {
+            "source": "ccgp",
+            "year": 2026,
+            "stage": "招标采购",
+            "keyword": [
+              "医疗设备",
+              "医疗信息化",
+              "医院"
+            ]
+          },
+          "members": [
+            "吉林省人民医院",
+            "保定市第一中心医院"
+          ]
+        },
+        {
+          "name": "2026年发布医疗系统设备统采或设备采购代理公告的招标代理机构",
+          "criteria": {
+            "source": "ccgp",
+            "year": 2026,
+            "stage": "招标采购",
+            "role": "招标代理机构",
+            "keyword": [
+              "医疗设备",
+              "统采"
+            ]
+          },
+          "members": [
+            "吉林省信广达招标代理有限公司"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告;采购方 天津市肿瘤医院空港医院;预算金额 6270000.0 元;发布日期 2026-09-09",
+          "reason": "信封基础字段逐项与 claim 一致（项目编号、项目名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 627.0 万元",
+          "reason": "仅复述金额并做异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测，与信封字段记载无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.885(比较基数 10 个历史项目)",
+          "reason": "新颖性检测，不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "相关性评分，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明 claim 全部字段且一致；其余证据为检测器评分或无关公告，不构成反证。注意 E1 与检测器证据同根（signal_layer），独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购主体为海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购主体为天津中德应用技术大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购主体为天津工业大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购主体为天津市土地利用事务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购主体为天津市第一中心医院，非天津市肿瘤医院空港医院，且无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购主体为河东区机关事务服务中心，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购主体为天津科技大学，与 claim 主体无关，无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购主体为天津市司法局机关，与 claim 主体无关，无金额信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他单位的采购公告，无一条涉及天津市肿瘤医院空港医院，也无任何金额信息，既不能支持也不能反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告涉及道口看护服务，与天津市肿瘤医院空港医院及数智化病理/医疗信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "主体为天津中德应用技术大学，非目标医院，且内容为保健站医疗服务。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "主体与内容均与目标医院及数智化病理/信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "主体与内容均与目标医院及数智化病理/信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "主体为天津工业大学，内容为无人系统科研平台，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "主体与内容均与目标医院及数智化病理/信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "虽涉及病理科设备，但主体为天津市第一中心医院，非天津市肿瘤医院空港医院，不能支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "主体与内容均与目标医院及数智化病理/信息化无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "主体为天津科技大学，内容为实验设备采购，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "主体为天津市司法局机关，内容为法律咨询服务，与目标医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他单位（高校、土地中心、司法局、第一中心医院等）的招标采购公告，无一条涉及天津市肿瘤医院空港医院，也未涉及其数智化病理或医疗信息化方向的立项、预算批复或建设规划文件，故无法支持或反驳该 claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "该公告的采购方为海洋科技园综合服务办公室，与天津市肿瘤医院空港医院无关，不涉及该院的处罚、投诉或采购争议。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "采购方为天津中德应用技术大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "采购方为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "采购方为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "采购方为天津工业大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四）",
+          "reason": "采购方为天津市土地利用事务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "采购方为天津市第一中心医院，非天津市肿瘤医院空港医院，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "采购方为河东区机关事务服务中心，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目",
+          "reason": "采购方为天津科技大学，与目标医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目",
+          "reason": "采购方为天津市司法局机关，与目标医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为其他单位的招标采购公告，无一条涉及天津市肿瘤医院空港医院，既不能支持也不能否定该院近两年存在处罚、投诉举报或采购程序争议的公开记录，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告为保健站医疗服务项目，与医疗AI/医学影像/辅助诊断方向及本企业投标资质、营收贡献均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E16",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置中标公告，未涉及本企业资质或营收测算。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E20",
+          "direction": "无关",
+          "quote": "天津医科大学第二医院医保智能审核系统建设项目 (项目编号:ZCZBZC-GK-2026070475)中标公告",
+          "reason": "医保智能审核系统项目中标公告，未提及本企业参与或资质条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E22",
+          "direction": "无关",
+          "quote": "第30届杨柳青灯展活动策划及执行服务项目 (项目编号:ZZZX2026ZB032)中标公告",
+          "reason": "灯展活动策划项目，与医疗AI方向无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E24",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026887)中标公告",
+          "reason": "设备采购中标公告，未涉及本企业资质或营收贡献。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E27",
+          "direction": "无关",
+          "quote": "天津市高级人民法院信息化安全服务项目 (项目编号:XCSD-2026-C-303)中标公告",
+          "reason": "法院信息化安全服务项目，与医疗AI方向及本企业无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E34",
+          "direction": "无关",
+          "quote": "2026年度医疗系统医疗设备统采项目招标项目的潜在投标人应在政采云平台线上获取招标文件",
+          "reason": "医疗设备统采招标公告，采购标的为荧光免疫定量分析仪等设备，未涉及医疗AI/辅助诊断，也未提及本企业资质或营收。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E35",
+          "direction": "无关",
+          "quote": "2026-2028年朗霞街道绿化养护项目（重发）",
+          "reason": "绿化养护项目，与医疗AI方向无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E36",
+          "direction": "无关",
+          "quote": "奉化区莼湖街道安全生产和消防安全应急执法辅助服务项目",
+          "reason": "安全生产执法辅助服务项目，与医疗AI方向及本企业无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标/中标公告，未涉及本企业的投标资质条件，也未提供任何中标后营收贡献的可测算依据，claim 无法由现有证据支持或否定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告为看护服务项目，与病理系统采购、627万元预算及投标资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "医疗服务项目，不涉及本项目采购需求、预算或资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "地块看护除草服务，与本 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "地块看护除草服务，与本 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "设备购置项目，未涉及病理系统或627万元预算。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "地块看护除草服务，与本 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但为租赁项目，未载明采购需求、627万元预算或投标资格条件，无法印证本 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "法律咨询服务项目，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为其他项目的招标公告标题与编号，无一条载明本项目的采购需求、预算金额（627万元）、数智化病理系统或投标资格条件，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告的采购人是海洋科技园综合服务办公室，采购内容为道口看护服务，与天津市肿瘤医院空港医院的采购无关，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购人为天津中德应用技术大学，采购内容为保健站医疗服务，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购人为土地利用事务中心，内容为储备地块看护除草苫盖，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "同上，采购人与采购内容均与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购人为天津工业大学，内容为科研平台设备购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购人与采购内容均与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "采购人为天津市第一中心医院，并非天津市肿瘤医院空港医院，不能说明该院另一次采购的内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购人为河东区机关事务服务中心，内容为车辆购置，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "采购人为天津科技大学，内容为实验设备采购，与天津市肿瘤医院空港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "采购人为天津市司法局机关，内容为法律咨询服务，与天津市肿瘤医院空港医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内十条证据均为其他采购人（海洋科技园、中德应用技术大学、土地利用事务中心、天津工业大学、第一中心医院、河东区机关事务服务中心、天津科技大学、司法局）的招标公告，无一条涉及天津市肿瘤医院空港医院 2026 年 8-9 月的采购，既不能证明也不能否证该院另一次采购与本项目在采购内容上不重复、不构成同一建设批次的分包，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 6270000.0 元",
+          "reason": "官方信号层基础字段载明预算金额 6270000.0 元，即 627.0 万元，与 claim 中金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该检测器原文逐字载明 claim 所述的中位数、倍数与得分，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与金额中位数倍数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测不涉及金额异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647",
+          "reason": "相关性检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二）",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一）",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字载明 claim 全部数值（627.0 万元、中位数 21.9 万元、28.63 倍、得分 1.000），E1 独立佐证金额 6270000.0 元；其余证据无关。注意 E2 自述历史基线含 8 个模拟样本，但 claim 仅陈述检测器载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "仅载明项目基础字段，未涉及频率异常检测数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "支持",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "逐字载明 claim 所述全部数值，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885",
+          "reason": "新颖性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E34",
+          "direction": "无关",
+          "quote": "项目名称：2026年度医疗系统医疗设备统采项目",
+          "reason": "其他地区其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E36",
+          "direction": "无关",
+          "quote": "项目名称：奉化区莼湖街道安全生产和消防安全应急执法辅助服务项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E41",
+          "direction": "无关",
+          "quote": "保定市第一中心医院射线装置及工作场所检测和放射工作人员个人剂量计检测项目二次公开招标公告 | 阶段:招标采购",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字载明 claim 全部数值（近30天2次、4窗口均值0.75、比值2.67、得分0.625），其余证据无关；但 E3 与 claim 同源于信号层检测器，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592;项目名称 天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告",
+          "reason": "该证据只给出本项目的基础字段，未涉及历史最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "该证据讨论金额异常，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.75 次,比值 2.67,频率异常得分 0.625",
+          "reason": "该证据讨论频率异常，不涉及新颖性检测结果。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目 (项目编号BH-ZLKGYY2026605)公开招标公告』(2026-06-29),相似度 0.885(比较基数 10 个历史项目),新颖性异常得分 0.115",
+          "reason": "该证据逐项载明历史最相似项目名称、项目编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 内容一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "该证据讨论业务相关性，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 所述新颖性检测结果无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该证据是其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明历史最相似项目名称、编号、日期、相似度 0.885 与新颖性异常得分 0.115，与 claim 完全吻合；其余证据或为其他检测器结果，或为无关公告。注意 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592",
+          "reason": "仅提供项目基础字段，未涉及语义相似度或商机定性。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元",
+          "reason": "金额异常检测与语义相似度定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与商机定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测不涉及业务画像相似度阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "直接给出相似度 0.647 与阈值 0.600，支撑 claim 的数值与准入判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E34",
+          "direction": "无关",
+          "quote": "2026年度医疗系统医疗设备统采项目招标项目的潜在投标人应在政采云平台线上获取招标文件",
+          "reason": "其他地区医疗设备采购公告，与本院项目定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E35",
+          "direction": "无关",
+          "quote": "2026-2028年朗霞街道绿化养护项目（重发）招标项目的潜在投标人",
+          "reason": "绿化养护项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E36",
+          "direction": "无关",
+          "quote": "奉化区莼湖街道安全生产和消防安全应急执法辅助服务项目招标项目的潜在投标人",
+          "reason": "应急执法辅助服务公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E5 直接载明相似度 0.647 达到准入阈值 0.600，与 claim 数值一致；其余证据不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-c67b890aeb583592",
+          "reason": "仅给出项目基础字段，未涉及任何种子标签的解读结论。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 627.0 万元,为该采购单位过去 10 条有效金额中位数(21.9 万元)的 28.63 倍,金额异常得分 1.000",
+          "reason": "金额异常检测结果不涉及『正常大额采购』『新方向扩张』『真实经营动态』任一标签的选定。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常得分不构成对标签解读的支持或反驳。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测结果未给出标签选定结论。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.647,达到准入阈值 0.600",
+          "reason": "相关性得分仅说明准入，未涉及三个种子标签的解读。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E34",
+          "direction": "无关",
+          "quote": "2026年度医疗系统医疗设备统采项目招标项目的潜在投标人应在政采云平台线上获取招标文件",
+          "reason": "另一地区另一采购单位的招标公告，与本案标签解读无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E36",
+          "direction": "无关",
+          "quote": "奉化区莼湖街道安全生产和消防安全应急执法辅助服务项目",
+          "reason": "无关项目的招标公告，不涉及本案标签解读。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据直接陈述或支撑『正常大额采购』『新方向扩张』『真实经营动态』三个种子标签的选定；检测器输出仅为异常得分，未给出标签解读结论，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "采购单位、项目名称、项目编号均与 claim 不符，不涉及天津市肿瘤医院空港医院或 SHGP-2026-A536。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "虽涉及病理科设备，但采购单位为天津市第一中心医院、项目编号 GLZB2026-F-170，与 claim 所指医院及编号不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "采购单位与项目编号均不同，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "项目编号前缀 SHGP-2026-A 相近但编号为 A367 而非 A536，采购单位亦不同，不能支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "项目编号前缀相同但编号与采购单位均不同，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为其他单位、其他项目编号的招标公告，无一条提及天津市肿瘤医院空港医院或项目编号 SHGP-2026-A536，也未涉及该公告是否被更正或撤销；claim 缺乏任何直接证据，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_0_r1:E10",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区海洋科技园综合服务办公室 2026-2027年度海洋科技园华山道、厦门路与铁路交汇道口看护服务 (项目编号:SYZXZC-2026-042)公开招标公告",
+          "reason": "该公告涉及海洋科技园道口看护服务，与天津市肿瘤医院空港医院及 BH-ZLKGYY2026605 项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E11",
+          "direction": "无关",
+          "quote": "天津中德应用技术大学机关 天津中德应用技术大学保健站医疗服务项目 (项目编号:JJZC-2026-1005)公开招标公告",
+          "reason": "该公告涉及高校保健站医疗服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E12",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（二） (项目编号:PYGP-2026-C-0806)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E13",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（一） (项目编号:PYGP-2026-C-0807)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E14",
+          "direction": "无关",
+          "quote": "天津工业大学 天津工业大学无人系统一体化监测与控制科研平台等设备购置项目 (项目编号:YFGP-2026-B-0356)公开招标公告",
+          "reason": "该公告涉及高校科研平台设备购置，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E15",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（四） (项目编号:JGDGP-2026-B-063)公开招标公告",
+          "reason": "该公告涉及储备地块看护服务，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E6",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及另一家医院（天津市第一中心医院）的设备租赁，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E7",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及车辆购置，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E8",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及高校实验设备采购，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_0_r1:E9",
+          "direction": "无关",
+          "quote": "天津市司法局机关 公共法律服务热线、网络、实体平台法律咨询服务项目 (项目编号:SHGP-2026-B642)公开招标公告",
+          "reason": "该公告涉及法律咨询服务，与 claim 主体及项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内 10 条证据均为天津市政府采购平台的其他项目公告，无一涉及天津市肿瘤医院空港医院或 BH-ZLKGYY2026605 项目，既不能支持也不能否定 claim 中的主体同一性与采购需求协同关系，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封信息显示，项目编号为 R-c67b890aeb583592，项目名称为『天津市肿瘤医院空港医院数智化病理系统采购项目（项目编号SHGP-2026-A536）公开招标公告』，采购方为天津市肿瘤医院空港医院，金额 6270000.0 元，发布日期 2026-09-09 [1][2][3][4][5]。上述信封要素已获证实。\n\n关于该公告的发布主体与存续状态，目前尚未核实：天津市肿瘤医院空港医院是否于 2026-09-09 发布项目编号 SHGP-2026-A536 的数智化病理系统公开招标公告，以及该公告截至核查时是否未被更正或撤销，均待进一步证据确认 [6][7][8][9][10]。\n\n本节仅陈述上述主体与事件背景要素，不对采购性质作推断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**一、已证实事项**\n\n信封新颖性检测器载明：该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目（项目编号BH-ZLKGYY2026605）公开招标公告』（2026-06-29），相似度 0.885，新颖性异常得分 0.115 [1][2][3][4][5]。\n\n**二、待证实事项**\n\n1. 关于天津市肿瘤医院空港医院近两年在数智化病理或医疗信息化方向是否有公开的立项、预算批复或建设规划文件，目前尚未核实 [1][2][3][4][5]。\n\n2. 关于天津市肿瘤医院空港医院近两年是否存在被监管部门处罚、投诉举报或采购程序争议的公开记录，目前尚未核实 [1][2][3][4][5]。\n\n3. 关于天津市肿瘤医院空港医院与 2026-06-29 发布的 BH-ZLKGYY2026605 项目（大型设备物联网和医疗设备全生命周期管理软件采购）的采购方是否为同一主体，以及两项目在采购需求上是否存在供应或协同关系，目前尚未核实 [1][2][3][4][5]。\n\n4. 关于天津市肿瘤医院空港医院在 2026 年 8-9 月间的另一次采购（近 30 天 2 次中的另一次）与本项目在采购内容上是否重复、是否构成同一建设批次的分包，目前尚未核实 [1][2][3][4][5]。\n\n**三、说明**\n\n本节所列待证实事项均缺乏可核验的公开文件支撑，暂不作事实认定；后续需补充立项/预算文件、监管处罚与投诉记录、两次采购的采购人主体信息及需求文本比对材料。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n**一、已证实事项**\n\n信封金额异常检测器载明：本项目金额 627.0 万元为该采购单位过去 10 条有效金额中位数（21.9 万元）的 28.63 倍，金额异常得分 1.000 [1][2][3][4][5]。\n\n信封频率异常检测器载明：截至当天近 30 天该采购单位采购 2 次，已完整观测的 4 个历史窗口平均 0.75 次，比值 2.67，频率异常得分 0.625 [3][1][2][4][5]。\n\n解读自述其历史金额基线含 8 个模拟样本（共 10 条），不代表真实历史证据充分 [2][4][1][3][5]。\n\n**二、待证实事项**\n\n关于天津市肿瘤医院空港医院在 2024-2026 年间是否有单笔金额达到或超过 600 万元的公开采购记录，目前尚未核实 [6][7][8][9][10]。\n\n关于本项目招标公告正文载明的采购需求、预算金额与投标资格条件是否与信封字段（627 万元、数智化病理系统）一致，目前尚未核实 [6][7][8][9][10]。\n\n**三、说明**\n\n本节所涉信封字段指向的公告为“天津市肿瘤医院空港医院 天津市肿瘤医院空港医院数智化病理系统采购项目 (项目编号SHGP-2026-A536)公开招标公告”。上述两项待证实事项分别对应假设 h1（正常大额采购）与 h3（新方向扩张）的可区分 claim，其真伪将直接影响相应假设的成立与否，现阶段不作事实认定。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号经解读被定性为『商机』，理由为项目与企业业务画像语义相似度 0.647 达到准入阈值 0.600，属潜在投标/合作机会 [1][2][3][4][5]。解读选定的种子标签为『正常大额采购』『新方向扩张』『真实经营动态』，该标签选择目前尚未核实 [1][2][3][4][5]。\n\n关于本企业（医疗AI/医学影像/辅助诊断方向）是否具备参与本项目投标的资质条件，以及本项目中标后对本企业营收的贡献是否在可测算范围内成立，目前尚未核实 [1][2][3][4][5]。\n\n本结论所涉假设中，『异常输送』当前处于主导地位（得分 5，已证实 5 项、矛盾 0 项、待证实 6 项），『正常大额采购』（得分 4）与『新方向扩张』（得分 2）尚未取得主导地位；三项假设均未完成裁定。上述假设状态与本节结论的成立与否直接相关，在相关可区分 claim 核实前，本结论维持待证实口径。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "优先补充核查公告正文与投标资格条件：调取 SHGP-2026-A536 招标公告及招标文件正文，逐项比对采购需求、预算金额（627 万元）与投标人资格条件是否与信封字段一致，并确认公告截至核查时未被更正或撤销；核查结果作为是否启动投标评估的前置门槛。",
+          "rationale": "公告真实性与正文一致性目前均为待证实（c8、c14），而这是『新方向扩张』商机假设成立的必要条件；在正文未核实前，任何投标投入都缺乏事实基础。同时 c1 已证实信封字段（627 万元、数智化病理系统、2026-09-09），可作为比对基准。",
+          "basisClaimIds": [
+            "c1",
+            "c8",
+            "c14"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "补充核查采购人历史采购与规划证据：检索天津市肿瘤医院空港医院 2024-2026 年单笔 600 万元以上公开采购记录、近两年数智化病理/医疗信息化方向的立项或预算批复文件，以及近两年监管处罚、投诉举报或采购程序争议记录；据此判断 627 万元金额偏离（中位数 21.9 万元的 28.63 倍）是否有业务解释。",
+          "rationale": "当前主导假设为『异常输送』（score 5），但其可区分 claim c10、c11、c12 全部待证实，尚无一条支撑或推翻；金额异常得分 1.000（c2）与频率异常得分 0.625（c3）已证实，构成需要解释的偏离。本项核查直接决定主导假设是否成立，故优先级仅次于公告正文核实。",
+          "basisClaimIds": [
+            "c2",
+            "c3",
+            "c10",
+            "c11",
+            "c12"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "跟踪关联项目与后续机会：核查 2026-06-29 发布的 BH-ZLKGYY2026605（大型设备物联网和医疗设备全生命周期管理软件采购）与本项目是否为同一采购主体、是否构成同一建设批次的分包或存在供应协同关系，并持续监测该采购单位近 30 天内另一次采购的公告动向。",
+          "rationale": "历史最相似项目相似度 0.885（c4）已证实，但两项目主体同一性与需求协同关系待证实（c9），另一次采购是否与本项目重复亦待证实（c15）；若构成同一建设批次，则商机规模与参与方式判断需整体调整，属商机监测与竞品动态的跟踪重点。",
+          "basisClaimIds": [
+            "c4",
+            "c9",
+            "c15"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "开展投标资质与收益测算的内部评估（不替代企业决策）：由业务与合规部门确认本企业在医疗AI/医学影像/辅助诊断方向是否满足本项目投标资质，并测算中标后营收贡献区间；同时注意解读所依据的历史金额基线含 8 个模拟样本（共 10 条），在评估中不得将其作为真实历史证据使用。",
+          "rationale": "c13（本企业资质与收益可测算）待证实，是『新方向扩张』商机成立的必要条件；c5 已证实语义相似度 0.647 仅达准入阈值，c7 已证实基线含模拟样本，故商机判断的证据强度有限，需以内部评估补齐。前提：本建议以公告正文核实（c8、c14）通过为启动条件。",
+          "basisClaimIds": [
+            "c5",
+            "c7",
+            "c13"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        }
+      ]
+    }
+  }
+]

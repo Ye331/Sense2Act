@@ -1,0 +1,131 @@
+{
+ "meta": {
+  "date": "2026-10-24",
+  "scope": "重录波 Phase 2 供给半 15 条(V1 强度金标 world 断言期望档,挂金标核对链顺手标)",
+  "protocol": "LLM 辅助 draft + 人工终审(与结构半同流程:_v1_confirm 式确认后并入)",
+  "calibration": "锚点表 ess-0.2:85双根权威/75权威单源/70双根普通/60自证(corpus专用,供给半不涉)/50候审/30孤证/15查过没有/矛盾不评分",
+  "note": "draft 仅供终审;锚点名+rationale 全给,人工可改判;2026-10-25 并入升级:anchor_name/anchor_value 从 ess_rules.json ess-0.2 查表填充(零硬编码),由 _v1_confirm_supply 并入 bench golden"
+ },
+ "items": [
+  {
+   "case_id": "tender_dalian_police",
+   "draft_id": "c8",
+   "anchor": "75权威单源",
+   "rationale": "ccgp 权威登记源公告本体单根,URL 200,发布事实成立",
+   "anchor_name": "强(权威单源)",
+   "anchor_value": 75
+  },
+  {
+   "case_id": "tender_nayong_streetlamp",
+   "draft_id": "c7",
+   "anchor": "75权威单源",
+   "rationale": "ccgp 权威根+登记状态核查(与 c8 同族;未更正部分同源)",
+   "anchor_name": "强(权威单源)",
+   "anchor_value": 75
+  },
+  {
+   "case_id": "tender_nantong_court",
+   "draft_id": "c10",
+   "anchor": "75权威单源",
+   "rationale": "ccgp 权威根单源,发布事实",
+   "anchor_name": "强(权威单源)",
+   "anchor_value": 75
+  },
+  {
+   "case_id": "xhs_opensource",
+   "draft_id": "c13",
+   "anchor": "70双根普通",
+   "rationale": "thepaper+toutiao 双独立根(非权威登记源名录),既往开源记录",
+   "anchor_name": "中(双根普通)",
+   "anchor_value": 70
+  },
+  {
+   "case_id": "rumor_huawei_mate90",
+   "draft_id": "c18",
+   "anchor": "70双根普通",
+   "rationale": "华为官网(consumer.huawei.com)+toutiao 等多根;官网非登记源名录,按双根普通记",
+   "anchor_name": "中(双根普通)",
+   "anchor_value": 70
+  },
+  {
+   "case_id": "xhs_opensource",
+   "draft_id": "c14",
+   "anchor": "矛盾不评分",
+   "rationale": "反方双独立根直接反证,判决=矛盾,冲突不评分",
+   "anchor_name": "冲突",
+   "anchor_value": null
+  },
+  {
+   "case_id": "rumor_apple_llm_filing",
+   "draft_id": "c13",
+   "anchor": "30孤证",
+   "rationale": "阿里官网抓到但无与苹果合作的直接记录页;相关非直接,弱线索",
+   "anchor_name": "弱(孤证)",
+   "anchor_value": 30
+  },
+  {
+   "case_id": "rumor_huawei_mate90",
+   "draft_id": "c14",
+   "anchor": "30孤证",
+   "rationale": "发布会举行仅有线索卡单一根(sideWeekend 转述),孤证",
+   "anchor_name": "弱(孤证)",
+   "anchor_value": 30
+  },
+  {
+   "case_id": "tender_nantong_court",
+   "draft_id": "c11",
+   "anchor": "30孤证",
+   "rationale": "『重新采购』字样为间接线索,前次公告与流标记录未获取",
+   "anchor_name": "弱(孤证)",
+   "anchor_value": 30
+  },
+  {
+   "case_id": "topkg_0",
+   "draft_id": "c9",
+   "anchor": "50候审",
+   "rationale": "同主体部分可由信封 noveltyHistory 真实相似项目核对(部分线索),协同关系候审",
+   "anchor_name": "候审",
+   "anchor_value": 50
+  },
+  {
+   "case_id": "rumor_apple_llm_filing",
+   "draft_id": "c14",
+   "anchor": "50候审",
+   "rationale": "网信中国 7 月备案公告在线索卡内有转述线索(c06),原始记录候审",
+   "anchor_name": "候审",
+   "anchor_value": 50
+  },
+  {
+   "case_id": "rumor_oppo_oneplus16",
+   "draft_id": "c13",
+   "anchor": "15查过没有",
+   "rationale": "官方渠道发布确认:查询无果,无任何官方信源线索",
+   "anchor_name": "弱(查过没有)",
+   "anchor_value": 15
+  },
+  {
+   "case_id": "rumor_apple_llm_filing",
+   "draft_id": "c12",
+   "anchor": "15查过没有",
+   "rationale": "苹果官方公告/新闻稿:查询无果",
+   "anchor_name": "弱(查过没有)",
+   "anchor_value": 15
+  },
+  {
+   "case_id": "topkg_1",
+   "draft_id": "c12",
+   "anchor": "15查过没有",
+   "rationale": "北大医院历史采购记录:池内泛化噪音无一条相关,查询无果",
+   "anchor_name": "弱(查过没有)",
+   "anchor_value": 15
+  },
+  {
+   "case_id": "tender_dalian_police",
+   "draft_id": "c11",
+   "anchor": "15查过没有",
+   "rationale": "历史采购记录(本案改判条):amountHistory=null+证据池零相关,查询无果",
+   "anchor_name": "弱(查过没有)",
+   "anchor_value": 15
+  }
+ ]
+}

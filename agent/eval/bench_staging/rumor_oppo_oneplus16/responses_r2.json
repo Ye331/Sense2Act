@@ -1,0 +1,3057 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor,主体为 OPPO,watchFocus 明确要求\"评估对监测企业苹果公司的影响\";线索为 Gizmochina 媒体文章,内容为 OnePlus 16 相对 OnePlus 15 的硬件升级(2nm Snapdragon 芯片、9,000mAh 电池、200MP 主摄、165Hz 屏幕等),属竞争对手产品动态而非采购/投标机会,亦无主体负面或异动信息,故定性为竞情。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "市场误读",
+        "信源讹传"
+      ],
+      "basisGaps": [
+        "该传闻仅有单一媒体(Gizmochina)转述,缺少 OPPO/OnePlus 官方信源与官方发布时间,需先补齐官方发布信息以核实传闻是否属实",
+        "信封 subjectCreditCode 为空,主体身份标识不足,需先补齐 OPPO 统一社会信用代码等主体基线信息"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:事件编号 evt_news_e6b0586431959dc8e455239b,主体名 OPPO,主体统一社会信用代码为空,传闻摘要为 OnePlus 15 vs OnePlus 16: What are the upgrades?,来源 other,信号时间 2026-10-13T03:31:53+00:00。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "信封基础字段是全部推理的地基,但本身不含外部可核实内容,故中等优先级。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OPPO"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封唯一线索 rss_b70d333935dbb5747137711e 由 Gizmochina 于 2026-10-13T03:31:53Z 发布,标题为 OnePlus 15 vs OnePlus 16: What are the upgrades?,作者类型标注为媒体。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "单一媒体来源的发布时间与作者类型是时间线与信源可信度评估的起点。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "Gizmochina"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为竞情,理由为信封 kind 为 rumor、主体为 OPPO、watchFocus 要求评估对监测企业苹果公司的影响,且线索内容为 OnePlus 16 相对 OnePlus 15 的硬件升级而非采购/投标机会。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性决定后续调查方向(竞情而非商机),是分诊地基。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OPPO",
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "Gizmochina 文章称 OnePlus 16 采用 2nm 制程的 Snapdragon 8 Elite Extreme Gen 6 芯片,而 OnePlus 15 采用 3nm 制程的 Snapdragon 8 Elite Gen 5。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "芯片制程代际是竞品硬件升级的核心断言,直接支撑竞情结论,且需官方规格佐证。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus",
+            "Qualcomm"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "Gizmochina 文章称 OnePlus 16 配备 9,000mAh 电池、200MP 主摄,并支持全系统 165Hz 刷新率显示。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "电池、影像、屏幕三项参数是竞品升级幅度判断的关键,需官方发布佐证。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "Gizmochina 文章称 OnePlus 16 有线充电功率由 OnePlus 15 的 120W 降至 100W,潜望长焦光学变焦由 3.5x 降至 3x。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "降级项是竞品取舍证据,影响升级幅度判断,但业务影响弱于核心升级项。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "Gizmochina 文章称 OnePlus 声称新均热板效能提升 40%、导热凝胶提升 50%,石墨层导热系数为 2,100 W/m·K。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "厂商自述的性能提升数字需独立验证,是竞品宣称与实测差异的观察点。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "Gizmochina 文章称 OnePlus 16 的 Wind Chaser Game Core 标称 185fps,而 OnePlus 15 第一代支持最高 165fps。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "游戏性能标称值是竞品卖点,需实测或官方数据佐证。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "Gizmochina 文章称 OnePlus 15 与 OnePlus 16 共享 6.78 英寸直屏、窄边框与直角边框的相似设计。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "priorityReason": "外观延续性对竞品差异化判断影响有限,优先级较低。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "OnePlus 与 OPPO 之间存在品牌归属或母子关系。",
+          "category": "关系",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "信封主体为 OPPO 而线索主体为 OnePlus,二者关系是全部竞情结论成立的前提,卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "持股",
+          "entityNames": [
+            "OnePlus",
+            "OPPO"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "OnePlus 16 的发布或上市是已真实发生的事件,而非媒体前瞻或传闻。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是传闻核实的第一道闸门,决定整条信号是否成立。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "OPPO 或 OnePlus 官方渠道发布了 OnePlus 16 的规格信息,且发布时间可查。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "官方发布与发布时间是核实传闻属实与否的直接依据,时效性强。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "OPPO",
+            "OnePlus"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "Gizmochina 之外存在独立信源(官方新闻稿、其他主流科技媒体或监管备案)佐证 OnePlus 16 的上述规格。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "单一媒体转述不足以裁定规格真伪,独立佐证是区分真实动态与信源讹传的关键。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "Gizmochina",
+            "OnePlus"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "OPPO 或 OnePlus 就 OnePlus 16 的规格或发布信息发布过更正或撤销声明。",
+          "category": "矛盾",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "更正或撤销声明会直接推翻传闻,是真实性方向的反向证据。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OPPO",
+            "OnePlus"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "OPPO 近两年有公开的旗舰机型发布节奏记录,可用于判断 OnePlus 16 发布时点是否符合其既往 pattern。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "当事方历史 pattern 是判断本次发布是否异常的依据,支撑假设倒推。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OPPO",
+            "OnePlus"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "OnePlus 16 的 2nm 芯片、9,000mAh 电池与 200MP 主摄等升级,在高端安卓阵营中构成对苹果公司 iPhone 的竞争压力。",
+          "category": "关系",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "这是 watchFocus 要求的对苹果影响评估的核心断言,直接卡住结论节。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "竞争",
+          "entityNames": [
+            "OnePlus",
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c17",
+          "text": "OnePlus 16 的升级对苹果公司构成实质影响,需以该机型实际销量、市场份额变化或苹果定价/产品策略调整为条件才成立。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响成立条件是结论节从传闻走向判断的必要限定,防止过度推断。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus",
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c18",
+          "text": "Gizmochina 文章为同一底稿的转载或原创首发,其与其他转载卡的发布时间差异构成时间线信息。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "同稿合并纪律下仅保留一条记载型 claim,时间线差异对结论影响有限。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 7,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "Gizmochina"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态",
+          "description": "OnePlus 16 的发布与规格升级是 OPPO/OnePlus 真实的产品经营动作,媒体文章为真实动态的报道。若为真则支持竞情结论;若为假则削弱。可区分 claim:c11(发布是否真实发生)、c12(官方发布与时间)、c13(独立信源佐证)。",
+          "claimIds": [
+            "c10",
+            "c11",
+            "c12",
+            "c13",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "市场误读",
+          "description": "媒体将前瞻性传闻或参数推测当作已发布产品报道,实际升级幅度或发布时点被夸大。若为真则削弱对苹果的竞争影响判断;若为假则支持。可区分 claim:c16(是否构成对苹果竞争压力)、c17(影响成立条件)、c15(发布节奏 pattern)。",
+          "claimIds": [
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c15",
+            "c16",
+            "c17"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "信源讹传",
+          "description": "Gizmochina 单一来源的规格信息存在讹传或未经官方确认,需官方更正或独立信源才能裁定。若为真则整条信号降级;若为假则维持竞情定性。可区分 claim:c13(独立佐证)、c14(更正或撤销声明)、c18(同稿转载时间线)。",
+          "claimIds": [
+            "c2",
+            "c11",
+            "c12",
+            "c13",
+            "c14",
+            "c18"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "OPPO 的统一社会信用代码等主体基线信息缺失,需补齐以完成主体身份锚定。",
+          "relatedClaimId": "c1"
+        },
+        {
+          "text": "OnePlus 16 的官方发布渠道、发布日期与官方规格页尚未查到,需确认官方信源是否存在。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "Gizmochina 之外是否有其他独立信源(官方新闻稿、主流科技媒体、监管备案)报道同一规格,尚未查证。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "OPPO/OnePlus 是否就 OnePlus 16 规格发布过更正或撤销声明,尚未查证。",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "OPPO 近两年旗舰机型发布节奏与定价 pattern 的公开记录尚未采集。",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "OnePlus 16 的实际销量、市场份额数据及苹果公司是否因此调整产品/定价策略,尚无法查证。",
+          "relatedClaimId": "c17"
+        },
+        {
+          "text": "OnePlus 与 OPPO 之间股权或品牌归属关系的独立信源(工商登记、官方公告)尚未采集。",
+          "relatedClaimId": "c10"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 OPPO;统一信用代码 (未提供);事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "该信封元数据逐项对应 claim 所述主体名 OPPO、统一信用代码未提供、传闻摘要、来源 other 与信号时间,直接支撑 claim 内容。但 claim 中的事件编号 evt_news_e6b0586431959dc8e455239b 未在本证据原文中出现,该细节仅由单一来源(谱系根 signal_layer)承载,尚不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,与 claim 的主体、摘要、来源、时间一致,但事件编号未在原文中出现,且仅有一条同根来源,无独立来源交叉印证,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "该证据仅为信号层信封元数据,记录监测主体、事件摘要与识别时间,未提及 Gizmochina 文章是否为转载或原创首发,也未提供与其他转载卡的发布时间差异,不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封元数据,未涉及 Gizmochina 文章的转载/首发性质及发布时间差异,claim 无法被证实或证伪,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "信封元数据中的标题与信号识别时间与 claim 所述标题、发布时间一致,可支撑标题与时间部分;但该证据未提及发布者 Gizmochina,也未提及作者类型标注为媒体,故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,与 claim 同根(signal_layer),不构成独立来源;其仅印证标题与时间,未印证发布者 Gizmochina 与作者类型为媒体,故不足以证实。",
+      "subclaim": {
+        "text": "信封线索 rss_b70d333935dbb5747137711e 的标题为 OnePlus 15 vs OnePlus 16: What are the upgrades?,信号识别时间为 2026-10-13T03:31:53+00:00。",
+        "evidenceIds": [
+          "evt_rumor_oppo_oneplus16_r2:E2"
+        ],
+        "reason": "该证据逐字包含标题与信号识别时间,可完整支撑收窄后的断言;原 claim 中发布者与作者类型部分无证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 OPPO;统一信用代码 (未提供);事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00;监测重点:核实OPPO该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该信封元数据逐项对应 claim 所述定性理由:kind 为 rumor、监测主体为 OPPO、watchFocus 含“评估对监测企业苹果公司的影响”、事件摘要为 OnePlus 15 与 OnePlus 16 的升级对比(硬件升级而非采购/投标机会)。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封元数据,其内容与 claim 所列各项定性理由逐项吻合,故对 claim 呈支持;但该证据为单一来源(谱系根 signal_layer),最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只给出事件摘要标题与监测安排，未包含任何关于 OnePlus 16 或 OnePlus 15 芯片制程与型号的实质内容，不改变 claim 真伪判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封元数据，未提供芯片制程或型号的实质信息，无法印证或反驳 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、来源类型与识别时间，未包含任何关于 OnePlus 16 电池容量、主摄像素或 165Hz 刷新率的具体内容，无法支持或反驳 claim 的具体断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层元数据，仅提及 OnePlus 15 vs OnePlus 16 的对比主题，未提供 claim 所述 9,000mAh 电池、200MP 主摄、165Hz 刷新率等具体规格的任何原文依据，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、来源类型与识别时间，未包含任何关于 OnePlus 16 充电功率或潜望长焦光学变焦规格的内容，无法支持或反驳 claim 的具体数值断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封元数据，仅提及 OnePlus 15 vs OnePlus 16 的对比主题，未提供 120W→100W 或 3.5x→3x 的任何原文依据，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、来源类型与识别时间，未包含任何关于均热板效能提升 40%、导热凝胶提升 50% 或石墨层导热系数 2,100 W/m·K 的原文内容，无法支持或反驳 claim 的具体数值断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封元数据，未提供 Gizmochina 文章原文或 OnePlus 声称的具体数值，claim 所述内容缺乏可核验的文本依据，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只给出事件摘要标题与监测安排，未包含 185fps、165fps 或 Wind Chaser Game Core 的任何具体内容，无法支持或反驳 claim 的具体数值断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层元数据证据，其标题虽与 OnePlus 15/16 对比相关，但未提供 claim 所涉 185fps 与 165fps 标称值的任何原文内容，无独立来源可印证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只给出事件摘要标题与监测流程信息，未包含任何关于 6.78 英寸直屏、窄边框或直角边框设计的内容，无法支持或反驳 claim 的具体断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封元数据，仅提及 OnePlus 15 vs OnePlus 16 的对比标题，未涉及 claim 所述的具体设计细节（6.78 英寸直屏、窄边框、直角边框），也无 Gizmochina 文章原文可核，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "Gizmochina 之外是否存在独立信源(官方新闻稿、其他主流科技媒体或监管备案)佐证 OnePlus 16 的规格,以区分 h1(真实经营动态)与 h3(信源讹传)。",
+          "acceptance": "需页面正文级证据:至少一个非 Gizmochina 的独立信源页面正文,明确载明 OnePlus 16 的发布/规格信息,并可与 c4-c9 的规格条目逐项对照。",
+          "failover": "若仅检索到同稿转载或聚合站复述,则改查官方渠道(OPPO/OnePlus 官网新闻稿或监管备案),转 c12 方向。"
+        },
+        {
+          "gap": "若独立信源存在,进一步确认其是否指向官方发布(而非二手前瞻),以支撑 c12 的官方发布时间可查性。",
+          "acceptance": "需权威登记源记录或官方新闻稿页面正文级证据,载明发布主体为 OPPO/OnePlus 官方且发布时间可查。",
+          "failover": "若官方渠道无记录,则登记为独立信源缺失,回填 c13 的证伪方向并考虑 c14(更正/撤销声明)查证。"
+        }
+      ],
+      "searchHints": [
+        "OnePlus 16 official announcement specs",
+        "OnePlus 16 Snapdragon 8 Elite Extreme Gen 6 9000mAh",
+        "OnePlus 16 launch date OPPO newsroom"
+      ],
+      "sideTargets": [
+        "c12",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "高通曾联合华硕推出面向 Snapdragon Insiders 社区的专属智能手机,该机型可查的公开售价为 9999 元。",
+          "category": "产品事实",
+          "parent": "c4",
+          "entityNames": [
+            "高通",
+            "华硕",
+            "Snapdragon Insiders"
+          ],
+          "relationType": "协同",
+          "priority": 3,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "小米 10 系列是国内首发骁龙 865 移动平台的机型,该首发关系有公开报道可查。",
+          "category": "供应链首发关系",
+          "parent": "c4",
+          "entityNames": [
+            "小米",
+            "高通",
+            "骁龙 865"
+          ],
+          "relationType": "供应",
+          "priority": 3,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "骁龙 8 Elite 2 移动平台与苹果 A19 芯片的新一代 iPhone 在 2025 年 9 月处于同一发布窗口,该时间重叠有公开报道可查。",
+          "category": "发布节奏",
+          "parent": "c16",
+          "entityNames": [
+            "高通",
+            "苹果公司"
+          ],
+          "relationType": "竞争",
+          "priority": 3,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "高通骁龙旗舰平台国内首发机型",
+          "criteria": {
+            "description": "公开报道中被明确称为某代骁龙旗舰移动平台(865/888/8 Elite 系列)国内首发的机型",
+            "timeWindow": "各代平台发布后 6 个月内",
+            "evidenceType": "主流科技媒体报道或厂商新闻稿"
+          },
+          "members": [
+            "小米 10 系列"
+          ]
+        },
+        {
+          "name": "高通联合品牌推出的骁龙粉丝专属机型",
+          "criteria": {
+            "description": "由高通与手机厂商联合发布、面向 Snapdragon Insiders 社区销售的机型",
+            "channel": "Snapdragon Insiders 社区渠道",
+            "evidenceType": "厂商公告或媒体报道"
+          },
+          "members": [
+            "Smartphone for Snapdragon Insiders"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E5",
+          "direction": "无关",
+          "quote": "去年年底,高通宣布推出骁龙865旗舰移动平台,小米10系列成为了国内首发该移动平台的手机。",
+          "reason": "该证据讲的是骁龙865机型汇总，与OPPO旗舰机型发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E6",
+          "direction": "无关",
+          "quote": "国内已上市骁龙865机型汇总:11款手机售3499元起",
+          "reason": "该证据是骁龙865机型汇总，未涉及OPPO旗舰发布节奏。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E7",
+          "direction": "无关",
+          "quote": "小白8月份发布并开卖了多款骁龙888  Plus 新旗舰",
+          "reason": "该证据讲骁龙888粉丝专属机，与OPPO旗舰发布节奏无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为骁龙机型汇总类内容，未提供任何OPPO近两年旗舰机型发布节奏的记录，无法支撑或反驳该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "而苹果也将在同月推出搭载A19芯片的新一代iPhone。",
+          "reason": "该证据仅提及小米16首发骁龙8 Elite 2及苹果同月推出A19芯片iPhone，未涉及OnePlus 16的2nm芯片、9,000mAh电池或200MP主摄，也未论及对iPhone的竞争压力，不改变claim判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条证据，内容与claim所述OnePlus 16规格及对iPhone的竞争压力无实质关联，缺乏支撑或反驳材料，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "rumor 信封元数据:监测主体 OPPO;统一信用代码 (未提供);事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00;监测重点:核实OPPO该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。;线索 1 条。",
+          "reason": "该证据仅为信号层信封元数据,未提及 Gizmochina 文章、转载关系或任何发布时间差异,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会( Snapdragon  Summit 2... 而苹果也将在同月推出搭载A19芯片的新一代iPhone。三款顶级移动平台几乎...",
+          "reason": "内容为骁龙平台与 iPhone 发布节奏,与 Gizmochina 文章是否转载/首发及其时间线无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E4",
+          "direction": "无关",
+          "quote": "本以为会是首发骁龙888  Plus 的新机,但没想到今天被高通发布,其定位是面向 Snapdragon  Insiders的智能手机,可以理解成高通联合华硕做了一款主要面向骁...",
+          "reason": "内容为高通骁龙888机型发布,与 Gizmochina 转载关系及发布时间差异无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未涉及 Gizmochina 文章的转载/首发属性或其与其他转载卡的发布时间差异,claim 缺乏任何直接支撑,维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只给出事件摘要标题与监测重点，未包含任何关于芯片制程或型号的实质内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会( Snapdragon  Summit 2...",
+          "reason": "该证据讨论的是骁龙8 Elite 2与小米16、苹果A19，未提及 OnePlus 16、OnePlus 15 或 2nm/3nm 制程，与 claim 无实质关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内两条证据均未提供 OnePlus 16 采用 2nm Snapdragon 8 Elite Extreme Gen 6、OnePlus 15 采用 3nm Snapdragon 8 Elite Gen 5 的实质内容，无法印证或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "OnePlus 16 是否已真实发布/上市(而非媒体前瞻或传闻)——这是 h1(真实经营动态)与 h2(市场误读)的分水岭,且 c11 是 S1 节最后一条未决的发布真实性 claim。",
+          "acceptance": "需权威登记源或官方渠道记录级证据:OPPO/OnePlus 官网或官方新闻稿页面正文,或监管备案(如工信部入网/3C 认证、FCC 等)中出现 OnePlus 16 型号与发布日期;仅媒体转述不算查到。",
+          "failover": "若官方渠道与监管备案均无 OnePlus 16 记录,则转查 c12(官方规格发布时间可查性)以确认官方沉默,并据此把 c11 记为证伪方向。"
+        },
+        {
+          "gap": "若 c11 锚定到官方发布事实,则需确认该发布时点与 OPPO 近两年旗舰发布节奏是否吻合(c15),以区分 h1 与 h2 的时点夸大分支。",
+          "acceptance": "需页面正文级证据:OPPO/OnePlus 官方或主流科技媒体对近两年旗舰机型发布日期的明确记载,可列出至少两代机型的发布日期。",
+          "failover": "若节奏记录不可得,则放弃 c15,改以 c13 独立信源佐证作为 h3 的裁定路径。"
+        }
+      ],
+      "searchHints": [
+        "OnePlus 16 官方发布 新闻稿",
+        "OnePlus 16 工信部 入网 型号",
+        "OnePlus 16 launch date official announcement"
+      ],
+      "sideTargets": [
+        "c12",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "OnePlus 官网(www.oneplus.com)存在可公开访问的产品线页面,涵盖手机、平板与音频三类产品。",
+          "category": "官方渠道可核验性",
+          "parent": "c12",
+          "entityNames": [
+            "OnePlus"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c20",
+          "text": "OnePlus 官网曾发布 2023 年三款旗舰机型的发布公告,该公告文本可在官网检索到。",
+          "category": "发布节奏记录",
+          "parent": "c15",
+          "entityNames": [
+            "OnePlus"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c21",
+          "text": "苹果官网(www.apple.com)存在 iPhone 16 与 iPhone 16 Plus 的技术规格页面,列明配色等规格项。",
+          "category": "对标产品规格可核验性",
+          "parent": "c16",
+          "entityNames": [
+            "Apple",
+            "iPhone 16",
+            "iPhone 16 Plus"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c22",
+          "text": "OnePlus 与 Apple 在高端智能手机市场存在产品对标关系,可由双方官网在售机型规格页面对照核实。",
+          "category": "竞争关系",
+          "relationType": "竞争",
+          "parent": "c16",
+          "entityNames": [
+            "OnePlus",
+            "Apple"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "官网设有独立技术规格页的智能手机厂商",
+          "criteria": {
+            "condition": "厂商官网存在可公开访问的机型技术规格页面,且页面列明配色、尺寸等规格项",
+            "purpose": "为 c13 独立信源佐证提供可核验的官方规格页清单"
+          },
+          "members": [
+            "Apple",
+            "OnePlus"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 OPPO;统一信用代码 (未提供);事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "该证据逐项对应 claim 中的主体名、统一信用代码为空、传闻摘要、来源 other 与信号时间,直接支撑信封载明内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "内容为 OnePlus 产品发布宣传,未涉及信封元数据字段,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "内容为 OnePlus 官网产品介绍,未涉及信封元数据字段,不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E2 逐项载明 claim 所述信封字段(主体 OPPO、信用代码未提供、摘要、来源 other、信号时间),其余证据与信封元数据无关;claim 为对信封内容的转述,故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该片段仅泛泛提及设备间的效率与整合，未涉及 OnePlus 与 OPPO 的品牌归属或母子关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape.",
+          "reason": "该片段仅为 OnePlus 官网产品介绍，未提及 OPPO，也未涉及两者之间的归属关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均来自 OnePlus 官网同一谱系根，内容为产品发布与官网介绍，均未涉及 OnePlus 与 OPPO 之间的品牌归属或母子关系，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该证据讲的是 2023 年发布的三款旗舰产品，与 OnePlus 16 是否已真实发布或上市无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "该证据只是官网通用介绍页，未提及 OnePlus 16 的发布或上市，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均来自同一谱系根（oneplus.com），且内容均未涉及 OnePlus 16 的发布或上市事实，无法证实或证伪该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该证据讨论的是 2023 年发布的三款旗舰产品，与 OnePlus 16 的规格信息及发布时间无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "该证据只是 OnePlus 官网的通用介绍，未提及 OnePlus 16 的规格信息或发布时间。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及 OnePlus 16 的规格信息或发布时间，无法支持或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该证据是 OnePlus 官网关于 2023 年三款旗舰发布的介绍，未涉及 OnePlus 16 的任何规格，也未提供独立于 Gizmochina 的佐证，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "该证据是 OnePlus 官网首页的通用宣传文案，未提及 OnePlus 16 规格，也未构成对上述规格的独立佐证，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内两条证据均为 OnePlus 官网通用内容，未涉及 OnePlus 16 规格，也未提供任何独立于 Gizmochina 的佐证；claim 所要求的独立信源佐证在现有证据中缺失，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该证据是 OnePlus 2023 年发布三款旗舰产品的介绍，未涉及 OnePlus 16 的规格或发布信息，更未提及任何更正或撤销声明。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "该证据是 OnePlus 官网的通用产品宣传文案，未涉及 OnePlus 16，也未提及任何更正或撤销声明。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为 OnePlus 官网谱系（同一上游）的通用宣传内容，与 OnePlus 16 的更正或撤销声明无关，既不能支持也不能否定该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E5",
+          "direction": "无关",
+          "quote": "去年年底,高通宣布推出骁龙865旗舰移动平台,小米10系列成为了国内首发该移动平台的手机。",
+          "reason": "该证据讲的是骁龙865机型汇总，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E6",
+          "direction": "无关",
+          "quote": "国内已上市骁龙865机型汇总:11款手机售3499元起",
+          "reason": "该证据是骁龙865机型汇总，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E7",
+          "direction": "无关",
+          "quote": "小白8月份发布并开卖了多款骁龙888  Plus 新旗舰",
+          "reason": "该证据讲的是骁龙888粉丝专属机，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "OnePlus  Welcomes 2023 with the Launch of Three Flagship",
+          "reason": "该证据讲的是OnePlus在2023年发布旗舰机型，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据是OnePlus官网的通用介绍，与OPPO旗舰机型的发布节奏无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据记录OPPO近两年的旗舰机型发布节奏，因此无法判断OnePlus 16的发布时点是否符合其既往pattern。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "而苹果也将在同月推出搭载A19芯片的新一代iPhone。",
+          "reason": "该证据只提到骁龙8 Elite 2与苹果A19新iPhone同期发布，未涉及OnePlus 16的2nm芯片、9,000mAh电池或200MP主摄，也未论及对iPhone的竞争压力。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices",
+          "reason": "该证据是2023年OnePlus旗舰发布的通用介绍，未提及OnePlus 16的任何规格，也未涉及与iPhone的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据只是OnePlus官网的通用宣传语，未包含OnePlus 16的规格信息或与iPhone竞争的任何表述。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未涉及OnePlus 16的2nm芯片、9,000mAh电池、200MP主摄等具体升级，也未提供其构成对iPhone竞争压力的任何依据，claim无法据此得到支持或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该证据仅泛泛介绍一加新品发布带来的设备协同效率，未涉及 OnePlus 16 的实际销量、市场份额，也未涉及苹果的定价或产品策略调整，无法改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "该证据为一加官网产品导览文案，未提供 OnePlus 16 销量或份额数据，也未提及苹果策略调整，与 claim 的条件性论断无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均来自同一谱系根（www.oneplus.com）的官网宣传文案，既未提供 OnePlus 16 的实际销量或市场份额变化，也未涉及苹果定价/产品策略调整，claim 所设条件无一被证据触及，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "信封元数据给出标题与时间戳,与 claim 的标题和时间一致;但未提及 Gizmochina 与作者类型,仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官网旧文,与信封线索的发布者、时间、标题无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "OnePlus 官网首页摘要,不涉及该信封线索的发布信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅信封元数据支持标题与时间;Gizmochina 发布者与作者类型标注无证据支撑,且 E10/E8 同根于 oneplus.com 且无关。",
+      "subclaim": {
+        "text": "信封线索 rss_b70d333935dbb5747137711e 的事件摘要为 OnePlus 15 vs OnePlus 16: What are the upgrades?,信号识别时间为 2026-10-13T03:31:53+00:00。",
+        "evidenceIds": [
+          "evt_rumor_oppo_oneplus16_r2:E2"
+        ],
+        "reason": "E2 逐字给出标题与时间戳,但撑不起 Gizmochina 发布者与作者类型标注。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、来源类型与识别时间，未包含任何关于 OnePlus 16 或 OnePlus 15 芯片制程与型号的实质内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会( Snapdragon  Summit 2...",
+          "reason": "该证据讨论的是骁龙8 Elite 2 与小米16、苹果A19，未提及 OnePlus 16、OnePlus 15 或 2nm/3nm 制程，与 claim 无实质关联。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该证据为 OnePlus 2023 年产品发布的泛化描述，未涉及 OnePlus 16/15 的芯片型号或制程，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "该证据为 OnePlus 官网通用宣传文案，未包含任何芯片制程或型号信息，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均未提供 Gizmochina 文章内容，也未涉及 OnePlus 16 采用 2nm Snapdragon 8 Elite Extreme Gen 6、OnePlus 15 采用 3nm Snapdragon 8 Elite Gen 5 的实质表述；仅 E2 的信封摘要提及 OnePlus 15 vs OnePlus 16 的对比主题，但无芯片细节。无支持亦无矛盾证据，claim 维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该信封元数据只记录监测主体、来源类型与监测重点,未包含 9,000mAh 电池、200MP 主摄或 165Hz 刷新率等具体规格内容,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该内容为 OnePlus 2023 年产品发布的泛化描述,未提及 OnePlus 16 或任何 claim 中的规格参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该内容为 OnePlus 官网通用介绍,未涉及 OnePlus 16 的具体规格,无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未包含 claim 所述 Gizmochina 文章的具体规格内容(9,000mAh 电池、200MP 主摄、165Hz 刷新率),无一条能支持或反驳该断言,故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该信封元数据只记录监测主体、来源类型与识别时间,未包含充电功率或光学变焦的任何具体数值,不改变 claim 真伪判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该片段为 OnePlus 官网泛化宣传语,未涉及 OnePlus 16 充电功率或潜望长焦变焦倍数,与 claim 无实质关联。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该片段为官网首页导语,未提及任何具体规格参数,不构成对 claim 的支持或反驳。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未包含 OnePlus 16 与 OnePlus 15 的充电功率或潜望长焦变焦倍数对比信息,claim 所引 Gizmochina 文章内容无任何证据落地,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该信封元数据只记录监测主体、来源与监测重点,未包含均热板、导热凝胶或石墨层导热系数的任何数值,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该片段为 OnePlus 官网泛泛的效率与集成表述,未提及 40%、50% 或 2,100 W/m·K 等具体数值,无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该片段为官网产品导航性文字,不含 claim 所述散热材料参数,不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未包含 claim 所述的具体数值(40%、50%、2,100 W/m·K),也无 Gizmochina 文章原文,无法印证或推翻该转述,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "信封元数据仅记录监测主体与事件摘要标题,未包含 185fps/165fps 任何具体标称数值,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "为 OnePlus 2023 年产品发布通稿片段,与 OnePlus 16/15 的帧率标称无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "为 OnePlus 官网通用介绍片段,未涉及 Wind Chaser Game Core 或帧率数值。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 185fps 或 165fps 的具体标称,亦无 Gizmochina 原文;三条证据均不改变判断,claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该信封元数据只记录了传闻标题与监测任务，未包含任何关于屏幕尺寸、边框设计的内容，无法支持或反驳 claim 的具体设计描述。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该内容为 OnePlus 2023 年产品发布的泛泛描述，与 OnePlus 15/16 的屏幕与边框设计无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "该内容为 OnePlus 官网通用宣传语，未涉及 OnePlus 15 与 16 的具体设计参数。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据包含 Gizmochina 关于 OnePlus 15 与 OnePlus 16 共享 6.78 英寸直屏、窄边框与直角边框设计的原文或转述；仅有的信封元数据只给出文章标题，两条官网内容与 claim 无关，故无法证实也无法证伪。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "OPPO 或 OnePlus 官方渠道是否发布过 OnePlus 16 的规格信息,以及该发布的官方时间戳",
+          "acceptance": "需厂商官网(oneplus.com / oppo.com)产品页或官方新闻稿正文级证据,页面须载明机型名 OnePlus 16 与至少一项规格项,并带可核验的发布日期",
+          "failover": "若官网无 OnePlus 16 产品页,则转查官方社区/官方微博账号的发布记录;仍无则判定 c12 证伪方向成立,并转 c14(更正/撤销声明)"
+        },
+        {
+          "gap": "若官方页存在,其规格项与 Gizmochina 所述 2nm 芯片、9,000mAh 电池、200MP 主摄是否一致",
+          "acceptance": "需官方规格页正文级逐项比对记录(至少覆盖芯片制程、电池容量、主摄像素三项),一致/不一致均须逐字摘录官方原文",
+          "failover": "若官方页仅列配色尺寸等基础项而无核心规格,则记录为'官方未披露核心规格',转 c13 独立第三方信源佐证"
+        }
+      ],
+      "searchHints": [
+        "OnePlus 16 official specifications site:oneplus.com",
+        "OnePlus 16 官方 发布 规格 OPPO",
+        "OnePlus 16 launch date official announcement"
+      ],
+      "sideTargets": [
+        "c13",
+        "c14"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "oneplus.com 官网存在按国家/地区划分的独立站点(如 Global、United Kingdom、Ireland、Latvija),各站点分别以本地货币或本地化文案展示 OnePlus 产品页。",
+          "category": "渠道与站点结构",
+          "parent": "c10",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus",
+            "oneplus.com"
+          ],
+          "hypothesisLinks": [
+            "c10"
+          ]
+        },
+        {
+          "id": "c20",
+          "text": "oneplus.com 官网产品页在售机型包含 OnePlus Buds、OnePlus Buds Pro、OnePlus Buds Z 与 OnePlus Nord CE 2 5G,可作为核对 OnePlus 产品线命名与代际序列的官方基线。",
+          "category": "产品线基线",
+          "parent": "c4",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus",
+            "OnePlus Buds",
+            "OnePlus Buds Pro",
+            "OnePlus Buds Z",
+            "OnePlus Nord CE 2 5G"
+          ],
+          "hypothesisLinks": [
+            "c4",
+            "c5"
+          ]
+        },
+        {
+          "id": "c21",
+          "text": "oneplus.com 官网产品页中未见 OnePlus 16 的产品页或规格页,官网在售/展示机型清单与 Gizmochina 所述 OnePlus 16 规格之间缺少官方对应页面。",
+          "category": "官方信源核验",
+          "parent": "c12",
+          "priority": 4,
+          "relationType": null,
+          "entityNames": [
+            "OnePlus",
+            "oneplus.com",
+            "OnePlus 16"
+          ],
+          "hypothesisLinks": [
+            "c11",
+            "c12",
+            "c13"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "oneplus.com 官网按国家/地区划分的本地化站点",
+          "criteria": {
+            "root": "www.oneplus.com",
+            "特征": "同一官网域名下以国家或地区为后缀/标识的独立产品展示页",
+            "用途": "核对同一产品在不同站点是否同步上架、定价与规格表述是否一致"
+          },
+          "members": [
+            "OnePlus (Global)",
+            "OnePlus (United Kingdom)",
+            "OnePlus (Ireland)",
+            "OnePlus (Latvija)"
+          ]
+        },
+        {
+          "name": "oneplus.com 官网在售音频与中端机型产品页",
+          "criteria": {
+            "root": "www.oneplus.com",
+            "特征": "官网产品页中可查的耳机(Buds 系列)与 Nord 系列机型",
+            "用途": "建立官方产品线命名与代际基线,用于比对传闻机型的命名与规格"
+          },
+          "members": [
+            "OnePlus Buds",
+            "OnePlus Buds Pro",
+            "OnePlus Buds Z",
+            "OnePlus Nord CE 2 5G"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 OPPO;统一信用代码 (未提供);事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "该信封元数据逐项对应 claim 所述主体名、信用代码为空、传闻摘要、来源 other 与信号时间,直接支撑 claim 内容。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "内容为 OnePlus 产品发布宣传,未涉及信封元数据字段,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "官网产品介绍,与信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "耳机产品页内容,与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "耳机产品页内容,与 claim 所述信封字段无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E2(信号层信封元数据)逐项载明 claim 所述事件摘要、主体 OPPO、信用代码未提供、来源 other 与信号时间,其余证据为 OnePlus 产品页,与信封字段无关。claim 为对信封内容的转述,由 E2 直接印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "产品发布介绍，未提及 OPPO 或品牌归属关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "OnePlus 官网产品导览，未涉及与 OPPO 的关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "耳机产品页，未提及 OPPO。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页，未提及 OPPO。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "手机规格页，未提及 OPPO。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页，未提及 OPPO。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页，未提及 OPPO。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为 OnePlus 官网产品页面转载，谱系根相同，且内容均未涉及 OPPO 或品牌归属/母子关系，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该证据讲的是 2023 年发布的三款旗舰产品，与 OnePlus 16 是否已真实发布无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据只是官网通用介绍页，未提及 OnePlus 16 的发布或上市。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "该证据讲的是耳机产品，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "该证据讲的是耳机产品，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "该证据讲的是 Nord CE 2 5G，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "该证据讲的是耳机产品，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "该证据讲的是耳机产品，与 OnePlus 16 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及 OnePlus 16 的发布或上市，且同源于 oneplus.com 的通用产品页，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该内容讲的是 2023 年发布的三款旗舰产品，未提及 OnePlus 16 的规格信息，也未提及发布时间。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "这是 OnePlus 官网的通用宣传语，未涉及 OnePlus 16 的规格信息或发布时间。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "该内容讲的是 OnePlus Buds 耳机，与 OnePlus 16 手机无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "该内容讲的是英国站的 OnePlus Buds 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "该内容讲的是 OnePlus Nord CE 2 5G 的规格，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "该内容讲的是 OnePlus Buds Pro 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "该内容讲的是 OnePlus Buds Z 耳机，与 OnePlus 16 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部七条证据均来自同一谱系根（www.oneplus.com），且内容分别涉及 2023 年旗舰产品、Buds 系列耳机、Nord CE 2 5G 等，没有任何一条提及 OnePlus 16 的规格信息或发布时间，因此无法支持或反驳该 claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该内容为 OnePlus 2023 年产品发布的一般性介绍，未涉及 OnePlus 16 的任何规格，也未构成对 OnePlus 16 规格的独立佐证。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "该内容为 OnePlus 官网通用宣传语，未提及 OnePlus 16 规格，无法佐证或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois",
+          "reason": "该内容为 OnePlus Buds 耳机产品页，与 OnePlus 16 手机规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental",
+          "reason": "该内容为 OnePlus Buds 英国站产品页，与 OnePlus 16 规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J",
+          "reason": "该内容为 OnePlus Nord CE 2 5G 产品页，与 OnePlus 16 规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi",
+          "reason": "该内容为 OnePlus Buds Pro 产品页，与 OnePlus 16 规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r",
+          "reason": "该内容为 OnePlus Buds Z 产品页，与 OnePlus 16 规格无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内七条证据均来自同一谱系根 www.oneplus.com，且内容为 OnePlus 旧款产品或通用宣传页，无一涉及 OnePlus 16 的规格，也未出现官方新闻稿、其他主流科技媒体或监管备案对上述规格的独立佐证。claim 所述独立信源在现有证据中不存在，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "该内容为 OnePlus 2023 年产品发布宣传，未涉及 OnePlus 16 规格或发布信息的更正/撤销声明。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "官网首页宣传语，未提及 OnePlus 16 或任何更正/撤销声明。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois",
+          "reason": "耳机产品页，与 OnePlus 16 规格/发布更正无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental",
+          "reason": "耳机产品页（英国），与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J",
+          "reason": "Nord CE 2 5G 产品页，与 OnePlus 16 更正/撤销声明无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi",
+          "reason": "耳机产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r",
+          "reason": "耳机产品页，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为 OnePlus 官网产品宣传页（且同根于 www.oneplus.com），无一提及 OnePlus 16 的规格或发布信息，更无任何更正或撤销声明，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E5",
+          "direction": "无关",
+          "quote": "去年年底,高通宣布推出骁龙865旗舰移动平台,小米10系列成为了国内首发该移动平台的手机。",
+          "reason": "该证据讲的是骁龙865机型汇总，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E6",
+          "direction": "无关",
+          "quote": "国内已上市骁龙865机型汇总:11款手机售3499元起",
+          "reason": "该证据是骁龙865机型汇总，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E7",
+          "direction": "无关",
+          "quote": "小白8月份发布并开卖了多款骁龙888  Plus 新旗舰",
+          "reason": "该证据讲的是骁龙888粉丝专属机，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "OnePlus  Welcomes 2023 with the Launch of Three Flagship",
+          "reason": "该证据讲的是OnePlus在2023年发布旗舰机型，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据是OnePlus官网首页介绍，未涉及OPPO旗舰机型的发布节奏。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "该证据讲的是OnePlus Buds耳机，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "该证据讲的是OnePlus Buds耳机，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "该证据讲的是OnePlus Nord CE 2 5G，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "该证据讲的是OnePlus Buds Pro耳机，与OPPO旗舰机型的发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "该证据讲的是OnePlus Buds Z耳机，与OPPO旗舰机型的发布节奏无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据记录OPPO近两年的旗舰机型发布节奏，全部证据均与OPPO旗舰发布节奏无关，claim无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "而苹果也将在同月推出搭载A19芯片的新一代iPhone",
+          "reason": "该证据只讨论骁龙8 Elite 2与苹果A19芯片的发布时间，未涉及OnePlus 16的2nm芯片、9,000mAh电池或200MP主摄，也未涉及对iPhone的竞争压力。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices",
+          "reason": "该证据是2023年OnePlus旗舰产品发布的一般性介绍，与OnePlus 16的规格及对iPhone的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据是OnePlus官网的通用宣传语，未提及OnePlus 16的具体规格或与iPhone的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "该证据介绍的是OnePlus Buds耳机，与OnePlus 16手机及iPhone竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "该证据介绍的是OnePlus Buds耳机，与OnePlus 16手机及iPhone竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "该证据介绍的是OnePlus Nord CE 2 5G，与OnePlus 16及iPhone竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "该证据介绍的是OnePlus Buds Pro耳机，与OnePlus 16手机及iPhone竞争无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "该证据介绍的是OnePlus Buds Z耳机，与OnePlus 16手机及iPhone竞争无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及OnePlus 16的2nm芯片、9,000mAh电池、200MP主摄等规格，也未提供其与iPhone竞争关系的任何信息；唯一提及iPhone的E3仅谈芯片发布时间，不构成对claim的支撑或反驳。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t",
+          "reason": "一加官网旧产品发布文案，未涉及 OnePlus 16 销量、市场份额或苹果定价/产品策略，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe",
+          "reason": "官网首页宣传语，无销量/份额/苹果策略信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois",
+          "reason": "耳机产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental",
+          "reason": "耳机产品页（英国），与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J",
+          "reason": "Nord CE 2 5G 规格页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi",
+          "reason": "耳机产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r",
+          "reason": "耳机产品页，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为一加官网旧产品/配件页面，谱系根同为 www.oneplus.com，且无任何关于 OnePlus 16 实际销量、市场份额或苹果定价/产品策略调整的内容，claim 所设条件无一被满足，也无反证，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "支持",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?;主要来源 other;信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "信封元数据给出标题与时间戳,与 claim 的标题和时间一致;但未提及 rss_b70d333935dbb5747137711e 这一线索 ID、Gizmochina 发布方及作者类型'媒体',仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官方站点旧文,与信封线索的发布方、时间、标题无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "OnePlus 官网首页摘要,不涉及该信封线索。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "耳机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "耳机产品页,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E2 仅印证标题与时间戳,未覆盖线索 ID rss_b70d333935dbb5747137711e、发布方 Gizmochina 及作者类型'媒体';其余证据均无关,不足以证实整条 claim。",
+      "subclaim": {
+        "text": "信封线索的标题为 OnePlus 15 vs OnePlus 16: What are the upgrades?,信号识别时间为 2026-10-13T03:31:53+00:00。",
+        "evidenceIds": [
+          "evt_rumor_oppo_oneplus16_r2:E2"
+        ],
+        "reason": "E2 原文逐字给出事件摘要标题与信号识别时间,可完整支撑该收窄断言;发布方与作者类型无证据支撑,故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "信封元数据仅记录监测主体与信号识别时间,未涉及芯片制程或具体型号,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会( Snapdragon  Summit 2...",
+          "reason": "该文讨论骁龙8 Elite 2与小米16,未提及OnePlus 16/15的2nm或3nm制程,与claim无直接关联。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus官网2023年产品发布页,与OnePlus 16/15芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "官网首页概览,未涉及具体芯片型号或制程。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "耳机产品页,与手机芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页,与手机芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "Nord CE 2 5G产品页,与OnePlus 16/15芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页,与手机芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页,与手机芯片制程无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据直接涉及Gizmochina文章所述OnePlus 16采用2nm Snapdragon 8 Elite Extreme Gen 6、OnePlus 15采用3nm Snapdragon 8 Elite Gen 5的内容;E2仅记录事件摘要标题,其余均为无关产品页或他机型报道,claim无法被印证也无法被否证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "该证据仅为信号层信封元数据,只记录监测主体、来源与识别时间,未包含 9,000mAh 电池、200MP 主摄或 165Hz 刷新率等具体规格内容,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "该证据为 OnePlus 官网旧文摘要,未提及 OnePlus 16 或任何相关规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据为官网首页泛化描述,未涉及 OnePlus 16 具体参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "该证据关于 OnePlus Buds 耳机,与 OnePlus 16 手机规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "该证据关于 OnePlus Buds 耳机,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "该证据关于 OnePlus Nord CE 2 5G 的 90Hz 屏幕,与 OnePlus 16 的 165Hz 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "该证据关于 OnePlus Buds Pro 耳机,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "该证据关于 OnePlus Buds Z 耳机,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 Gizmochina 文章内容或 OnePlus 16 的 9,000mAh 电池、200MP 主摄、165Hz 刷新率等具体规格;仅有一条信号层元数据提及 OnePlus 15 vs OnePlus 16 的对比标题,不足以印证 claim 所述内容,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "仅为信号层信封元数据,只记录监测主体与事件摘要,未包含充电功率或潜望长焦变焦的具体数值,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官网旧文,内容为设备效率与集成的一般性表述,未涉及 OnePlus 16 充电功率或变焦规格。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "官网首页宣传语,无具体规格数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "耳机产品页,与手机充电功率和长焦变焦无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "耳机产品页,与 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "Nord CE 2 5G 页面,涉及屏幕与耳机孔,与 OnePlus 16 规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "耳机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "耳机产品页,提及充电但为耳机续航,与手机有线充电功率无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 OnePlus 16 与 OnePlus 15 的充电功率或潜望长焦变焦数值,亦无 Gizmochina 原文;全部证据与 claim 无关,无法支持或反驳,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "仅为信号层信封元数据，未包含均热板、导热凝胶或石墨层导热系数的任何具体数值，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官网旧文，泛泛谈效率与集成，未涉及 40%/50%/2,100 W/m·K 等具体参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "官网首页摘要，无散热材料参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "耳机产品页，与均热板/导热凝胶/石墨层无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页，与 claim 参数无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "Nord CE 2 5G 页面，仅涉屏幕与存储，无散热参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 Gizmochina 文章或 OnePlus 关于 40%、50%、2,100 W/m·K 的表述；全部证据或为信号层元数据，或为 OnePlus 官网无关产品页，均不构成支持或反驳，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "信封元数据仅记录监测主体与事件摘要标题,未包含 185fps/165fps 任何具体标称数值,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官方站点泛泛宣传,未涉及 Wind Chaser Game Core 帧率标称。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "官网首页宣传语,无帧率数据。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "耳机产品页,与手机游戏帧率无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "耳机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "Nord CE 2 5G 屏幕刷新率,非 Wind Chaser Game Core 帧率标称,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "耳机产品页,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "耳机产品页,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 Gizmochina 文章原文或 185fps/165fps 标称数值;仅信封元数据提及 OnePlus 15 vs OnePlus 16 对比标题,不足以印证 claim 具体内容,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "信封元数据仅记录监测任务与来源标题，未包含关于屏幕尺寸、边框设计的任何实质内容，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "OnePlus 官方旧文片段，未涉及 OnePlus 15/16 的屏幕或边框设计。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "官网首页摘要，无具体机型设计参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "耳机产品页，与手机屏幕设计无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "耳机产品页，与手机屏幕设计无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "Nord CE 2 5G 产品页，非 OnePlus 15/16，且未涉及 6.78 英寸或边框设计。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "耳机产品页，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "耳机产品页，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 Gizmochina 文章关于 OnePlus 15 与 OnePlus 16 共享 6.78 英寸直屏、窄边框与直角边框设计的表述；全部证据或为信封元数据或为无关的 OnePlus 官网产品页，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "OnePlus 与 OPPO 之间是否存在品牌归属或母子关系（c10 未决，且为 S0 关系类断言，需外部权威登记源或官方表述）",
+          "acceptance": "需权威登记源记录或官方页面正文级证据：如 OPPO 官网/投资者关系页、企业工商登记、官方新闻稿中明确表述 OnePlus 为 OPPO 旗下品牌/子品牌/关联公司",
+          "failover": "若官方页面无明确表述，改查权威媒体报道中引述官方口径的正文级片段；仍无则标注为无法从公开权威源证实，转下一环"
+        },
+        {
+          "gap": "若 c10 成立，需确认该关系是否影响 c16/c17 的竞争影响判断路径（即品牌归属是否使 OnePlus 16 的升级可归因于 OPPO 的经营动作）",
+          "acceptance": "需页面正文级证据说明 OPPO 与 OnePlus 在产品规划/发布上的协同关系（如联合发布、共享平台、官方组织架构表述）",
+          "failover": "若仅能证实品牌归属而无协同证据，则 c10 单独证实，c16/c17 维持未决，不强行推断"
+        }
+      ],
+      "searchHints": [
+        "OnePlus OPPO subsidiary brand relationship official",
+        "OPPO 旗下品牌 OnePlus 官方表述",
+        "OnePlus 16 OPPO 发布 官方"
+      ],
+      "sideTargets": [
+        "c15"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "Gizmochina 之外是否存在独立信源(官方新闻稿、其他主流科技媒体或监管备案)佐证 OnePlus 16 的规格",
+          "acceptance": "需页面正文级证据:至少一个非 Gizmochina 的独立信源页面正文中明确出现 OnePlus 16 及其至少一项规格(如 2nm 芯片/9000mAh/200MP),并记录来源域名与发布时间",
+          "failover": "若主流科技媒体无独立报道,改查监管备案(如 FCC/工信部入网)或厂商官方新闻稿页面"
+        },
+        {
+          "gap": "若找到独立信源,核对其规格表述与 Gizmochina 文章是否一致(是否存在矛盾)",
+          "acceptance": "需逐项比对:独立信源与 Gizmochina 在芯片制程、电池容量、主摄像素三项上表述一致或明确矛盾,记录差异点原文片段",
+          "failover": "若独立信源仅提及部分规格,则仅比对可核对项,其余标注信息不足"
+        },
+        {
+          "gap": "若独立信源与 Gizmochina 存在矛盾,查 OPPO/OnePlus 官方是否发布更正或撤销声明(c14)",
+          "acceptance": "需权威登记源记录或官方公告页面正文级证据,明确出现更正/撤销/澄清字样",
+          "failover": "若无官方声明,则 c14 标注为查无,维持 c13 的独立佐证结论"
+        }
+      ],
+      "searchHints": [
+        "OnePlus 16 2nm Snapdragon 8 Elite Extreme Gen 6 9000mAh 200MP",
+        "OnePlus 16 official announcement specs",
+        "OnePlus 16 FCC certification 工信部 入网"
+      ],
+      "sideTargets": [
+        "c14",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "头条系来源(www.toutiao.com)上存在多篇关于一加 16 的发布/体验类文章,其标题与正文将一加 16 描述为已发布机型。",
+          "category": "媒体覆盖",
+          "parent": "c11",
+          "priority": 3,
+          "entityNames": [
+            "一加 16",
+            "www.toutiao.com"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c20",
+          "text": "头条系来源文章称一加 16 首批搭载第六代骁龙8超级至尊版(8EE6)平台,并称其于 10 月 12 日发布、采取发布即开售模式。",
+          "category": "产品规格与发布时点",
+          "parent": "c4",
+          "priority": 3,
+          "entityNames": [
+            "一加 16",
+            "骁龙8EE6"
+          ],
+          "hypothesisLinks": [
+            "c4",
+            "c11"
+          ]
+        },
+        {
+          "id": "c21",
+          "text": "头条系来源文章称一加 16 配备 9000mAh 电池、185Hz 第四代东方屏与 LUMO 2 亿像素影像,与 Gizmochina 所述 9,000mAh、200MP、165Hz 存在刷新率数值差异。",
+          "category": "规格一致性",
+          "parent": "c5",
+          "priority": 4,
+          "entityNames": [
+            "一加 16"
+          ],
+          "hypothesisLinks": [
+            "c5",
+            "c13"
+          ]
+        },
+        {
+          "id": "c22",
+          "text": "头条系来源文章称 iQOO 16 的骁龙 8EE6 旗舰机电池确定为 8400mAh,该数值可与一加 16 的 9000mAh 作同平台机型横向比较。",
+          "category": "竞品规格对比",
+          "parent": "c5",
+          "priority": 3,
+          "relationType": "竞争",
+          "entityNames": [
+            "iQOO 16",
+            "一加 16"
+          ],
+          "hypothesisLinks": [
+            "c16"
+          ]
+        },
+        {
+          "id": "c23",
+          "text": "头条系来源文章称 iQOO 首款小平板配备 9000mAh 电池与 2nm 骁龙芯片,与一加 16 在电池容量与芯片制程表述上相同。",
+          "category": "竞品规格对比",
+          "parent": "c4",
+          "priority": 2,
+          "relationType": "竞争",
+          "entityNames": [
+            "iQOO",
+            "一加 16"
+          ],
+          "hypothesisLinks": [
+            "c16"
+          ]
+        },
+        {
+          "id": "c24",
+          "text": "本轮多条头条系来源文章均引用同一爆料博主(@数码闲聊站/站哥)的爆料作为规格信息来源,可核查这些文章是否共享同一上游信源。",
+          "category": "信源溯源",
+          "parent": "c13",
+          "priority": 4,
+          "entityNames": [
+            "数码闲聊站",
+            "www.toutiao.com"
+          ],
+          "hypothesisLinks": [
+            "c13",
+            "c18"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "搭载骁龙 8EE6 平台的旗舰机型",
+          "criteria": {
+            "芯片平台": "骁龙 8EE6 / 第六代骁龙8超级至尊版",
+            "证据要求": "有公开报道或官方页面明确标注该平台"
+          },
+          "members": [
+            "一加 16",
+            "iQOO 16"
+          ]
+        },
+        {
+          "name": "头条系来源中报道一加 16 发布/体验的文章",
+          "criteria": {
+            "来源域名": "www.toutiao.com",
+            "主题": "一加 16 发布或体验",
+            "证据要求": "标题或正文将一加 16 描述为已发布机型"
+          },
+          "members": [
+            "一加 16 手机正式发布:搭载 9000mAh 电池!",
+            "一加 16 体验:全面进化的全能旗舰",
+            "一加 16 背后:骁龙8EE6如何撑起“巅峰性能旗舰”"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "内容为泛泛的产品发布描述，未提及 OnePlus 16 的规格信息或发布时间。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio. Experience The Power of Shape. Get a sneak pe...",
+          "reason": "仅为官网通用宣传语，未涉及 OnePlus 16 规格或发布时间。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery lifeEnvironmental nois... ones to be listened to ...",
+          "reason": "关于 OnePlus Buds 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery lifeEnvironmental ... ones to be listened to f...",
+          "reason": "关于 OnePlus Buds 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display3.5mm Headphone Jack +Expandable Storage3.5mm Headphone J...",
+          "reason": "关于 OnePlus Nord CE 2 5G，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the UnheardOnePlus Buds ProHear the UnheardOnePlus Buds ProHear the UnheardRadi...",
+          "reason": "关于 OnePlus Buds Pro 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z. B o o s t y o u r b a s s M o r... A full charge provides a...",
+          "reason": "关于 OnePlus Buds Z 耳机，与 OnePlus 16 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E22",
+          "direction": "支持",
+          "quote": "刚刚发布的一加 16 用产品实力证明,并非如此。",
+          "reason": "该报道称一加 16“刚刚发布”，表明官方渠道已发布该机型，间接支持发布时间可查；但未直接给出规格信息或官方渠道来源，且为媒体体验文而非官方发布。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "多数证据为 OnePlus 官网其他产品页面，与 OnePlus 16 无关；仅一条媒体体验文提及“刚刚发布的一加 16”，可佐证发布事实，但未提供官方规格信息或明确发布时间，且同根转载不构成独立印证，故仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E5",
+          "direction": "无关",
+          "quote": "去年年底,高通宣布推出骁龙865旗舰移动平台,小米10系列成为了国内首发该移动平台的手机。",
+          "reason": "内容为骁龙865机型汇总,与OPPO旗舰机型发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E6",
+          "direction": "无关",
+          "quote": "国内已上市骁龙865机型汇总:11款手机售3499元起",
+          "reason": "同为骁龙865机型汇总,未涉及OPPO发布节奏。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E7",
+          "direction": "无关",
+          "quote": "小白8月份发布并开卖了多款骁龙888  Plus 新旗舰",
+          "reason": "内容为骁龙888粉丝专属机,与OPPO旗舰发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "OnePlus  Welcomes 2023 with the Launch of Three Flagship",
+          "reason": "为OnePlus 2023年发布信息,非OPPO旗舰机型发布节奏记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "OnePlus官网首页泛化描述,无OPPO旗舰发布节奏信息。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "耳机产品页,与旗舰机型发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页,与旗舰机型发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "Nord CE 2 5G产品页,非OPPO旗舰发布节奏记录。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页,与旗舰机型发布节奏无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页,与旗舰机型发布节奏无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及OPPO近两年旗舰机型发布节奏,无法支撑或反驳该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "而苹果也将在同月推出搭载A19芯片的新一代iPhone。",
+          "reason": "该证据只提到苹果将推出搭载 A19 芯片的新一代 iPhone，以及骁龙峰会的时间安排；它没有涉及 OnePlus 16 的 2nm 芯片、9,000mAh 电池或 200MP 主摄，也没有说明这些升级是否对 iPhone 构成竞争压力。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices",
+          "reason": "该证据是 OnePlus 2023 年旗舰产品发布的通用介绍，与 OnePlus 16 的规格及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "该证据是 OnePlus 官网的通用宣传语，没有涉及 OnePlus 16 的规格，也没有涉及它与 iPhone 的竞争关系。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "该证据介绍的是 OnePlus Buds 耳机，与 OnePlus 16 手机及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£79",
+          "reason": "该证据介绍的是 OnePlus Buds 耳机，与 OnePlus 16 手机及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³",
+          "reason": "该证据介绍的是 OnePlus Nord CE 2 5G，与 OnePlus 16 的规格及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "该证据介绍的是 OnePlus Buds Pro 耳机，与 OnePlus 16 手机及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "该证据介绍的是 OnePlus Buds Z 耳机，与 OnePlus 16 手机及其对 iPhone 的竞争压力无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E24",
+          "direction": "无关",
+          "quote": "8月26日,站哥曝光了iQOO首款小平板,最惊喜的是 9000 毫安时电池和轻薄机身,还有 2nm 骁龙芯片和大风量的散热风扇等等。",
+          "reason": "该证据中的 9000mAh 电池和 2nm 骁龙芯片指的是 iQOO 的小平板，而不是 OnePlus 16；它也没有涉及 iPhone 的竞争压力。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及 OnePlus 16 的 2nm 芯片、9,000mAh 电池或 200MP 主摄，也没有证据说明这些升级对 iPhone 构成竞争压力；唯一提到 9000mAh 与 2nm 芯片的证据指向 iQOO 小平板，其余证据均为 OnePlus 官网的通用页面或耳机、旧机型介绍，与 claim 无关。因此 claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "信号识别时间 2026-10-13T03:31:53+00:00",
+          "reason": "信封元数据只记录监测主体、摘要与识别时间，未提及 Gizmochina 文章是否为转载或首发，也未给出与其他转载卡的发布时间差异，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会",
+          "reason": "内容为骁龙峰会与芯片发布信息，与 Gizmochina 文章的转载/首发属性及转载卡时间线无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E4",
+          "direction": "无关",
+          "quote": "本以为会是首发骁龙888  Plus 的新机",
+          "reason": "内容为高通骁龙888机型与iPhone机模，未涉及 Gizmochina 或转载时间线。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E21",
+          "direction": "无关",
+          "quote": "据悉,一加 16 首批搭载第六代骁龙8超级至尊版",
+          "reason": "内容为一加16发布规格，未提及 Gizmochina 文章谱系或发布时间差异。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E22",
+          "direction": "无关",
+          "quote": "刚刚发布的一加 16 用产品实力证明,并非如此。",
+          "reason": "内容为一加16体验评测，与 Gizmochina 转载/首发判定及时间线信息无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及 Gizmochina 文章的转载/首发属性，也无其他转载卡的发布时间数据，claim 无法被证实或证伪，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "仅为信号层信封元数据，未涉及芯片制程或型号内容，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E3",
+          "direction": "无关",
+          "quote": "骁龙8 Elite 2移动平台将于2025年9月23日的骁龙峰会",
+          "reason": "讨论骁龙8 Elite 2与小米16，未提及OnePlus 16/15的2nm或3nm制程，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices",
+          "reason": "OnePlus 2023年产品发布泛泛表述，与OnePlus 16/15芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "官网首页泛泛介绍，未涉及具体芯片制程。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "耳机产品页，与手机芯片无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页，与手机芯片无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "Nord CE 2 5G 产品页，与 OnePlus 16/15 芯片制程无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页，与手机芯片无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页，与手机芯片无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E24",
+          "direction": "无关",
+          "quote": "还有 2nm 骁龙芯片和大风量的散热风扇等等",
+          "reason": "该文指 iQOO 小平板采用 2nm 骁龙芯片，并非 OnePlus 16/15，不能支持或反驳 claim 中关于 OnePlus 机型的具体断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据直接涉及 OnePlus 16 采用 2nm Snapdragon 8 Elite Extreme Gen 6 或 OnePlus 15 采用 3nm Snapdragon 8 Elite Gen 5 的具体断言；E24 仅提及 iQOO 小平板的 2nm 骁龙芯片，其余为信封元数据、无关产品页或他机型报道，均不构成印证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E2",
+          "direction": "无关",
+          "quote": "事件摘要:OnePlus 15 vs OnePlus 16: What are the upgrades?",
+          "reason": "仅为信号层信封元数据,未包含电池、主摄或刷新率的具体参数,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E10",
+          "direction": "无关",
+          "quote": "Delivering greater efficiency, speed and integration between devices, these latest releases enrich t...",
+          "reason": "一加官网旧文摘录,与 OnePlus 16 规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E8",
+          "direction": "无关",
+          "quote": "Discover the latest  OnePlus  Phones, Tablet, and Audio.",
+          "reason": "官网首页泛化描述,无具体参数。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E11",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free30 hours of battery life",
+          "reason": "关于耳机产品,与手机规格无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E12",
+          "direction": "无关",
+          "quote": "OnePlus  BudsSet your music free£7930 hours of battery life",
+          "reason": "耳机产品页,无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E13",
+          "direction": "无关",
+          "quote": "90Hz Fluid AMOLED Display³A dynamic display",
+          "reason": "Nord CE 2 5G 页面,非 OnePlus 16,无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E14",
+          "direction": "无关",
+          "quote": "OnePlus  Buds ProHear the Unheard",
+          "reason": "耳机产品页,无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E15",
+          "direction": "无关",
+          "quote": "Live your story with the  OnePlus  Buds Z.",
+          "reason": "耳机产品页,无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_oppo_oneplus16_r2:E21",
+          "direction": "矛盾",
+          "quote": "全球首发185Hz第四代东方屏,还配备LUMO 2亿风光影",
+          "reason": "该文称一加16为185Hz屏幕与2亿像素影像,与 claim 所述165Hz刷新率不符;电池9000mAh部分一致,但刷新率参数构成矛盾。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "唯一涉及 OnePlus 16 具体规格的证据(E21)在刷新率上给出185Hz,与 claim 的165Hz冲突,其余证据均无关,故意见为矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "OnePlus 16 是否已真实发布/上市,而非媒体前瞻或传闻",
+          "acceptance": "需权威登记源记录或官方页面正文级证据:oneplus.com 官网产品页/新闻稿明确列出 OnePlus 16 机型及其发布或上市状态;或监管备案(如 FCC/工信部入网)记录该机型",
+          "failover": "若官网与监管源均无 OnePlus 16 记录,则转向查 OnePlus 15 的官方发布页作为代际基线,并记录 OnePlus 16 无官方痕迹这一否定性证据"
+        },
+        {
+          "gap": "若官网存在 OnePlus 16 页面,其规格表述是否与 Gizmochina 所述一致(2nm 芯片、9000mAh、200MP)",
+          "acceptance": "需页面正文级证据:官方规格页逐项列明芯片平台、电池容量、主摄像素,可与 c4/c5 逐条比对",
+          "failover": "若官网页面仅列配色尺寸而无芯片/电池项,则改查高通官网骁龙平台机型列表是否标注 OnePlus 16"
+        },
+        {
+          "gap": "是否存在 Gizmochina 之外的独立信源佐证 OnePlus 16 已发布",
+          "acceptance": "需主流科技媒体或厂商新闻稿正文级证据,明确将 OnePlus 16 描述为已发布机型,且非转载 Gizmochina 同稿",
+          "failover": "若仅见同稿转载,则登记为 c18 时间线证据,并判定 c11 维持未决、c13 倾向证伪"
+        }
+      ],
+      "searchHints": [
+        "OnePlus 16 official site oneplus.com",
+        "OnePlus 16 launch announcement press release",
+        "OnePlus 16 FCC certification 入网"
+      ],
+      "sideTargets": [
+        "c12",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号的信封记录显示：事件编号为 evt_news_e6b0586431959dc8e455239b，主体名为 OPPO，主体统一社会信用代码字段为空，传闻摘要为“OnePlus 15 vs OnePlus 16: What are the upgrades?”，来源标记为 other，信号时间为 2026-10-13T03:31:53+00:00 [1][2][3][4][5]。\n\n解读环节将该信号定性为竞情，理由包括：信封 kind 为 rumor、主体为 OPPO、watchFocus 要求评估对监测企业苹果公司的影响，且线索内容为 OnePlus 16 相对 OnePlus 15 的硬件升级，而非采购或投标机会 [1]。\n\n关于 OnePlus 与 OPPO 之间是否存在品牌归属或母子关系，目前尚未核实，现有证据不足以确认该关系 [2][3][4][5][6]。\n\n需说明的是，上述信封要素与竞情定性属已记录事实，不构成对 OnePlus 16 发布真实性、规格准确性或对苹果竞争影响的确认；相关假设仍处于待验证状态。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**已证实事项。** 信封唯一线索 rss_b70d333935dbb5747137711e 由 Gizmochina 于 2026-10-13T03:31:53Z 发布，标题为 OnePlus 15 vs OnePlus 16: What are the upgrades?，作者类型标注为媒体 [1][2][3][4][5]。\n\n**待核实事项。** 关于 OnePlus 16 的发布或上市是否已真实发生、而非媒体前瞻或传闻，目前尚未核实 [1][2][3][4][5]。关于 OPPO 或 OnePlus 官方渠道是否发布过 OnePlus 16 的规格信息及其可查发布时间，目前尚未核实 [6][1][2][3][4]。关于 OPPO 或 OnePlus 是否就 OnePlus 16 的规格或发布信息发布过更正或撤销声明，目前尚未核实 [1][2][3][4][5]。关于 OPPO 近两年是否有公开的旗舰机型发布节奏记录、可用于判断 OnePlus 16 发布时点是否符合其既往 pattern，目前尚未核实 [7][8][9][1][2]。关于 Gizmochina 文章属同一底稿的转载还是原创首发、以及其与其他转载卡的发布时间差异所构成的时间线信息，目前尚未核实 [10][11][12][6][13]。\n\n**证据引用说明。** 上述判断仅基于本节给定证据摘录，未引入其他节内容；待证实断言均按未核实口径记录，不作事实升格。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本节仅就 OnePlus 16 相关规格信息的信源状况作事实性梳理。所有涉及具体参数的表述均来自 Gizmochina 文章，目前尚未核实，不得视为已确认事实。\n\n**关于芯片与制程。** Gizmochina 文章称 OnePlus 16 采用 2nm 制程的 Snapdragon 8 Elite Extreme Gen 6 芯片，而 OnePlus 15 采用 3nm 制程的 Snapdragon 8 Elite Gen 5 [1][2][3][4][5]。上述规格目前尚未核实。\n\n**关于电池、影像与显示。** Gizmochina 文章称 OnePlus 16 配备 9,000mAh 电池、200MP 主摄，并支持全系统 165Hz 刷新率显示 [6][1][3][4][5]。上述规格目前尚未核实。\n\n**关于充电与长焦。** Gizmochina 文章称 OnePlus 16 有线充电功率由 OnePlus 15 的 120W 降至 100W，潜望长焦光学变焦由 3.5x 降至 3x [1][3][4][5][7]。上述规格目前尚未核实。\n\n**关于散热。** Gizmochina 文章称 OnePlus 声称新均热板效能提升 40%、导热凝胶提升 50%，石墨层导热系数为 2,100 W/m·K [1][3][4][5][7]。上述表述目前尚未核实。\n\n**关于游戏性能。** Gizmochina 文章称 OnePlus 16 的 Wind Chaser Game Core 标称 185fps，而 OnePlus 15 第一代支持最高 165fps [1][3][4][5][7]。上述表述目前尚未核实。\n\n**关于外观设计。** Gizmochina 文章称 OnePlus 15 与 OnePlus 16 共享 6.78 英寸直屏、窄边框与直角边框的相似设计 [1][3][4][5][7]。上述表述目前尚未核实。\n\n**关于独立信源佐证。** 截至现有材料，除 Gizmochina 之外，尚未发现官方新闻稿、其他主流科技媒体或监管备案对上述规格构成独立佐证 [8][9][10][11][12]。该事项目前尚未核实，相关规格信息仍属单一来源。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于 OnePlus 16 的 2nm 芯片、9,000mAh 电池与 200MP 主摄等升级在高端安卓阵营中构成对苹果公司 iPhone 的竞争压力这一判断,目前尚未核实[c16]。相关证据仅指向该机型规格升级的报道与描述[c16],尚不足以支撑其已形成对 iPhone 的实际竞争压力。\n\n关于 OnePlus 16 的升级对苹果公司构成实质影响,目前尚未核实[c17]。该影响是否成立,需以该机型实际销量、市场份额变化或苹果定价/产品策略调整为条件[c17];在上述条件未获证据支持前,不应将实质影响表述为既成事实。\n\n需说明的是,现有材料中该机型规格信息主要来自单一来源报道,存在信源讹传或未经官方确认的可能,相关判断有待官方更正或独立信源进一步佐证。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "在对外竞情简报中,将 OnePlus 16 规格信息标注为“单一来源待核实”,并启动独立信源补充核查:检索 OPPO/OnePlus 官方新闻稿与官网规格页、监管备案(如工信部入网/3C 认证)及其他主流科技媒体,确认 2nm 芯片、9,000mAh 电池、200MP 主摄等参数是否被独立佐证。",
+          "rationale": "当前主导假设为“信源讹传”(h3,已证实 1 条、待证实 5 条),全部规格 claim(c4-c9)均仅来自 Gizmochina 单篇报道且状态为待证实;c13(独立佐证)与 c12(官方发布)均未落实。在独立信源出现前,不宜将上述参数作为确定竞情结论对外使用。",
+          "basisClaimIds": [
+            "c2",
+            "c4",
+            "c5",
+            "c13",
+            "c12"
+          ],
+          "hypothesisLabel": "信源讹传"
+        },
+        {
+          "action": "跟踪 OnePlus 16 的发布时点与官方确认状态:持续监测 OPPO/OnePlus 官方渠道及后续转载时间线,核实该机型是否已真实发布、官方规格发布时间是否可查,并与 OPPO 近两年旗舰发布节奏比对,判断本次报道属前瞻传闻还是已发布产品。",
+          "rationale": "h1(真实经营动态)与 h2(市场误读)均未裁定,c11(发布是否真实发生)、c12(官方发布与时间)、c15(发布节奏 pattern)、c18(转载时间线)全部待证实。本建议用于在两种假设间取得区分证据,不预设结论。",
+          "basisClaimIds": [
+            "c11",
+            "c12",
+            "c15",
+            "c18"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        },
+        {
+          "action": "对“对苹果构成竞争压力”的判断设置条件式跟踪指标:在获得该机型实际销量、市场份额变化或苹果定价/产品策略调整证据前,不将 OnePlus 16 升级列为高优先级竞争威胁,仅作为观察项纳入竞品动态监测。",
+          "rationale": "c16(构成对苹果竞争压力)与 c17(影响成立条件)均为待证实,且 c17 明确要求以实际销量、份额变化或苹果策略调整为条件;在条件未满足前,竞争影响结论仅为假设。",
+          "basisClaimIds": [
+            "c16",
+            "c17",
+            "c3"
+          ],
+          "hypothesisLabel": "市场误读"
+        },
+        {
+          "action": "补充核查 OnePlus 与 OPPO 的品牌归属关系及主体信息缺口:核实二者母子/品牌关系,并回填信封中为空的 OPPO 统一社会信用代码,以便后续按主体维度归集竞情与供应链风险。",
+          "rationale": "c10(品牌归属或母子关系)待证实,而 c1 显示主体统一社会信用代码为空;主体归属未确认会影响竞情归集与供应链风险监测的准确性,属基础信息补全。",
+          "basisClaimIds": [
+            "c1",
+            "c10"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        }
+      ]
+    }
+  }
+]

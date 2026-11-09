@@ -1,0 +1,248 @@
+{
+  "case_id": "topkg_2",
+  "event_id": "evt_topkg_2_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：项目编号 R-d748c0de48ea423c，项目名称“DR数字化摄影机采购项目公开招标公告”，采购方北京市密云区中医医院，金额 1580000.0 元，发布日期 2026-09-17。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "该招标公告在官方渠道（如中国政府采购网或北京市公共资源交易平台）存在对应原文，且未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "北京市密云区中医医院与本次 DR 设备供应商（若已确定）之间存在独立于本公告的供应关系信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "北京市密云区中医医院近两年有同等金额（百万元级）医疗设备采购的公开记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "北京市密云区中医医院既往公开采购记录中，采购方式以公开招标为主。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "本次 DR 数字化摄影机采购属于北京市密云区中医医院既定年度设备购置或建设规划的一部分。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "本企业（医疗AI/医学影像方向）具备参与 DR 数字化摄影机采购项目的资质与产品能力。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c16",
+      "text": "本次采购的招标文件对投标人资格（如医疗器械经营许可、注册证）设有本企业可满足的门槛。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c17",
+      "text": "北京市密云区中医医院既往采购项目中存在与本次金额量级相当且由同一供应商连续承接的记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c18",
+      "text": "北京市密云区中医医院在 2025-10-29 前后发布过“2025年度设备购置采购项目”公告，且该公告为真实记录而非模拟样本。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:信封 noveltyHistory 载明最相似项目为模拟样本,真实记录断言需外部核实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "信封 amountAnomaly 检测器记录：本项目金额 158.0 万元，为该采购单位过去 5 条有效金额中位数（34.0 万元）的 4.65 倍，金额异常得分 0.704。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "信封 frequencyAnomaly 检测器记录：截至当天近 30 天该采购单位采购 1 次，已完整观测的 4 个历史窗口平均 0.5 次，比值 2.00，频率异常得分 0.500。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "信封 noveltyAnomaly 检测器记录：该采购单位历史最相似项目为“【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）”（2025-10-29/模拟样本），相似度 0.736，新颖性异常得分 0.264。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "信封 relevance 检测器记录：项目与企业业务画像的语义相似度为 0.608，达到准入阈值 0.600。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "解读将本信号定性为“商机”，理由为公开招标形成的潜在投标/合作机会，且领域“医学影像与PACS”与企业画像吻合。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "信封 amountHistory 与 noveltyHistory 均含 4 个模拟样本（simulatedHistoryCount=4），历史基线不代表真实历史证据充分。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "信封 contentSourceNote 说明：基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:contentSourceNote 自述,信封字段直接可核,判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "北京市密云区中医医院在 2026-09-17 发布了“DR数字化摄影机采购项目公开招标公告”这一采购公告。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:目标公告本体不在池,发布事实不可核"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 17,
+    "flipped": 1,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

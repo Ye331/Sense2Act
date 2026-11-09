@@ -1,0 +1,1756 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor,watchFocus 为\"竞品动态\",summary 明确为\"竞品动态:小红书在海外开源发布大模型 dots3-note preview……内容平台下场造底座\",线索标题亦为\"小红书悄悄开源发布了自己的大模型,内容平台也要造底座\",指向竞争对手(小红书)自身技术/产品动态,而非招标合作机会或主体负面异动,故定性为竞情。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "信源讹传"
+      ],
+      "basisGaps": [
+        "该信号仅有媒体转述(极客公园经 toutiao.com 转载),缺少小红书官方开源仓库、模型卡或公告等一手信源,需先补齐一手发布证据以核实 dots3-note preview 的参数与开源事实",
+        "subjectCreditCode 为空,主体身份未经工商信息核验,需先补齐该主体的统一社会信用代码等基础信息"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:信号类型为 rumor,事件编号 evt_xhs_llm,主体为小红书,信号时间 2026-08-21,关注焦点为竞品动态,无关联招标记录。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "信封基础字段聚合复述,是全部推理的地基,但本身不含调查增量。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封 summary 称小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "核心事实断言,参数与开源事实若为真直接决定竞情结论,且时效衰减快。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为竞情,理由为指向竞争对手小红书自身技术/产品动态,而非招标合作机会或主体负面异动。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性复述,决定后续调查方向,但可由解读文本直接核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "线索 k1 与 k2 为同题同文转载(标题均为《小红书悄悄开源发布了自己的大模型,内容平台也要造底座》,作者极客公园),分别标注发布时间 2026-08-21 14:16 与 2026-08-20 14:31。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "同稿合并后的记载型 claim,是时间线锚点,但单源转载不构成独立佐证。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "小红书",
+            "极客公园"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "两条线索卡的发布时间相差约 24 小时(k2 标注 2026-08-20 14:31,k1 标注 2026-08-21 14:16),存在同日同题重复转载的时间差。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "时间线细节,用于判断传播节奏,业务影响有限。",
+          "hypothesisIds": [],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "小红书",
+            "极客公园"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "小红书与极客公园之间不存在持股、供应、任职、许可、诉讼对手、关联交易、担保、承继或协同关系,仅为媒体对被报道对象的报道关系。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "关系澄清类断言,用于排除信源利益关联,但当前无独立证据支撑。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "竞争",
+          "entityNames": [
+            "小红书",
+            "极客公园"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "小红书在海外(境外平台,如 Hugging Face 或 GitHub)真实发布了名为 dots3-note preview 的开源模型,且该发布未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "真实性方向的世界断言,直接决定竞情是否成立,且发布状态可能随时变更。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "dots3-note preview 的官方模型卡或开源仓库载明的总参数为 280B、激活参数为 16B、上下文长度为 512K,与信封转述一致。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "参数数值是竞情核心可比指标,需一手信源裁定,且模型卡可能随版本更新。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "小红书与 dots3-note preview 之间存在发布/开源主体归属关系,即该模型确由小红书(或其关联实体)研发并对外开源。",
+          "category": "关系",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "身份归属是竞情结论的关键,若归属不实则整条信号降级为讹传。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": "协同",
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "小红书在本次开源发布之前,已有对外公开发布或开源大模型的既往记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "当事方历史方向的世界断言,用于判断本次是延续还是新方向扩张,影响假设区分。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "小红书既往公开记录显示其长期依赖外部第三方大模型,而非自研底座。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "与 c10 构成方向相反的既往模式断言,是区分'新方向扩张'与'信源讹传'的关键。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "若 dots3-note preview 确为小红书开源发布,则对本企业构成底座层竞争压力,该影响在模型权重可下载且被第三方复现评测的条件下成立。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响与后果方向的世界断言,是结论节的核心条件句,卡住竞情结论。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 60,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "第三方独立评测或开发者复现记录证实 dots3-note preview 在 512K 上下文与多模态能力上的实际表现与宣称一致。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "能力宣称需外部复现裁定,直接影响竞争威胁评估的可信度。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 60,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "小红书主体身份未经工商信息核验,subjectCreditCode 为空,无法确认'小红书'所指的具体法律实体。",
+          "category": "实体",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "实体锚定缺口,影响后续所有外部采集的检索准确性。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "信封转述的'总参数 280B、激活参数 16B'与'内容平台下场造底座'的定性之间存在张力:16B 激活参数是否足以支撑'造底座'的结论需外部证据裁定。",
+          "category": "矛盾",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "矛盾型断言,若张力成立则'造底座'定性需降级,直接影响结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "小红书"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态",
+          "description": "小红书确已开源发布 dots3-note preview,参数与能力宣称基本属实,构成内容平台向底座层扩张的真实竞情。成立条件:存在一手开源仓库/模型卡,且第三方可复现。可区分 claim:c7(发布是否真实发生)、c8(参数是否与模型卡一致)、c12(竞争影响是否在可下载可复现条件下成立)。",
+          "claimIds": [
+            "c2",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "新方向扩张",
+          "description": "小红书此前长期依赖外部模型,本次开源是其首次或显著升级的自研底座动作,标志战略转向。成立条件:既往无同等规模自研开源记录,且本次发布为真实。可区分 claim:c10(既往是否有开源记录)、c11(既往是否依赖外部模型)、c15(激活参数规模是否支撑'造底座'定性)。",
+          "claimIds": [
+            "c2",
+            "c7",
+            "c8",
+            "c10",
+            "c11",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "信源讹传",
+          "description": "该信号仅为媒体转述(极客公园经 toutiao.com 转载),缺少小红书官方一手信源,存在参数夸大、发布主体误认或事件未真实发生的可能。成立条件:一手仓库/模型卡缺失或与转述不符,或发布已被更正撤销。可区分 claim:c7(发布是否真实且未被撤销)、c8(参数是否与模型卡一致)、c6(信源与主体是否存在利益关联导致转述偏差)。若上述 claim 均无法取得,需补'小红书官方公告或开源平台账号认证信息'才能区分。",
+          "claimIds": [
+            "c6",
+            "c7",
+            "c8",
+            "c15"
+          ],
+          "op": "OR"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "小红书在海外开源平台(Hugging Face / GitHub)的官方仓库地址、模型卡与发布账号认证信息是什么?",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "dots3-note preview 的官方参数(总参数、激活参数、上下文长度、模态)与信封转述是否逐项一致?",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "小红书所指的具体法律实体及其统一社会信用代码是什么?",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "小红书既往是否有对外公开发布或开源大模型的记录?时间与规模如何?",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "小红书此前依赖哪些外部第三方大模型?有无公开披露的供应或合作关系?",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "是否有第三方独立评测或开发者复现记录可核实 512K 上下文与多模态能力?",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "该发布是否已被小红书更正、撤回或下架?",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "极客公园与小红书之间是否存在持股、供应、任职、许可、诉讼对手、关联交易、担保、承继或协同关系?",
+          "relatedClaimId": "c6"
+        },
+        {
+          "text": "本企业在底座层与小红书是否存在直接竞争或客户重叠?影响在什么条件下成立?",
+          "relatedClaimId": "c12"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 小红书",
+          "reason": "该证据原文明确载明信号类型为 rumor、监测主体为小红书、信号识别时间为 2026-08-21、监测重点为竞品动态，与 claim 中信号类型、主体、信号时间、关注焦点四项吻合。但原文未出现事件编号 evt_xhs_llm，也未提及是否存在关联招标记录，故仅部分支持。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据，与 claim 的信号类型、主体、信号时间、关注焦点一致，但事件编号 evt_xhs_llm 与“无关联招标记录”在原文中无对应内容，且该证据谱系根为 signal_layer 单一来源，不足以完整证实整条 claim。",
+      "subclaim": {
+        "text": "信号类型为 rumor，主体为小红书，信号时间 2026-08-21，关注焦点为竞品动态。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E3"
+        ],
+        "reason": "该收窄断言逐字对应证据原文中的 rumor、监测主体 小红书、信号识别时间 2026-08-21、监测重点:竞品动态，去掉了原文未载明的事件编号与招标记录部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "统一信用代码 (未提供)",
+          "reason": "该信封元数据在监测主体小红书名下明确标注统一信用代码未提供,与 claim 所称 subjectCreditCode 为空、主体身份未经工商信息核验一致,使 claim 更可能为真。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,其'统一信用代码 (未提供)'直接支撑 subjectCreditCode 为空这一事实;但该证据为内部检测单一来源,且未涉及'无法确认具体法律实体'的进一步核验结论,故综合意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力",
+          "reason": "该证据是信号层信封元数据,其事件摘要逐字复述了 claim 的全部技术细节,与 claim 内容一致;但该证据属于单一上游来源(主要来源 toutiao.com),且为内部检测生成的摘要,并非独立信源,因此只能作为支持性线索,不足以单独证实。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据,其摘要与 claim 文本高度一致,方向为支持;但该证据谱系根为 signal_layer,属单一上游来源,无独立来源交叉印证,且信封本身标注为 rumor、credibility 为“中”,故不足以判定已证实,维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview",
+          "reason": "信封元数据将事件摘要标注为“竞品动态”，且内容指向小红书自身的技术发布（开源大模型），而非招标合作或主体负面异动，与 claim 的定性理由一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封元数据，其“监测重点:竞品动态”与事件摘要“竞品动态:小红书在海外开源发布大模型”直接支撑 claim 的定性及理由；但该证据为内部检测单一来源，谱系根为 signal_layer，无独立来源交叉印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "无关",
+          "quote": "线索 2 条。",
+          "reason": "该证据是信号层信封元数据，只说明监测到小红书开源大模型 dots3-note preview 的竞品动态，并提到“线索 2 条”，但未涉及 k1、k2 的标题、作者、发布时间，也未说明二者为同题同文转载，因此不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层元数据证据，未提供 k1、k2 的标题、作者或发布时间信息，无法印证 claim 所述的同题同文转载关系与两个时间戳，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c7",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "dots3-note preview 是否在境外开源平台(Hugging Face / GitHub)存在真实发布记录,且未被更正或撤销",
+          "acceptance": "需页面正文级证据:开源平台模型页或仓库页正文,载明模型名 dots3-note preview 与发布主体标识,且页面状态为正常(无删除/更正声明)",
+          "failover": "若境外平台检索无结果,改查小红书官方技术博客/公众号公告,或退一步查第三方媒体对开源仓库链接的引用"
+        },
+        {
+          "gap": "该发布主体是否确为小红书(或其关联实体),即 c9 的主体归属",
+          "acceptance": "需权威登记源记录或平台账号认证信息:开源平台组织账号认证、官方公告署名,能与小红书法律实体对应",
+          "failover": "若主体归属无法锚定,转查 c14 已证实的'主体身份未核验'缺口,登记为归属不明而非证伪"
+        },
+        {
+          "gap": "模型卡载明的总参数 280B、激活参数 16B、上下文 512K 是否与信封转述一致(c8)",
+          "acceptance": "需页面正文级证据:模型卡或仓库 README 原文中的参数字段,逐项与 280B/16B/512K 比对",
+          "failover": "若模型卡未列参数,改查 config.json 等技术文件或第三方复现评测记录(c13)"
+        }
+      ],
+      "searchHints": [
+        "dots3-note preview Hugging Face",
+        "小红书 开源大模型 dots3-note",
+        "dots3-note preview model card 280B 16B"
+      ],
+      "sideTargets": [
+        "c8",
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "华为官方渠道(如华为官网或官方账号)发布了关于昇腾 Atlas 800 A3、Atlas 900 A3 Super 等产品适配小红书 dots3-note preview 的公告,且公告中载明的适配对象名称与小红书开源模型名称一致。",
+          "category": "技术适配",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": "协同",
+          "parent": "c9",
+          "entityNames": [
+            "华为",
+            "小红书",
+            "dots3-note preview"
+          ],
+          "hypothesisLinks": [
+            "c9",
+            "c7"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "小红书自研模型 dots-note-3.0 有公开可查的 IMO(国际数学奥林匹克)相关评测成绩记录,且该记录与 dots3-note preview 被描述为同系列。",
+          "category": "模型能力",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "小红书",
+            "dots-note-3.0",
+            "dots3-note preview"
+          ],
+          "hypothesisLinks": [
+            "c13",
+            "c10"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "CDIT LLC 官网能力页列出的客户/项目清单中包含 CMS SPARC IDOS、VA FMBT、VA DOTS、SAMHSA 等美国联邦机构相关项目名称,该清单可在其官网原文逐项核对。",
+          "category": "供应商资质",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "CDIT LLC"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "国产算力厂商对小红书开源模型的适配公告圈",
+          "criteria": {
+            "description": "在官方渠道发布过针对小红书 dots3-note preview(或同系列模型)适配公告的国产 AI 芯片/算力厂商",
+            "timeWindow": "2026-08-14 模型发布之后",
+            "evidenceType": "厂商官方公告或官方账号发文"
+          },
+          "members": [
+            "华为"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 小红书;统一信用代码 (未提供);事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力——内容平台下场造底座;主要来源 toutiao.com;信号识别时间 2026-08-21;监测重点:竞品动态;线索 2 条。",
+          "reason": "该信封元数据直接载明信号类型 rumor、监测主体小红书、信号识别时间 2026-08-21、监测重点竞品动态,与 claim 各项要素吻合;但原文未出现事件编号 evt_xhs_llm,亦未明示“无关联招标记录”,这两项仅部分覆盖。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该报道讲的是小红书开源模型发布及华为昇腾适配,不涉及信封元数据字段(信号类型、事件编号、信号时间、关注焦点、招标记录),不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该报道讲的是小红书开源模型及其奥数成绩,与信封元数据字段无关,不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一直接相关的证据 E3 支持 claim 中信号类型 rumor、主体小红书、信号时间 2026-08-21、关注焦点竞品动态等要素,但事件编号 evt_xhs_llm 与“无关联招标记录”在证据原文中均无对应内容;E5、E6 与信封元数据无关。核心要素未被完整覆盖,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只说明本次开源发布本身，未涉及此前是否已有对外公开发布或开源大模型的既往记录，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "上个月,小红书自研大模型「 dots-note-3 .0」创下了一个历史记录",
+          "reason": "该证据提到上个月自研模型创纪录，但未说明其曾对外公开发布或开源，无法支撑或反驳既往公开发布/开源记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均只描述本次开源发布及自研模型成绩，未提供此前对外公开发布或开源大模型的既往记录，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "矛盾",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据表明小红书已发布开源大模型，与“长期依赖外部第三方大模型、而非自研底座”的断言方向相反。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "矛盾",
+          "quote": "小红书自研大模型「 dots-note-3 .0」创下了一个历史记录",
+          "reason": "该证据明确称小红书有“自研大模型”，直接与“而非自研底座”相矛盾。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "两条证据均指向小红书拥有自研大模型并已开源，与 claim 的“非自研底座”核心断言相矛盾；但证据谱系根同为 www.toutiao.com，独立性有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据确认 dots3-note preview 由小红书开源发布，支撑 claim 前件成立；但未涉及权重可下载、第三方复现评测或对本企业的竞争影响。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据同样确认小红书开源了 dots3-note 同系列模型，支撑前件；与 E5 同根（toutiao.com），不构成独立印证，且未涉及权重可下载与第三方复现条件。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根，仅能印证 dots3-note preview 由小红书开源发布这一前件，claim 中关于底座层竞争压力、权重可下载及第三方复现评测的条件均无证据支撑，故整体仍待证实。",
+      "subclaim": {
+        "text": "小红书已开源发布 dots3-note preview 大模型。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E5",
+          "evt_xhs_opensource_r2:E6"
+        ],
+        "reason": "两条支持证据均逐字蕴含该收窄断言，剥离了竞争影响与权重可下载、第三方复现等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "华为官方昨日宣布,昇腾 Atlas 800 A3、Atlas 900 A3 Super...",
+          "reason": "该证据仅涉及华为昇腾对 dots3-note preview 的适配与发布消息,未涉及第三方独立评测或开发者复现,也未涉及 512K 上下文与多模态能力的实际表现,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据仅介绍模型开源及同系列背景,未提供第三方独立评测或开发者复现记录,也未涉及 512K 上下文与多模态能力的实测表现,不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均来自同一谱系根(www.toutiao.com),且内容仅涉及模型发布与昇腾适配,均未提供第三方独立评测或开发者复现记录,无法证实或证伪 claim 所述的实际表现与宣称一致,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "统一信用代码 (未提供)",
+          "reason": "信号层信封元数据明确记录监测主体的统一信用代码未提供,直接支撑 claim 中 subjectCreditCode 为空、主体身份未经工商信息核验的部分。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只陈述小红书发布开源模型及华为适配,未涉及任何工商登记或统一信用代码信息,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据仅描述模型开源与奥数成绩,未提供主体身份或信用代码信息,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一涉及主体身份的证据(信号层信封元数据)明确记载统一信用代码未提供,与 claim 所述 subjectCreditCode 为空一致;其余两条证据仅涉及模型发布,不构成反证。但需注意该支撑仅来自单一来源(信号层),且 claim 中'无法确认具体法律实体'为对空值的推论,故意见为已证实,最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据仅说明小红书发布开源模型及昇腾适配，未涉及总参数280B、激活参数16B或'造底座'定性，无法裁定二者张力。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据仅介绍模型开源与奥数成绩，未提及参数规模或'造底座'定性，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根（www.toutiao.com），且均未涉及参数规模与'造底座'定性之间的张力，无外部证据可裁定，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力",
+          "reason": "信封元数据逐字复述了 claim 的全部技术参数,但该证据属于信号层转述,并非独立来源。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据独立确认了小红书开源发布 dots3-note preview 这一核心事实,但未涉及 MoE、280B/16B、512K 上下文等参数细节。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据确认了小红书开源同系列模型,但未提及 dots3-note preview 的具体参数,支撑力度有限。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据完整复述了 claim 的全部参数,另有两条 toutiao 来源独立确认小红书开源发布 dots3-note preview 这一核心事实;但参数细节仅见于信号层转述,独立来源未逐项印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview",
+          "reason": "信封元数据明确将事件定性为“竞品动态”，且摘要指向小红书自身开源大模型的技术动态，直接支撑 claim 的定性理由。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "报道内容为小红书自身发布开源大模型的技术动态，属竞品技术动态而非招标合作或主体负面异动，支撑定性。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "报道小红书自研模型开源，属竞争对手自身技术动态，支撑 claim 的定性理由。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "三条证据均指向小红书自身开源大模型的技术/产品动态，与 claim 所述“竞情”定性及理由一致；但 E5、E6 同根于 toutiao.com，独立性有限，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "无关",
+          "quote": "rumor 信封元数据:监测主体 小红书;统一信用代码 (未提供);事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力——内容平台下场造底座;主要来源 toutiao.com;信号识别时间 2026-08-21;监测重点:竞品动态;线索 2 条。",
+          "reason": "该证据只描述事件摘要与信号识别时间,未涉及 k1、k2 两条线索的标题、作者或发布时间,不能印证或推翻转载关系。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据讲的是华为昇腾适配与发布时间,与 k1、k2 是否同题同文转载、标题作者及标注时间无关。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据是另一篇报道的开头,未提及 k1、k2 的标题、作者极客公园或 2026-08-21 14:16 与 2026-08-20 14:31 两个时间标注,不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未涉及 k1 与 k2 的标题、作者及标注发布时间,无法验证同题同文转载关系,claim 维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据只涉及小红书发布开源模型及华为适配的时间,未提及任何线索卡的发布时间(k2 2026-08-20 14:31、k1 2026-08-21 14:16),无法支持或反驳 claim 的时间差断言。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据为模型开源报道,内容不含线索卡发布时间或转载时间差信息,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及线索卡 k1/k2 的发布时间标注,claim 所述约 24 小时时间差缺乏证据支撑,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只讲小红书开源模型与华为昇腾适配，未涉及小红书与极客公园之间的任何关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据只讲小红书开源模型的技术成绩，未提及极客公园，与持股、供应、任职等关系均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为同一谱系根（www.toutiao.com）的转载，且内容只涉及小红书开源模型，未提供任何关于小红书与极客公园关系的直接或间接信息，无法证实或证伪该关系断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该报道称小红书正式发布了 dots3-note preview 开源大模型，直接支持“真实发布”这一部分；但报道未说明发布平台是否为境外平台（如 Hugging Face 或 GitHub），也未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该报道称小红书同系列版本已开源，支持“真实发布”这一部分；但未提及发布平台是否为境外平台，也未涉及更正或撤销。该证据与 E5 同根（lineage_root 均为 www.toutiao.com），不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根（均为 toutiao.com），只能算一个上游来源，且均未覆盖 claim 中的“境外平台（如 Hugging Face 或 GitHub）”与“未被更正或撤销”两个联结条件，故仅能支持“小红书发布了 dots3-note preview 开源模型”这一部分，整体仍待证实。",
+      "subclaim": {
+        "text": "小红书发布了 dots3-note preview 开源大模型。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E5",
+          "evt_xhs_opensource_r2:E6"
+        ],
+        "reason": "两条支持证据均逐字蕴含“小红书发布/开源了 dots3-note preview（同系列版本）”，但都撑不起“境外平台发布”与“未被更正或撤销”这两个谓词，故收窄为发布事实本身。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只说明 dots3-note preview 已开源发布，以及昇腾完成适配，并未载明总参数 280B、激活参数 16B、上下文长度 512K 等任何规格数字，因此不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据只介绍同系列模型开源及其奥数成绩背景，未提及总参数、激活参数或上下文长度，无法印证或反驳 claim 中的规格数字。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同源于 www.toutiao.com，且均只报道 dots3-note preview 开源发布一事，未载明 280B 总参数、16B 激活参数、512K 上下文等规格，也未涉及“与信封转述一致”这一比对，故 claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据直接说明小红书正式发布 dots3-note preview 开源大模型，支持“小红书研发并开源该模型”这一归属关系。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据称小红书开源了同系列版本模型，与 claim 的发布/开源主体归属方向一致；但两条证据的谱系根同为 www.toutiao.com，不构成独立来源印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均指向小红书发布/开源 dots3-note preview，方向支持；但二者谱系根相同（www.toutiao.com），属同一上游转载，缺乏独立来源交叉印证，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号的信封信息载明：信号类型为 rumor，事件编号 evt_xhs_llm，主体为小红书，信号时间为 2026-08-21，关注焦点为竞品动态，且无关联招标记录 [1][2][3]。\n\n主体身份方面，小红书未经工商信息核验，subjectCreditCode 为空，目前无法确认“小红书”所指的具体法律实体 [1][2][3]。\n\n解读环节将本信号定性为竞情，理由是该信号指向竞争对手小红书自身的技术/产品动态，而非招标合作机会或主体负面异动 [1][2][3]。\n\n需说明的是，上述内容仅为信封与解读层面的记录，信号本身所涉事实（发布是否真实发生、参数是否与模型卡一致等）目前尚未核实，本节不作事实认定。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c7",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "小红书是否在境外开源平台(Hugging Face / GitHub)真实存在名为 dots3-note preview 的发布,且未被更正或撤销",
+          "acceptance": "需页面正文级证据:开源平台模型页或仓库页正文,载明模型名 dots3-note preview 与发布方账号/组织名,且页面状态为正常(非 404、非已删除、无撤销公告)",
+          "failover": "若境外平台检索无结果,改查小红书官方技术博客/官方账号公告;仍无则转 c8 以模型卡参数为锚反向检索"
+        },
+        {
+          "gap": "该发布主体是否确为小红书(或其关联实体),而非同名第三方或媒体误认",
+          "acceptance": "需权威登记源记录或平台认证信息:开源平台组织页的认证/归属说明,或与 c14 工商主体可对应的官方账号声明",
+          "failover": "若归属无法锚定,登记为未决并转问人裁决口径(发布主体认定范围)"
+        },
+        {
+          "gap": "发布是否已被更正或撤销(排除信源讹传假设 h3 的撤销分支)",
+          "acceptance": "需页面正文级证据:模型页/仓库页的更新日志、README 或平台公告中无撤销/更正声明,或存在明确的下架记录",
+          "failover": "若无更新日志可查,以页面当前可访问状态与最近提交时间作为弱证据登记,并标注证据粒度不足"
+        }
+      ],
+      "searchHints": [
+        "dots3-note preview Hugging Face",
+        "小红书 dots3-note 开源 模型卡",
+        "dots3-note preview GitHub xiaohongshu"
+      ],
+      "sideTargets": [
+        "c8",
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "华为官方渠道(如华为官网、昇腾社区或华为官方公众号)发布了关于昇腾 Atlas 800 A3、Atlas 900 A3 Super 等产品适配小红书 dots3-note preview 的公告,且公告中载明的适配对象名称与小红书发布名称一致。",
+          "category": "事件核实",
+          "parent": "c9",
+          "priority": 4,
+          "relationType": null,
+          "entityNames": [
+            "华为",
+            "小红书",
+            "dots3-note preview",
+            "昇腾 Atlas 800 A3",
+            "Atlas 900 A3 Super"
+          ],
+          "hypothesisLinks": [
+            "c9",
+            "c7"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "华为昇腾与小红书 dots3-note preview 之间存在适配/供应关系,即昇腾侧公开声明完成对该模型的 0 Day 适配。",
+          "category": "关系",
+          "parent": "c9",
+          "priority": 4,
+          "relationType": "供应",
+          "entityNames": [
+            "华为",
+            "小红书",
+            "dots3-note preview"
+          ],
+          "hypothesisLinks": [
+            "c9"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "华为官宣适配与小红书模型发布之间的时间间隔不超过 3 天(小红书 8 月 14 日发布、华为'昨日'宣布),该时间差可由双方官方原文的发布日期核实。",
+          "category": "时间线",
+          "parent": "c7",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "华为",
+            "小红书",
+            "dots3-note preview"
+          ],
+          "hypothesisLinks": [
+            "c7"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "报道该适配消息的媒体(www.toutiao.com 上的 IT之家稿件)与华为、小红书之间不存在持股、供应、任职、许可、诉讼对手、关联交易、担保、承继或协同关系,仅为媒体对被报道对象的报道关系。",
+          "category": "关系",
+          "parent": "c6",
+          "priority": 2,
+          "relationType": null,
+          "entityNames": [
+            "IT之家",
+            "www.toutiao.com",
+            "华为",
+            "小红书"
+          ],
+          "hypothesisLinks": [
+            "c6"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "国产 AI 芯片厂商对国产开源大模型的 0 Day 适配圈",
+          "criteria": {
+            "description": "在国产 AI 芯片/加速卡官方渠道公开宣布对某国产开源大模型完成 0 Day 或首批适配的厂商-模型配对",
+            "timeWindow": "近 12 个月",
+            "verifiableBy": "厂商官方公告原文中的适配对象名称与发布日期"
+          },
+          "members": [
+            "华为昇腾",
+            "小红书 dots3-note preview"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 小红书;统一信用代码 (未提供);事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力——内容平台下场造底座;主要来源 toutiao.com;信号识别时间 2026-08-21;监测重点:竞品动态;线索 2 条。",
+          "reason": "该信封元数据直接载明信号类型 rumor、主体小红书、信号时间 2026-08-21、关注焦点竞品动态,与 claim 各字段吻合;但未出现事件编号 evt_xhs_llm 与'无关联招标记录'字样,仅部分字段可逐字对应。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该报道讲的是小红书开源模型发布与华为适配,不涉及信封元数据字段(信号类型、事件编号、信号时间、关注焦点、招标记录),不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该文为模型开源报道,未涉及信封元数据,与 claim 无直接关联。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "与 E5 同根(www.toutiao.com)的重复转载,内容同样不涉及信封元数据字段,不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一直接相关的 E3 仅能逐字印证 rumor、小红书、2026-08-21、竞品动态等字段,未出现事件编号 evt_xhs_llm 与'无关联招标记录'的表述;其余证据同根且与信封元数据无关,不足以支撑整条 claim 为已证实。",
+      "subclaim": {
+        "text": "信号层信封元数据载明:监测主体为小红书,信号识别时间为 2026-08-21,监测重点为竞品动态。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E3"
+        ],
+        "reason": "E3 原文逐字蕴含主体、信号时间与关注焦点三项,但不含事件编号与招标记录,故收窄为可被该证据完整支撑的断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只说明本次开源发布本身,未涉及此前是否已有对外公开发布或开源大模型的既往记录。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据描述的是本次开源事件及同系列模型,未提供此前公开发布或开源大模型的既往记录。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "与 E5 同根转载,内容相同,同样只涉及本次发布,不涉及既往记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均只描述本次 dots3-note preview 开源发布,且 E5 与 E9 同根,均未提及此前是否有对外公开发布或开源大模型的既往记录,无法支持或否定 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "矛盾",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据表明小红书已发布自研开源大模型，与“长期依赖外部第三方大模型、而非自研底座”的断言方向相反。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "矛盾",
+          "quote": "小红书自研大模型「 dots-note-3 .0」创下了一个历史记录",
+          "reason": "该证据明确称小红书有“自研大模型”，直接与“而非自研底座”相矛盾。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "矛盾",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "与 E5 同根（lineage_root 均为 www.toutiao.com），内容相同，同样指向小红书自研开源大模型，与 claim 矛盾。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "三条证据（其中 E5 与 E9 同根，不构成独立印证）均显示小红书已发布自研开源大模型 dots3-note preview，并称其为“自研大模型”，与“长期依赖外部第三方大模型、而非自研底座”的断言相矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据确认小红书开源发布了 dots3-note preview,支撑 claim 的前件(开源发布),但未涉及权重可下载、第三方复现评测及对本企业的竞争影响。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据同样确认小红书开源了 dots3-note 同系列版本,支撑 claim 的前件,但未涉及权重可下载、第三方复现评测及竞争影响。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "与 E5 内容相同、同根(www.toutiao.com),属同一上游转载,不构成独立印证;仅支撑开源发布这一前件。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据同根(www.toutiao.com),实为同一上游的转载,仅能确认小红书开源发布 dots3-note preview 这一前件;claim 所依赖的'模型权重可下载且被第三方复现评测'条件及'对本企业构成底座层竞争压力'的推断均无证据支撑,故维持待证实。",
+      "subclaim": {
+        "text": "小红书 8 月 14 日正式发布 dots3-note preview 开源大模型。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E5",
+          "evt_xhs_opensource_r2:E6",
+          "evt_xhs_opensource_r2:E9"
+        ],
+        "reason": "证据仅能逐字支撑'小红书开源发布 dots3-note preview'这一事实联结,撑不起权重可下载、第三方复现评测及竞争压力等谓词,故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "仅报道发布与昇腾适配,未涉及第三方独立评测或开发者复现,也未涉及512K上下文与多模态实际表现。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "介绍开源与同系列模型背景,无第三方评测或复现记录,不涉及512K上下文与多模态表现验证。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "与E5同根同文,内容为发布与适配消息,不构成对评测/复现的印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为同一上游(toutiao.com)的发布/适配报道,无任何第三方独立评测或开发者复现记录,claim 所依赖的核心证据缺失,无法证实亦无矛盾材料。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "统一信用代码 (未提供)",
+          "reason": "信号层信封元数据明确标注统一信用代码未提供,直接支撑 subjectCreditCode 为空、主体身份未经工商信息核验的断言。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只涉及小红书发布开源大模型及华为适配,未涉及任何工商信息或统一信用代码,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据只涉及模型开源与奥数成绩,未涉及主体身份或信用代码核验,不改变判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据与 E5 同根(www.toutiao.com),内容为模型发布与昇腾适配,未涉及工商信息,不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一涉及主体身份的证据 E3 明确记载统一信用代码未提供,与 claim 的 subjectCreditCode 为空、无法确认具体法律实体一致;其余证据均不涉及工商核验,不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据只说明小红书发布了开源模型、华为昇腾做了适配,既未给出总参数 280B、激活参数 16B 的规格,也未涉及'内容平台下场造底座'的定性,无法裁定两者之间是否存在张力。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据只讲模型开源与奥数成绩,未提及参数规模或'造底座'定性,不改变 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据与 E5 内容相同、谱系根同为 www.toutiao.com,属同一上游转载,且同样未涉及参数规格与'造底座'定性,不构成独立印证也不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均只报道小红书开源模型发布与昇腾适配,未提供总参数 280B、激活参数 16B 的规格数据,也未涉及'内容平台下场造底座'的定性,无法裁定 16B 激活参数是否足以支撑'造底座'结论;且 E5 与 E9 同根,不构成独立来源。故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview,采用 MoE 架构,总参数 280B、激活参数 16B,支持 512K 上下文,具备文本与多模态能力",
+          "reason": "信封元数据逐字复述了 claim 的全部技术细节,但属信号层转述,非独立原始来源。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "独立媒体报道确认小红书开源发布 dots3-note preview,但未涉及 MoE、280B/16B、512K 上下文等参数细节。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "确认小红书开源同系列模型,但未提及 dots3-note preview 名称及具体架构参数。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "与 E5 内容相同、同根(toutiao.com),属同一上游转载,不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据完整复述 claim 全部细节,另有独立媒体确认开源发布事实;但架构与参数细节仅见于信号层转述,独立来源仅支撑发布事实。",
+      "subclaim": {
+        "text": "小红书正式发布 dots3-note preview 开源大模型。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E5",
+          "evt_xhs_opensource_r2:E9"
+        ],
+        "reason": "E5/E9 逐字蕴含发布事实,但撑不起 MoE、280B/16B、512K 上下文等参数联结。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "支持",
+          "quote": "事件摘要:竞品动态:小红书在海外开源发布大模型 dots3-note preview",
+          "reason": "信封元数据明确将事件摘要定性为“竞品动态”，且监测重点为“竞品动态”，直接支撑 claim 中“解读将本信号定性为竞情”这一部分。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据表明小红书自身发布了开源大模型，属于竞争对手自身的技术/产品动态，而非招标合作机会或主体负面异动，支撑 claim 的定性理由。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据表明小红书开源了自研模型，属于竞争对手自身技术/产品动态，支撑 claim 的定性理由。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "与 E5 内容相同、同根（www.toutiao.com），仅作同源转载，不构成独立印证，但方向上仍支撑 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封元数据明确将信号定性为“竞品动态”，且多条证据显示小红书自身开源发布大模型，属于竞争对手自身技术/产品动态，而非招标合作机会或主体负面异动，claim 的定性与理由均获支撑；但 E5、E9 同根，独立来源有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E3",
+          "direction": "无关",
+          "quote": "线索 2 条",
+          "reason": "信封元数据仅描述事件摘要与来源，未涉及 k1/k2 的标题、作者或发布时间，无法印证转载关系。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据讲华为昇腾适配与发布时间，未提及 k1/k2 标题、作者极客公园或 2026-08-21/2026-08-20 的标注时间。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据为另一篇报道，作者署名与极客公园不符，也未涉及 k1/k2 的转载关系与标注时间。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "与 E5 同根同文，内容同样不涉及 k1/k2 的标题、作者与发布时间标注。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均未涉及 k1 与 k2 的标题、作者署名或两条标注发布时间，claim 所述转载关系与时间信息无任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "该证据只涉及小红书发布开源模型及华为适配,未提及任何线索卡的发布时间(k2 2026-08-20 14:31 / k1 2026-08-21 14:16),不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "编辑|杜伟、杨文终于,小红书 IMO 满分夺金模型的同系列版本开源了!",
+          "reason": "该证据仅描述模型开源事件,未包含线索卡发布时间或转载时间差信息,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "IT之家8 月 16 日消息,小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型。",
+          "reason": "与 E5 同根转载,内容同样不涉及线索卡发布时间,无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未提及 k2/k1 线索卡的发布时间或约 24 小时时间差,claim 缺乏任何证据支撑,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只讲小红书开源大模型与华为昇腾适配，未涉及小红书与极客公园之间的任何关系，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据只讲小红书自研模型开源，未提及极客公园，与 claim 所述关系无涉。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "华为官方昨日宣布,昇腾 Atlas 800 A3、Atlas 900 A3 Super",
+          "reason": "该证据与 E5 同根（同为 toutiao 转载），内容为华为昇腾适配，未涉及极客公园，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均只涉及小红书开源模型及华为适配，未提供任何关于小红书与极客公园之间持股、供应、任职等关系的信息，既不能支持也不能否定 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该报道称小红书正式发布 dots3-note preview 开源大模型，支持“真实发布”这一部分；但未提及发布平台是否为境外平台（Hugging Face/GitHub），也未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该报道称小红书同系列版本已开源，支持“真实发布开源模型”这一部分；但未明确模型名称为 dots3-note preview，也未提及境外平台或是否被撤销。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "内容与 E5 相同，且 lineage_root 同为 www.toutiao.com，属同一上游转载，不构成独立印证；仅就本条而言支持“真实发布”。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据同根（www.toutiao.com），不构成独立来源印证；且均未覆盖 claim 中“境外平台（如 Hugging Face 或 GitHub）”与“未被更正或撤销”两个联结条件，故仅能支撑“小红书发布了 dots3-note preview 开源模型”这一收窄断言，整体 claim 仍待证实。",
+      "subclaim": {
+        "text": "小红书正式发布了 dots3-note preview 开源大模型。",
+        "evidenceIds": [
+          "evt_xhs_opensource_r2:E5",
+          "evt_xhs_opensource_r2:E9"
+        ],
+        "reason": "E5/E9 原文逐字含“小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型”，可完整支撑该收窄断言，且不含境外平台与未撤销等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "无关",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据只说明模型已发布、昇腾已适配，未载明总参数、激活参数或上下文长度，无法支持或反驳 claim 中的具体数值。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "无关",
+          "quote": "小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据只介绍模型开源与同系列背景，未给出 280B/16B/512K 等参数信息。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "无关",
+          "quote": "华为官方昨日宣布,昇腾 Atlas 800 A3、Atlas 900 A3 Super...",
+          "reason": "该证据与 E5 同根（同一上游转载），内容为硬件适配公告，未涉及模型参数规格。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未载明 dots3-note preview 的总参数、激活参数或上下文长度，claim 的核心数值无任何证据支撑，且 E5 与 E9 同根不构成独立来源，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E5",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "该证据明确称小红书正式发布 dots3-note preview 开源大模型，直接支撑发布/开源主体归属关系。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E6",
+          "direction": "支持",
+          "quote": "终于,小红书 IMO 满分夺金模型的同系列版本开源了",
+          "reason": "该证据称小红书开源了同系列版本，支撑小红书为开源主体。"
+        },
+        {
+          "evidenceId": "evt_xhs_opensource_r2:E9",
+          "direction": "支持",
+          "quote": "小红书 8 月 14 日正式发布  dots3-note   preview  开源大模型",
+          "reason": "内容与 E5 相同，同属 toutiao.com 谱系根，属同一上游转载，不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "三条证据均指向小红书发布/开源 dots3-note preview，但谱系根均为 www.toutiao.com，实为同一上游转载，独立来源仅一条；按独立来源规则最终判决由代码裁定，本意见为已证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c8",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "dots3-note preview 是否存在官方模型卡或开源仓库页面,且页面载明总参数 280B、激活参数 16B、上下文 512K",
+          "acceptance": "需页面正文级证据:模型卡/仓库 README 原文中同时出现模型名 dots3-note preview 与 280B/16B/512K 三项参数表述",
+          "failover": "若模型卡存在但参数表述缺失或不一致,转记录差异并改查 c9(主体归属)与 c15(参数规模与定性张力)"
+        },
+        {
+          "gap": "该模型卡/仓库的发布主体账号是否为小红书官方或可核验的关联实体账号",
+          "acceptance": "需权威登记源记录:开源平台组织账号的认证信息或官方域名/主体声明,能与小红书主体对应",
+          "failover": "若账号归属无法核验,转查 c7 的发布是否被更正撤销,并登记为信源讹传假设的支撑证据"
+        },
+        {
+          "gap": "是否存在第三方独立评测或开发者复现记录,佐证 512K 上下文与多模态能力实际表现",
+          "acceptance": "需页面正文级证据:第三方评测/复现帖原文含模型名与可复现的评测结论或数据",
+          "failover": "若无第三方复现,转查 c12 的竞争影响条件是否成立,并标注复现证据缺口"
+        }
+      ],
+      "searchHints": [
+        "dots3-note preview model card",
+        "小红书 dots3-note 280B 16B 512K",
+        "dots3-note Hugging Face GitHub"
+      ],
+      "sideTargets": [
+        "c9",
+        "c15"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "小红书与 dots3-note preview 之间是否存在发布/开源主体归属关系:需在开源平台(Hugging Face / GitHub)定位该模型的组织账号或仓库归属方,确认发布者是否为小红书(或其关联实体)。",
+          "acceptance": "需页面正文级证据:模型卡或仓库页面明确载明发布组织/作者为小红书或其关联实体(含组织主页链接与账号名),并记录抓取时间与 URL。",
+          "failover": "若开源平台检索不到该模型或归属方为第三方个人/非小红书实体,则转查小红书官方技术博客/公众号是否发布同名模型公告;两者皆无则记 c9 证伪方向证据并转 c7 撤销核查。"
+        },
+        {
+          "gap": "在锚定发布主体后,核对模型卡载明的总参数 280B、激活参数 16B、上下文 512K 是否与信封转述一致(承接 c8,但仅作搭车核对,不驱动本轮)。",
+          "acceptance": "需模型卡正文级证据:参数表或配置文件中出现 280B/16B/512K 的连续原文片段。",
+          "failover": "若模型卡未列参数,改查仓库 config.json 或 README;仍无则标注 c8 信息不足。"
+        }
+      ],
+      "searchHints": [
+        "dots3-note preview huggingface",
+        "小红书 dots3-note 开源 模型卡",
+        "dots3-note github xiaohongshu"
+      ],
+      "sideTargets": [
+        "c8",
+        "c7"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c17",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "华为昇腾侧是否存在针对 dots3-note preview 的 0 Day 适配官方公告(当前 c17 名下仅 1 条证据,且为待证实状态)",
+          "acceptance": "需厂商官方公告原文级证据:公告正文中出现适配对象名称(dots3-note preview 或同系列模型名)与发布日期,且发布渠道为昇腾官方站点或官方认证账号",
+          "failover": "若昇腾官方渠道无该公告,改查其他国产算力厂商(如寒武纪、壁仞、摩尔线程)官方渠道是否有同模型适配公告,用于判定 coh_e61d96c713 圈是否为空"
+        },
+        {
+          "gap": "该适配公告是否可被独立第三方信源交叉印证(避免仅凭单一厂商自述)",
+          "acceptance": "需至少一个与厂商官方渠道异源的独立信源(行业媒体正文级报道或模型仓库 README 中的适配方列表)提及同一厂商-模型配对",
+          "failover": "若无异源印证,则将该公告降级登记为单一自述证据,并在报告中标注信源独立性不足"
+        }
+      ],
+      "searchHints": [
+        "昇腾 dots3-note preview 0 Day 适配",
+        "华为昇腾 小红书 开源大模型 适配公告",
+        "dots3-note preview Ascend 适配"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**既往开源与自研记录。** 关于小红书在本次开源发布之前是否已有对外公开发布或开源大模型的既往记录,目前尚未核实[c10]。关于小红书既往公开记录是否显示其长期依赖外部第三方大模型、而非自研底座,同样目前尚未核实[c11]。上述两项均属待证实断言,现有证据不足以支撑定性。\n\n**线索时间线。** 关于线索 k1 与 k2 是否为同题同文转载(标题均为《小红书悄悄开源发布了自己的大模型,内容平台也要造底座》,作者极客公园),以及分别标注发布时间 2026-08-21 14:16 与 2026-08-20 14:31,目前尚未核实[c4]。关于两条线索卡发布时间相差约 24 小时(k2 标注 2026-08-20 14:31,k1 标注 2026-08-21 14:16)、存在同日同题重复转载时间差一节,目前尚未核实[c5]。\n\n**关联方关系。** 关于小红书与极客公园之间是否存在持股、供应、任职、许可、诉讼对手、关联交易、担保、承继或协同关系,以及是否仅为媒体对被报道对象的报道关系,目前尚未核实[c6]。\n\n**小结。** 本节所列五项断言均处于待证实状态,尚无已证实或相互矛盾的证据口径;时间线先后与关联方性质均需一手信源或平台认证信息进一步核验后方可定性。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n据信封 summary 转述，小红书在海外开源发布大模型 dots3-note preview，采用 MoE 架构，总参数 280B、激活参数 16B，支持 512K 上下文，具备文本与多模态能力 [1][2][3][4]。上述内容目前仅为转述口径，其一手来源与真实性尚待核实。\n\n关于发布行为本身，即小红书是否在境外平台（如 Hugging Face 或 GitHub）真实发布名为 dots3-note preview 的开源模型、且该发布未被更正或撤销，目前尚未核实 [2][3][4]。\n\n关于模型规格，dots3-note preview 的官方模型卡或开源仓库是否载明总参数 280B、激活参数 16B、上下文长度 512K，并与信封转述一致，目前尚未核实 [2][3][4]。\n\n关于主体归属，小红书与 dots3-note preview 之间是否存在发布/开源主体归属关系，即该模型是否确由小红书（或其关联实体）研发并对外开源，目前尚未核实 [2][3][4]。\n\n关于能力验证，是否有第三方独立评测或开发者复现记录证实该模型在 512K 上下文与多模态能力上的实际表现与宣称一致，目前尚未核实 [2][3][4]。\n\n关于定性张力，信封转述的“总参数 280B、激活参数 16B”与“内容平台下场造底座”的定性之间存在张力：16B 激活参数是否足以支撑“造底座”的结论，需外部证据裁定，目前尚未核实 [2][3][4]。\n\n关于外部适配关系，华为昇腾与 dots3-note preview 之间是否存在适配/供应关系（即昇腾侧公开声明完成对该模型的 0 Day 适配），当前给定证据列表中无对应证据，无法核实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于 dots3-note preview 是否构成底座层竞争压力，目前尚未核实。现有材料仅支持条件性表述：若 dots3-note preview 确为小红书开源发布，则对本企业构成底座层竞争压力；该影响在模型权重可下载且被第三方复现评测的条件下成立 [1][2][3]。\n\n上述判断的成立依赖两项前置条件：其一，发布行为真实发生；其二，模型权重可下载并可由第三方复现评测。在给定证据中，这两项条件均未取得一手开源仓库或模型卡等直接支撑，故本节不作事实性认定，仅保留为待证实断言。相关信源目前以媒体转述为主，发布主体与参数宣称的一手核验仍有缺口，需补充小红书官方公告或开源平台账号认证信息后方可区分。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "优先补充核查一手信源:检索 Hugging Face / GitHub 上是否存在名为 dots3-note preview 的官方仓库或模型卡,并核验发布账号是否经小红书(或其关联实体)认证;同时比对模型卡载明的总参数、激活参数、上下文长度与信封转述是否一致。",
+          "rationale": "当前主导假设 h1(真实经营动态)与 h3(信源讹传)尚未裁定,区分二者的关键 claim c7、c8、c9 均为待证实;现有信息仅来自极客公园经 toutiao.com 的同题转载(c4、c5 待证实),缺少一手仓库/模型卡。在取得一手信源前,不宜将本信号作为确定竞情投入资源。",
+          "basisClaimIds": [
+            "c2",
+            "c4",
+            "c5",
+            "c7",
+            "c8",
+            "c9"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        },
+        {
+          "action": "核验发布主体法律实体:通过工商信息补全 subjectCreditCode,确认'小红书'所指具体法律实体,并核查该实体与境外开源账号之间的归属关系;同时排查小红书与极客公园之间是否存在持股、任职、关联交易等利益关系。",
+          "rationale": "c14 已证实主体身份未经工商核验、subjectCreditCode 为空,无法确认'小红书'所指法律实体;c6(媒体与被报道方无利益关联)仍待证实。主体不清将直接影响后续竞情归因与应对对象选择。",
+          "basisClaimIds": [
+            "c14",
+            "c6",
+            "c9"
+          ],
+          "hypothesisLabel": "信源讹传"
+        },
+        {
+          "action": "跟踪第三方复现与评测:监测是否出现开发者复现记录或独立评测,重点验证 512K 上下文与多模态能力的实际表现;同时跟踪华为昇腾侧是否公开声明对该模型完成 0 Day 适配,以评估供应链与生态影响。",
+          "rationale": "c12 明确竞争影响仅在权重可下载且被第三方复现评测的条件下成立,c13、c17 均待证实。在复现证据出现前,底座层竞争压力的判断仅为条件性结论,需持续跟踪而非即时反应。",
+          "basisClaimIds": [
+            "c12",
+            "c13",
+            "c17"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        },
+        {
+          "action": "补充核查小红书既往模型发布记录:检索其此前是否有对外公开发布或开源大模型的记录、是否长期依赖外部第三方模型,以判定本次动作属'新方向扩张'还是既有路线延续;并评估 16B 激活参数是否足以支撑'造底座'定性。",
+          "rationale": "h2(新方向扩张)成立依赖 c10、c11 与 c15,三者均待证实;c15 已指出转述参数与'内容平台下场造底座'定性之间存在张力。若既往已有同等规模自研开源记录,则本次信号的战略意义需下调,相应调整竞情响应力度。",
+          "basisClaimIds": [
+            "c10",
+            "c11",
+            "c15"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        }
+      ]
+    }
+  }
+]

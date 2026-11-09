@@ -1,0 +1,264 @@
+{
+  "case_id": "topkg_1",
+  "event_id": "evt_topkg_1_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：项目编号 R-dc5ff0e21e0c9c13，采购方北京大学第一医院，金额 20000000.0 元，发布日期 2026-09-07，项目名称为北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "本次 CT 采购公告在官方招标发布渠道真实发布且未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:目标公告本体不在证据池(采集泛化未直取),发布事实语料内不可核,待证实保守正确"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "官方招标正文载明的预算金额为 2000 万元，与信封字段一致。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:池内无官方正文,一致性比较无从核起"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "北京大学第一医院近两年存在同等金额（千万元级）的医疗设备采购记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "本次 CT 采购属于北京大学第一医院已公开的年度设备更新建设规划之内。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "北京大学第一医院与本次 CT 采购的潜在供应商之间存在独立于本公告可查证的合作或供应关系。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "北京大学第一医院既往公开采购记录中，公开招标方式占主导地位。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c16",
+      "text": "本企业具备参与本次 CT 采购投标所需的医学影像设备相关资质与产品能力。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c17",
+      "text": "本次 CT 采购公告的投标截止时间在发布后 30 天内，商机窗口具有时效性。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:发布日期与截止时间均信封载明,30 天内为两日期算术可核,判据 A(与 nayong c13 同口径)",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c18",
+      "text": "本次采购的金额异常得分 0.899 与频率异常得分 0.194 同时出现，构成频次与金额的双重异常提示。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c19",
+      "text": "解读所称“属延续性设备更新采购而非全新方向”与种子标签“新方向扩张”之间存在定性冲突。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读文本与种子标签均在解读台账内,定性冲突为语料内可比对事实,判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "金额异常检测器给出得分 0.899，并解释本项目金额 2000.0 万元为该采购单位过去 83 条有效金额中位数（253.5 万元）的 7.89 倍。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "频率异常检测器给出得分 0.194，解释为截至当天近 30 天该采购单位采购 9 次，已完整观测的 4 个历史窗口平均 7.25 次，比值 1.24。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "新颖性异常检测器给出得分 0.069，解释为该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』（2026-07-16），相似度 0.931，比较基数为 87 个历史项目。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "解读将本信号定性为“商机”，理由为招标信号与企业业务画像语义相似度 0.661、达到准入阈值 0.600，构成潜在投标/合作机会。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "解读登记了三个种子标签：正常大额采购、真实经营动态、新方向扩张。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读登记三个种子标签,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "金额异常与新颖性异常的历史基线分别含 63 个和 66 个模拟样本，检测器自述不代表真实历史证据充分。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "该记录未抓取官方招标正文，信封自述未补造金额、参数或中标结果。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:contentSourceNote 自述未抓正文未补造,信封字段直接可核,判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "北京大学第一医院在 2026-07-16 发布了医学影像科数字X线机(DR)采购项目公开招标公告。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 15,
+    "flipped": 4,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

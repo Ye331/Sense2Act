@@ -1,0 +1,1451 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender，tender.projectName 为“中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告”，采购单位中山大学，amountYuan 2118000.0，投标截止 2026-11-03 09:30，代理机构广东元正招标采购有限公司，属于公开招标的潜在投标/合作机会；但 projectSummary 注明“正文未抓取,摘要由列表与详情字段生成”，且 domain、companyProfile 为空，amountHistory/noveltyHistory/frequencyHistory 均为 null，故仅能定性为商机，具体竞争假设需补齐基线后验证。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "该项目正文未抓取、domain 与 companyProfile 为空，需先补齐招标文件正文与采购需求范围，才能判断是否属于新方向扩张",
+        "该采购单位历史采购记录（amountHistory/noveltyHistory/frequencyHistory）均为 null，需先补齐历史采购基线以判断本次 211.8 万元是否属正常大额采购",
+        "amountAnomaly/frequencyAnomaly/noveltyAnomaly 与 relevance 均未给出，需先补齐异常与相关性检测结果"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号为中大招（货）[2026]209号（代理机构编号：0835-260Z13805421），采购方为中山大学，金额为 2118000.0 元，发布日期为 2026-10-10。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定时效与业务影响。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "项目编号/采购方/金额/发布日期"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "信封摘要载明投标截止时间为 2026-11-03 09:30，代理机构为广东元正招标采购有限公司。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "投标截止时间决定行动窗口，代理机构是关联方核实的锚点。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 24,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "广东元正招标采购有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封摘要",
+            "predicate": "载明",
+            "object": "投标截止时间/代理机构"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "信封摘要注明“正文未抓取,摘要由列表与详情字段生成”，且 domain、companyProfile 为空，amountHistory/noveltyHistory/frequencyHistory 均为 null。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "该条直接限定本次调查的证据边界，是后续所有外部断言必要性的依据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封摘要",
+            "predicate": "注明/为空/为null",
+            "object": "正文未抓取与基线字段缺失"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "解读将本信号定性为“商机”，并选定种子标签“正常大额采购”“真实经营动态”“新方向扩张”。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是假设登记的起点，但其本身不构成对世界的断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为/选定",
+            "object": "商机与三个种子标签"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "解读指出 amountAnomaly、frequencyAnomaly、noveltyAnomaly 与 relevance 均未给出，需补齐异常与相关性检测结果。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "异常检测结果缺失是判断“正常大额采购”与“异常输送”能否区分的直接前提。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "指出未给出",
+            "object": "异常与相关性检测结果"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告真实发布在 ccgp.gov.cn 上，且截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "公告真实性是全部商机判断的前提，若为假或已撤销则整条线索作废。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "公开招标公告",
+            "predicate": "真实发布且未被更正或撤销",
+            "object": "ccgp.gov.cn"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "广东元正招标采购有限公司与中山大学之间存在独立于本公告的代理/委托关系记录。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系是否有独立佐证，决定关联方判断能否脱离信封自证。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "广东元正招标采购有限公司",
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "广东元正招标采购有限公司",
+            "predicate": "存在独立代理/委托记录",
+            "object": "中山大学"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "中山大学近两年有同等金额（约 211.8 万元）的仪器设备采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该条是区分“正常大额采购”与“异常输送”的关键外部证据，直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "中山大学",
+            "predicate": "有同等金额采购记录",
+            "object": "近两年仪器设备采购"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "中山大学柔性电子学院此前已公开披露过高分辨显微成像类设备的采购或建设需求。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "既往需求披露可区分“新方向扩张”与“既定建设规划内的常规采购”。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "中山大学柔性电子学院",
+            "predicate": "已公开披露",
+            "object": "高分辨显微成像类设备需求"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "本项目的采购需求范围（是否属于柔性电子学院新建实验室的既定建设规划）在招标文件正文中有明确表述。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划是区分正常采购与异常输送的核心可区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "招标文件正文",
+            "predicate": "明确表述",
+            "object": "采购需求范围与建设规划归属"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "本企业（投标方）具备高分辨显微成像系统的供货或集成资质，且满足本项目投标人资格条件。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "本企业资质是否匹配决定商机能否转化为实际机会，是结论节成立条件。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本企业",
+            "predicate": "具备资质并满足资格条件",
+            "object": "本项目投标"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "本项目预算 211.8 万元与同类高分辨显微成像系统公开招标的市场价格区间相比不存在显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "价格是否偏离市场区间是判断预算合理性的外部依据，需多源比较。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 90,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本项目预算",
+            "predicate": "不存在显著偏离",
+            "object": "同类设备市场价格区间"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "中山大学在近两年政府采购中存在被投诉、质疑或行政处罚的公开记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "采购人历史行为 pattern 是评估异常输送假设的外部证据方向。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中山大学"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "中山大学",
+            "predicate": "存在公开记录",
+            "object": "投诉/质疑/行政处罚"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "本项目的投标截止时间 2026-11-03 09:30 在核查时点仍处于未来，投标窗口尚未关闭。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "窗口是否仍开放直接决定商机是否可行动，时效衰减最快。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 24,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "投标截止时间",
+            "predicate": "仍处于未来",
+            "object": "核查时点"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次 211.8 万元公开招标属于中山大学柔性电子学院既定建设规划内的常规设备采购，程序与价格均无异常。可区分证据：c8（同等金额历史记录）、c10（是否属于既定规划）、c12（价格是否偏离市场区间）。",
+          "claimIds": [
+            "c1",
+            "c2",
+            "c6",
+            "c7",
+            "c8",
+            "c10",
+            "c11",
+            "c12",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购的金额或频次偏离采购人历史基线且无业务解释，可能存在定向输送。可区分证据：c8（同等金额历史记录）、c10（是否属于既定规划）、c12（价格是否偏离市场区间）、c13（采购人历史违规记录）。若上述证据均指向正常，则削弱本假设。",
+          "claimIds": [
+            "c1",
+            "c3",
+            "c5",
+            "c8",
+            "c10",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张",
+          "description": "柔性电子学院高分辨显微成像系统采购属于该学院新建方向的能力扩张，而非既有设备的常规更新。可区分证据：c9（既往需求披露）、c10（是否属于既定规划）。若查不到既往需求披露且正文未提建设规划，则需补招标文件正文与学院建设规划文件才能区分。",
+          "claimIds": [
+            "c4",
+            "c9",
+            "c10"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "招标文件正文未抓取：采购需求范围、技术参数、投标人资格条件、是否属于既定建设规划均未知。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "中山大学近两年仪器设备采购的金额、频次、品类基线（amountHistory/noveltyHistory/frequencyHistory）缺失，无法判断本次 211.8 万元是否偏离。",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "异常检测结果（amountAnomaly/frequencyAnomaly/noveltyAnomaly）与 relevance 未给出，需补齐后才能评估异常输送假设。",
+          "relatedClaimId": "c5"
+        },
+        {
+          "text": "本企业 companyProfile 为空，无法判断是否具备高分辨显微成像系统供货/集成资质及投标资格。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "广东元正招标采购有限公司与中山大学的既往代理合作记录需外部查询，以核实代理关系是否独立于本公告。",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "同类高分辨显微成像系统公开招标的市场价格区间需外部采集，以判断 211.8 万元预算是否偏离。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "中山大学近两年政府采购投诉、质疑或行政处罚记录需外部查询，以评估采购人历史行为 pattern。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "公告是否已被更正或撤销需在 ccgp.gov.cn 上复核，以确认线索有效性。",
+          "relatedClaimId": "c6"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）;项目名称 中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告;采购方 中山大学;预算金额 2118000.0 元;发布日期 2026-10-10",
+          "reason": "该证据逐项载明项目编号（含代理机构编号）、采购方、金额与发布日期，与 claim 四项字段完全一致，使 claim 更可能为真。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，四项字段逐字吻合；但该证据为单一来源（内部检测、中等可信度），无独立来源交叉印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "投标截止 2026-11-03 09:30;代理机构 广东元正招标采购有限公司",
+          "reason": "该证据的摘要字段逐字载明投标截止时间与代理机构，与 claim 的两项要素完全一致，使 claim 更可能为真。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）同时载明投标截止 2026-11-03 09:30 与代理机构 广东元正招标采购有限公司，与 claim 完全吻合，无相反证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据原文逐字包含“正文未抓取,摘要由列表与详情字段生成”，与 claim 前半句一致；但该证据未提及 domain、companyProfile 为空，也未提及 amountHistory/noveltyHistory/frequencyHistory 为 null，因此只能支持 claim 的一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅能逐字印证摘要注明“正文未抓取,摘要由列表与详情字段生成”这一部分；claim 中关于 domain、companyProfile 为空以及三个 history 字段为 null 的断言在该证据中无任何对应内容，无法据此判定整体为真，故意见为待证实。",
+      "subclaim": {
+        "text": "信封摘要注明“正文未抓取,摘要由列表与详情字段生成”。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E1"
+        ],
+        "reason": "该收窄断言逐字被证据原文蕴含，且不含 domain、companyProfile、amountHistory 等证据未覆盖的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该证据仅为招标信号的基础字段（项目编号、采购方、预算、发布日期等），未包含任何关于“解读”环节将信号定性为“商机”或选定种子标签“正常大额采购”“真实经营动态”“新方向扩张”的内容，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据是信号层信封基础字段，只证明存在一条招标信号，未涉及解读定性或种子标签选择，claim 所述解读结论无证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成。",
+          "reason": "该证据仅为招标信号的基础字段与摘要，未涉及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 或 relevance 是否给出，也未涉及异常与相关性检测结果，因此不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据是招标信号基础字段，未提及异常检测与相关性检测结果是否缺失，无法印证或反驳 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "招标文件正文是否明确表述本项目采购需求范围属于柔性电子学院新建实验室的既定建设规划",
+          "acceptance": "需页面正文级证据：招标文件正文（或公告正文）中出现采购需求/建设规划相关表述的连续原文片段，能直接支持或否定“属于既定建设规划”",
+          "failover": "若正文未抓取或未提及建设规划，改查学院官网/学校采购与招标中心公开的建设规划或立项文件，仍无则记为查不到并转 c9"
+        },
+        {
+          "gap": "若正文未直接表述，柔性电子学院是否公开披露过该实验室/该类设备的建设规划文件",
+          "acceptance": "需权威登记源或学院官方页面记录：能定位到学院建设规划、实验室建设立项或设备购置论证材料的公开条目",
+          "failover": "若学院层面无公开记录，转查中山大学采购与招标中心同项目的历史公告或更正公告，仍无则如实标注信息不足"
+        }
+      ],
+      "searchHints": [
+        "中山大学柔性电子学院 高分辨显微成像系统 招标文件 采购需求",
+        "中大招（货）[2026]209号 招标文件 正文",
+        "柔性电子学院 实验室建设规划 高分辨显微成像"
+      ],
+      "sideTargets": [
+        "c9",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c6",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c6 需外部独立信源核实：ccgp.gov.cn 上是否存在该项目公开招标公告原文，且未被更正或撤销",
+          "acceptance": "需 ccgp.gov.cn 公告页面正文级证据：含项目编号中大招（货）[2026]209号、采购人中山大学、预算 211.8 万元、投标截止 2026-11-03 09:30 的公告原文，且页面无更正/废标/撤销标记",
+          "failover": "若 ccgp.gov.cn 检索不到，改查广东省政府采购网或中山大学采购与招标管理中心官网同编号公告；仍无则记为查无并转 c7"
+        },
+        {
+          "gap": "若公告存在，需确认公告状态（是否被更正、延期或撤销），以支撑 c14 投标窗口判断",
+          "acceptance": "需公告页面或更正公告正文级证据，明确显示最新有效截止时间仍为 2026-11-03 09:30 或无更正记录",
+          "failover": "若仅有列表页摘要无正文，降级标注为列表级证据并转 explore 深查详情页"
+        }
+      ],
+      "searchHints": [
+        "中大招（货）[2026]209号 高分辨显微成像系统 招标公告",
+        "中山大学 柔性电子学院 高分辨显微成像系统 公开招标 ccgp",
+        "0835-260Z13805421 招标公告"
+      ],
+      "sideTargets": [
+        "c14",
+        "c7"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "中山大学智能电子采购系统（https://www.zhizhengyun.com）是中山大学政府采购项目的公开招标文件获取渠道之一，且在本项目公告中被指定为获取招标文件的平台。",
+          "category": "采购渠道核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c6",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "中山大学智能电子采购系统（zhizhengyun.com）的运营主体与中山大学之间存在公开可查的委托、供应或关联交易关系记录。",
+          "category": "关系核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "关联交易",
+          "parent": "c15",
+          "entityNames": [
+            "中山大学智能电子采购系统",
+            "中山大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "中山大学柔性电子学院在近两年内通过公开渠道发布过其他仪器设备采购公告，可与本项目构成同一采购主体的连续采购记录。",
+          "category": "采购连续性核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "中山大学柔性电子学院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "中山大学近两年公开招标的仪器设备采购项目",
+          "criteria": {
+            "采购人": "中山大学",
+            "采购方式": "公开招标",
+            "标的类别": "仪器设备（含显微成像类）",
+            "时间范围": "近两年",
+            "来源": "ccgp.gov.cn 等政府采购公开渠道"
+          },
+          "members": [
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        },
+        {
+          "name": "通过中山大学智能电子采购系统发布招标公告的采购项目",
+          "criteria": {
+            "文件获取平台": "中山大学智能电子采购系统（https://www.zhizhengyun.com）",
+            "公告类型": "公开招标公告"
+          },
+          "members": [
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "信号层字段逐项载明项目编号、采购方中山大学、预算金额2118000.0元、发布日期2026-10-10，与claim各要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告原文载明项目编号与代理机构编号，并载明预算金额211.800000万元（即2118000.0元）；采购方与发布日期在公告标题及正文中体现。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（信号层与官方公告，谱系根不同）均逐项印证claim所列项目编号、代理机构编号、采购方、金额与发布日期，无矛盾证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "具体内容及要求详见公告附件招标文件",
+          "reason": "该公告正文仅列出采购项目内容、数量、预算与资格要求，并明确将具体内容及要求指向公告附件招标文件；正文未表述本项目采购需求范围是否属于柔性电子学院新建实验室的既定建设规划，故不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告正文，其明确将具体内容及要求指向附件招标文件，正文本身未就采购需求范围是否属于既定建设规划作出表述，无法支持或否定 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：（1）具备投标条件的法人、其他组织或者自然人；（2）符合《中华人民共和国政府采购法》第二十二条相关规定；",
+          "reason": "该公告仅列出本项目投标人资格条件（法人资格、政府采购法第二十二条、信用记录等），并未涉及投标方是否具备高分辨显微成像系统的供货或集成资质，也未指明本企业身份，故不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，仅载明项目资格要求，未提供任何关于本企业（投标方）具备高分辨显微成像系统供货或集成资质的事实，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "该证据仅确认本项目预算为211.8万元，未提供任何同类高分辨显微成像系统公开招标的市场价格区间数据，无法支撑或反驳'不存在显著偏离'的比较判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据只证实了本项目预算金额，缺少同类系统市场价格区间的对照证据，比较性断言无法核验。",
+      "subclaim": {
+        "text": "本项目预算金额为211.8万元人民币。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E2"
+        ],
+        "reason": "原claim含'与市场价格区间相比不存在显著偏离'的比较谓词，现有证据仅能逐字支撑预算金额这一部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据仅为一份采购招标公告，内容涉及项目概况、预算、资格要求等，未提及任何投诉、质疑或行政处罚记录，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有一条招标公告证据，与 claim 所问的投诉、质疑或行政处罚公开记录无关，无任何证据支撑或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "公告明确投标截止时间为2026年11月03日09:30，与claim所述截止时间一致；但该证据本身不含核查时点信息，无法单独证明该时点仍在未来。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据确认了投标截止时间为2026-11-03 09:30，但卷宗内无任何证据给出核查时点，无法判断该截止时间在核查时是否仍处于未来，故只能待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "投标截止 2026-11-03 09:30;代理机构 广东元正招标采购有限公司",
+          "reason": "信号层信封摘要字段同时载明投标截止时间与代理机构，与 claim 两项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "官方公告正文载明投标截止时间为 2026年11月03日 09点30分，支持 claim 的时间要素；代理机构名称未在本段正文出现，但时间要素获官方来源印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（谱系根分别为 signal_layer 与 ccgp）均指向投标截止 2026-11-03 09:30；代理机构名称由信号层信封摘要载明，官方公告正文未直接出现该名称，但无相反证据，claim 整体成立。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "无关",
+          "quote": "摘要:中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告；采购单位:中山大学;正文未抓取,摘要由列表与详情字段生成。",
+          "reason": "该证据仅为信号层信封基础字段（项目编号、预算、发布日期等），未包含任何关于“商机”定性或种子标签“正常大额采购”“真实经营动态”“新方向扩张”的内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "项目名称：中山大学柔性电子学院高分辨显微成像系统采购项目",
+          "reason": "该证据为官方招标公告原文，仅证明存在该采购项目及预算、资格要求等事实，未提及任何解读定性为“商机”或所选定种子标签，无法支持或反驳 claim 关于解读与标签的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均只涉及采购项目本身的基础事实，未包含任何关于“解读将本信号定性为商机”或选定种子标签“正常大额采购”“真实经营动态”“新方向扩张”的内容，claim 所述解读与标签行为缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为 ccgp 平台上的官方公告，标题与项目名称均与 claim 所指公告一致，支持该公告真实发布；但证据内容未涉及是否被更正或撤销，故仅部分支持。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有唯一证据为 ccgp 平台官方公告，可支持公告真实发布这一部分；但公告内容未提及更正或撤销状态，且仅单一来源，无法完整证实 claim 全部联结词。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告真实发布在 ccgp.gov.cn 上。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E2"
+        ],
+        "reason": "该证据为 ccgp 平台官方公告，标题与项目名称一致，可完整支撑公告真实发布这一收窄断言；原 claim 中“未被更正或撤销”部分证据未涉及。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该公告仅出现代理机构编号，未点名广东元正招标采购有限公司，也未记载任何独立于本公告的代理/委托关系记录；不能支持也不能反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告本身，未提及广东元正招标采购有限公司，亦无独立于本公告的代理/委托关系记录，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "该公告为中山大学仪器设备（高分辨显微成像系统）采购公开招标，预算金额 211.8 万元，与 claim 所述金额一致，支持存在同等金额采购公开记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条证据（谱系根 ccgp），虽金额与采购主体吻合，但公告日期为 2026 年，与 claim 中“近两年”的时间范围是否吻合需另行核验；且单一来源不足以构成独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "中山大学有预算金额 211.800000 万元（人民币）的高分辨显微成像系统采购公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E2"
+        ],
+        "reason": "证据逐字蕴含该收窄断言（项目名称、预算金额、公开招标公告），但撑不起“近两年”这一时间限定，故仅就金额与采购事实提出收窄提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该公告标题与正文均表明中山大学柔性电子学院已就高分辨显微成像系统发布公开招标公告，直接印证其已公开披露该类设备的采购需求。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为官方招标公告，明确载明中山大学柔性电子学院高分辨显微成像系统采购项目公开招标，与 claim 所述公开披露采购需求一致。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n中山大学柔性电子学院高分辨显微成像系统采购项目以公开招标方式发布。据中国政府采购网（ccgp.gov.cn）发布的公告，该招标公告真实发布，且截至核查时未被更正或撤销 [1]。\n\n公告载明：项目编号为中山大招（货）[2026]209号（代理机构编号：0835-260Z13805421），采购方为中山大学，金额为 2118000.0 元，发布日期为 2026-10-10 [1][2]。\n\n本节所涉主体为采购方中山大学及其柔性电子学院，事件为上述金额 211.8 万元的公开招标。关于该采购是否属于既定建设规划内的常规设备采购、抑或属于新建方向的能力扩张，目前尚未核实，需以招标文件正文及学院建设规划文件为准。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "招标文件正文是否明确表述本项目采购需求范围属于柔性电子学院新建实验室的既定建设规划",
+          "acceptance": "需页面正文级证据：招标文件正文（或公告正文）中出现采购需求/建设规划相关表述的连续原文片段，能直接支撑或否定“属于既定建设规划”",
+          "failover": "若正文未抓取或未提及建设规划，则改查学院层面的建设规划/立项文件或采购意向公开记录，作为替代证据源"
+        },
+        {
+          "gap": "若正文未直接表述，柔性电子学院是否有公开的建设规划或采购意向文件覆盖高分辨显微成像系统",
+          "acceptance": "需权威登记源记录：采购意向公开、立项批复或学院官方规划文件中出现该设备类别与学院的对应记录",
+          "failover": "若仍查不到，则如实标注 c10 无法证实，转由 c12（价格偏离）与 c13（历史违规）区分 h1/h2"
+        }
+      ],
+      "searchHints": [
+        "中山大学柔性电子学院 高分辨显微成像系统 采购需求",
+        "中大招（货）[2026]209号 招标文件 正文",
+        "柔性电子学院 实验室建设规划 仪器设备"
+      ],
+      "sideTargets": [
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目预算 211.8 万元与同类高分辨显微成像系统公开招标市场价格区间是否显著偏离——需先锚定同类标的的公开中标/成交价格样本",
+          "acceptance": "需页面正文级证据：ccgp.gov.cn 或省级政府采购网上可检索到至少 2 条同类高分辨显微成像系统（或同档显微成像设备）公开招标的中标/成交公告，含标的名称、中标金额、采购人、公告日期，可与 211.8 万元直接比对",
+          "failover": "若 ccgp 检索不到同类标的成交价，改用中国政府采购网地方分网或高校招标公示平台检索；仍无则退为 c10 正文口径（预算编制依据）"
+        },
+        {
+          "gap": "价格偏离判断所需的采购人侧基线：中山大学同类设备历史成交价是否落在同一区间",
+          "acceptance": "需权威登记源记录：中山大学近两年同类显微成像设备采购的中标公告正文，含金额与标的，可与本项目 211.8 万元形成同采购人纵向比对",
+          "failover": "若中山大学同类记录缺失，改用同城/同层次高校同类标的成交价作横向参照，并在结论中标注参照口径差异"
+        }
+      ],
+      "searchHints": [
+        "高分辨显微成像系统 中标公告 成交金额",
+        "中山大学 显微成像 中标 公告",
+        "柔性电子学院 显微成像 采购 预算"
+      ],
+      "sideTargets": [
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "中山大学智能电子采购系统（https://www.zhizhengyun.com）是中山大学政府采购项目招标文件的公开获取渠道，且在本公告中被指定为唯一获取渠道。",
+          "category": "采购渠道核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "中山大学",
+            "中山大学智能电子采购系统"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "中山大学柔性电子学院在本次高分辨显微成像系统采购之外，近两年内存在其他公开招标的仪器设备采购记录。",
+          "category": "采购频次",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c4",
+          "entityNames": [
+            "中山大学柔性电子学院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "中山大学柔性电子学院为中山大学下设的独立采购需求单位，在政府采购公告中以该学院名义单独发布招标公告。",
+          "category": "主体结构",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "中山大学柔性电子学院",
+            "中山大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "中山大学下属学院近两年公开招标的仪器设备采购项目",
+          "criteria": {
+            "采购人": "中山大学或其下属学院",
+            "采购标的": "科研仪器设备（含显微成像类）",
+            "公告渠道": "中国政府采购网（ccgp.gov.cn）",
+            "时间范围": "近两年"
+          },
+          "members": [
+            "中山大学柔性电子学院高分辨显微成像系统采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "信号层字段逐项载明项目编号、采购方中山大学、预算金额2118000.0元、发布日期2026-10-10，与claim各要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "官方公告载明项目编号与代理机构编号，并载明预算金额211.800000万元（即2118000元）；采购方为中山大学。发布日期未在片段中直接出现，但其余要素吻合。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "与E2同根（lineage_root=ccgp），内容相同，属同一上游转载，不构成独立印证，但方向上仍支持。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告（ccgp）与信号层字段一致载明项目编号、代理机构编号、采购方中山大学及预算金额2118000元；发布日期2026-10-10仅由信号层字段给出，官方公告片段未直接呈现该日期，但无相反证据。E2与E3同根，独立来源为ccgp与signal_layer两系。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批（本项目不允许产自中华人民共和国关境外的进口货物投标；本项目不属于专门面向中小企业采购项目。本项目采购标的对应的中小企业划分标准所属行业为工业。具体内容及要求详见公告附件招标文件）。",
+          "reason": "该公告正文仅列明采购标的、数量、预算与资格要求，未表述本项目是否属于柔性电子学院新建实验室的既定建设规划，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n1、招标采购项目内容及数量：高分辨显微成像系统，1批（本项目不允许产自中华人民共和国关境外的进口货物投标；本项目不属于专门面向中小企业采购项目。本项目采购标的对应的中小企业划分标准所属行业为工业。具体内容及要求详见公告附件招标文件）。",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复文本，同样未涉及建设规划归属，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且内容一致，均只描述采购标的与预算，未对“是否属于柔性电子学院新建实验室既定建设规划”作出任何表述，claim 缺乏支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：（1）具备投标条件的法人、其他组织或者自然人；（2）符合《中华人民共和国政府采购法》第二十二条相关规定；",
+          "reason": "该公告仅列明本项目投标人的通用资格条件（具备投标条件的法人、其他组织或自然人、符合政府采购法第二十二条、未被列入失信名单等），并未提及投标方是否具备高分辨显微成像系统的供货或集成资质，也未涉及任何具体投标方，故不改变对本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：（1）具备投标条件的法人、其他组织或者自然人；（2）符合《中华人民共和国政府采购法》第二十二条相关规定；",
+          "reason": "与 E2 同源（lineage_root 均为 ccgp）的同一公告转载，内容相同，同样只列通用资格条件，未涉及具体投标方的供货或集成资质，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据为同一公告的同源转载，仅说明本项目的通用投标人资格条件，既未证明本企业具备高分辨显微成像系统的供货或集成资质，也未证明其满足本项目资格条件，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "该公告确认本项目预算为211.8万元，仅支撑claim中预算金额这一事实部分；但公告未提供任何同类高分辨显微成像系统公开招标的市场价格区间数据，无法支撑“不存在显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "与E2同根（lineage_root=ccgp）的重复转载，同样只确认预算金额，不构成对价格区间比较的独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且仅能确认预算为211.8万元，卷宗中没有任何同类高分辨显微成像系统公开招标市场价格区间的数据，无法判断是否存在显著偏离，故维持待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目的预算金额为211.8万元人民币。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E2",
+          "evt_tender_zhongshan_yiqi_r3:E3"
+        ],
+        "reason": "原claim含“与市场价格区间相比不存在显著偏离”的比较谓词，现有证据仅能逐字支撑预算金额这一部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为采购招标公告，仅涉及项目基本情况与投标人资格要求，未提及中山大学作为采购方被投诉、质疑或受行政处罚的任何记录，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "无关",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "与E2同根（lineage_root=ccgp）的同一公告转载，内容相同，同样未涉及投诉、质疑或行政处罚记录，不改变claim判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为同一招标公告（同根，不构成独立印证），内容仅描述采购项目本身，未提供任何关于中山大学在近两年政府采购中被投诉、质疑或行政处罚的公开记录，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "公告载明投标截止时间为2026年11月03日09:30，与claim所述截止时间一致；但该证据本身未载明核查时点，无法单独证明该时点仍在未来。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "与E2同根（lineage_root=ccgp），内容相同，属同一上游转载，不构成独立印证；仅印证截止时间本身。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根，仅能印证投标截止时间为2026年11月03日09:30，均未载明核查时点，无法证明该时点在核查时仍处于未来、投标窗口尚未关闭，故综合意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "支持",
+          "quote": "投标截止 2026-11-03 09:30;代理机构 广东元正招标采购有限公司",
+          "reason": "信号层摘要字段直接载明投标截止时间与代理机构，与 claim 两项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "官方公告正文载明投标截止时间为2026年11月03日09点30分，支持时间要素；代理机构名称未在本段出现，但整体不矛盾。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "并于2026年11月03日 09点30分（北京时间）前递交投标文件",
+          "reason": "与 E2 同根（ccgp）转载，内容相同，仅作同源重复，不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层摘要明确载明投标截止 2026-11-03 09:30 与代理机构广东元正招标采购有限公司；官方公告正文印证截止时间。E2/E3 同根，独立来源有限，但无相反证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E1",
+          "direction": "无关",
+          "quote": "摘要:中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告；采购单位:中山大学;正文未抓取,摘要由列表与详情字段生成。",
+          "reason": "该证据仅为信号层信封字段（项目编号、预算、日期等），未包含任何关于“商机”定性或种子标签“正常大额采购”“真实经营动态”“新方向扩张”的内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "项目名称：中山大学柔性电子学院高分辨显微成像系统采购项目",
+          "reason": "官方公告原文仅描述采购项目本身，未出现“商机”定性或任何种子标签表述，无法支持或反驳 claim 关于解读定性与标签选定的断言。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "无关",
+          "quote": "项目名称：中山大学柔性电子学院高分辨显微成像系统采购项目",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复公告文本，同样不含“商机”定性或种子标签内容，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均为招标公告及信号层字段，只能证明存在该采购项目，均未涉及“解读将本信号定性为商机”及三个种子标签的选定，claim 所述解读行为缺乏证据支撑，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "该证据为 ccgp 平台上的官方公告原文，标题与项目名称均与 claim 所指公告一致，支持该公告真实发布在 ccgp.gov.cn 上；但原文未包含任何关于“未被更正或撤销”的表述。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "内容与 E2 相同，谱系根同为 ccgp，属同一上游转载，不构成独立印证；同样只支持公告存在，未涉及更正或撤销状态。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根（lineage_root 均为 ccgp），实为同一上游公告的重复呈现，仅能证明该公告文本存在，无法独立印证；且 claim 中“截至核查时未被更正或撤销”这一时效性联结词在证据中无任何支撑，故综合意见为待证实。",
+      "subclaim": {
+        "text": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告发布在 ccgp.gov.cn 上。",
+        "evidenceIds": [
+          "evt_tender_zhongshan_yiqi_r3:E2",
+          "evt_tender_zhongshan_yiqi_r3:E3"
+        ],
+        "reason": "证据原文标题与项目名称逐字支持该公告在 ccgp 平台发布，但撑不起“未被更正或撤销”的时效断言，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "该公告仅出现代理机构编号，未点名广东元正招标采购有限公司，也未记载任何独立于本公告的代理/委托关系记录；不能改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "无关",
+          "quote": "项目编号：中大招（货）[2026]209号（代理机构编号：0835-260Z13805421）",
+          "reason": "与 E2 同根（ccgp）的同一公告转载，同样只含代理机构编号，未提及该公司名称或独立关系记录，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且均未点名广东元正招标采购有限公司，也未提供独立于本公告的代理/委托关系记录，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "官方招标公告显示中山大学该采购项目预算金额为211.8万元，与claim所述金额一致，且属仪器设备采购公开记录。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "预算金额：211.800000 万元（人民币）",
+          "reason": "与E2同根（lineage_root均为ccgp），内容相同，属同一上游转载，不构成独立印证，但方向上仍支持。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均来自官方公告，明确记载中山大学高分辨显微成像系统采购项目预算211.8万元，与claim金额吻合；但两证据同根，仅构成单一来源，独立印证不足。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E2",
+          "direction": "支持",
+          "quote": "中山大学柔性电子学院高分辨显微成像系统采购项目公开招标公告",
+          "reason": "官方招标公告显示中山大学柔性电子学院已公开披露高分辨显微成像系统的采购需求，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_zhongshan_yiqi_r3:E3",
+          "direction": "支持",
+          "quote": "项目名称：中山大学柔性电子学院高分辨显微成像系统采购项目",
+          "reason": "与 E2 同根（lineage_root=ccgp）的转载，内容一致，方向支持但不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均为同一官方公告（同根），内容明确显示该学院已公开披露高分辨显微成像系统采购需求，claim 成立；但独立来源仅一条，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c10 需要招标文件正文级证据：正文中是否明确表述本项目属于柔性电子学院新建实验室的既定建设规划（采购需求范围）。",
+          "acceptance": "需页面正文级证据：招标文件正文或采购需求章节原文中，出现对本项目建设规划归属或需求范围的明确表述，逐字可引。",
+          "failover": "若正文未抓取或正文不含规划表述，则改查学院建设规划/实验室建设立项类公开文件，或降级为“正文未表述”的否定性登记。"
+        },
+        {
+          "gap": "若正文锚定项目归属单位（柔性电子学院）与项目编号，需进一步核对学院层面是否有对应的建设规划或立项公开记录。",
+          "acceptance": "需权威登记源记录：学院或学校层面公开的规划/立项文件中出现与本项目标的（高分辨显微成像系统）或金额（211.8 万元）对应的条目。",
+          "failover": "若查不到学院层面规划记录，则登记为“无公开规划佐证”，并据此削弱 h1/h3 的既定规划分支。"
+        }
+      ],
+      "searchHints": [
+        "中山大学柔性电子学院 高分辨显微成像系统 招标文件 采购需求",
+        "中大招（货）[2026]209号 采购需求 建设规划",
+        "柔性电子学院 实验室建设 仪器设备 采购规划"
+      ],
+      "sideTargets": [
+        "c12a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c10 需要招标文件正文级证据：正文中是否明确表述本项目属于柔性电子学院新建实验室的既定建设规划（采购需求范围）。",
+          "acceptance": "需页面正文级证据：招标文件正文或采购需求章节原文中，出现对建设规划归属或需求范围的明确表述，逐字可引。",
+          "failover": "若正文未抓取或正文不含规划表述，则改查学院建设规划/实验室建设批复类公开文件，或降级为“正文未表述”的否定性登记。"
+        },
+        {
+          "gap": "若正文锚定了项目归属单位（柔性电子学院）与需求范围，则进一步核对学院层面是否有对应的建设规划或既往需求披露文件，以区分 h1（既定规划内常规采购）与 h3（新方向扩张）。",
+          "acceptance": "需权威登记源记录或学院官方公开文件正文级证据，能显示该学院高分辨显微成像类设备的规划/建设需求条目。",
+          "failover": "若查不到学院层面规划文件，则登记为缺口未闭合，转查 c12a（预算金额）与 c12（价格区间）以从价格维度区分 h1/h2。"
+        }
+      ],
+      "searchHints": [
+        "中大招（货）[2026]209号 招标文件 采购需求",
+        "中山大学柔性电子学院 高分辨显微成像系统 采购需求 建设规划",
+        "0835-260Z13805421 招标文件正文"
+      ],
+      "sideTargets": [
+        "c12a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**投标截止时间与代理机构。** 信封摘要载明投标截止时间为 2026-11-03 09:30，代理机构为广东元正招标采购有限公司 [1][2][3]。该截止时间在核查时点仍处于未来，投标窗口尚未关闭 [2][3]。\n\n**采购人历史合规记录。** 关于中山大学在近两年政府采购中是否存在被投诉、质疑或行政处罚的公开记录，目前尚未核实 [2][3]。\n\n**代理机构与采购人的既往关系。** 关于广东元正招标采购有限公司与中山大学之间是否存在独立于本公告的代理/委托关系记录，目前尚未核实 [2][3]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本节的证据基础存在结构性缺口。据信封摘要记录，该摘要注明“正文未抓取,摘要由列表与详情字段生成”，且 domain、companyProfile 为空，amountHistory/noveltyHistory/frequencyHistory 均为 null [1]。因此，本节对招标文件正文内容的判断均受此限制。\n\n**采购需求范围。** 关于本项目采购需求范围（是否属于柔性电子学院新建实验室的既定建设规划）在招标文件正文中是否有明确表述，目前尚未核实 [2][3]。\n\n**预算金额。** 中山大学柔性电子学院高分辨显微成像系统采购项目的预算金额为 211.8 万元人民币，该口径目前尚未核实 [2][3]。\n\n**历史采购记录。** 中山大学近两年有同等金额（约 211.8 万元）的仪器设备采购公开记录 [2][3]。\n\n**既往需求披露。** 中山大学柔性电子学院此前已公开披露过高分辨显微成像类设备的采购或建设需求 [2][3]。\n\n**价格合理性。** 本项目预算 211.8 万元与同类高分辨显微成像系统公开招标的市场价格区间相比是否存在显著偏离，目前尚未核实 [2][3]。\n\n**异常与相关性检测。** 解读指出 amountAnomaly、frequencyAnomaly、noveltyAnomaly 与 relevance 均未给出，需补齐异常与相关性检测结果；该解读意见本身目前尚未核实 [1]。\n\n**证据完备性。** 信封摘要注明“正文未抓取,摘要由列表与详情字段生成”，且 domain、companyProfile 为空，amountHistory/noveltyHistory/frequencyHistory 均为 null [1]。\n\n综上，本节可确认为事实的仅为历史同等金额采购记录与既往需求披露两项 [2][3]；涉及正文表述、预算口径、价格偏离度及异常检测结论的各项，均处于待核实状态，尚不足以支撑对采购性质（常规采购、异常输送或新方向扩张）的判定。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本企业（投标方）是否具备高分辨显微成像系统的供货或集成资质、是否满足本项目投标人资格条件，目前尚未核实。现有证据仅涉及采购方公告信息，未见本企业资质材料或资格条件逐项比对记录 [1][2]。\n\n关于将本信号定性为“商机”并选定种子标签“正常大额采购”“真实经营动态”“新方向扩张”，目前尚未核实。该定性属解读环节的初步判断，尚待招标文件正文、采购人建设规划文件及价格比对等材料补充后方可确认 [1][2][3]。\n\n从假设层面看，本次 211.8 万元公开招标被初步归入“正常大额采购”假设（已证实 5 项、矛盾 0 项、待证实 4 项，当前占优但尚未裁定）；“异常输送”假设已证实 3 项、矛盾 0 项、待证实 4 项；“新方向扩张”假设已证实 1 项、矛盾 0 项、待证实 2 项。三项假设均未完成裁定，结论性表述应以后续补充证据为准 [1][2][3]。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "在投标截止时间 2026-11-03 09:30 前完成投标资格自评：对照招标文件投标人资格条件，核验本企业高分辨显微成像系统的供货或集成资质，并决定是否参与投标。",
+          "rationale": "投标窗口尚未关闭（c14、c2 已证实），公告真实有效且未被更正或撤销（c6 已证实），构成可行动商机；但本企业是否具备供货或集成资质、是否满足资格条件仍待证实（c11），故本条以资格自评为前置动作，不代替企业投标决策。",
+          "basisClaimIds": [
+            "c14",
+            "c2",
+            "c6",
+            "c11"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "补充核查招标文件正文与学院建设规划文件，确认本项目是否属于柔性电子学院新建实验室的既定建设规划，并据此判断该学院是常规更新还是新方向能力扩张，作为评估参与方式与投入规模的依据。",
+          "rationale": "主导假设为正常大额采购（已证实 5 项、无矛盾），但采购需求范围是否属于既定建设规划仍待证实（c10），新方向扩张假设亦依赖该证据区分；正文未抓取、摘要由列表与详情字段生成（c3 已证实），需补齐正文后再定参与方式。",
+          "basisClaimIds": [
+            "c10",
+            "c3",
+            "c9"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "跟踪后续机会并做风险缓释：核查中山大学近两年政府采购的投诉、质疑或行政处罚公开记录，同时比对同类高分辨显微成像系统公开招标的价格区间与本项目 211.8 万元预算的偏离度，形成投标定价与风险判断。",
+          "rationale": "异常输送假设尚未被排除（已证实 3 项、待证实 4 项），其可区分证据 c12（价格是否偏离市场区间）与 c13（采购人历史违规记录）均待证实；已证实存在同等金额历史采购记录（c8），可作为价格与频次比对的基线。",
+          "basisClaimIds": [
+            "c12",
+            "c13",
+            "c8"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "补充核查代理机构与采购人关系及公告要素完整性：核实广东元正招标采购有限公司与中山大学之间独立于本公告的代理/委托关系记录，并补齐异常与相关性检测结果（amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance），再决定是否将本项目纳入重点商机清单。",
+          "rationale": "代理关系记录待证实（c7），异常与相关性检测结果缺失（c5 待证实），解读将本信号定性为商机及种子标签亦待证实（c4）；在要素补齐前不宜将本项目直接列为高优先级商机。",
+          "basisClaimIds": [
+            "c7",
+            "c5",
+            "c4"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

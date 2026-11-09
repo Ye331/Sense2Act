@@ -1,0 +1,223 @@
+{
+  "case_id": "topkg_4",
+  "event_id": "evt_topkg_4_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：项目编号 R-bab072bbcb24e1c3，项目名『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，采购方北京通用航天医院，金额 980000.0 元，发布日期 2026-09-11。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "北京通用航天医院近两年存在同等金额（约 98 万元）或更低金额的公开采购记录，且该等采购有可核实的业务解释。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "北京通用航天医院既往公开采购记录中，存在询比采购方式占比显著高于公开招标的行为模式。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "本企业与北京通用航天医院之间不存在已披露的供应、持股或任职关系，本次公告是双方首次可查的业务接触点。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "本企业具备 LIS 系统信创改造所需的资质与案例，且满足该公告可能设定的投标人资格条件。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "该 LIS 系统信创改造项目的预算金额与采购范围在官方公告正文中与信封所载 980000.0 元一致。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:8 条长文本均为其他单位公告(食堂/地大/物业/消防),目标 LIS 正文不在池"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "该采购单位历史金额基线中的 9 个模拟样本与新颖性基线中的 29 个模拟样本，不代表真实历史证据充分。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c16",
+      "text": "解读 basisGaps 自述：该采购单位历史金额基线含 9 个模拟样本、新颖性基线含 29 个模拟样本，真实历史证据不足，需先补齐真实历史采购基线。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "信封 amountAnomaly 检测器解释称：本项目金额 98.0 万元，为该采购单位过去 11 条有效金额中位数（151.1 万元）的 0.65 倍，金额异常得分 0.000。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "信封 frequencyAnomaly 检测器解释称：截至当天近 30 天该采购单位采购 3 次，已完整观测的 4 个历史窗口平均 3 次，比值 1.00，频率异常得分 0.000。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "信封 noveltyAnomaly 检测器解释称：该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』（2026-07-21），相似度 0.891，比较基数 36 个历史项目，新颖性异常得分 0.109。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "解读将本信号定性为『商机』，并选取种子标签『真实经营动态』『正常大额采购』『新方向扩张』。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读定性与种子标签,解读台账自身内容,判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "信封 relevance 解释称：项目与企业业务画像的语义相似度为 0.601，达到准入阈值 0.600。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "信封 contentSourceNote 自述：基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:contentSourceNote 自述,信封字段直接可核,判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "北京通用航天医院于 2026-09-11 发布了 LIS 系统信创改造项目的询比采购公告，该发布行为真实发生且未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "北京通用航天医院与 2026-07-21 单机医疗设备数据采集信创交互系统项目的采购方为同一主体，且两项目属于同一信创建设规划下的连续采购。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 14,
+    "flipped": 2,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

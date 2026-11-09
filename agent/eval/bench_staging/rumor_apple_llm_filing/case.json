@@ -1,0 +1,26 @@
+{
+  "case_id": "rumor_apple_llm_filing",
+  "title": "苹果 iPhone 国行备案大模型编号(IT之家×2·监管备案,双线索卡)",
+  "source": "real",
+  "envelope": "eval/bench_staging/rumor_apple_llm_filing/envelope.json",
+  "responses": "eval/bench_staging/rumor_apple_llm_filing/responses_r1.json",
+  "event_id": "evt_rumor_apple_llm_filing_r1",
+  "run_args": {
+    "max_rounds": 6,
+    "assoc": "entity_text"
+  },
+  "budget": {
+    "s6_opinion_max": 40,
+    "llm_calls_max": 60
+  },
+  "enabled": true,
+  "pipeline_note": "统一重录波 AV=7e02c13,三开关 on+rumor_meta_seed on;信封=上游信号层 signals.json 真实产出(news_signal.v1→v2 转换,10-16 已过装配器验证)",
+  "meta": {
+    "qc": {
+      "verified": true,
+      "checked_by": "Jiu-26",
+      "protocol": "LLM 辅助核对 + 人工终审(改判抽查通过,2026-10-25)",
+      "checked_at": "2026-10-25"
+    }
+  }
+}

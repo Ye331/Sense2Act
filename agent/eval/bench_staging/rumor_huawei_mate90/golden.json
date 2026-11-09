@@ -1,0 +1,308 @@
+{
+  "case_id": "rumor_huawei_mate90",
+  "event_id": "evt_rumor_huawei_mate90_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：信号类型为 rumor，主体为华为，摘要为“华为Mate 90系列正式亮相，‘踏光向前’的底气从何而来？”，来源为 south_weekend，信号时间为 2026-10-05T08:08:40+00:00，且 tender 字段为空。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：Mate 90 系列行业首发 Wi-Fi 与蜂窝融合天线架构、四卡三待。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:Wi-Fi 蜂窝融合天线架构/四卡三待系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：Mate 90 系列搭载全新睿影红枫人像、第三代红枫原色摄像头以及睿影Z10模块相机。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:睿影红枫人像/第三代红枫原色摄像头/睿影Z10模块相机系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：Mate 90 系列采用全昆仑玄武架构，把屏幕、机身、镜头全部纳入昆仑防护体系。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:全昆仑玄武架构纳入屏幕机身镜头系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：华为 Mate 90 系列发布会于10月1日举行，而该线索发布于10月5日，二者相隔4天。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:发布会 10-1(E1 正文)与线索发布 2026-10-05T08:08:40Z(E1 元数据)均在语料内,相隔 4 天算术可核;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "华为于2026年10月1日实际举行了 Mate 90 系列及全场景新品发布会，且该发布未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "华为官方渠道（官网或官方账号）发布了 Mate 90 系列发布会的官方通稿或实录，可独立佐证发布会内容。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c16",
+      "text": "华为与所披露的芯片、影像、天线等供应链伙伴之间存在真实的供应或协同关系，并有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c17",
+      "text": "华为与苹果公司在高端智能手机市场构成直接竞争关系，且该竞争关系有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c18",
+      "text": "华为在2024年至2026年间有按期举办旗舰 Mate 系列发布会并发布官方通稿的既往公开记录。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:名下有华为官网发布会页(consumer.huawei.com)+多条 Mate 系列独立报道,既往公开记录存在性可核;与 nantong/dalian 过度断言族的区别=名下证据与断言对象直接相关"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c19",
+      "text": "第三方市场研究机构发布的2026年上半年中国智能手机销量数据支持“华为Mate 80取得国产手机销量第一”这一断言。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "解读将本信号定性为“竞情”，理由为信封 kind 为 rumor、主体为华为、内容详述 Mate 90 系列发布会及芯片与 HarmonyOS 7 等产品动态，且 watchFocus 明确要求评估对监测企业苹果公司的影响。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c20",
+      "text": "Mate 90 系列的发布在发布后一个季度内对苹果公司在中国高端手机市场的份额或定价策略产生可观测的负面影响。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c21",
+      "text": "若“异常输送”假设成立，则华为该采购人近两年应有同等金额的采购记录；该断言需外部采购数据核实。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c22",
+      "text": "若“新方向扩张”假设成立，则华为应在 Mate 90 发布前后公开披露新的芯片或操作系统研发投入或合作计划；该断言需外部信源核实。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "解读选中的假设种子标签为“真实经营动态”与“新方向扩张”。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读选中种子标签为解读台账自身内容,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：10月1日华为Mate 90系列及全场景新品发布会正式举行。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 的发布时间为 2026-10-05T08:08:40Z，晚于其记载的发布会日期 10月1日。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：Mate 90 全系搭载旗舰韬芯片，其中 Mate 90 Pro Max 搭载逻辑折叠τ芯片，500万个信号传输键合，125TB/秒跨Die传输带宽。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:韬芯片/逻辑折叠τ芯片/500万键合/125TB每秒跨Die系线索卡 E1 原文逐字对应,忠实复述应然已证实;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：Mate 90 系列搭载 HarmonyOS 7，实现全场景体验升级。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:HarmonyOS 7 全场景体验升级系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：2026年上半年华为Mate 80取得国产手机销量第一的成绩。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:『2026上半年Mate 80取得国产手机销量第一』系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "线索 cnt_54321caac7a5df165bc0969c 记载：鸿蒙生态终端设备规模预计将在今年年底突破1亿台。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:鸿蒙生态终端年底突破 1 亿台系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 13,
+    "flipped": 9,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

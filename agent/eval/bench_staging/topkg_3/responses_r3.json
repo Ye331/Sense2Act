@@ -1,0 +1,4613 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号为招标信号(kind=tender),采购单位为天津市滨海新区大港医院,项目为CT影像设备维保项目,金额499.0万元,领域为医学影像与PACS,与企业业务画像(医疗AI、医学影像、PACS等)语义相似度0.632,达到准入阈值0.600,构成潜在投标/合作机会;同时频率异常得分0.875(近30天采购2次,为历史窗口均值0.25次的8.00倍),显示该采购单位近期采购活跃,进一步支持商机定性。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位历史金额基线含4个模拟样本(historyCount=5、simulatedHistoryCount=4),需先补齐真实历史采购金额基线以核实499.0万元相对中位数4499.7万元的0.11倍是否属正常区间",
+        "该采购单位历史新颖性基线含4个模拟样本,需先补齐真实历史项目记录以验证与『医用耗材等物资(不含检验试剂)采购及相关配送服务』0.847相似度的可比性",
+        "本条记录基于已有字段生成、未抓取官方正文,需先获取招标公告原文以核实维保范围、服务期限与投标资格等关键参数"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-47f03243aabe9985，采购方为天津市滨海新区大港医院，项目名称为CT影像设备维保项目（项目编号ZYGP20260902）公开招标公告，金额4990000.0元，发布日期2026-09-01。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定时效与规模判断。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封的金额异常检测器载明：本项目金额499.0万元为该采购单位过去5条有效金额中位数4499.7万元的0.11倍，金额异常得分0.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "该数字断言是判断金额是否偏离业务解释的关键，且被多个假设依赖。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封的频率异常检测器载明：截至当天近30天该采购单位采购2次，已完整观测的4个历史窗口平均0.25次，比值8.00，频率异常得分0.875。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "频率异常是解读定性为商机的主要依据之一，且需外部核实是否属真实采购活跃。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "信封的新颖性异常检测器载明：该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』（2026-08-04），相似度0.847，比较基数5个历史项目，新颖性异常得分0.153。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "相似度与比较基数影响对项目新颖性的判断，但业务影响弱于金额与频率。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为商机，理由为项目领域医学影像与PACS与企业业务画像语义相似度0.632达到准入阈值0.600，且频率异常得分0.875显示采购单位近期采购活跃。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是结论节的起点，但其成立依赖外部核实，故优先级中等。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读自述该采购单位历史金额基线含4个模拟样本（historyCount=5、simulatedHistoryCount=4），不代表真实历史证据充分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱金额与新颖性判断的可信度，是结论节的关键约束。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "信封自述本条记录基于已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "未抓取官方正文意味着所有关键参数均未经第一方核实，是外部调查的触发条件。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "天津市滨海新区大港医院于2026-09-01发布了CT影像设备维保项目（项目编号ZYGP20260902）的公开招标公告，该发布行为真实发生且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提，若为假则整条信号失效，且时效衰减快。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "天津市滨海新区大港医院与CT影像设备维保服务的原厂或授权服务商之间存在独立的维保服务供应关系，该关系有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "若存在既有供应关系，则本次招标的竞争格局与本企业切入机会将根本不同。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "供应",
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "天津市滨海新区大港医院近两年有同等金额（约499万元）级别的CT影像设备维保或同类服务采购记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "该断言是区分正常采购与异常输送的关键外部证据，直接倒推自假设成立条件。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "天津市滨海新区大港医院近30天内的2次采购属于既定年度采购计划内的独立项目，而非同一项目的重复公告或拆分发布。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "频率异常是否成立取决于两次采购是否独立，直接影响商机定性的可信度。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本企业（医疗AI/医学影像/PACS方向）具备参与CT影像设备维保项目投标的资格条件，包括维保资质、原厂授权或同类项目业绩。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "投标资格是商机能否转化为行动的前提，卡住结论节，且资格文件有时效。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 90,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本企业若中标该项目，在499万元合同额与CT维保服务模式下，毛利与战略协同收益为正且可覆盖投标成本。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响与后果方向的核心断言，决定商机是否值得投入，但依赖内部成本数据。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "天津市滨海新区大港医院既往公开采购记录中，CT影像设备维保类项目的中标供应商集中于原厂或其授权服务商。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "该历史模式断言决定本企业作为非原厂方的竞争位势，是区分两类假设的关键外部证据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常商机：真实公开招标且本企业可参与",
+          "description": "该CT影像设备维保项目为真实、独立的公开招标，采购单位近期采购活跃属正常经营节奏，本企业具备资格并可在合理毛利下参与投标。若为真则支持商机定性；若为假（如发布不实、资格不符、毛利为负）则削弱。可区分 claim：c8（发布真实性）、c11（两次采购是否独立）、c12（本企业资格）、c13（毛利与协同收益）。",
+          "claimIds": [
+            "c8",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送/非竞争性采购：金额偏离与频率异常提示非正常竞争",
+          "description": "金额仅为历史中位数0.11倍且频率为历史窗口均值8倍，若该采购人近两年无同等金额采购记录、且维保类项目中标供应商集中于原厂或授权服务商，则提示本次采购可能为定向或非竞争性安排，本企业切入机会低。若为真则支持异常输送假设；若为假（存在同等金额历史记录、中标供应商分散）则削弱。可区分 claim：c10（近两年同等金额采购记录）、c14（中标供应商是否集中于原厂/授权商）、c9（既有供应关系是否有独立信源佐证）。",
+          "claimIds": [
+            "c10",
+            "c14",
+            "c9"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "招标公告官方原文（维保范围、服务期限、投标资格、预算构成）尚未获取，需从官方渠道抓取以核实关键参数。",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "该采购单位真实历史采购金额基线（剔除4个模拟样本后）是多少？499万元相对真实中位数是否仍属正常区间？",
+          "relatedClaimId": "c2"
+        },
+        {
+          "text": "近30天该采购单位的另一次采购是什么项目、是否与本项目独立？",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "该采购单位CT影像设备维保类项目的历史中标供应商名单与中标金额分布如何？",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "本企业是否持有CT影像设备维保所需的原厂授权或同类项目业绩？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "该采购单位与现有CT设备原厂/服务商之间是否存在未公开的长期维保协议？",
+          "relatedClaimId": "c9"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项覆盖 claim 的项目编号、采购方、项目名称、金额与发布日期。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍",
+          "reason": "仅对金额做异常评分,不改变信封字段本身的真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847",
+          "reason": "新颖性比较不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分不改变信封字段真伪。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 直接载明信封字段,其余为检测器评分;且全部证据同根(signal_layer),不构成独立来源印证,故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "预算金额 4990000.0 元",
+          "reason": "该证据只给出预算金额499万元等基础字段，未载明中位数4499.7万元、0.11倍或金额异常得分0.000，不直接支持或反驳claim的异常检测内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该检测器原文逐项载明claim所述金额、中位数、倍数与得分，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讲的是频率异常检测，与金额异常检测器载明的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "该证据讲的是新颖性检测，与claim的金额异常内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "该证据讲的是相关性检测，与claim的金额异常内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2为金额异常检测器原文，逐字载明claim全部数值；其余证据不涉及该检测内容。注意E1与E2同根（signal_layer），不构成独立印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "仅提供信封基础字段(项目编号、名称、采购方、预算、发布日期),不含频率检测数值,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该证据讲的是金额异常检测,与 claim 所述频率异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "该证据逐字载明 claim 所引的全部频率异常检测数值,直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测,与频率异常检测数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测,与频率异常检测数值无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字载明 claim 所述频率异常检测的全部数值(近30天2次、4个历史窗口平均0.25次、比值8.00、得分0.875),其余证据为其他检测器或基础字段,不构成矛盾;但 E3 与 claim 同源于 signal_layer 单一谱系,独立印证有限。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据只给出信号层基础字段，未涉及新颖性检测器的相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000。",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器载明的内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875。",
+          "reason": "该证据讲的是频率异常检测，不涉及新颖性检测器的相似项目与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153。",
+          "reason": "该证据逐字载明 claim 所述的最相似项目名称、项目编号、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600。",
+          "reason": "该证据讲的是相关性检测的语义相似度，与新颖性检测器载明内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明 claim 全部要素（最相似项目名称与编号、日期2026-08-04、相似度0.847、比较基数5、新颖性异常得分0.153），其余证据为其他检测器输出，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "领域 医学影像与PACS",
+          "reason": "该证据确认项目领域为医学影像与PACS，与 claim 中“项目领域医学影像与PACS”这一部分相符。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据讨论的是金额异常，claim 并未提及金额异常，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.875",
+          "reason": "该证据直接给出频率异常得分 0.875，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.153",
+          "reason": "该证据讨论的是新颖性，claim 未涉及，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据直接给出语义相似度 0.632 及阈值 0.600，与 claim 所述一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "各检测器证据与 claim 中的数值一致，但 claim 还包含“解读将本信号定性为商机”这一解读性断言，现有证据未直接呈现该解读结论本身；且所有证据同源于 signal_layer，不构成独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "项目领域为医学影像与PACS，与企业业务画像语义相似度0.632达到准入阈值0.600，频率异常得分0.875。",
+        "evidenceIds": [
+          "evt_topkg_3_r3:E1",
+          "evt_topkg_3_r3:E3",
+          "evt_topkg_3_r3:E5"
+        ],
+        "reason": "该收窄断言逐字由 E1、E3、E5 的内容蕴含，去掉了“解读定性为商机”这一证据未直接支撑的联结。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985",
+          "reason": "仅含项目基础字段，未涉及历史基线样本构成或模拟样本数量。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "支持",
+          "quote": "历史基线含 4 个模拟样本,不代表真实历史证据充分。",
+          "reason": "原文直接陈述历史基线含4个模拟样本且不代表真实历史证据充分，与claim一致；同段给出过去5条有效金额中位数，对应historyCount=5。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "已完整观测的 4 个历史窗口平均 0.25 次",
+          "reason": "频率异常检测未提及模拟样本或historyCount/simulatedHistoryCount。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "历史基线含 4 个模拟样本,不代表真实历史证据充分。",
+          "reason": "原文同样陈述历史基线含4个模拟样本、不代表真实历史证据充分；比较基数5个历史项目对应historyCount=5。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600。",
+          "reason": "相关性检测未涉及历史基线样本构成。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2与E4原文均逐字陈述历史基线含4个模拟样本、不代表真实历史证据充分，并分别给出5条有效金额与5个历史项目的基数，与claim的historyCount=5、simulatedHistoryCount=4相符；但两者同根（signal_layer），不构成独立印证，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985",
+          "reason": "该证据只列出信封基础字段(项目编号、名称、采购方、预算、发布日期、领域),未说明记录是否基于已有字段生成、是否抓取官方正文或是否补造金额参数,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元",
+          "reason": "该证据是金额异常检测结果,不涉及信封生成方式或是否抓取官方正文,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "该证据是频率异常检测结果,不涉及记录生成来源,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据是新颖性检测结果,不涉及信封生成方式,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632",
+          "reason": "该证据是相关性检测结果,不涉及记录生成来源,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层基础字段与检测器输出,没有任何一条描述信封的生成方式(是否基于已有字段、是否抓取官方正文、是否补造金额参数或中标结果),无法印证或反驳 claim,故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c8 属世界断言类：需外部权威信源确认天津市滨海新区大港医院于2026-09-01发布了项目编号ZYGP20260902的CT影像设备维保公开招标公告，且未被更正或撤销。",
+          "acceptance": "需权威登记源（政府采购网/公共资源交易平台）公告页面正文级证据，含采购人名称、项目编号ZYGP20260902、公告日期2026-09-01三项同时匹配。",
+          "failover": "若权威平台无该编号记录，改查天津市滨海新区大港医院官网或滨海新区卫健委公告栏；仍无则记为查无，转 c10 历史采购记录检索。"
+        },
+        {
+          "gap": "在锚定公告真实存在后，需确认该公告是否被更正、废标或撤销，以及是否与近30天另一次采购为同一项目。",
+          "acceptance": "需页面正文级证据显示更正/废标公告列表，或明确无更正记录；若存在更正，需载明更正内容与日期。",
+          "failover": "若平台不提供更正记录检索，改由 c11 从两次采购的公告编号与发布时间差反推独立性。"
+        }
+      ],
+      "searchHints": [
+        "天津市滨海新区大港医院 CT影像设备维保 ZYGP20260902",
+        "大港医院 公开招标公告 2026-09-01 维保",
+        "滨海新区 政府采购 大港医院 CT 维保 499万"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市东丽区人民法院机关与天津市东丽区人民法院系统在2026年同期各自发布了政府采购意向公告，两条公告的采购主体名称不同但指向同一法院机构。",
+          "category": "采购主体一致性",
+          "parent": "c11",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "天津市东丽区人民法院机关",
+            "天津市东丽区人民法院系统"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "天津中医药大学在2026年同期发布了至少两个独立项目编号（XCSD-2026-A-916、XCSD-2026-A-919）的仪器采购公开招标公告，两项目编号不同且采购标的分别为小动物睡眠剥夺仪等与微量热泳动仪等。",
+          "category": "采购项目独立性",
+          "parent": "c11",
+          "priority": 3,
+          "relationType": null,
+          "entityNames": [
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "天津市滨海新区大港医院与天津市滨海新区卫生健康委员会本级同属天津市滨海新区，且后者在2026年发布了基本医疗和基本公共卫生服务项目（项目编号JTXG-2026-ZC-036）的公开招标公告。",
+          "category": "区域采购主体分布",
+          "parent": "c10",
+          "priority": 2,
+          "relationType": null,
+          "entityNames": [
+            "天津市滨海新区大港医院",
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "hypothesisLinks": [
+            "c10"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市滨海新区2026年发布政府采购公告的机关事业单位",
+          "criteria": {
+            "region": "天津市滨海新区",
+            "timeWindow": "2026年",
+            "action": "在ccgp-tianjin.gov.cn发布采购意向或公开招标公告",
+            "entityType": "机关/事业单位"
+          },
+          "members": [
+            "天津市滨海新区融媒体中心",
+            "天津市滨海新区发展和改革委员会机关",
+            "天津市滨海新区排灌事务中心",
+            "天津市滨海新区卫生健康委员会本级",
+            "天津市滨海新区大港医院"
+          ]
+        },
+        {
+          "name": "天津市2026年发布仪器设备类采购公开招标的高校",
+          "criteria": {
+            "region": "天津市",
+            "timeWindow": "2026年",
+            "action": "发布仪器设备类采购公开招标公告",
+            "entityType": "高校"
+          },
+          "members": [
+            "天津中医药大学",
+            "天津财经大学"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、采购方、项目名称、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元",
+          "reason": "金额异常检测仅复述金额并给出统计评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常为统计信号,不涉及信封字段内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测为相似度评分,不改变 claim 字段判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位、其他项目的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位、其他项目的公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位、其他项目的公告,与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一直接对应信封字段的 E1 与 claim 逐项吻合,但 E1 与其余信号层证据同根(signal_layer),不构成独立来源印证;E10-E14 为无关的其他项目公告。按独立来源规则,单一来源不足以支撑已证实,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但主体为融媒体中心，非大港医院，标的亦无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同区但主体与标的均不同，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "同区但主体为排灌事务中心，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同区卫健系统但主体为卫健委本级、标的为基本医疗服务，非大港医院CT维保，不构成支持或矛盾。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院或CT影像设备维保服务，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心，并非大港医院，无法证明或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发展和改革委员会的采购，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫生健康委员会的服务项目，并非大港医院的采购项目，无法证明该 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何一条证据涉及天津市滨海新区大港医院的采购项目，既不能证明其近30天内2次采购属于年度计划内的独立项目，也不能证明其为重复公告或拆分发布，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告为法院智慧法庭设备采购项目，与CT影像设备维保资质、原厂授权或同类项目业绩无关，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告为基本医疗和基本公共卫生服务项目，未涉及CT影像设备维保资质、原厂授权或同类业绩，不改变claim判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为无关的招标公告，未提供任何关于本企业维保资质、原厂授权或同类项目业绩的信息，claim仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是油气长输管道保护技术服务项目的招标公告，与 claim 所指的499万元合同额、CT维保服务模式及毛利/战略协同收益均无关联，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是基本医疗和基本公共卫生服务项目的招标公告，未涉及499万元合同额、CT维保服务模式或任何成本收益信息，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为无关项目的招标公告，未提供任何关于499万元合同额、CT维保服务模式、毛利与战略协同收益或投标成本的信息，claim 无法据此证实或证伪，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，不涉及大港医院CT维保。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但不同主体、不同标的，不涉及CT维保供应商。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "排灌事务中心采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基层医疗公卫服务项目，非大港医院CT维保采购，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区属机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院的CT影像设备维保采购记录或中标供应商信息，无法支持或反驳claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额 4990000.0 元",
+          "reason": "信封基础字段载明预算金额4990000.0元，即499.0万元，与claim所述本项目金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该检测器原文逐字载明claim的全部要素：499.0万元、过去5条有效金额中位数4499.7万元、0.11倍、得分0.000。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，不涉及金额异常字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，不涉及金额异常字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "其他采购单位的公告，与本案金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "其他采购单位的公告，与本案金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "其他采购单位的公告，与本案金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "其他采购单位的公告，与本案金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "其他采购单位的公告，与本案金额异常检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2检测器原文逐字载明claim全部数值要素，E1预算金额4990000.0元与之吻合；其余证据为其他检测器或其他单位公告，不改变判断。注意E2自述历史基线含4个模拟样本，但claim仅陈述检测器载明内容，故仍判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据描述的是CT影像设备维保项目的基础字段，与新颖性检测器所载的最相似历史项目及相似度数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "金额异常检测结果，不涉及新颖性检测器的最相似项目、相似度或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "频率异常检测结果，与新颖性检测器字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153",
+          "reason": "该证据逐字载明 claim 所述的最相似项目名称、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性检测的语义相似度，与新颖性检测器所载历史最相似项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的公告，与 claim 所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "其他采购单位的意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "其他采购单位的意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明 claim 全部要素（最相似项目名称、2026-08-04、相似度0.847、比较基数5个历史项目、新颖性异常得分0.153），其余证据均不涉及该检测器字段。E4 与 claim 同源于信号层，但 claim 本身即是对该检测器输出的转述，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "领域 医学影像与PACS",
+          "reason": "该证据确认项目领域为医学影像与PACS，支撑 claim 中“项目领域医学影像与PACS”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据讨论的是金额异常检测，与 claim 所依据的语义相似度和频率异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.875",
+          "reason": "该证据直接给出频率异常得分 0.875，支撑 claim 中“频率异常得分0.875”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.153",
+          "reason": "该证据讨论的是新颖性检测，与 claim 所依据的语义相似度和频率异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据直接给出语义相似度 0.632 且达到阈值 0.600，支撑 claim 中“语义相似度0.632达到准入阈值0.600”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 确认项目领域为医学影像与PACS，E5 确认语义相似度 0.632 达到阈值 0.600，E3 确认频率异常得分 0.875，claim 各组成部分均有对应证据支撑；其余证据与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及天津财经大学软件采购，与claim主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同属滨海新区但主体为融媒体中心，非大港医院，且为采购意向非招标公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同属滨海新区但主体为发改委，项目为油气管道保护，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "主体为排灌事务中心，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同属滨海新区卫健系统但主体为卫健委本级，项目为基本医疗服务，非大港医院CT维保项目。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一条涉及天津市滨海新区大港医院或项目编号ZYGP20260902，无法印证该招标公告的发布行为，亦无相反证据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护技术服务采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗和公共卫生服务项目采购，未提及大港医院或CT维保服务供应关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一提及天津市滨海新区大港医院、CT影像设备维保服务或原厂/授权服务商，且均同根于ccgp，不构成独立印证；claim所依赖的供应关系及独立信源均无证据支撑。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n信封的金额异常检测器载明：本项目金额499.0万元为该采购单位过去5条有效金额中位数4499.7万元的0.11倍，金额异常得分0.000 [1][2][3][4][5]。\n\n信封的频率异常检测器载明：截至当天近30天该采购单位采购2次，已完整观测的4个历史窗口平均0.25次，比值8.00，频率异常得分0.875 [3][1][2][4][5]。\n\n信封的新颖性异常检测器载明：该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』（2026-08-04），相似度0.847，比较基数5个历史项目，新颖性异常得分0.153 [4][1][2][3][5]。\n\n解读自述该采购单位历史金额基线含4个模拟样本（historyCount=5、simulatedHistoryCount=4），不代表真实历史证据充分 [2][4][1][3][5]。\n\n---\n\n**证据引用说明**：本节引用序号对应给定证据列表顺序，即 [1]=E1、[2]=E2、[3]=E3、[4]=E4、[5]=E5。上述四项断言均为已证实状态，按事实口径写入；本节不涉及待证实或矛盾断言，亦未对其他节内容作综合。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c8 属世界断言类：需外部权威信源确认天津市滨海新区大港医院于2026-09-01发布了项目编号ZYGP20260902的CT影像设备维保公开招标公告，且未被更正或撤销。",
+          "acceptance": "需权威登记源（如ccgp-tianjin.gov.cn或天津市政府采购网）页面正文级证据，含项目编号ZYGP20260902、采购人天津市滨海新区大港医院、公告日期2026-09-01三项同时命中。",
+          "failover": "若权威源无该公告，改查天津市公共资源交易平台或采购人官网转载页；仍无则记为证伪线索并转 c11。"
+        },
+        {
+          "gap": "在锚定公告真实存在后，需确认该公告未被更正、撤销或终止，且与近30天另一次采购非同一项目重复发布。",
+          "acceptance": "需权威源上出现更正/撤销/终止公告记录，或两次公告的项目编号、采购内容可区分（页面正文级证据）。",
+          "failover": "若无更正记录但无法区分两次采购，转 c11 专项查证。"
+        }
+      ],
+      "searchHints": [
+        "ZYGP20260902 天津市滨海新区大港医院 CT影像设备维保 公开招标公告",
+        "天津市滨海新区大港医院 2026-09-01 招标公告",
+        "ccgp-tianjin.gov.cn ZYGP20260902"
+      ],
+      "sideTargets": [
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）在2026年同期发布了编号相邻的两个储备地块看护及除草、苫盖服务项目（HYGP-2026-C-185 与 HYGP-2026-C-186），两项目为独立采购包而非同一项目的重复公告。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c11",
+          "entityNames": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津市药品检验研究院药品安全检验检测设备更新项目标注为“第二批第2次”，该项目此前存在过至少一次招标公告（首次或前次）发布记录。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市药品检验研究院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "天津市急救中心负压救护车采购项目（项目编号0615-2641022201027）与天津市滨海新区大港医院CT影像设备维保项目（项目编号ZYGP20260902）的招标代理机构不同，两项目不属同一代理机构代理。",
+          "category": "供应商与代理关系",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": "c8",
+          "entityNames": [
+            "天津市急救中心",
+            "天津市滨海新区大港医院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市市级医疗卫生机构近一年公开招标采购圈",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医疗卫生机构（急救中心、药品检验研究院等）",
+            "timeWindow": "近一年",
+            "eventType": "公开招标采购公告",
+            "source": "ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市急救中心",
+            "天津市药品检验研究院",
+            "天津市滨海新区大港医院"
+          ]
+        },
+        {
+          "name": "天津市市级事业单位2026年度服务类公开招标圈",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "市级事业单位/事务中心",
+            "timeWindow": "2026年度",
+            "eventType": "服务类公开招标（看护、除草、苫盖等）",
+            "source": "ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、采购方、项目名称、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍",
+          "reason": "金额异常检测仅复述金额并给出统计评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847",
+          "reason": "新颖性检测比较历史项目,不涉及本 claim 的信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分不改变信封字段判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "无关采购意向公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "无关采购意向公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的无关公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信封基础字段逐项覆盖 claim 全部要素(项目编号、采购方、项目名称、金额、发布日期),其余证据为检测器评分或无关公告,不构成反证;但 E1 与检测器证据同根(signal_layer),独立来源有限,最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但主体为融媒体中心，非大港医院，标的亦非CT维保。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同区但主体与标的均不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "同区但主体与标的均不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同区卫健系统但主体为卫健委本级、标的为基本医疗服务，非大港医院CT维保。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院，也无CT影像设备维保或约499万元金额信息，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心，并非大港医院，无法证明或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发展和改革委员会的油气管道项目，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫生健康委员会的基本医疗服务项目，并非大港医院的采购，无法证明或反驳该 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何一条证据涉及天津市滨海新区大港医院的采购项目，既不能证明其近30天内2次采购属于年度计划内的独立项目，也不能证明其为重复公告或拆分发布，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告为智慧法庭设备采购，与CT影像设备维保资质、原厂授权或同类业绩无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告为基本医疗和基本公共卫生服务项目，不涉及CT影像设备维保资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E19",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告为多媒体设备采购，与CT影像设备维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E20",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品安全检验检测设备更新项目，不涉及CT影像设备维保资质或业绩。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为其他领域的招标公告，未涉及本企业CT影像设备维保资质、原厂授权或同类项目业绩，无法支持或否定该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是油气长输管道保护技术服务项目的招标公告，与499万元合同额、CT维保服务模式及毛利测算均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是基本医疗和基本公共卫生服务项目的招标公告，不涉及CT维保或毛利信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E17",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是储备地块看护及除草、苫盖服务项目的招标公告，与claim的合同额与维保模式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E18",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是储备地块看护及除草、苫盖服务项目的招标公告，与claim的毛利与战略协同判断无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为其他项目的招标公告，未涉及499万元合同额、CT维保服务模式、毛利或战略协同收益的任何信息，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与CT维保供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "滨海新区融媒体中心采购意向，非大港医院、非CT维保。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "排灌事务中心采购意向，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，非大港医院CT维保采购记录，不涉及中标供应商构成。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院的CT影像设备维保项目及其历史中标供应商，无法支持或反驳该claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额 4990000.0 元",
+          "reason": "信封基础字段载明预算金额4990000.0元，即499.0万元，与claim所述本项目金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该检测器原文逐字载明claim的全部要素：499.0万元、过去5条有效金额中位数4499.7万元、0.11倍、得分0.000。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与金额异常检测的数值无关，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测不涉及金额中位数或金额异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测的语义相似度与claim的金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的公告，与claim所述检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "其他采购单位的公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2检测器原文逐字载明claim全部数值要素，E1预算金额4990000.0元与之吻合；其余证据与金额异常检测无关。注意E2自述历史基线含4个模拟样本，但claim仅陈述检测器载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "仅提供项目基础字段，未涉及频率异常检测数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "金额异常检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "逐字载明 claim 所述全部数值，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E20",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "另一采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字载明 claim 全部数值（2 次、0.25 次、8.00、0.875），其余证据不涉及频率异常；但 E3 与 claim 同源于信号层检测器，属同一上游，独立印证有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据描述的是CT影像设备维保项目的基础字段，未涉及新颖性检测器的相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "该证据是频率异常检测结果，不涉及新颖性检测器的相似项目与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153",
+          "reason": "该证据逐字载明 claim 所述的最相似项目名称、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是其他单位的采购意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是其他单位的采购意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明 claim 的全部要素（最相似项目名称、2026-08-04、相似度0.847、比较基数5个历史项目、新颖性异常得分0.153），其余证据均不涉及该检测器内容。注意 E4 与 claim 同源于信号层，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "领域 医学影像与PACS",
+          "reason": "该证据确认项目领域为医学影像与PACS，支撑 claim 中“项目领域医学影像与PACS”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据讨论的是金额异常检测，claim 并未涉及金额异常，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.875",
+          "reason": "该证据直接给出频率异常得分 0.875，支撑 claim 中“频率异常得分0.875”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.153",
+          "reason": "该证据讨论的是新颖性检测，claim 并未涉及新颖性，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据直接给出语义相似度 0.632 且达到阈值 0.600，支撑 claim 中“语义相似度0.632达到准入阈值0.600”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E3、E5 分别逐字支撑 claim 中的领域、频率异常得分 0.875、语义相似度 0.632 达到阈值 0.600 三项要素；其余证据与 claim 无关。claim 所述解读要素均有信号层证据支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区人民法院智慧法庭设备采购，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及天津财经大学软件采购，与claim主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同属滨海新区但主体为融媒体中心，非大港医院，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "滨海新区发改委油气管道项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "滨海新区排灌事务中心采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "滨海新区卫健委基本医疗服务项目，非大港医院CT维保项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一条涉及天津市滨海新区大港医院或项目编号ZYGP20260902，既不能支持也不能反驳claim所述发布行为，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护技术服务，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗和公共卫生服务项目，与滨海新区大港医院的CT维保服务供应关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或采购意向，无一条提及天津市滨海新区大港医院或CT影像设备维保服务，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业（医疗AI/医学影像/PACS方向）是否具备CT影像设备维保类项目的投标资格条件（维保资质、原厂授权或同类项目业绩）",
+          "acceptance": "需权威登记源记录级证据：企业资质证书/经营范围登记（含医疗设备维修/维保类目）或原厂授权服务商名录中可检索到该企业名称，二者任一即可判定具备；若仅有企业自述宣传页则不算查到",
+          "failover": "若资质登记源查不到，改查该企业近三年同类维保项目中标/合同业绩公告；仍无则转 c13（毛利与协同收益）以经济性口径间接判断参与可行性"
+        },
+        {
+          "gap": "若资格成立，该资格是否覆盖CT影像设备（而非仅软件/PACS）维保范围",
+          "acceptance": "需页面正文级证据：资质证书或授权文件正文中明确列出CT/医学影像设备维修维保范围，或中标公告正文载明CT维保服务内容",
+          "failover": "若范围仅覆盖软件与PACS，则记录为资格不覆盖，回写 c12 为证伪方向并转 c13"
+        }
+      ],
+      "searchHints": [
+        "医疗设备维修 维保 资质 企业 经营范围",
+        "CT 影像设备 维保 中标 供应商 授权服务商",
+        "医学影像 PACS 企业 资质证书 维修"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市宁河区发展和改革委员会、天津市宁河区人民政府芦台街道办事处、天津市宁河区国防动员办公室、天津市宁河区医疗保障局、天津市宁河区土地整理中心均在天津市政府采购网发布了2025年面向中小企业预留项目执行情况公告，公告标题均含“（系统）”字样且阶段均为“执行情况”。",
+          "category": "采购公告分布",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市宁河区发展和改革委员会",
+            "天津市宁河区人民政府芦台街道办事处",
+            "天津市宁河区国防动员办公室",
+            "天津市宁河区医疗保障局",
+            "天津市宁河区土地整理中心"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津市民族和宗教事务委员会系统在2024年与2025年两个年度均发布了面向中小企业预留项目执行情况公告，即该采购单位连续两个年度存在此类公告记录。",
+          "category": "采购连续性",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市民族和宗教事务委员会"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "本轮10条公告的标题均以“2025年面向中小企业预留项目执行情况公告”结尾，且摘录字段仅含标题与“阶段:执行情况”，未包含项目金额、中标供应商或采购标的明细。",
+          "category": "证据完整性",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市宁河区2025年面向中小企业预留项目执行情况公告发布单位",
+          "criteria": {
+            "region": "天津市宁河区",
+            "year": 2025,
+            "announcementType": "面向中小企业预留项目执行情况公告",
+            "source": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市宁河区发展和改革委员会",
+            "天津市宁河区人民政府芦台街道办事处",
+            "天津市宁河区国防动员办公室",
+            "天津市宁河区医疗保障局",
+            "天津市宁河区土地整理中心"
+          ]
+        },
+        {
+          "name": "天津市政府采购网2025年面向中小企业预留项目执行情况公告发布单位（本轮已见）",
+          "criteria": {
+            "region": "天津市",
+            "year": 2025,
+            "announcementType": "面向中小企业预留项目执行情况公告",
+            "stage": "执行情况",
+            "source": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市和平区工商业联合会",
+            "天津市宁河区发展和改革委员会",
+            "天津市宁河区人民政府芦台街道办事处",
+            "天津市宁河区国防动员办公室",
+            "天津市宁河区医疗保障局",
+            "天津市宁河区土地整理中心",
+            "天津市民族和宗教事务委员会",
+            "天津市科学技术局（天津市外国专家局）",
+            "天津市河西区人民法院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、采购方、项目名称、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元",
+          "reason": "金额异常检测仅复述金额并给出异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的公告,与本案无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信号层信封基础字段逐项覆盖 claim 全部要素(项目编号、采购方、项目名称、金额、发布日期),其余证据为检测器评分或其他单位公告,不构成矛盾;但 E1 与检测器证据同根于 signal_layer,独立来源有限,最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但主体为融媒体中心，非大港医院，标的亦无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同区但主体为发改委，标的为管道保护服务，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "同区但主体为排灌事务中心，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同区卫健系统但主体为卫健委本级，标的为基本医疗与公卫服务，非大港医院CT维保采购。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院，也无一条涉及CT影像设备维保或约499万元金额，对claim既不支持也不矛盾，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区法院智慧法庭设备采购，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及天津财经大学软件采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "涉及和平区市场监管局采购意向，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "涉及东丽区法院系统采购意向，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同属滨海新区但主体为融媒体中心，非大港医院，不涉及该院采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "涉及滨海新区发改委油气管道项目，与大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "涉及滨海新区排灌事务中心采购意向，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "涉及滨海新区卫健委基本医疗服务项目，非大港医院采购，不涉及该院项目独立性或年度计划。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一条涉及天津市滨海新区大港医院，无法就'近30天内2次采购属年度计划内独立项目、非重复公告或拆分'提供任何支持或反驳，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告为智慧法庭设备采购，与CT影像设备维保资质、原厂授权或同类业绩无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和基本公共卫生服务项目，不涉及CT影像设备维保资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E19",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购，与CT影像设备维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E20",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品安全检验检测设备更新项目，非CT影像设备维保，不能证明本企业资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E21",
+          "direction": "无关",
+          "quote": "天津市和平区工商业联合会系统2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E22",
+          "direction": "无关",
+          "quote": "天津市宁河区发展和改革委员会（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E23",
+          "direction": "无关",
+          "quote": "天津市宁河区人民政府芦台街道办事处（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E24",
+          "direction": "无关",
+          "quote": "天津市宁河区国防动员办公室（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E25",
+          "direction": "无关",
+          "quote": "天津市宁河区医疗保障局（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E26",
+          "direction": "无关",
+          "quote": "天津市宁河区土地整理中心（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购平台上的其他项目公告（智慧法庭、公共卫生服务、多媒体设备、药品检验设备、中小企业预留执行情况），无一涉及CT影像设备维保项目的资质要求或本企业的维保资质、原厂授权、同类业绩，无法支持或反驳该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与499万元合同额、CT维保服务模式及毛利测算无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和基本公共卫生服务项目，未涉及CT维保或合同额与成本收益信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E17",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "地块看护及除草苫盖服务，与claim的CT维保服务模式及毛利判断无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E18",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "同为地块看护服务公告，不涉及CT维保或投标成本收益。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E21",
+          "direction": "无关",
+          "quote": "天津市和平区工商业联合会系统2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，未提供任何关于本项目毛利或协同收益的信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E22",
+          "direction": "无关",
+          "quote": "天津市宁河区发展和改革委员会（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim的财务判断无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E23",
+          "direction": "无关",
+          "quote": "天津市宁河区人民政府芦台街道办事处（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，不涉及CT维保服务或成本覆盖分析。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E24",
+          "direction": "无关",
+          "quote": "天津市宁河区国防动员办公室（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim无实质关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E25",
+          "direction": "无关",
+          "quote": "天津市宁河区医疗保障局（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，未涉及毛利或战略协同收益。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E26",
+          "direction": "无关",
+          "quote": "天津市宁河区土地整理中心（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim的财务测算无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标或执行情况公告，未涉及499万元合同额、CT维保服务模式下的毛利与战略协同收益，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告涉及东丽区法院智慧法庭设备采购，与滨海新区大港医院CT影像设备维保类项目的中标供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该公告涉及天津财经大学软件采购，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该公告涉及和平区市场监管局采购意向，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该公告涉及东丽区法院系统采购意向，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该公告涉及天津中医药大学仪器采购，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该公告涉及天津中医药大学仪器采购，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该公告涉及滨海新区融媒体中心采购意向，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该公告涉及滨海新区排灌事务中心采购意向，与滨海新区大港医院CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告涉及基本医疗和基本公共卫生服务项目，与滨海新区大港医院CT影像设备维保类项目的中标供应商无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位或滨海新区其他机构的采购公告/意向，无一条涉及天津市滨海新区大港医院的CT影像设备维保类项目及其中标供应商，无法支持或反驳该claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据描述的是CT影像设备维保项目的基础字段，未涉及新颖性检测器的最相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "该证据是频率异常检测结果，不涉及新颖性检测器的最相似项目与相似度。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153",
+          "reason": "该证据逐字载明新颖性检测器的最相似项目名称、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，与claim内容一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是采购意向公告，与claim所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是采购意向公告，与claim所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim所述新颖性检测器内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据E4逐字载明新颖性检测器的最相似项目、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，与claim完全吻合；其余证据均为其他检测器结果或无关公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "领域 医学影像与PACS",
+          "reason": "该证据确认项目领域为医学影像与PACS，支撑 claim 中“项目领域医学影像与PACS”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据讨论的是金额异常检测，claim 未涉及金额异常，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.875",
+          "reason": "该证据直接给出频率异常得分 0.875，支撑 claim 中“频率异常得分0.875”这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.153",
+          "reason": "该证据讨论的是新颖性检测，claim 未涉及新颖性，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据直接给出语义相似度 0.632 且达到阈值 0.600，支撑 claim 中相应部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 确认领域为医学影像与PACS，E5 确认语义相似度 0.632 达到阈值 0.600，E3 确认频率异常得分 0.875，claim 各组成部分均有信号层证据直接支撑；其余证据为无关的其他采购公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与claim所述医院及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与claim所述医院及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗服务项目，与claim所述大港医院CT维保项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一条提及天津市滨海新区大港医院、CT影像设备维保项目或项目编号ZYGP20260902，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护技术服务采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗和公共卫生服务项目采购，未提及大港医院或CT维保服务供应关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部10条证据均为天津市其他单位（法院、高校、区属机关等）的采购公告或意向，无一提及天津市滨海新区大港医院、CT影像设备维保服务或原厂/授权服务商，既不能支持也不能反驳该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "天津市滨海新区大港医院近两年（2024-09至2026-09）是否存在约499万元级别的CT影像设备维保或同类服务采购记录——这是区分h2（异常输送/非竞争性）与h1（正常商机）的关键缺口，h2的description明确登记需补此类证据。",
+          "acceptance": "需权威登记源（ccgp-tianjin.gov.cn或天津市政府采购网）页面正文级证据：至少一条该采购单位2024-09至2026-09期间、预算/中标金额在约400万-600万元区间的CT影像设备维保或同类服务采购公告记录，含项目名称、金额、发布日期。",
+          "failover": "若权威采购网检索无果，改查该院官网招标公告栏或天津市卫健委采购信息公开栏目；仍无则记为『未检索到同等金额记录』，作为c10证伪方向的弱证据登记，并转下一环。"
+        },
+        {
+          "gap": "若存在同等金额记录，需确认其是否为CT影像设备维保类（而非其他设备或工程），以判断c10的『同类服务』限定是否成立。",
+          "acceptance": "需页面正文级证据：记录标题或正文明确含『CT』『影像设备』『维保/维修保养』等字样，且金额与c10所述级别一致。",
+          "failover": "若仅见金额匹配但品类不符，则c10降级为部分证实，并在台账注明品类差异；转查c14（中标供应商是否集中于原厂/授权商）作为h2的替代区分证据。"
+        }
+      ],
+      "searchHints": [
+        "天津市滨海新区大港医院 CT 维保 采购公告",
+        "大港医院 影像设备 维修保养 中标",
+        "ccgp-tianjin.gov.cn 大港医院 499万"
+      ],
+      "sideTargets": [
+        "c14",
+        "c9"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、采购方、项目名称、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元",
+          "reason": "金额异常检测仅复述金额并给出异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "其他采购单位的意向公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "其他采购单位的意向公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项覆盖 claim 全部字段且完全吻合;其余证据为检测器评分或其他单位公告,不构成独立印证也不构成矛盾。注意 E1 与检测器证据同根(signal_layer),独立来源有限,最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但主体为融媒体中心，非大港医院，标的亦无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同区但主体与标的均不同，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "同区但主体为排灌事务中心，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同区卫健系统但主体为卫健委本级、标的为基本医疗服务，非大港医院CT维保，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位或同区其他主体的采购公告/意向，无一条涉及天津市滨海新区大港医院的CT影像设备维保或同类服务采购，亦无金额信息，无法支持或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区法院智慧法庭设备采购，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及天津财经大学软件采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "涉及和平区市场监管局采购意向，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "涉及东丽区法院系统采购意向，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及天津中医药大学仪器采购，与滨海新区大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "涉及滨海新区融媒体中心采购意向，非大港医院，不涉及该院采购项目关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "涉及滨海新区发改委油气管道保护服务采购，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "涉及滨海新区排灌事务中心采购意向，与大港医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "涉及滨海新区卫健委基本医疗服务项目，采购主体非大港医院，不涉及该院采购项目关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及天津市滨海新区大港医院的采购项目，既不能证明两次采购属年度计划内独立项目，也不能证明其为重复公告或拆分发布，claim 维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "法院系统采购意向，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "滨海新区融媒体中心采购意向，非大港医院、非CT维保。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护服务采购，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "排灌事务中心采购意向，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗与公共卫生服务项目，非大港医院CT维保采购记录，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位（法院、高校、区级机关）的采购公告或意向，无一条涉及天津市滨海新区大港医院或其CT影像设备维保项目的中标供应商信息，无法支持或反驳该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据描述的是CT影像设备维保项目的基础字段，未涉及新颖性检测器的最相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "该证据是频率异常检测结果，不涉及新颖性检测器的最相似项目与相似度。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153",
+          "reason": "该证据逐字载明 claim 所述的最相似项目名称、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是其他单位的采购意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是其他单位的采购意向公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字载明 claim 所述新颖性检测器的最相似项目、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，与 claim 完全吻合；其余证据均为其他检测器结果或其他单位公告，不改变判断。E4 与 claim 同源于信号层，但 claim 本身即是对该检测器输出的转述，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的设备采购项目，与滨海新区大港医院的CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基层医疗服务项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何一条证据提及天津市滨海新区大港医院、CT影像设备维保项目或项目编号ZYGP20260902，也没有任何证据涉及该公告的发布、更正或撤销情况；全部证据均与claim无关，因此无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护技术服务，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与滨海新区大港医院的CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗和公共卫生服务项目，与滨海新区大港医院的CT维保服务供应关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或采购意向，无一条提及天津市滨海新区大港医院或CT影像设备维保服务，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "天津市滨海新区大港医院既往公开采购记录中，CT影像设备维保类项目的中标供应商是否集中于原厂或其授权服务商——需先锚定该单位在政府采购网上的历史维保类项目中标公告清单。",
+          "acceptance": "需权威登记源（ccgp-tianjin.gov.cn 或天津市政府采购网）页面正文级证据：至少一条该采购单位CT/影像设备维保类项目的中标（成交）公告，载明项目名称、中标供应商名称与公告日期。",
+          "failover": "若官网检索无结果，改用天津市公共资源交易平台或中国政府采购网（ccgp.gov.cn）按采购单位名称+“维保”检索；仍无则记录为“无公开中标记录”，转查 c9 的独立供应关系信源。"
+        },
+        {
+          "gap": "在上述中标公告清单基础上，判定中标供应商是否集中于原厂（如GE/西门子/飞利浦等CT厂商）或其授权服务商，还是存在第三方独立维保商中标。",
+          "acceptance": "需至少2条同类项目中标公告的供应商名称级证据，能显示供应商构成（原厂/授权商 vs 第三方）；若仅1条，需该条正文明确供应商为原厂或授权服务商。",
+          "failover": "若仅能取得1条且无法判定集中度，则降级为“单点证据”，不裁定 c14，改由 c9 的独立供应关系信源补位。"
+        }
+      ],
+      "searchHints": [
+        "天津市滨海新区大港医院 CT 维保 中标公告",
+        "大港医院 影像设备 维保 成交供应商",
+        "site:ccgp-tianjin.gov.cn 大港医院 维保"
+      ],
+      "sideTargets": [
+        "c9",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市肿瘤医院在2026年同期发布了至少两个设备采购项目（项目编号BH-ZLYY2026891与BH-ZLYY2026886），两项目标题均为“天津市肿瘤医院设备采购项目”。",
+          "category": "采购行为",
+          "parent": "c10",
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c16",
+          "text": "天津市数据发展中心机关在2026年同期发布了至少两个信息化运维服务项目（项目编号TGPC-2026-D-1078与TGPC-2026-D-1082），两项目标题均含“信息化运维服务”。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市数据发展中心机关"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c17",
+          "text": "天津市肿瘤医院设备采购项目（BH-ZLYY2026891、BH-ZLYY2026886）与天津市滨海新区中医医院二期医疗设备购置项目（TJBHGP-BH-2026-077）的中标公告均可在www.ccgp-tianjin.gov.cn检索到，且均处于“中标成交”阶段。",
+          "category": "采购行为",
+          "parent": "c14",
+          "entityNames": [
+            "天津市肿瘤医院",
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "priority": 2,
+          "sectionIndex": 2
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市2026年发布中标公告的医疗设备采购单位",
+          "criteria": {
+            "region": "天津市",
+            "domain": "医疗设备采购",
+            "stage": "中标成交",
+            "timeWindow": "2026年",
+            "source": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市肿瘤医院",
+            "天津市滨海新区卫生健康委员会本级"
+          ]
+        },
+        {
+          "name": "天津市2026年发布信息化运维中标公告的机关单位",
+          "criteria": {
+            "region": "天津市",
+            "domain": "信息化运维服务",
+            "stage": "中标成交",
+            "timeWindow": "2026年",
+            "source": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市数据发展中心机关"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告;采购方 天津市滨海新区大港医院;预算金额 4990000.0 元;发布日期 2026-09-01",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、采购方、项目名称、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 499.0 万元",
+          "reason": "金额异常检测仅复述金额并给出异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "其他采购单位的公告,与本案信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "其他单位的采购意向公告,与本案无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "其他采购单位的公告,与本案无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E1 逐项载明项目编号、采购方、项目名称、金额与发布日期,与 claim 完全吻合;其余证据为同根信号层检测器输出或无关公告,不构成独立印证,但也不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同区但主体为融媒体中心，非大港医院，标的亦无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "同区但主体为发改委，标的为管道保护服务，与CT维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "同区但主体为排灌事务中心，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "同区卫健系统但主体为卫健委本级，标的为基本医疗服务项目，非大港医院CT维保采购。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位或同区其他主体的采购公告/意向，无一条涉及天津市滨海新区大港医院的CT影像设备维保或同类服务采购，也无金额信息，无法支持或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区法院项目，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及天津财经大学项目，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "涉及和平区市场监管局，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "涉及东丽区法院系统，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及天津中医药大学项目，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及天津中医药大学项目，与滨海新区大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "同属滨海新区但主体为融媒体中心，非大港医院，不涉及该院采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "涉及滨海新区发改委油气管道项目，与大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "涉及滨海新区排灌事务中心，与大港医院采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "涉及滨海新区卫健委基本医疗服务项目，非大港医院采购项目，不涉及该院两次采购的关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为其他单位（法院、高校、区属机关等）的采购公告或意向，无一条涉及天津市滨海新区大港医院的采购项目，既不能证明也不能反驳该院近30天两次采购属独立年度计划项目而非重复公告或拆分，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告为法院智慧法庭设备采购，与CT影像设备维保资质、原厂授权或同类业绩无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和基本公共卫生服务项目，不涉及CT影像设备维保资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E19",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购，与CT影像设备维保无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E20",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品安全检验检测设备更新项目，非CT影像设备维保，不能证明本企业具备相关投标资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E21",
+          "direction": "无关",
+          "quote": "天津市和平区工商业联合会系统2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，与CT维保资质/授权/业绩无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E22",
+          "direction": "无关",
+          "quote": "天津市宁河区发展和改革委员会（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "同上，执行情况公告不涉及CT维保资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E23",
+          "direction": "无关",
+          "quote": "天津市宁河区人民政府芦台街道办事处（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "同上，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E24",
+          "direction": "无关",
+          "quote": "天津市宁河区国防动员办公室（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "同上，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E25",
+          "direction": "无关",
+          "quote": "天津市宁河区医疗保障局（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "同上，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E26",
+          "direction": "无关",
+          "quote": "天津市宁河区土地整理中心（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "同上，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他领域（法院、卫健、高校、药检、工商联、发改、街道、国防动员、医保、土地整理）的采购或执行情况公告，无一条涉及CT影像设备维保资质、原厂授权或同类项目业绩，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与499万元合同额、CT维保服务模式及毛利测算无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，不涉及CT维保或499万元合同额，无法支持或反驳毛利判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E17",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "地块看护及除草苫盖服务，与CT维保服务模式及毛利测算无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E18",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "同为地块看护服务公告，与claim所述合同额与服务模式无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E21",
+          "direction": "无关",
+          "quote": "天津市和平区工商业联合会系统2025年面向中小企业预留项目执行情况公告",
+          "reason": "中小企业预留项目执行情况公告，不含CT维保或毛利信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E22",
+          "direction": "无关",
+          "quote": "天津市宁河区发展和改革委员会（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim的合同额与毛利判断无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E23",
+          "direction": "无关",
+          "quote": "天津市宁河区人民政府芦台街道办事处（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，不涉及CT维保服务或成本覆盖测算。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E24",
+          "direction": "无关",
+          "quote": "天津市宁河区国防动员办公室（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim无实质关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E25",
+          "direction": "无关",
+          "quote": "天津市宁河区医疗保障局（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，未提供任何关于499万元合同或毛利的信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E26",
+          "direction": "无关",
+          "quote": "天津市宁河区土地整理中心（系统）2025年面向中小企业预留项目执行情况公告",
+          "reason": "执行情况公告，与claim所述商业判断无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标或执行情况公告，未涉及499万元合同额、CT维保服务模式或毛利与战略协同收益的任何数据，无法支持或反驳claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim主题无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "高校仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "滨海新区融媒体中心采购意向，非大港医院CT维保记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护服务采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "排灌事务中心采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗与公共卫生服务采购，未涉及大港医院CT维保供应商信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他单位/项目的采购公告或意向，无一条涉及天津市滨海新区大港医院CT影像设备维保项目的中标供应商，无法支持或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额 4990000.0 元",
+          "reason": "信封基础字段载明预算金额4990000.0元，即499.0万元，与claim所述本项目金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该检测器原文逐字载明claim的全部数值要素：499.0万元、中位数4499.7万元、0.11倍、得分0.000。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与金额异常检测器载明的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测不涉及金额异常数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测与金额异常检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "其他采购单位的公告，与claim所述检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "其他采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "其他采购单位的公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2检测器原文逐字载明claim的全部数值要素，E1预算金额4990000.0元与之吻合；其余证据与金额异常检测器载明内容无关。注意E2自述历史基线含4个模拟样本，但claim仅陈述检测器载明内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-47f03243aabe9985;项目名称 天津市滨海新区大港医院 天津市滨海新区大港医院CT影像设备维保项目 (项目编号ZYGP20260902)公开招标公告",
+          "reason": "该证据描述的是CT影像设备维保项目的基础字段，未涉及新颖性检测器的最相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 499.0 万元,为该采购单位过去 5 条有效金额中位数(4499.7 万元)的 0.11 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 2 次,已完整观测的 4 个历史窗口平均 0.25 次,比值 8.00,频率异常得分 0.875",
+          "reason": "该证据是频率异常检测结果，不涉及新颖性检测器的最相似项目与相似度。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『天津市滨海新区大港医院 天津市滨海新区大港医院医用耗材等物资(不含检验试剂)采购及相关配送服务 (项目编号ZYGP20260736)公开招标公告』(2026-08-04),相似度 0.847(比较基数 5 个历史项目),新颖性异常得分 0.153",
+          "reason": "该证据逐字载明最相似项目名称、日期、相似度0.847、比较基数5个历史项目及新颖性异常得分0.153，与claim内容一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性检测器载明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim所述新颖性检测器内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是另一采购单位的意向公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据是另一采购单位的意向公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据是另一采购单位的公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4逐字载明claim所述新颖性检测器的全部要素（最相似项目名称、日期2026-08-04、相似度0.847、比较基数5个历史项目、新颖性异常得分0.153），其余证据均不涉及该检测器内容。E4与claim同源于信号层，但claim本身即是对该检测器输出的转述，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E1",
+          "direction": "支持",
+          "quote": "领域 医学影像与PACS",
+          "reason": "该证据确认项目领域为医学影像与PACS，与 claim 中“项目领域医学影像与PACS”一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E2",
+          "direction": "无关",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据讨论金额异常，claim 未涉及金额异常，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.875",
+          "reason": "该证据给出频率异常得分 0.875，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.153",
+          "reason": "该证据讨论新颖性，claim 未涉及新颖性，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.632,达到准入阈值 0.600",
+          "reason": "该证据直接给出语义相似度 0.632 与阈值 0.600，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学小动物睡眠剥夺仪等采购项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学微量热泳动仪等仪器采购项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "其他采购单位的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E3、E5 分别印证领域、频率异常得分 0.875、语义相似度 0.632 与阈值 0.600，claim 各要素均有信号层证据支撑；其余证据为无关的其他采购公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据涉及东丽区人民法院的智慧法庭设备采购，与滨海新区大港医院的CT维保项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据涉及天津财经大学的软件采购，与claim所述医院及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "该证据涉及和平区市场监督管理局的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "该证据涉及东丽区人民法院系统的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "该证据涉及天津中医药大学的仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区融媒体中心的采购意向，与claim所述医院及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及滨海新区发改委的油气管道保护服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "该证据涉及滨海新区排灌事务中心的采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区卫健委的基本医疗服务项目，与claim所述大港医院CT维保项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市其他单位（法院、高校、区级机关等）的采购公告或意向，无一条提及天津市滨海新区大港医院、CT影像设备维保项目或项目编号ZYGP20260902，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_3_r3:E10",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "涉及东丽区法院智慧法庭设备采购，与滨海新区大港医院CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E11",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "涉及财经大学软件采购，与claim主体及事项无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E12",
+          "direction": "无关",
+          "quote": "天津市和平区市场监督管理局机关政府采购意向公告",
+          "reason": "涉及和平区市场监管局采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E13",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "涉及东丽区法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E14",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学小动物睡眠剥夺仪等采购项目 (项目编号:XCSD-2026-A-916)公开招标公告",
+          "reason": "涉及中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E15",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学微量热泳动仪等仪器采购项目 (项目编号:XCSD-2026-A-919)公开招标公告",
+          "reason": "涉及中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E6",
+          "direction": "无关",
+          "quote": "天津市滨海新区融媒体中心政府采购意向公告",
+          "reason": "虽同属滨海新区，但主体为融媒体中心，与医院CT维保服务供应关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "涉及油气管道保护技术服务，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区排灌事务中心政府采购意向公告",
+          "reason": "涉及排灌事务中心采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_3_r3:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "涉及基本医疗和公共卫生服务项目，未涉及大港医院CT维保服务供应关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位或滨海新区其他机构的采购公告/意向，无一条提及天津市滨海新区大港医院或CT影像设备维保服务，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c8 待证实：天津市滨海新区大港医院于2026-09-01发布的CT影像设备维保项目（项目编号ZYGP20260902）公开招标公告是否真实存在且未被更正或撤销——需在天津市政府采购网（ccgp-tianjin.gov.cn）检索到该公告的正文级记录。",
+          "acceptance": "需页面正文级证据：公告标题、项目编号ZYGP20260902、采购人天津市滨海新区大港医院、发布日期2026-09-01、预算499万元在同一公告正文中同时出现；若存在更正/废标公告亦需一并记录。",
+          "failover": "若官网检索不到该编号公告，改查天津市公共资源交易平台或采购人官网转载页；仍无则记为『未获官方正文佐证』，转下一环用中标/合同公告反查。"
+        },
+        {
+          "gap": "若公告正文可得，进一步核对公告中是否载明维保范围（CT设备型号/原厂授权要求）与投标人资格条款，以支撑 c12 资格判断与 c14 中标供应商集中度判断。",
+          "acceptance": "需公告正文或招标文件章节级证据：资格要求条款原文（是否要求原厂授权/维保资质/同类业绩）与维保标的描述。",
+          "failover": "若正文不含资格条款，改从该采购人同类项目历史中标公告反推资格惯例，并登记为间接证据。"
+        }
+      ],
+      "searchHints": [
+        "ZYGP20260902 CT影像设备维保 天津市滨海新区大港医院",
+        "天津市滨海新区大港医院 2026-09-01 公开招标公告",
+        "ccgp-tianjin.gov.cn 大港医院 CT 维保 499万"
+      ],
+      "sideTargets": [
+        "c11",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本条记录的信封信息载明：项目编号为 R-47f03243aabe9985，采购方为天津市滨海新区大港医院，项目名称为“天津市滨海新区大港医院CT影像设备维保项目（项目编号ZYGP20260902）公开招标公告”，金额为 4990000.0 元，发布日期为 2026-09-01 [1][2][3][4][5]。\n\n关于本条记录的形成方式，目前尚未核实。信封自述该记录基于已有字段生成，未抓取官方正文，也未补造金额、参数或中标结果 [1][2][3][4][5]。因此，上述金额、日期与项目名称均来自信封字段，尚未与官方发布正文进行比对核验。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**发布行为。** 关于天津市滨海新区大港医院CT影像设备维保项目（项目编号ZYGP20260902）公开招标公告的发布行为，目前尚未核实。现有证据仅指向该公告的存在与内容，尚不足以确认其发布真实发生且未被更正或撤销 [1][2][3][4][5]。\n\n**历史采购金额。** 关于天津市滨海新区大港医院近两年是否存在同等金额（约499万元）级别的CT影像设备维保或同类服务采购记录，目前尚未核实 [1][2][3][4][5]。\n\n**采购频率与项目独立性。** 关于该院近30天内2次采购是否属于既定年度采购计划内的独立项目、而非同一项目的重复公告或拆分发布，目前尚未核实 [1][2][3][4][5]。\n\n**既往中标供应商结构。** 关于该院既往公开采购记录中CT影像设备维保类项目的中标供应商是否集中于原厂或其授权服务商，目前尚未核实 [1][2][3][4][5]。\n\n**关联方供应关系。** 关于天津市滨海新区大港医院与CT影像设备维保服务原厂或授权服务商之间是否存在独立于本公告信源佐证的维保服务供应关系，目前尚未核实 [1][2][3][4][5]。\n\n**证据说明。** 本节各断言所引证据均为同一组编号摘录（E10—E14），其原文内容未在给定上下文中展开，故上述事项均按待证实口径记录，不作事实认定。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n**商机定性（已证实）。** 解读将本信号定性为商机，理由为项目领域医学影像与PACS与企业业务画像语义相似度0.632达到准入阈值0.600，且频率异常得分0.875显示采购单位近期采购活跃 [1][2][3][4][5]。\n\n**投标资格条件（待证实）。** 关于本企业（医疗AI/医学影像/PACS方向）是否具备参与CT影像设备维保项目投标的资格条件，包括维保资质、原厂授权或同类项目业绩，目前尚未核实 [1][2][3][4][5]。\n\n**毛利与战略协同收益（待证实）。** 关于本企业若中标该项目，在499万元合同额与CT维保服务模式下，毛利与战略协同收益是否为正且可覆盖投标成本，目前尚未核实 [1][2][3][4][5]。\n\n**待区分假设。** 上述两项待证实事项分别对应“正常商机：真实公开招标且本企业可参与”假设下的可区分 claim（c12 本企业资格、c13 毛利与协同收益），该假设当前处于待证实状态，尚未裁决。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "优先补充核查公告发布真实性：通过官方渠道（政府采购网/医院官网）核验项目编号ZYGP20260902的招标公告原文、预算金额与投标截止时间，确认未被更正或撤销后再投入投标资源。",
+          "rationale": "当前唯一可确认的是信封字段（c1、c2、c3、c4），而信封自述未抓取官方正文（c7待证实），公告真实发布（c8）仍待证实；在真实性未落地前，任何投标投入都缺乏依据。",
+          "basisClaimIds": [
+            "c1",
+            "c7",
+            "c8"
+          ],
+          "hypothesisLabel": "正常商机：真实公开招标且本企业可参与"
+        },
+        {
+          "action": "核查本企业投标资格与成本可行性：对照招标文件确认维保资质、原厂授权或同类项目业绩要求，并测算499万元合同额下的毛利与投标成本，形成是否参与的评估结论供企业决策。",
+          "rationale": "本企业资格（c12）与毛利/协同收益（c13）均待证实，且c13直接关系商机定性是否成立；需在资格与毛利两项前提确认后方可判断参与方式。",
+          "basisClaimIds": [
+            "c12",
+            "c13",
+            "c1"
+          ],
+          "hypothesisLabel": "正常商机：真实公开招标且本企业可参与"
+        },
+        {
+          "action": "跟踪后续机会并排查竞争格局：查询该采购单位近两年同等金额（约499万元）CT维保或同类服务采购记录及中标供应商构成，判断中标是否集中于原厂/授权服务商，据此决定是否联合原厂或授权服务商组队参与。",
+          "rationale": "金额仅为历史中位数0.11倍（c2）、频率比8.00（c3），且历史金额基线含4个模拟样本（c6），异常输送假设（h2）尚不能排除；c10、c14待证实，若中标集中于原厂/授权商则本企业独立切入机会低，需转向联合伙伴路径。",
+          "basisClaimIds": [
+            "c2",
+            "c3",
+            "c6",
+            "c10",
+            "c14"
+          ],
+          "hypothesisLabel": "异常输送/非竞争性采购：金额偏离与频率异常提示非正常竞争"
+        },
+        {
+          "action": "风险缓释：核实近30天2次采购是否为同一项目的重复公告或拆分发布，并确认该采购单位是否存在独立信源的既有维保供应关系，避免重复投入或误判为新增商机。",
+          "rationale": "c11（两次采购独立性）与c9（既有供应关系独立佐证）均待证实；若为重复公告或已有原厂维保关系，则商机价值与切入空间显著下降，需在立项前排除。",
+          "basisClaimIds": [
+            "c11",
+            "c9",
+            "c3"
+          ],
+          "hypothesisLabel": "正常商机：真实公开招标且本企业可参与"
+        }
+      ]
+    }
+  }
+]

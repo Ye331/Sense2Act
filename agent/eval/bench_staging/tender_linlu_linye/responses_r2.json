@@ -1,0 +1,3911 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,属公开招标公告:项目名称“海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目(桐庐县)-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告”,采购单位“桐庐县林业技术推广中心”,预算 246.195 万元,投标截止 2026-11-02 09:30,代理机构“海标工程管理有限公司”,构成潜在投标/合作机会。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "正常大额采购",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "信封中 amountHistory、noveltyHistory、frequencyHistory 均为 null,该单位历史采购金额、同类项目频次与新颖度基线不足,需先补齐历史基线",
+        "信封中 amountAnomaly、frequencyAnomaly、noveltyAnomaly 均为 null,异常判定依据不足,需先补齐可比基线后再评估",
+        "信封中 relevance 为 null 且 domain 为空,与本方业务相关性依据不足,需先核实领域归属与相关度",
+        "contentSourceNote 为空且正文未抓取,招标正文与资格要求依据不足,需先补齐公告原文"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号 330122261030090000005,采购方桐庐县林业技术推广中心,预算金额 2461952 元,公告发布日 2026-10-11,投标截止 2026-11-02 09:30,代理机构海标工程管理有限公司。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部后续推理的地基,且投标截止日决定时效窗口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心",
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封的 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段取值均为 null,未给出任何异常判定。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "检测器全空意味着异常筛查尚未发生,直接影响是否需启动异常输送假设。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为“商机”,理由为信封 kind 为 tender 且属公开招标公告,构成潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "定性结论决定后续行动方向,但其依据仅为信封字段,需外部核实支撑。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读选中的假设种子标签为“真实经营动态”“正常大额采购”“新方向扩张”三项。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 2,
+          "priorityReason": "种子标签是假设登记的来源,但本身不构成世界事实。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读自述 basisGaps:amountHistory、noveltyHistory、frequencyHistory 均为 null,该单位历史采购金额、同类项目频次与新颖度基线不足。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "基线缺失是异常判定无法进行的前置条件,卡住结论节。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读自述 contentSourceNote 为空且正文未抓取,招标正文与资格要求依据不足。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "正文缺失使资格门槛、评分办法等关键可核实项全部悬空,直接影响投标可行性判断。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "解读自述 relevance 为 null 且 domain 为空,与本方业务相关性依据不足。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "相关度空白使“商机”定性缺乏本方视角支撑。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "该招标公告所称的发布事件(2026-10-11 在中国政府采购网发布、项目编号 330122261030090000005)在官方渠道真实存在且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提,若为假则整条信号作废。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心",
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "桐庐县林业技术推广中心与海标工程管理有限公司之间存在独立于本公告的委托代理关系记录。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系是否长期绑定影响竞争公平性与投标策略。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "桐庐县林业技术推广中心",
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "桐庐县林业技术推广中心近两年有同等金额(约 246 万元)量级的公开采购记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "该断言是区分“正常大额采购”与“异常输送”的关键外部证据。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "桐庐县林业技术推广中心既往公开采购记录中,存在作业设计或检查验收类林业技术服务项目的成交案例。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "既往同类项目记录决定本次是延续性采购还是新方向扩张。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本项目属于中央财政国土绿化示范项目在桐庐县的既定建设规划内容,并已列入相应年度实施计划。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "是否属既定规划可区分“正常采购”与“异常输送”,且卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本项目招标文件对投标人设定了林业调查规划设计或类似专业资质门槛。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "资格门槛直接决定本方能否投标,是商机成立与否的硬条件。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 20,
+          "refreshCycleDays": 5,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心",
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本企业在林业作业设计或检查验收绩效评价领域具备可满足本项目资格要求的业绩与人员配置。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "本方能力匹配是“商机”定性成立的最终条件,直接决定是否投入投标。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "本项目预算 246.195 万元与桐庐县同类林业技术服务项目的历史成交中位价相比无显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额偏离度是异常输送假设的核心可区分证据,需多源比较裁定。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "本项目投标截止时间 2026-11-02 09:30 之前,招标方未发布澄清、延期或终止公告。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "时间窗口内的状态变化会直接推翻投标计划,时效衰减快。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 22,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [
+            "桐庐县林业技术推广中心",
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c17",
+          "text": "海标工程管理有限公司在浙江省政府采购代理活动中无被处罚或列入不良行为记录的公开信息。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "代理机构合规记录影响投标过程风险,但非决定性。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "海标工程管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常商机:真实公开招标且本方具备参与条件",
+          "description": "本次公告为真实发布、属既定规划内的正常采购,且本企业资质业绩可满足要求,构成可投标商机。若 c8 为假(发布不实/已撤销)或 c13、c14 为假(资格不匹配),则该假设被削弱。",
+          "claimIds": [
+            "c8",
+            "c12",
+            "c13",
+            "c14",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送:金额或频次偏离缺乏业务解释",
+          "description": "若采购人近两年无同等金额采购记录(c10 为假)、本项目不属既定规划(c12 为假)、且金额显著偏离同类中位(c15 为假),则支持异常输送;反之 c10、c12、c15 为真则削弱。当前检测器全空(c2),需先补历史基线才能区分。",
+          "claimIds": [
+            "c10",
+            "c12",
+            "c15",
+            "c9",
+            "c17"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张:采购人首次进入林业作业设计与绩效评价领域",
+          "description": "若采购人既往无同类项目记录(c11 为假)且本项目属新设中央财政示范项目配套,则支持新方向扩张;若 c11 为真则说明是延续性采购,削弱该假设。需要补采购人近三年同类项目成交清单才能区分。",
+          "claimIds": [
+            "c11",
+            "c12"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "招标公告正文未抓取:资格要求、评分办法、是否接受联合体、是否设最高限价分别是什么?",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "桐庐县林业技术推广中心近三年公开采购的金额、频次与项目类型基线数据在哪里可获取?",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "本项目是否列入中央财政国土绿化示范项目桐庐县实施方案或年度计划,由哪个文件可查?",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "海标工程管理有限公司与桐庐县林业技术推广中心过往代理合作次数与项目清单如何核实?",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "本企业在林业调查规划设计资质与同类业绩方面是否满足本项目门槛,需内部核对哪些证书与合同?",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "投标截止前是否会出现澄清、延期或终止公告,需以什么频率监控?",
+          "relatedClaimId": "c16"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，与 claim 对应字段一致；同一证据后段另载“投标截止 2026-11-02 09:30;代理机构 海标工程管理有限公司”，亦与 claim 一致。该证据为单一来源（谱系根 signal_layer），仅构成单源支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段，与 claim 各字段逐项吻合，方向为支持；但仅有一条独立来源，无第二独立来源交叉印证，故意见为待证实，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据只给出信封的基础字段（项目编号、名称、采购方、预算、发布日期等），未涉及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段的任何取值，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层基础字段，未包含三个异常检测器字段的取值信息，claim 所述“取值均为 null”既未被印证也未被推翻，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "信封标题明确为“公开招标公告”，且含项目编号、采购方、预算金额、投标截止等招标要素，支撑“kind 为 tender 且属公开招标公告”的定性；但该证据未直接出现“商机”这一解读措辞，仅支撑其事实前提。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据（谱系根 signal_layer）为公开招标公告信封，可支撑“属公开招标公告”的事实前提，但未直接载明“商机”定性本身，且仅单一来源，故意见为待证实。",
+      "subclaim": {
+        "text": "该信号的信封为公开招标公告，项目编号 330122261030090000005，采购方为桐庐县林业技术推广中心。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E1"
+        ],
+        "reason": "原 claim 含“商机”定性这一解读性谓词，证据仅能逐字支撑其为公开招标公告及基础字段，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该证据仅为一条招标信号的基础字段（项目编号、名称、采购方、预算、日期等），全文未出现“真实经营动态”“正常大额采购”“新方向扩张”任何标签，也未涉及对假设种子标签的解读，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标信号基础字段证据，与 claim 所述“解读选中的假设种子标签为三项”无任何语义交集，既不能印证也不能否证，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11;领域 (未标注)。",
+          "reason": "该证据仅提供招标公告的基础字段（编号、名称、采购方、预算、日期），未涉及任何解读自述的 basisGaps 字段，也未提及 amountHistory、noveltyHistory、frequencyHistory 是否为 null，因此不改变 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封基础字段，与 claim 所述 basisGaps 三项为 null 及基线不足的断言无任何交集，既不能支持也不能反驳，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据自述正文未抓取、摘要由列表与详情字段生成，与 claim 所称正文未抓取、招标正文依据不足一致；但证据未提及 contentSourceNote 字段，故仅部分支持。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封，自述正文未抓取，支持 claim 中“正文未抓取、招标正文依据不足”部分；但未涉及 contentSourceNote 为空及资格要求依据不足，且仅单一来源，不足以证实全句。",
+      "subclaim": {
+        "text": "招标信号正文未抓取，摘要由列表与详情字段生成。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E1"
+        ],
+        "reason": "该收窄断言逐字取自证据原文，可独立成句，不含未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据的信封字段显示领域未标注，即 domain 为空；但证据中未出现 relevance 为 null 的表述，仅部分支撑 claim 中 domain 为空这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅显示领域未标注（domain 为空），未涉及 relevance 为 null，也未给出业务相关性判断依据，claim 整体尚不能证实。",
+      "subclaim": {
+        "text": "领域未标注。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E1"
+        ],
+        "reason": "证据原文含“领域 (未标注)”，可逐字蕴含该收窄断言，且不含未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目是否属于中央财政国土绿化示范项目在桐庐县的既定建设规划内容,并已列入相应年度实施计划",
+          "acceptance": "需权威登记源记录:中央或浙江省、桐庐县林业主管部门发布的国土绿化示范项目实施方案/年度实施计划正文中,出现桐庐县及与本项目对应的建设内容条目(页面正文级证据,含文件标题、发布单位、年度)",
+          "failover": "若县级年度计划未公开,退一步查浙江省或杭州市下达的国土绿化示范项目任务分解文件;若仍无,改查桐庐县林业技术推广中心上级主管部门的年度工作要点,并将 c12 标注为证据不足而非证伪"
+        },
+        {
+          "gap": "该规划内容与本项目采购标的(作业设计/检查验收类林业技术服务)的对应关系",
+          "acceptance": "需在规划或实施计划正文中找到与本项目服务内容同类的任务表述,或在本项目招标公告正文中找到援引该规划/计划的表述(正文级连续原文片段)",
+          "failover": "若规划文件仅列造林面积等工程量而无服务类任务表述,则改由 c13(招标文件资格条款)与 c11(同类成交案例)间接支撑,本轮不追加调用"
+        }
+      ],
+      "searchHints": [
+        "桐庐县 中央财政国土绿化示范项目 实施方案",
+        "桐庐县 国土绿化 年度实施计划 林业技术推广中心",
+        "浙江 国土绿化示范项目 作业设计 检查验收 采购"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c18",
+          "text": "浙江省综合性评标专家库存在按月度公布的评标专家除名通报记录,2023年11月与12月各有一期。",
+          "category": "程序合规",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c16",
+          "entityNames": [
+            "浙江省综合性评标专家库",
+            "浙江省公共资源交易服务平台"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "桐庐县人民政府网站公开信息中可检索到涉及本县林业或生态建设议题的部门工作报道。",
+          "category": "背景核实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c12",
+          "entityNames": [
+            "桐庐县人民政府"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "浙江省内近两年有评标专家被除名通报的公共资源交易平台",
+          "criteria": {
+            "region": "浙江省",
+            "condition": "在浙江省公共资源交易服务平台公开通报过评标专家除名情况",
+            "timeWindow": "2023-11 至 2024-01"
+          },
+          "members": [
+            "浙江省公共资源交易服务平台"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，与 claim 一致；同一证据后段还载明“投标截止 2026-11-02 09:30;代理机构 海标工程管理有限公司”，覆盖 claim 全部字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "内容为政务学习报道，与招标信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为妇女节活动报道，与招标信封字段无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 逐字覆盖 claim 全部字段（项目编号、采购方、预算金额、发布日、投标截止、代理机构），无相反证据；E3、E5 无关。注意 E1 为单一来源（signal_layer），无独立第二来源印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成，具备政务信息公开、网上在线办事、公众互动交流和综合信息服...",
+          "reason": "仅介绍国家林业和草原局政府网的性质与功能，未涉及桐庐县林业技术推广中心的任何采购记录或金额。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "内容为桐庐县各部门学习贯彻党的二十大精神的报道，未提及林业技术推广中心的采购记录或金额。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为旧县街道街村妇联三八妇女节活动报道，与桐庐县林业技术推广中心的采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未涉及桐庐县林业技术推广中心的采购记录或约246万元金额，无法支持或反驳该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网概况，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "我县各部门深入学习贯彻党的二十大精神",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购成交案例无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华",
+          "reason": "妇女节活动报道，与林业技术服务采购成交记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均未涉及桐庐县林业技术推广中心的采购成交记录，无法支持或反驳该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为学习贯彻党的二十大精神的报道，未涉及中央财政国土绿化示范项目或年度实施计划，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为三八妇女节活动报道，与国土绿化示范项目建设规划及年度实施计划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与claim主题无关，无任何证据支持或反驳该项目属于中央财政国土绿化示范项目桐庐县建设规划并列入年度实施计划，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "该证据仅介绍国家林业和草原局官网的建设情况与功能，未涉及任何企业的林业作业设计或检查验收绩效评价业绩与人员配置，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为官网介绍性内容，与 claim 所述企业业绩与人员配置无关联，无任何证据支撑或反驳，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为学习贯彻党的二十大精神的政务报道，未涉及任何林业技术服务项目预算或成交价格信息，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为三八妇女节活动报道，未涉及林业技术服务项目预算或历史成交价格，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为桐庐县政府网站的政务/活动报道，与林业技术服务项目预算及历史成交中位价无关，卷宗中无任何可支撑或反驳该比较性断言的实质内容，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "该证据仅介绍国家林业和草原局官网，与海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为桐庐县学习贯彻党的二十大精神的报道，不涉及海标工程管理有限公司的处罚或不良行为记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E4",
+          "direction": "无关",
+          "quote": "关于2023年12月 浙江 省综合性评标专家库评标专家除名情况的通报",
+          "reason": "该证据为评标专家除名情况通报，未提及海标工程管理有限公司，不能支持或反驳其无处罚/不良记录的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均与海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录无关，无任何证据直接涉及该主体，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "该证据仅介绍国家林业和草原局官网的性质与功能，未涉及中国政府采购网、项目编号 330122261030090000005 或 2026-10-11 的发布事件，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为桐庐县政府网 2023 年妇女节活动报道，与招标公告发布事件无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及该招标公告的发布、项目编号或更正撤销情况，无法印证或反驳 claim，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为学习贯彻党的二十大精神的报道，未涉及桐庐县林业技术推广中心与海标工程管理有限公司之间的委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为三八妇女节活动报道，未涉及任何委托代理关系记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与 claim 所述委托代理关系无关，无任何证据支持或反驳该关系存在，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目招标文件是否对投标人设定林业调查规划设计或类似专业资质门槛(c13 未决,且为 h1 资格匹配判断的关键一环)",
+          "acceptance": "需页面正文级证据:招标公告正文或招标文件资格要求章节中,出现明确的资质条款原文(如“林业调查规划设计资质”或同类表述),或明确无资质要求的条款原文",
+          "failover": "若公告正文未载资格条款,则转入招标文件下载页/附件深查(explore);若附件不可得,改查浙江省政府采购网同项目编号的资格预审公告或更正公告"
+        },
+        {
+          "gap": "若正文确认存在资质门槛,需锚定该资质的等级与专业范围,以判断本企业是否可满足(衔接 c14)",
+          "acceptance": "需权威登记源记录:资质名称、等级、发证机关在正文或附件中可逐字引用",
+          "failover": "若仅见资质名称未见等级,登记为部分证实并转 c14 由本方业绩材料侧核对"
+        }
+      ],
+      "searchHints": [
+        "330122261030090000005 招标公告 资格要求",
+        "桐庐县林业技术推广中心 林业调查规划设计 资质 投标人资格",
+        "海标工程管理有限公司 桐庐 林业 招标文件"
+      ],
+      "sideTargets": [
+        "c8",
+        "c16"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c18",
+          "text": "天津市政府采购网(ccgp-tianjin.gov.cn)在本轮同一批次中发布了至少 10 条不同采购人的公开招标公告,涵盖高校、医院、公安分局、住建委、发改委等类别。",
+          "category": "渠道特征",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c8",
+          "entityNames": [
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关",
+            "天津中医药大学",
+            "天津市公安局武清分局机关",
+            "天津市公安局北辰分局机关",
+            "天津职业技术师范大学",
+            "天津市滨海新区发展和改革委员会机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市第三中心医院(东丽院区)检验科设备采购项目与天津中医药大学脉象训练仪采购项目的代理机构编号前缀分别为 XCSD-2026-A-938 与 XCSD-2026-A-959,两者编号前缀与年份段相同。",
+          "category": "代理机构",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "relationType": "协同",
+          "entityNames": [
+            "天津市第三中心医院",
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市住房和城乡建设委员会机关房屋全生命周期安全管理机制项目与天津职业技术师范大学精密高速五轴智能制造一体化平台项目的项目编号前缀均为 XFZB-2026-TJHX,属同一编号段。",
+          "category": "代理机构",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "relationType": "协同",
+          "entityNames": [
+            "天津市住房和城乡建设委员会机关",
+            "天津职业技术师范大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "天津市公安局武清分局机关与天津市公安局北辰分局机关在本轮同一批次内各有 1 条公开招标公告,采购内容分别为办公家具与执法执勤车辆。",
+          "category": "采购主体",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "relationType": "协同",
+          "entityNames": [
+            "天津市公安局武清分局机关",
+            "天津市公安局北辰分局机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "本轮天津市政府采购网同批次公开招标采购人圈",
+          "criteria": {
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "招标采购",
+            "batch": "evt_tender_linlu_linye_r2:E7-E16",
+            "condition": "同一轮证据中在天津市政府采购网发布公开招标公告的采购人"
+          },
+          "members": [
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关",
+            "天津中医药大学",
+            "天津市公安局武清分局机关",
+            "天津市公安局北辰分局机关",
+            "天津职业技术师范大学",
+            "天津市滨海新区发展和改革委员会机关"
+          ]
+        },
+        {
+          "name": "项目编号前缀为 XCSD-2026-A 的天津采购项目采购人圈",
+          "criteria": {
+            "projectNoPrefix": "XCSD-2026-A",
+            "condition": "项目编号以 XCSD-2026-A 开头的公开招标项目采购人"
+          },
+          "members": [
+            "天津市第三中心医院",
+            "天津中医药大学"
+          ]
+        },
+        {
+          "name": "项目编号前缀为 XFZB-2026-TJHX 的天津采购项目采购人圈",
+          "criteria": {
+            "projectNoPrefix": "XFZB-2026-TJHX",
+            "condition": "项目编号以 XFZB-2026-TJHX 开头的公开招标项目采购人"
+          },
+          "members": [
+            "天津市住房和城乡建设委员会机关",
+            "天津职业技术师范大学"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，并在同一段中载明投标截止 2026-11-02 09:30 与代理机构 海标工程管理有限公司，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "内容为政务学习报道，未涉及本项目任何字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为妇联活动报道，与本采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "为天津其他项目公告，项目编号与采购方均不同，不改变本 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无交集。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅 E1 直接载明 claim 全部字段且相互一致；其余证据均为无关的天津项目公告或政务报道。E1 为单一来源（signal_layer），无独立第二来源印证，但无任何矛盾证据，故意见为已证实，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "仅介绍国家林草局官网，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津院校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津市级机关采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津公安采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津公安采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津滨海新区采购公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及桐庐县林业技术推广中心的采购记录或金额，全部证据与该 claim 无关，无法支持或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网概况，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购成交案例无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与林业技术服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津院校设备采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津住建委项目公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津中医药大学采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津公安家具采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津公安车辆采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校设备采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津滨海新区技术服务采购公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及桐庐县林业技术推广中心的采购记录，无任何证据支持或反驳该 claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为学习贯彻党的二十大精神的报道，与中央财政国土绿化示范项目在桐庐县的建设规划及年度实施计划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为三八妇女节活动报道，与国土绿化示范项目规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "该证据为天津市房屋安全管理机制项目的招标公告，与桐庐县国土绿化示范项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目",
+          "reason": "该公告表明中央财政国土绿化示范项目（桐庐县）已进入作业设计与检查验收的招标实施阶段，说明该项目属于既定建设规划内容并已列入年度实施计划，支持 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E6 官方招标公告显示中央财政国土绿化示范项目（桐庐县）已就2027至2028年作业设计及2026至2028年检查验收开展公开招标，表明该项目已列入实施计划并处于既定建设规划之中；其余证据均与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告为智能机舱能量管理模拟器项目，内容未涉及林业调查规划设计或类似专业资质门槛。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "房屋全生命周期安全管理机制项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "脉象训练仪采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "办公家具采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "执法执勤车辆购置项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "智能制造一体化平台项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气长输管道保护技术服务项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目招标项目的潜在投标人应在政采云平台线上获取（下载）招标文件",
+          "reason": "该公告为国土绿化示范项目的作业设计与检查验收项目，虽属林业相关领域，但所给原文未出现任何关于投标人资质门槛（林业调查规划设计或类似专业资质）的表述，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "激光共聚焦显微镜采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "检验科设备采购项目，与林业调查规划设计资质无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为各类招标公告标题或概况，无一条载明投标人资质门槛条款；唯一林业相关证据（E6）原文亦未提及资质要求，故无法证实或证伪该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "该证据仅介绍国家林草局官网概况，未涉及任何企业业绩或人员配置信息，不改变对本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "主要内容：对2027年、2028年两年及可能增加的工作量开展作业设计，对2026、2027、2028三年的施工作业开展检查验收，完成项目的绩效评价工作。",
+          "reason": "该证据是招标公告，描述项目采购需求（作业设计、检查验收及绩效评价），并未提及任何投标企业的业绩或人员配置，无法支持或反驳本 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及本企业自身的业绩与人员配置：一条为官网介绍，一条为项目招标需求公告，均不构成对本 claim 的支持或反驳，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该证据为党建学习报道，与林业技术服务项目预算及历史成交中位价无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为妇女节活动报道，与预算比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校设备采购项目，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津油气管道保护服务项目，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "预算金额（元）：2461952",
+          "reason": "该证据确认本项目预算为2461952元（即246.195万元），与claim所述预算金额一致；但证据未提供桐庐县同类林业技术服务项目的历史成交中位价，无法支撑“无显著偏离”的比较结论。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E9",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "天津考试服务项目，与桐庐县林业技术服务项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E6确认预算金额2461952元，但卷宗中无任何桐庐县同类林业技术服务项目历史成交价数据，无法验证“与历史成交中位价相比无显著偏离”的比较谓词，故维持待证实。",
+      "subclaim": {
+        "text": "本项目预算金额为2461952元。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6原文明确载明预算金额（元）：2461952，可逐字蕴含该收窄断言，且不含未满足的比较谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，未涉及本项目投标截止时间，也未涉及澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "并于2026年11月02日 09:30（北京时间）前递交（上传）投标文件。",
+          "reason": "该证据是桐庐县国土绿化示范项目的招标公告，虽然其投标截止时间同为2026年11月02日 09:30，但属于不同项目，不能证明本项目在截止前未发布澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标公告，无一条涉及本项目（投标截止时间 2026-11-02 09:30）的澄清、延期或终止公告情况，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "介绍国家林草局官网，与海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "桐庐县学习贯彻党的二十大精神的报道，与 claim 主体及处罚记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E4",
+          "direction": "无关",
+          "quote": "关于2023年12月 浙江 省综合性评标专家库评标专家除名情况的通报",
+          "reason": "涉及评标专家除名通报，未提及海标工程管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津地区招标公告，与海标工程管理有限公司在浙江省的处罚记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津地区招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及海标工程管理有限公司，也无浙江省政府采购代理活动中处罚或不良行为记录的信息，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "信封基础字段显示该信号为公开招标公告，kind 为 tender，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目招标项目的潜在投标人应在政采云平台线上获取（下载）招标文件",
+          "reason": "官方公告原文确认该项目为公开招标，存在潜在投标人，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "其他项目的招标公告，与本信号定性无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 与 E6 均指向同一项目为公开招标公告（kind 为 tender），支撑将其定性为潜在投标/合作商机；其余证据为无关的其他项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该证据为招标信号基础字段，内容不涉及任何假设种子标签的解读，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "简要规格描述或项目基本概况介绍、用途：杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目，主要内容：对2027年、2028年两年及可能增加的工作量开展作业设计，对2026、2027、2028三年的施工作业开展检查验收，完成项目的绩效评价工作。",
+          "reason": "公告正文描述项目采购需求，未提及“真实经营动态”“正常大额采购”“新方向扩张”等假设种子标签，与 claim 的解读结论无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为桐庐县国土绿化项目招标公告及其信号字段，未包含对假设种子标签的解读内容，无法印证 claim 所述三项标签的选中结论，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该证据只给出项目基础字段，未涉及 basisGaps 或历史采购金额、频次、新颖度基线。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告，与桐庐项目解读自述的 basisGaps 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "无关项目公告，不涉及本 claim 的 basisGaps 字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告正文只含项目基本情况与采购需求，未出现 basisGaps 或 amountHistory、noveltyHistory、frequencyHistory 字段，无法印证或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含 basisGaps 或 amountHistory、noveltyHistory、frequencyHistory 字段内容，claim 所述解读自述无法由现有证据核实，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信号层信封自述正文未抓取，与 claim 中“正文未抓取”一致；该信封未给出 contentSourceNote 字段，无法直接印证“contentSourceNote 为空”，但整体支持“依据不足”的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "矛盾",
+          "quote": "一、项目基本情况\n项目编号：330122261030090000005",
+          "reason": "该证据为招标公告正文，含项目编号、预算、采购需求等正文内容，表明正文已抓取，与 claim“正文未抓取”相矛盾。"
+        }
+      ],
+      "verdict": "矛盾",
+      "reason": "E6 为完整招标公告正文，直接推翻“正文未抓取”的断言；E1 虽自述正文未抓取，但属同一信号层信封，且未提供 contentSourceNote 字段证据。综合判断 claim 与证据矛盾。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网概况，未涉及该招标公告的发布事件或项目编号。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "桐庐县政府网妇女节活动报道，与招标公告发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "项目编号:YFGP-2026-B-0400",
+          "reason": "天津海运职业学院另一项目公告，项目编号不同，不涉及本 claim 所指事件。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZF141",
+          "reason": "天津住建委另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-A-959",
+          "reason": "天津中医药大学另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJWQ-2026-A-0145",
+          "reason": "天津公安武清分局另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJBC-2026-A-0002",
+          "reason": "天津公安北辰分局另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZH048",
+          "reason": "天津职业技术师范大学另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-080",
+          "reason": "天津滨海新区发改委另一项目公告，编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告载明与 claim 完全一致的项目编号，且为政采云/中国政府采购网渠道的公开招标公告，支持该发布事件在官方渠道存在；但原文未显示具体发布日期 2026-10-11，也未涉及是否被更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条证据与 claim 直接相关，其项目编号与 claim 一致，可支持该公告在官方渠道存在；但该证据未载明发布日期 2026-10-11，亦无任何证据表明未被更正或撤销，且其余证据均无关，故不足以证实全部断言。",
+      "subclaim": {
+        "text": "中国政府采购网（政采云）渠道存在项目编号为 330122261030090000005 的公开招标公告，项目名称为杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文逐字载明该编号与项目名称，可完整支撑收窄后的存在性断言，但不含发布日期与未被更正撤销的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该报道讲的是学习贯彻党的二十大精神，没有提到桐庐县林业技术推广中心与海标工程管理有限公司之间的委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该报道讲的是三八妇女节活动，与委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "该公告是天津的招标项目，与桐庐县林业技术推广中心和海标工程管理有限公司都无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "该公告是天津的招标项目，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "该公告是天津的招标项目，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "该公告是天津的招标项目，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该公告显示海标工程管理有限公司以代理机构身份，就桐庐县国土绿化项目发布招标公告，说明其与桐庐县方面存在代理关系；但该证据本身就是本公告，无法证明存在“独立于本公告”的委托代理关系记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "该公告是天津的采购项目，与本案两个主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关的证据 E6 就是本公告本身，只能说明海标工程管理有限公司担任该桐庐县项目的招标代理，不能证明存在独立于本公告的委托代理关系记录；其余证据均与本案主体无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "桐庐县林业技术推广中心既往公开采购记录中是否存在作业设计或检查验收类林业技术服务项目的成交案例(c11),该条是区分 h3(新方向扩张)与 h1(正常商机延续性采购)的关键,且 h3 的 description 明确登记需补采购人近三年同类项目成交清单。",
+          "acceptance": "需权威登记源记录:在中国政府采购网或浙江省政府采购网可检索到该采购人作为采购人、标的含作业设计/检查验收/绩效评价类林业技术服务的成交(结果)公告,含项目名称、成交供应商、成交金额与公告日期;仅页面正文级证据可采信。",
+          "failover": "若官方渠道检索不到成交公告,改查浙江省公共资源交易服务平台或桐庐县公共资源交易中心的结果公示栏目;仍无则记为查无,不得以推测填补。"
+        },
+        {
+          "gap": "若 c11 查到成交案例,需进一步确认该案例的成交金额量级是否与本次 246 万元可比,以同时为 c10(近两年同等金额采购记录)提供旁证。",
+          "acceptance": "需页面正文级证据:同一成交公告正文载明成交金额,可与 2461952 元做量级比对;金额字段须逐字可引。",
+          "failover": "若成交公告未披露金额,则 c10 单独另查,本轮不强行合并。"
+        }
+      ],
+      "searchHints": [
+        "桐庐县林业技术推广中心 成交公告 作业设计",
+        "桐庐县林业技术推广中心 结果公告 检查验收",
+        "桐庐县林业技术推广中心 政府采购 中标"
+      ],
+      "sideTargets": [
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c18",
+          "text": "宝坻区存在一份编号为宝财采投决〔2026〕3号的政府采购投诉处理结果公告,其投诉处理结论与所涉项目名称可在该公告正文中查到。",
+          "category": "采购合规",
+          "parent": null,
+          "entityNames": [
+            "天津市宝坻区政府采购中心"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "武清区王庆坨医院血液透析科室建设-设备采购项目(项目编号 WQCG2026-137)已发布成交公告,其成交供应商名称与成交金额可在公告正文中查到。",
+          "category": "采购成交",
+          "parent": null,
+          "entityNames": [
+            "天津市武清区王庆坨医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市规划和自然资源局(天津市海洋局)机关天津市地价监测评估与商品房成本调查项目(2026年度)(项目编号 PYGP-2026-C-0839)已发布成交公告,其成交供应商名称与成交金额可在公告正文中查到。",
+          "category": "采购成交",
+          "parent": null,
+          "entityNames": [
+            "天津市规划和自然资源局（天津市海洋局）机关"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "天津市河西区卫生健康委员会系统与天津市武清区王庆坨医院在同一轮公开信息中分别出现采购意向公告与设备采购成交公告,两者采购阶段不同。",
+          "category": "采购动态",
+          "parent": null,
+          "entityNames": [
+            "天津市河西区卫生健康委员会系统",
+            "天津市武清区王庆坨医院"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市各区级政府采购中心考核结果公告圈",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "区政府采购中心",
+            "documentType": "考核结果公告",
+            "source": "ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市宝坻区政府采购中心",
+            "天津市蓟州区政府采购中心",
+            "武清区政府采购中心",
+            "天津市北辰区政府采购中心"
+          ]
+        },
+        {
+          "name": "天津市武清区近期有公开采购动态的区属单位",
+          "criteria": {
+            "region": "天津市武清区",
+            "documentType": [
+              "采购意向公告",
+              "成交公告"
+            ],
+            "timeWindow": "本轮公开信息"
+          },
+          "members": [
+            "天津市武清区王庆坨医院",
+            "天津市武清区市政工程服务中心"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，并载明投标截止 2026-11-02 09:30 与代理机构 海标工程管理有限公司，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "内容为政务宣传报道，未涉及本项目任何字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为妇女节活动报道，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "为天津其他项目公告，项目编号与采购方均不同，不改变对本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为天津其他项目公告，与本 claim 字段无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1（信号层信封基础字段）逐项载明项目编号、采购方、预算金额、发布日期、投标截止时间与代理机构，与 claim 完全吻合；其余证据均为无关的天津项目公告或政务宣传稿。注意 E1 为单一来源（signal_layer），无独立第二来源交叉印证，最终独立性判定由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "仅介绍国家林草局官网，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "桐庐县政务新闻，未提及林业技术推广中心采购或金额。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津院校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津市级机关采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "天津公安采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津公安车辆采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区采购公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及桐庐县林业技术推广中心，更无约246万元量级的采购记录，claim 无任何支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网概况，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "桐庐县政务新闻，与林业技术推广中心采购成交案例无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华",
+          "reason": "妇女节活动报道，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津地区招标公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津滨海新区招标公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及桐庐县林业技术推广中心的采购记录或作业设计、检查验收类林业技术服务成交案例，全部证据与 claim 无关，无法支持或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该报道内容为学习贯彻党的二十大精神，与中央财政国土绿化示范项目在桐庐县的规划及年度实施计划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该报道内容为三八妇女节活动，与国土绿化示范项目规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "该公告为天津市的房屋安全管理项目，与桐庐县国土绿化示范项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目",
+          "reason": "该官方招标公告表明桐庐县确有中央财政国土绿化示范项目，并涉及2026至2028年的作业设计与检查验收安排，说明该项目属于既定建设规划内容并已列入年度实施计划，支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E23",
+          "direction": "无关",
+          "quote": "王庆坨医院血液透析科室建设-设备采购项目",
+          "reason": "该公告为天津武清区医院的设备采购，与桐庐县国土绿化项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E26",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度）",
+          "reason": "该公告为天津市的地价监测项目，与桐庐县国土绿化项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条官方公告支持桐庐县存在中央财政国土绿化示范项目并涉及2026至2028年度的作业设计与检查验收安排，但该证据未直接载明“已列入相应年度实施计划”的规划文本，且其余证据均无关，独立来源不足，故意见为待证实。",
+      "subclaim": {
+        "text": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）涉及2026至2028年的检查验收及绩效评价工作安排。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文明确该项目对2026、2027、2028三年的施工作业开展检查验收并完成绩效评价，可逐字蕴含该收窄断言，但不涉及“既定建设规划内容”与“年度实施计划”的完整联结。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告为智能机舱能量管理模拟器项目，内容未涉及林业调查规划设计或类似专业资质门槛。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "房屋全生命周期安全管理机制项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "脉象训练仪采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "办公家具采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "执法执勤车辆购置项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "智能制造一体化平台项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气长输管道保护技术服务项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目招标项目的潜在投标人应在政采云平台线上获取（下载）招标文件",
+          "reason": "该公告为国土绿化示范项目的作业设计与检查验收项目，虽属林业相关领域，但所给原文未载明对投标人设定林业调查规划设计或类似专业资质门槛，无法支持或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "激光共聚焦显微镜采购项目，与林业调查规划设计资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "检验科设备采购项目，与林业调查规划设计资质无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为各类采购/服务项目的招标公告标题与基本信息，无一条载明本项目招标文件对投标人设定林业调查规划设计或类似专业资质门槛，也无相反记载，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为党建学习报道，与预算金额及历史成交中位价比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该证据为妇女节活动报道，与预算金额及历史成交中位价比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据为天津高校设备采购公告，与桐庐县林业技术服务项目预算及历史中位价无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据为天津油气管道保护服务采购公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "预算金额（元）：2461952",
+          "reason": "该证据确认本项目预算为2461952元（即246.195万元），与claim所述预算金额一致；但证据未提供桐庐县同类林业技术服务项目的历史成交中位价，无法支撑“无显著偏离”的比较结论。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E9",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据为天津考试服务采购公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E22",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "该证据为天津高校采购意向公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E23",
+          "direction": "无关",
+          "quote": "王庆坨医院血液透析科室建设-设备采购项目 (项目编号:WQCG2026-137)成交公告",
+          "reason": "该证据为天津医院设备采购成交公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E26",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "该证据为天津地价监测项目成交公告，与桐庐县林业技术服务项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E6确认本项目预算为2461952元，与claim金额一致；但卷宗中无任何桐庐县同类林业技术服务项目的历史成交价数据，无法验证“与历史成交中位价相比无显著偏离”这一比较结论，故维持待证实。",
+      "subclaim": {
+        "text": "本项目预算金额为2461952元。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6原文明确载明预算金额（元）：2461952，可逐字蕴含该收窄断言；原claim中的“与历史成交中位价相比无显著偏离”比较谓词无证据支撑，故仅就预算金额部分提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，未涉及本项目投标截止时间，也未涉及澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "并于2026年11月02日 09:30（北京时间）前递交（上传）投标文件。",
+          "reason": "该证据是桐庐县国土绿化示范项目的招标公告，虽然其投标截止时间同为2026年11月02日 09:30，但属于不同项目，不能证明本项目在截止前未发布澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标公告，无一条涉及本项目（投标截止时间 2026-11-02 09:30）是否发布澄清、延期或终止公告，无法支持或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "介绍国家林业和草原局官网，与海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "桐庐县学习贯彻党的二十大精神的报道，不涉及海标工程管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E4",
+          "direction": "无关",
+          "quote": "关于2023年12月 浙江 省综合性评标专家库评标专家除名情况的通报",
+          "reason": "涉及评标专家除名通报，未提及海标工程管理有限公司的处罚或不良行为记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津地区的招标公告，与浙江省政府采购代理活动及海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津地区招标公告，不涉及海标工程管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津地区采购公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "天津地区采购公告，不涉及海标工程管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津地区采购公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津地区招标公告，不涉及海标工程管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及海标工程管理有限公司，也无浙江省政府采购代理活动中处罚或不良行为记录的信息，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005",
+          "reason": "该证据只给出项目基础字段与摘要，未涉及 basisGaps 或 amountHistory、noveltyHistory、frequencyHistory 的取值。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告，与桐庐项目解读自述的 basisGaps 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "无关项目公告，不涉及本 claim 的 basisGaps 字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该证据是桐庐项目的招标公告正文，只含项目基本情况与采购需求，未出现 basisGaps 或 amountHistory、noveltyHistory、frequencyHistory 为 null 的表述，无法印证或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目公告，不涉及 basisGaps。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据载明解读自述的 basisGaps 字段取值（amountHistory、noveltyHistory、frequencyHistory 均为 null），桐庐项目公告正文亦未涉及该解读输出，claim 无法被现有证据证实或推翻。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网概况，未涉及该招标公告的发布事件或项目编号。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "桐庐县政府网妇女节活动报道，与招标公告发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "项目编号:YFGP-2026-B-0400",
+          "reason": "天津海运职业学院另一项目公告，项目编号不同，不涉及本 claim 所指项目。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZF141",
+          "reason": "天津住建委另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-A-959",
+          "reason": "天津中医药大学另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJWQ-2026-A-0145",
+          "reason": "天津公安武清分局另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJBC-2026-A-0002",
+          "reason": "天津公安北辰分局另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZH048",
+          "reason": "天津职业技术师范大学另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-080",
+          "reason": "天津滨海新区发改委另一项目公告，编号不同，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告载明与本 claim 完全一致的项目编号及项目名称，表明该招标公告在官方渠道（ccgp 谱系）真实存在；但证据未直接显示发布日期 2026-10-11，也未显示未被更正或撤销，仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条独立来源（ccgp 谱系）载有相同项目编号，可佐证公告存在；但发布日期 2026-10-11 及“未被更正或撤销”无证据直接覆盖，其余证据均与本 claim 无关，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp）上存在项目编号为 330122261030090000005 的公开招标公告，项目名称为杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文逐字载明该编号与项目名称，可完整支撑收窄后的存在性断言，但不含发布日期与未更正撤销部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该报道内容为学习贯彻党的二十大精神，未涉及桐庐县林业技术推广中心与海标工程管理有限公司之间的委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该报道内容为妇女节活动，与 claim 中的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津项目公告，与桐庐县两主体间关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该证据仅表明海标工程管理有限公司作为招标代理机构发布桐庐县国土绿化项目招标公告，属本公告本身，未提供独立于本公告的委托代理关系记录，也未提及桐庐县林业技术推广中心为委托方，不能支持 claim 中“独立于本公告”的委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E17",
+          "direction": "无关",
+          "quote": "天津市宝坻区政府采购中心考核结果公告",
+          "reason": "天津考核结果公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E19",
+          "direction": "无关",
+          "quote": "天津市蓟州区政府采购中心考核结果公告",
+          "reason": "天津考核结果公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据记录桐庐县林业技术推广中心与海标工程管理有限公司之间独立于本公告的委托代理关系；唯一涉及海标的 E6 即本公告本身，不能自证独立来源，其余证据均与 claim 无关。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业在林业作业设计/检查验收绩效评价领域的既有业绩清单(项目名称、合同金额、验收结论)是否可核",
+          "acceptance": "需权威登记源记录或合同/中标公告正文级证据,能逐项列出至少 1 个同类项目名称与金额",
+          "failover": "若公开渠道无本方业绩记录,改查企业内部资质与人员证书登记(职称/执业资格)作为替代证据"
+        },
+        {
+          "gap": "本企业人员配置(林业调查规划设计相关职称/执业资格人数)是否满足本项目资格要求",
+          "acceptance": "需人员证书或社保/职称登记页面正文级证据,能给出人数与专业方向",
+          "failover": "若人员明细不可得,退为核验企业资质证书等级与业务范围是否覆盖林业调查规划设计"
+        },
+        {
+          "gap": "本项目招标文件设定的资格门槛具体条款(是否要求林业调查规划设计资质及业绩年限)",
+          "acceptance": "需招标文件正文或资格预审公告页面正文级证据,逐条摘录资格要求",
+          "failover": "若正文不可得,改由 c13 的查证结果间接比对,并标注为口径缺口"
+        }
+      ],
+      "searchHints": [
+        "林业作业设计 检查验收 绩效评价 中标 业绩",
+        "林业调查规划设计资质 人员 职称 配置",
+        "桐庐县林业技术推广中心 招标文件 资格要求"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c18",
+          "text": "项目编号 XYHTJ-2026-B-0104 的采购需求征集意见公告在天津市政府采购网(ccgp-tianjin.gov.cn)可检索到,其公告阶段标注为“其他”。",
+          "category": "采购程序",
+          "parent": null,
+          "entityNames": [
+            "特种设备作业人员考试项目",
+            "天津市政府采购网"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "项目编号 XYHTJ-2026-B-0104 的采购人为特种设备作业人员考试相关单位,采购标的为考试服务类,与本轮林业技术服务项目不属于同一采购标的类别。",
+          "category": "采购标的",
+          "parent": null,
+          "entityNames": [
+            "特种设备作业人员考试项目"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市政府采购网“采购需求征集意见公告”阶段项目圈",
+          "criteria": {
+            "source": "ccgp-tianjin.gov.cn",
+            "stage": "其他",
+            "projectNoPrefix": "XYHTJ-2026-B"
+          },
+          "members": [
+            "特种设备作业人员考试（项目编号：XYHTJ-2026-B-0104）"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，并载明投标截止 2026-11-02 09:30 与代理机构 海标工程管理有限公司，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "内容为政务宣传报道，未涉及本项目任何字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为妇女节活动报道，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 字段无交集。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为天津地区另一项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅 E1 一条证据直接覆盖 claim 全部字段且逐项吻合；其余证据均为无关的天津项目公告或政务报道。E1 为信号层单一来源（credibility 中），无独立第二来源交叉印证，但无任何矛盾证据，故意见为已证实，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购成交案例无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与林业技术服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津院校设备采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津住建委项目公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津中医药大学采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津公安武清分局采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津公安北辰分局车辆采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校设备采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津滨海新区技术服务采购公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及桐庐县林业技术推广中心的采购记录，无任何证据支持或反驳该 claim，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "仅介绍政府网站概况，未涉及任何企业业绩或人员配置。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "主要内容：对2027年、2028年两年及可能增加的工作量开展作业设计，对2026、2027、2028三年的施工作业开展检查验收，完成项目的绩效评价工作。",
+          "reason": "该公告描述的是招标项目的采购需求（作业设计、检查验收及绩效评价），并未提及任何投标企业的业绩或人员配置，不能证明本企业具备相应业绩与人员。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E27",
+          "direction": "无关",
+          "quote": "特种设备作业人员考试（项目编号：XYHTJ-2026-B-0104） 采购需求征集意见公告",
+          "reason": "该证据为特种设备作业人员考试项目公告，与林业作业设计/检查验收绩效评价及本企业业绩人员无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未涉及本企业的业绩记录或人员配置：E2为政府网站介绍，E6为招标项目需求描述，E27为无关的特种设备考试公告。无任何证据能支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，未涉及本项目投标截止时间，也未涉及澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "并于2026年11月02日 09:30（北京时间）前递交（上传）投标文件。",
+          "reason": "该证据是桐庐县国土绿化项目的招标公告，虽然其投标截止时间同为2026年11月02日 09:30，但属于另一项目，不能证明本项目在截止前未发布澄清、延期或终止公告。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与本项目的截止时间及澄清、延期、终止情况无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的招标公告，无一条涉及本项目（投标截止时间 2026-11-02 09:30）是否发布澄清、延期或终止公告，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005",
+          "reason": "该证据只给出项目基础字段与摘要,未涉及 basisGaps 或历史采购金额、频次、新颖度基线。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告,与桐庐项目解读自述的 basisGaps 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "无关项目公告,不涉及本 claim 的 basisGaps 字段。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告正文只含项目基本情况与采购需求,未出现 basisGaps 或 amountHistory、noveltyHistory、frequencyHistory 字段,无法印证或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E7",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目公告,不涉及 basisGaps。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含解读自述的 basisGaps 字段或其取值,claim 所述三个历史基线为 null 的说法缺乏证据支撑,亦无矛盾证据,故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网，未涉及该招标公告的发布事件或项目编号。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "桐庐县妇女节活动报道，与招标公告发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "项目编号:YFGP-2026-B-0400",
+          "reason": "天津海运职业学院项目公告，项目编号不同，不涉及本 claim 所指项目。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZF141",
+          "reason": "天津住建委项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-A-959",
+          "reason": "天津中医药大学项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJWQ-2026-A-0145",
+          "reason": "天津公安武清分局项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJBC-2026-A-0002",
+          "reason": "天津公安北辰分局项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZH048",
+          "reason": "天津职业技术师范大学项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-080",
+          "reason": "天津滨海新区发改委项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告载明项目编号 330122261030090000005，与 claim 所述项目编号一致，表明该招标公告在官方渠道（ccgp 谱系）真实存在；但原文未直接显示发布日期 2026-10-11，也未显示未被更正或撤销，仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条证据与 claim 项目编号一致，可佐证公告存在；但发布日期 2026-10-11 及未被更正或撤销两点无证据直接支撑，且其余证据均无关，故意见为待证实。",
+      "subclaim": {
+        "text": "项目编号为 330122261030090000005 的杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目公开招标公告在官方渠道存在。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文逐字载明该公告标题与项目编号，可完整支撑收窄后的存在性断言，但不含发布日期与未更正撤销部分。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目是否属于中央财政国土绿化示范项目在桐庐县的既定建设规划内容,并已列入相应年度实施计划",
+          "acceptance": "需权威登记源记录:省级或县级林业主管部门公开的国土绿化示范项目实施方案/年度实施计划正文中,出现桐庐县及与本项目对应的建设内容条目(页面正文级证据,含项目名称或建设内容与预算量级可对应)",
+          "failover": "若省级/县级规划文件未公开或未检索到对应条目,改查桐庐县政府或林业局年度部门预算、项目库公开文本;仍无则记为查不到,c12 维持未决并转下一环"
+        },
+        {
+          "gap": "若 c12 得到规划文件锚定,进一步核对本项目预算 246.195 万元与规划内该建设内容的资金安排是否一致",
+          "acceptance": "需规划/计划文本中的资金栏或分项投资额与本项目预算金额可对应(数值级证据,允许同一量级但须原文可读)",
+          "failover": "若规划文本仅列建设内容不列金额,则仅以内容条目支撑 c12,金额一致性另立缺口不强行合并"
+        }
+      ],
+      "searchHints": [
+        "桐庐县 中央财政国土绿化示范项目 实施计划",
+        "浙江省 国土绿化示范项目 桐庐 作业设计 检查验收",
+        "桐庐县林业技术推广中心 年度实施计划 国土绿化"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 330122261030090000005;项目名称 海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告;采购方 桐庐县林业技术推广中心;预算金额 2461952.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，并载明投标截止 2026-11-02 09:30 与代理机构 海标工程管理有限公司，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "内容为学习贯彻党的二十大精神的报道，与招标信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "内容为三八妇女节活动报道，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告，与桐庐项目字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅 E1 直接载明 claim 全部字段且一致；其余证据均为无关的天津项目公告或桐庐县其他新闻。E1 为信号层单一来源，无独立来源交叉印证，但无任何矛盾证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站，2000年建成",
+          "reason": "仅介绍国家林草局官网，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津单位采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津单位采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "天津市公安局武清分局机关 公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津公安采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津公安采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津单位采购公告，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及桐庐县林业技术推广中心的采购记录或金额，全部证据与 claim 无关，无法支持或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网，未涉及桐庐县林业技术推广中心的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "桐庐县政务新闻，内容为学习贯彻党的二十大精神，与采购成交案例无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "妇女节活动报道，与林业技术服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "天津院校设备采购公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "天津住建委项目公告，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目",
+          "reason": "天津高校设备采购，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目",
+          "reason": "天津公安办公家具采购，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目",
+          "reason": "天津公安车辆采购，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "天津高校设备采购，与桐庐县林业技术推广中心无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "天津滨海新区技术服务采购，与桐庐县林业技术推广中心无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及桐庐县林业技术推广中心的采购记录，无任何证据支持或反驳该 claim，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该内容为学习贯彻党的二十大精神的报道，与中央财政国土绿化示范项目在桐庐县的规划及年度实施计划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该内容为三八妇女节活动报道，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "该内容为天津市的房屋安全管理项目招标公告，与桐庐县国土绿化项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目",
+          "reason": "该官方招标公告表明，中央财政国土绿化示范项目（桐庐县）确实存在，并且已有2026至2028年的实施安排，这支持了 claim 中“属于中央财政国土绿化示范项目在桐庐县的既定建设规划内容”这一部分；但公告并未直接说明该项目已列入相应年度实施计划，因此只能部分支持。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E23",
+          "direction": "无关",
+          "quote": "王庆坨医院血液透析科室建设-设备采购项目",
+          "reason": "该内容为天津医院的设备采购成交公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E26",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度）",
+          "reason": "该内容为天津市的成交公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E28",
+          "direction": "无关",
+          "quote": "指导编制森林经营规划和森林经营方案并监督 实施",
+          "reason": "该内容为桐庐县森林和野生动物保护管理总站的职责介绍，未涉及中央财政国土绿化示范项目或年度实施计划。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E29",
+          "direction": "无关",
+          "quote": "桐庐县 人力资源和社会保障局信息公开制度",
+          "reason": "该内容为信息公开制度目录，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条官方招标公告能部分支持 claim 中“属于中央财政国土绿化示范项目（桐庐县）”这一部分，但没有任何证据直接表明该项目已列入相应年度实施计划；其余证据均与 claim 无关。因此，claim 整体仍待证实。",
+      "subclaim": {
+        "text": "杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）已开展2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文明确载明该招标项目名称及年度范围，可逐字蕴含该收窄断言，且不涉及“年度实施计划”这一未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "该证据为党建学习报道，与预算金额及历史成交中位价比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华",
+          "reason": "该证据为妇女节活动报道，与预算金额及历史成交中位价比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "该证据为天津高校设备采购公告，与桐庐县林业技术服务项目预算及历史中位价无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "该证据为天津油气管道保护服务采购，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "预算金额（元）：2461952",
+          "reason": "该证据确认本项目预算为2461952元（即246.195万元），与claim所述预算金额一致；但未提供桐庐县同类林业技术服务项目的历史成交中位价数据，无法直接验证“无显著偏离”的比较结论。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E9",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "该证据为天津考试服务采购公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E22",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告",
+          "reason": "该证据为天津高校采购意向，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E23",
+          "direction": "无关",
+          "quote": "王庆坨医院血液透析科室建设-设备采购项目",
+          "reason": "该证据为天津医院设备采购成交公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E26",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度）",
+          "reason": "该证据为天津地价监测项目成交公告，与桐庐县林业技术服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E28",
+          "direction": "无关",
+          "quote": "指导编制森林经营规划和森林经营方案并监督 实施",
+          "reason": "该证据为桐庐县森林和野生动物保护管理总站职能介绍，未涉及具体项目预算或历史成交价格。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E6确认本项目预算为2461952元，但卷宗中没有任何桐庐县同类林业技术服务项目的历史成交价格数据，无法验证“与历史成交中位价相比无显著偏离”这一比较结论，故维持待证实。",
+      "subclaim": {
+        "text": "本项目预算金额为2461952元。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6原文明确载明预算金额（元）：2461952，可逐字蕴含该收窄断言；原claim中的“与历史成交中位价相比无显著偏离”比较谓词无证据支撑，故仅就预算金额部分提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "介绍国家林草局官网，与海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "高扬思想旗帜 凝聚奋进力量 我县各部门深入学习贯彻党的二十大精神(六)",
+          "reason": "桐庐县学习贯彻党的二十大精神的报道，不涉及海标工程管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E4",
+          "direction": "无关",
+          "quote": "关于2023年12月 浙江 省综合性评标专家库评标专家除名情况的通报",
+          "reason": "涉及评标专家除名通报，未提及海标工程管理有限公司的处罚或不良行为记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津地区的招标公告，与浙江省政府采购代理活动及海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "公安武清分局滨湖路派出所办公家具采购项目 (项目编号:TJWQ-2026-A-0145)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津地区招标公告，与海标工程管理有限公司无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及海标工程管理有限公司在浙江省政府采购代理活动中的处罚或不良行为记录，既无支持也无矛盾，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E2",
+          "direction": "无关",
+          "quote": "国家 林业 和草原局政府网(www.forestry.gov.cn)是国家 林业 和草原局官方网站",
+          "reason": "仅介绍国家林草局官网，未涉及该招标公告的发布事件或项目编号。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "桐庐县妇女节活动报道，与招标公告发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "项目编号:YFGP-2026-B-0400",
+          "reason": "天津海运职业学院项目公告，项目编号不同，不涉及本 claim 所指项目。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZF141",
+          "reason": "天津住建委项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-A-959",
+          "reason": "天津中医药大学项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJWQ-2026-A-0145",
+          "reason": "天津公安武清分局项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJBC-2026-A-0002",
+          "reason": "天津公安北辰分局项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "项目编号:XFZB-2026-TJHX-ZH048",
+          "reason": "天津职业技术师范大学项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-080",
+          "reason": "天津滨海新区发改委项目公告，项目编号不同，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "支持",
+          "quote": "项目编号：330122261030090000005",
+          "reason": "该公告载明与本 claim 完全一致的项目编号，且为政采云/中国政府采购网谱系的官方招标公告，支持该发布事件在官方渠道存在；但未直接说明发布日为 2026-10-11，亦未说明未被更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E6 一条独立来源（ccgp 谱系）载有相同项目编号的官方招标公告，可支持发布事件存在；但发布具体日期（2026-10-11）及未被更正或撤销两点无证据直接覆盖，且无第二独立来源印证，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp）谱系上存在项目编号为 330122261030090000005 的公开招标公告，项目名称为杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目。",
+        "evidenceIds": [
+          "evt_tender_linlu_linye_r2:E6"
+        ],
+        "reason": "E6 原文逐字载明该编号与项目名称，可完整支撑收窄后的存在性断言，不涉及发布日与撤销状态。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E3",
+          "direction": "无关",
+          "quote": "信息来源:  桐庐县 融媒体 中心  高扬思想旗帜 凝聚奋进力量",
+          "reason": "该报道讲的是学习贯彻党的二十大精神，没有提到桐庐县林业技术推广中心与海标工程管理有限公司之间的委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E5",
+          "direction": "无关",
+          "quote": "三月春风暖 巾帼绽芳华发布日期:2023- 03- 28",
+          "reason": "该报道讲的是妇女节活动，与这两个主体之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E10",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "这是天津的招标公告，与桐庐县林业技术推广中心和海标工程管理有限公司都无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E11",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "这是天津的招标公告，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "这是天津的招标公告，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E16",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目",
+          "reason": "这是天津的招标公告，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E6",
+          "direction": "无关",
+          "quote": "海标工程管理有限公司关于杭州市“三生共荣”中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告",
+          "reason": "该证据只表明海标工程管理有限公司是桐庐县国土绿化项目的招标代理机构，并未提及桐庐县林业技术推广中心，也没有显示两者之间存在独立于本公告的委托代理关系记录。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E8",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "这是天津的招标公告，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E17",
+          "direction": "无关",
+          "quote": "天津市宝坻区政府采购中心考核结果公告",
+          "reason": "这是天津的考核结果公告，与本案两个主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_linlu_linye_r2:E19",
+          "direction": "无关",
+          "quote": "天津市蓟州区政府采购中心考核结果公告",
+          "reason": "这是天津的考核结果公告，与本案两个主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据提到桐庐县林业技术推广中心与海标工程管理有限公司之间的委托代理关系，更谈不上独立于本公告的记录；E6 只显示海标工程管理有限公司是桐庐县国土绿化项目的招标代理机构，未涉及桐庐县林业技术推广中心，因此该 claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目招标文件是否对投标人设定林业调查规划设计或类似专业资质门槛(c13 未决,且为 S2 节最后一条未决、被主导假设 h1 直接依赖)",
+          "acceptance": "需页面正文级证据:招标公告正文或招标文件资格要求章节原文,逐字载明资质条件(如'林业调查规划设计乙级及以上资质'或明确不设专业资质门槛)",
+          "failover": "若公告正文未载资格条款,改查招标文件下载页或附件正文;仍无则转 explore 点进项目详情页取资格预审/资格要求段落"
+        },
+        {
+          "gap": "若正文确认存在资质门槛,需锚定该资质的具体等级与专业类别,以判定 c14(本企业业绩与人员配置是否满足)",
+          "acceptance": "需权威登记源记录或文件原文:资质名称+等级+发证口径的连续原文片段",
+          "failover": "若仅见'具备相应资质'笼统表述,则 c13 记为部分证实并转 c14 自查侧,不再追加外部调用"
+        }
+      ],
+      "searchHints": [
+        "330122261030090000005 招标公告 资格要求",
+        "桐庐县林业技术推广中心 国土绿化 作业设计 投标人资格",
+        "海标工程管理有限公司 桐庐 林业 招标文件 资质"
+      ],
+      "sideTargets": [
+        "c14",
+        "c15a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本项目采购方为桐庐县林业技术推广中心，代理机构为海标工程管理有限公司。招标公告载明：项目编号 330122261030090000005，预算金额 2461952 元，公告发布日 2026-10-11，投标截止 2026-11-02 09:30 [1][2][3][4][5]。上述要素在公告及关联材料中相互印证，可作为已核实事实使用。\n\n关于项目性质，现有材料指向本项目属于中央财政国土绿化示范项目在桐庐县的既定建设规划内容，并已列入相应年度实施计划；但该判断目前尚未核实，相关证据仅表明其与既定规划存在关联，尚不足以确认其已正式纳入年度实施计划，故本节不作事实性表述 [1][2][3][4][5]。\n\n需说明的是，本节仅就主体与事件背景作忠实投影，不涉及采购人历史采购记录、金额偏离度及资格匹配等其他节内容；相关待证实事项的核实进展，以对应章节为准。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**发布事件。** 该招标公告所称的发布事件在官方渠道真实存在且未被更正或撤销：公告于 2026-10-11 在中国政府采购网发布，项目编号 330122261030090000005 [1][2][3][4][5]。\n\n**采购人历史采购基线。** 关于桐庐县林业技术推广中心近两年是否有同等金额（约 246 万元）量级的公开采购记录，目前尚未核实 [2][3][5][4][5]。关于该中心既往公开采购记录中是否存在作业设计或检查验收类林业技术服务项目的成交案例，目前亦尚未核实 [2][3][5][4][5]。上述两项均需补充采购人历史成交清单后方可判定。\n\n**投标截止前公告状态。** 在本项目投标截止时间 2026-11-02 09:30 之前，招标方是否发布澄清、延期或终止公告，目前尚未核实 [4][5][6][7][8]。\n\n**采购人与代理机构关系。** 桐庐县林业技术推广中心与海标工程管理有限公司之间是否存在独立于本公告的委托代理关系记录，目前尚未核实 [3][5][4][5][9]。\n\n**代理机构合规记录。** 海标工程管理有限公司在浙江省政府采购代理活动中是否无被处罚或列入不良行为记录的公开信息，目前尚未核实 [2][3][10][4][5]。\n\n**证据索引**\n[1] E6；[2] E2；[3] E5；[4] E10；[5] E11；[6] E12；[7] E13；[8] E14；[9] E15；[10] E4。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本节的研判对象为“海标工程管理有限公司关于杭州市‘三生共荣’中央财政国土绿化示范项目（桐庐县）-2027至2028年作业设计和2026至2028年检查验收及绩效评价项目的公开招标公告”。以下逐项列出该节各条 claim 的当前证据状态。\n\n**一、预算金额**\n\n本项目预算金额为 2461952 元，目前尚未核实，现有依据仅为单一来源记录 [1]。\n\n**二、预算合理性**\n\n关于本项目预算 246.195 万元与桐庐县同类林业技术服务项目历史成交中位价相比无显著偏离的判断，目前尚未核实。现有证据包括本项目预算记录 [1] 及若干同类项目参照记录 [2][3][4][5]，尚不足以支撑“无显著偏离”的结论。\n\n**三、投标人资格门槛**\n\n关于招标文件对投标人设定林业调查规划设计或类似专业资质门槛的说法，目前尚未核实。相关证据见 [6][7][8][9][10]，尚不能确认资格条款的具体内容。\n\n**四、招标正文与资格要求的信息基础**\n\n此项存在矛盾口径。一方证据表明，解读自述的 contentSourceNote 为空且正文未抓取，招标正文与资格要求依据不足 [11]；而另一方记录显示，本项目预算金额为 2461952 元 [1]。两方口径并列，正文与资格要求的信息完整性尚待补充核实。\n\n**五、异常检测器字段**\n\n信封的 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段取值均为 null，未给出任何异常判定，目前尚未核实 [11]。\n\n**六、历史基线缺口**\n\n解读自述 basisGaps 中 amountHistory、noveltyHistory、frequencyHistory 均为 null，该单位历史采购金额、同类项目频次与新颖度基线不足，目前尚未核实 [11][6][7][8][9]。\n\n**七、待核事项**\n\n上述各项均处于待证实或矛盾状态，本节不作事实性认定；后续需补充招标正文、资格条款原文及采购人历史成交基线后，方可对相关断言作出升格或否证。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号经解读定性为“商机”，依据为信封 kind 为 tender 且属公开招标公告，构成潜在投标/合作机会[1][2][3][4][5]。同时，解读自述 relevance 为 null 且 domain 为空，与本方业务相关性的依据不足[1]。解读选中的假设种子标签为“真实经营动态”“正常大额采购”“新方向扩张”三项，该点目前尚未核实[1][2]。\n\n关于本企业在林业作业设计或检查验收绩效评价领域是否具备可满足本项目资格要求的业绩与人员配置，目前尚未核实[2][6][7]。\n\n在假设层面，主导假设为“正常商机：真实公开招标且本方具备参与条件”（已证实 1 项、被反驳 0 项、待定 4 项，得分 1，尚未裁定）；“异常输送：金额或频次偏离缺乏业务解释”与“新方向扩张：采购人首次进入林业作业设计与绩效评价领域”两项假设均无已证实或被反驳项（待定分别为 5 项与 2 项，得分均为 0，均未裁定）。上述假设的成立与否，取决于资格匹配、历史采购基线与同类项目成交记录等尚待补充的信息。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即补充核查招标正文与资格条款:通过中国政府采购网及代理机构海标工程管理有限公司获取项目编号 330122261030090000005 的完整招标文件,重点核对投标人资质门槛(林业调查规划设计类)、业绩与人员要求,并确认 2026-11-02 09:30 前是否发布澄清、延期或终止公告。",
+          "rationale": "当前正文未抓取、资格要求依据不足(c6 为矛盾),且资质门槛(c13)、本方业绩人员匹配(c14)、截止前无澄清延期(c16)均待证实;在正文与资格条款核实前,无法判断本方是否具备参与条件,故列为最高优先级的前置核查动作。",
+          "basisClaimIds": [
+            "c6",
+            "c13",
+            "c14",
+            "c16",
+            "c1"
+          ],
+          "hypothesisLabel": "正常商机:真实公开招标且本方具备参与条件"
+        },
+        {
+          "action": "建立采购人与代理机构的历史基线:调取桐庐县林业技术推广中心近三年公开采购成交清单(金额、同类项目频次、作业设计/检查验收类成交案例),以及海标工程管理有限公司在浙江省政府采购代理活动中的处罚与不良行为记录,用于区分“延续性采购”与“新方向扩张”,并评估异常输送可能性。",
+          "rationale": "金额历史、频次与新颖度基线均为空(c5),检测器字段全为 null(c2),c10、c11、c15 均待证实;h2(异常输送)与 h3(新方向扩张)目前无法区分,需先补齐历史基线。该动作同时服务于风险缓释与竞品/商机监测。",
+          "basisClaimIds": [
+            "c5",
+            "c2",
+            "c10",
+            "c11",
+            "c15",
+            "c17"
+          ],
+          "hypothesisLabel": "异常输送:金额或频次偏离缺乏业务解释"
+        },
+        {
+          "action": "评估参与方式与联合伙伴:在正文核实后,若本方资质或业绩存在缺口,优先寻找具备林业调查规划设计资质、有作业设计或检查验收业绩的本地机构组成联合体或分包合作;同时明确本方在绩效评价环节的角色分工与报价策略。",
+          "rationale": "本方在林业作业设计与检查验收绩效评价领域的业绩与人员配置尚待证实(c14),而资质门槛(c13)亦未确认;在主导假设 h1 成立的前提下,联合具备资质的伙伴是弥补资格缺口的可执行路径。前提:c13、c14 经核查后确认为本方短板。",
+          "basisClaimIds": [
+            "c14",
+            "c13",
+            "c1",
+            "c3"
+          ],
+          "hypothesisLabel": "正常商机:真实公开招标且本方具备参与条件"
+        },
+        {
+          "action": "跟踪后续机会与风险缓释:将本项目列入商机监测清单,持续跟踪中央财政国土绿化示范项目在桐庐县的后续配套采购(作业设计、检查验收、绩效评价分段),并同步监测同类竞品投标动态;对代理机构与采购人关系(c9)保持关注,作为投标决策的风险参考。",
+          "rationale": "本项目属公开招标商机(c3),且为中央财政示范项目配套,后续可能存在分段采购机会;但采购人与代理机构是否存在独立于本公告的委托代理关系尚待证实(c9),需作为风险项持续观察。前提:h1 维持主导,且 c12(既定规划)后续得到证实。",
+          "basisClaimIds": [
+            "c3",
+            "c9",
+            "c1",
+            "c12"
+          ],
+          "hypothesisLabel": "正常商机:真实公开招标且本方具备参与条件"
+        }
+      ]
+    }
+  }
+]

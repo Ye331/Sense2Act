@@ -1,0 +1,3765 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号信封 kind 为 tender，tender 字段显示采购单位为北京通用航天医院，项目为『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，金额 98.0 万元，领域为『电子病历与临床系统』；relevance 解释称『项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600』，说明该项目与公司业务画像匹配，属于潜在投标或合作机会。金额与频率异常得分均为 0.000，noveltyAnomaly 得分 0.109，均未显示负面或异动特征，因此定性为商机而非风险。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "amountAnomaly 与 noveltyAnomaly 的历史基线分别含 9 个和 29 个模拟样本，不代表真实历史证据充分，需先补齐该采购单位真实历史采购基线",
+        "contentSourceNote 说明『未抓取官方正文，未补造金额、参数或中标结果』，需先获取官方采购公告正文以核实金额、参数与采购范围"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-bab072bbcb24e1c3，采购方为北京通用航天医院，项目名称为『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，金额 980000.0 元，发布日期 2026-09-11，领域为电子病历与临床系统。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定后续核实方向。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封的 amountAnomaly 检测器解释称：本项目金额 98.0 万元为该采购单位过去 11 条有效金额中位数（151.1 万元）的 0.65 倍，金额异常得分 0.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额偏离倍数被固化为可核实断言，是判断是否存在异常输送的关键量化依据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封的 frequencyAnomaly 检测器解释称：截至当天近 30 天该采购单位采购 3 次，已完整观测的 4 个历史窗口平均 3 次，比值 1.00，频率异常得分 0.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "频次比值是判断采购节奏是否异常的量化依据，但当前无偏离。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "信封的 noveltyAnomaly 检测器解释称：该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』（2026-07-21），相似度 0.891，比较基数为 36 个历史项目，新颖性异常得分 0.109。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "相似度与比较基数决定该项目是否属于重复采购或新方向，影响商机判断。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "信封的 relevance 检测器解释称：项目与企业业务画像的语义相似度为 0.601，达到准入阈值 0.600。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "相关性得分是商机定性的直接依据，且仅略高于阈值，需外部核实业务匹配度。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读将本信号定性为『商机』，理由为采购单位、项目名称、金额与领域匹配公司业务画像，且金额与频率异常得分均为 0.000、noveltyAnomaly 得分 0.109，未显示负面或异动特征。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "解读定性是结论节的直接输入，其成立与否决定是否投入投标资源。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "信封的 amountAnomaly 与 noveltyAnomaly 历史基线分别含 9 个和 29 个模拟样本，不代表真实历史证据充分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱所有异常得分的证据力，是结论可靠性的前提条件。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "信封的 contentSourceNote 说明：内容基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "未抓取官方正文意味着金额与采购范围均未经第一方核实，是全部外部调查的触发条件。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "北京通用航天医院于 2026-09-11 发布了 LIS 系统信创改造项目的询比采购公告，该发布行为真实发生且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提，若公告不存在或被撤销则结论节整体崩塌。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "北京通用航天医院与本次 LIS 系统信创改造项目之间存在独立于本公告的采购或合作关系信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "独立信源佐证可区分真实采购与孤立线索，是关系型假设的核心可区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "供应",
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "北京通用航天医院近两年有同等金额（约 98 万元）的 LIS 或信创类采购记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "该断言是假设『异常输送』成立条件的倒推检验：若为真则支持正常采购，若为假则削弱。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "北京通用航天医院既往公开采购记录中，询比采购方式占其采购方式的主要比例。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "采购方式模式归纳可区分常规采购与定向安排，但需多源比较，优先级中等。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本次 LIS 系统信创改造项目属于北京通用航天医院既定信息化建设规划中的项目。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划是区分『正常采购』与『异常输送』的关键可区分断言，直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本企业在 LIS 系统信创改造领域具备可投标的资质与同类项目交付记录。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "本企业资质与交付记录决定商机能否转化为实际投标，是影响与后果方向的核心断言。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "本企业参与该项目投标的预期收益（中标概率与合同金额）在扣除投标成本后为正。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "机会成立条件需外部市场数据裁定，直接决定是否投入资源。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "北京通用航天医院 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』与本次 LIS 系统信创改造项目在采购内容上存在重叠或延续关系。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "两项目关系可区分『新方向扩张』与『重复采购』，但相似度 0.891 仅为语义层面，需外部核实。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": 30,
+          "relationType": "协同",
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次采购为采购单位常规信息化建设行为，金额与频次均在正常范围内，无异常输送迹象。可区分 claim：c13（是否属于既定建设规划）——若为真则支持本假设，若为假则削弱；c11（近两年同等金额采购记录）——若为真则支持，若为假则削弱。",
+          "claimIds": [
+            "c2",
+            "c3",
+            "c7",
+            "c10",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "新方向扩张",
+          "description": "本次 LIS 系统信创改造是采购单位在信创方向上的新扩展，与 2026-07-21 的单机医疗设备数据采集项目构成延续或协同。可区分 claim：c16（两项目内容是否重叠或延续）——若为真则支持本假设，若为假则削弱；c13（是否属于既定规划）——若为真则支持，若为假则削弱。",
+          "claimIds": [
+            "c2",
+            "c4",
+            "c7",
+            "c11",
+            "c13",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "商机成立（可投标）",
+          "description": "该项目对本企业构成可实际参与的投标机会，业务匹配度与发布真实性均成立。可区分 claim：c9（发布是否真实发生且未被撤销）——若为真则支持本假设，若为假则削弱；c14（本企业是否具备可投标资质与交付记录）——若为真则支持，若为假则削弱；c15（预期收益是否为正）——若为真则支持，若为假则削弱。",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c9",
+            "c10",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "官方采购公告正文（含采购范围、技术参数、投标人资格要求、预算明细）尚未获取，需从采购单位官网或公共资源交易平台抓取。",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "北京通用航天医院真实历史采购基线（剔除模拟样本后的实际金额中位数与频次）未知，需从公开采购记录中重建。",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "北京通用航天医院近两年是否发布过 LIS 或信创类同等金额采购，以及其采购方式分布，需外部采集。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "北京通用航天医院信息化建设规划（是否包含 LIS 信创改造）无公开来源，需查证其年度预算或规划文件。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "本企业在 LIS 信创改造领域的资质证书与同类项目交付记录清单尚未整理，需内部核实。",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "该项目的中标概率、竞争对手构成与合同金额预期无外部数据，需市场调研。",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "2026-07-21 单机医疗设备数据采集信创交互系统项目的采购内容与本次 LIS 改造是否重叠，需获取两项目正文比对。",
+          "relatedClaimId": "c16"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统。",
+          "reason": "该证据逐项载明项目编号、项目名称、采购方、金额、发布日期与领域，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "仅讨论金额异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "频率异常检测与 claim 所列字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "新颖性评分不涉及 claim 字段的取值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "相关性评分与信封字段内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明 claim 全部字段且取值一致；其余证据为检测器评分，不构成反证。但 E1 与其余证据同根（signal_layer），独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额 980000.0 元",
+          "reason": "基础字段显示预算金额 980000.0 元，即 98.0 万元，与 claim 中本项目金额一致；但未涉及中位数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该检测器原文逐字包含 claim 所述全部数值与倍数关系，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "频率异常检测与金额中位数、金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "新颖性检测不涉及金额异常解释。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测与金额异常数值无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字给出本项目金额 98.0 万元、过去 11 条有效金额中位数 151.1 万元、0.65 倍及金额异常得分 0.000，E1 独立佐证金额 98.0 万元；其余证据与金额异常无关。注意 E2 自述历史基线含 9 个模拟样本，但 claim 仅陈述检测器解释内容，不涉基线真实性。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅提供项目基础字段，不含频率异常检测的数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "讲的是金额异常检测，与频率异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "逐字包含 claim 所述频率异常检测的全部数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "讲的是新颖性检测，与频率异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "讲的是相关性检测，与频率异常无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述了 claim 的全部数值；其余证据为同一信号层的其他检测器输出，不构成独立印证，但也不与 claim 冲突。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只给出信封基础字段（项目编号、名称、采购方、预算、发布日期、领域），未涉及 noveltyAnomaly 检测器的相似项目、相似度、比较基数或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测器的输出，与新颖性检测器的具体数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据是频率异常检测器的输出，不涉及新颖性检测结果。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐字复述了 claim 所引用的新颖性检测器解释：最相似项目名称与日期、相似度 0.891、比较基数 36、新颖性异常得分 0.109，全部吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测器的输出，与新颖性检测器的数值无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字包含 claim 所引述的全部新颖性检测器数值（最相似项目、日期、相似度 0.891、比较基数 36、得分 0.109），其余证据为其他检测器或基础字段，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅提供项目基础字段，未涉及相关性检测的相似度数值或阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "讨论金额异常，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "讨论频率异常，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "讨论新颖性检测的相似度 0.891，非本 claim 所指相关性检测的 0.601。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "该证据逐字复述了 claim 的核心内容：相关性检测、相似度 0.601、阈值 0.600。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E5 直接且完整地陈述了 claim 的全部要素（相关性检测器、语义相似度 0.601、准入阈值 0.600），其余证据与相似度数值无关。注意 E5 与 claim 同源于信号层检测器，属同一上游，不构成独立多源印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "采购方 北京通用航天医院;预算金额 980000.0 元",
+          "reason": "提供采购单位、项目名称、金额与领域字段，支撑 claim 中『采购单位、项目名称、金额与领域匹配公司业务画像』所依据的基础信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "金额异常得分 0.000",
+          "reason": "直接给出金额异常得分 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.000",
+          "reason": "直接给出频率异常得分 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "直接给出 noveltyAnomaly 得分 0.109，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "支撑『领域匹配公司业务画像』这一联结，语义相似度达到准入阈值。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "五条证据均来自同一谱系根 signal_layer，属同一上游，不构成独立印证；且 claim 中『解读将本信号定性为商机』这一解读结论本身无独立证据直接呈现，故仅能待证实。",
+      "subclaim": {
+        "text": "该采购项目与企业业务画像的语义相似度为 0.601，达到准入阈值 0.600。",
+        "evidenceIds": [
+          "evt_topkg_4_r3:E5"
+        ],
+        "reason": "claim 中『领域匹配公司业务画像』为依赖性谓词，E5 仅能逐字支撑该部分联结，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3",
+          "reason": "该证据只给出信封的基础字段，没有提到 amountAnomaly 或 noveltyAnomaly 的历史基线样本数。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "历史基线含 9 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据逐字包含 claim 中关于 amountAnomaly 历史基线含 9 个模拟样本、不代表真实历史证据充分的断言。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讲的是频率异常检测，与 amountAnomaly、noveltyAnomaly 的基线样本数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "历史基线含 29 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据逐字包含 claim 中关于 noveltyAnomaly 历史基线含 29 个模拟样本、不代表真实历史证据充分的断言。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "该证据讲的是相关性检测，与两个异常检测器的基线样本数无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 与 E4 分别逐字给出 amountAnomaly 基线 9 个模拟样本、noveltyAnomaly 基线 29 个模拟样本，并均声明不代表真实历史证据充分，与 claim 完全吻合；其余证据无关。注意 E2、E4 同根（signal_layer），但 claim 本身即是对该检测器输出的转述，不依赖多源独立印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只列出信号层基础字段，未涉及信封 contentSourceNote 的生成方式说明，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "该证据是金额异常检测结果，与 contentSourceNote 是否说明未抓取官方正文、未补造字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据是频率异常检测结果，不涉及信封字段来源说明。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据是新颖性检测结果，不涉及 contentSourceNote 内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，不涉及信封字段来源说明。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层基础字段与检测器输出，无一条涉及信封 contentSourceNote 的文本或其生成方式，claim 所述说明无法由现有证据核实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院是否存在公开的信息化建设规划或年度预算/采购计划文件，其中列明 LIS 系统信创改造相关内容",
+          "acceptance": "需页面正文级证据：规划/计划文件正文中出现该院名称且含 LIS 或信创改造相关条目，或权威登记源（政府采购网、医院官网公告栏）记录",
+          "failover": "若查不到规划文件，改查该院近两年信息化类采购公告清单，以采购公告序列间接判断是否属既定规划"
+        },
+        {
+          "gap": "该院 2026-07-21 单机医疗设备数据采集信创交互系统项目与本次 LIS 项目的采购内容是否重叠或延续（依赖前一环锚定的单位身份）",
+          "acceptance": "需两条公告正文级证据：两份公告的采购标的/技术需求描述可逐条比对，出现相同系统模块或明确延续表述",
+          "failover": "若正文不可得，退而核对两公告的采购品目编码与预算金额结构，仍不可得则标注为无法核实"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 信息化建设规划 LIS",
+        "北京通用航天医院 信创改造 采购公告",
+        "北京通用航天医院 单机医疗设备数据采集信创交互系统"
+      ],
+      "sideTargets": [
+        "c16",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统。",
+          "reason": "信封各字段与 claim 逐项一致(项目编号、采购方、项目名称、金额、发布日期、领域)。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "仅涉及金额异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00",
+          "reason": "频率异常检测,与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测,不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性评分,不改变信封字段判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "另一医院另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "厦门大学附属第一医院工作汇报会报道,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字段覆盖 claim 全部要素且一致;其余证据为检测器评分或无关公告,不构成反证。注意 E1 与检测器证据同根(signal_layer),但 claim 为信封字段陈述,由 E1 直接载明。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据涉及厦门大学附属第一医院病患食堂设计及项目方案，与北京通用航天医院及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "该证据讲的是厦门大学附属第一医院托管医院的工作汇报，未提及北京通用航天医院，也未提及 LIS 系统信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "该证据是主题党日活动报道，与北京通用航天医院及 LIS 系统信创改造项目无任何关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是人才推荐汇总表，涉及厦门大学附属第一医院人员，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均来自同一谱系根（company_web），且内容全部围绕厦门大学附属第一医院的其他事务，没有任何一条提及北京通用航天医院或 LIS 系统信创改造项目，更未提供独立于本公告的采购或合作关系信源佐证。claim 缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院的食堂设计召集公告，与北京通用航天医院的采购方式记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市工匠人才推荐汇总表，内容为个人履历与荣誉，与北京通用航天医院的采购方式占比无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均不涉及北京通用航天医院的采购记录或询比采购方式占比，无法支持或反驳该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院病患食堂设计及项目方案的召集公告，与北京通用航天医院 LIS 系统信创改造项目是否属于其既定信息化建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "会议听取了各托管医院围绕医疗质量、学科建设、分级诊疗及运营管理等领域的专题工作汇报。",
+          "reason": "该证据讲的是厦门大学附属第一医院托管医院工作汇报会，涉及信息化建设但主体是厦门大学附属第一医院及其托管医院，与北京通用航天医院的规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是主题党日活动报道，与北京通用航天医院信息化建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市鹭岛工匠人才推荐汇总表，与北京通用航天医院 LIS 系统信创改造项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均来自厦门大学附属第一医院相关材料，无一条涉及北京通用航天医院或其信息化建设规划，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据为厦门市鹭岛工匠人才推荐汇总表，内容为临床医师个人成果与荣誉，未涉及任何企业、LIS 系统信创改造资质或同类项目交付记录，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为工匠人才推荐汇总表，与 LIS 系统信创改造资质及交付记录无关，无任何证据支撑或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是工匠人才培育对象推荐汇总表，内容为个人姓名、单位、成果与荣誉，与投标预期收益（中标概率、合同金额、投标成本）无任何关联，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一份与投标收益无关的人才推荐汇总表，无任何关于中标概率、合同金额或投标成本的信息，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院病患食堂设计及方案召集公告，与北京通用航天医院2026-07-21发布的单机医疗设备数据采集信创交互系统项目及本次LIS系统信创改造项目均无关联，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "会议听取了各托管医院围绕医疗质量、学科建设、分级诊疗及运营管理等领域的专题工作汇报。",
+          "reason": "该证据是厦门大学附属第一医院托管医院工作汇报会报道，仅泛泛提及信息化建设，未涉及北京通用航天医院的单机医疗设备数据采集信创交互系统项目或LIS系统信创改造项目，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院主题党日活动报道，与采购项目内容重叠或延续关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市鹭岛工匠人才培育对象推荐汇总表，与北京通用航天医院两个采购项目的关系判断无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均为厦门大学附属第一医院相关公告或报道，无一涉及北京通用航天医院2026-07-21发布的单机医疗设备数据采集信创交互系统项目，也无本次LIS系统信创改造项目的采购内容信息，无法判断两者是否存在重叠或延续关系，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额 980000.0 元",
+          "reason": "预算金额 980000.0 元即 98.0 万元，与 claim 所述本项目金额一致，但未涉及中位数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该证据原文逐字包含 claim 的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讲的是频率异常检测，与金额异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "该证据讲的是新颖性检测，与金额异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "该证据讲的是相关性检测，与金额异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市人才推荐汇总表，与北京通用航天医院采购项目的金额异常检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字复述了 claim 的全部数值（98.0 万元、11 条、151.1 万元、0.65 倍、得分 0.000），E1 独立佐证预算金额 98.0 万元；其余证据与金额异常检测无关。注意 E1 与 E2 同根（signal_layer），不构成独立印证，但 claim 本身即是对该检测器输出的转述，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅提供项目基础字段，未涉及频率异常检测的数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该证据讲的是金额异常检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "该证据逐字复述了 claim 中频率异常检测的全部数值，直接支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "该证据讲的是相关性检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是人才推荐汇总表，与频率异常检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字包含 claim 所述频率异常检测的全部数值（近 30 天 3 次、4 个历史窗口平均 3 次、比值 1.00、得分 0.000），其余证据均不涉及频率异常检测，故该 claim 得到直接印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，未涉及新颖性检测器对最相似项目、相似度、比较基数或新颖性得分的解释。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据只涉及金额异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据只涉及频率异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐字包含 claim 所述的新颖性检测器解释：最相似项目名称、日期、相似度 0.891、比较基数 36、新颖性异常得分 0.109，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据只涉及相关性检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E10",
+          "direction": "无关",
+          "quote": "2025年度厦门大学附属第一医院预算单位部门决算",
+          "reason": "该证据是另一家医院的决算文件，与北京通用航天医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E11",
+          "direction": "无关",
+          "quote": "2026年厦门大学附属第一医院单位预算说明",
+          "reason": "该证据是另一家医院的预算说明，与新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是另一家医院的食堂设计公告，与新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "该证据是另一家医院的会议报道，与新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "该证据是另一家医院的党建活动报道，与新颖性检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E4 逐字复现了 claim 所述新颖性检测器的全部要素（最相似项目、日期 2026-07-21、相似度 0.891、比较基数 36、得分 0.109），其余证据均与新颖性检测无关；但 E4 与 claim 同源于 signal_layer 检测器输出，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅提供项目基础字段，未涉及相关性检测的相似度数值或阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "金额异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "频率异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测中的历史项目相似度，非本项目与企业业务画像的相似度。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "逐字复述 claim 的相似度数值与阈值判定，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，与信封相关性检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E5 为相关性检测器原文，逐字包含相似度 0.601 与阈值 0.600 的判定，直接支持 claim；其余证据均不涉及该数值。注意 E5 与 claim 同源于信号层检测器，属同一上游，不构成独立印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统",
+          "reason": "该证据给出采购单位、项目名称、金额与领域，支撑 claim 中『采购单位、项目名称、金额与领域匹配公司业务画像』这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "金额异常得分 0.000",
+          "reason": "该证据直接给出金额异常得分为 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.000",
+          "reason": "该证据直接给出频率异常得分为 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "该证据直接给出 noveltyAnomaly 得分为 0.109，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据表明项目与业务画像的相似度达到准入阈值，支撑『领域匹配公司业务画像』这一部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神",
+          "reason": "该证据是托管医院工作汇报会报道，与本次采购信号及其评分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是人才培育推荐汇总表，与本次采购信号及其评分无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 至 E5 分别覆盖采购单位、项目名称、金额、领域、金额异常得分 0.000、频率异常得分 0.000、新颖性得分 0.109 与业务画像相似度，与 claim 各项数值一致；E6、E8 与 claim 无关。需注意 E1 至 E5 同根于 signal_layer，不构成独立来源印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3",
+          "reason": "仅描述信封基础字段，未涉及 amountAnomaly/noveltyAnomaly 的历史基线样本数。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "历史基线含 9 个模拟样本,不代表真实历史证据充分。",
+          "reason": "逐字给出 amountAnomaly 历史基线含 9 个模拟样本且不代表真实历史证据充分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "讨论频率异常检测，未涉及金额或新颖性基线样本数。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "历史基线含 29 个模拟样本,不代表真实历史证据充分。",
+          "reason": "逐字给出 noveltyAnomaly 历史基线含 29 个模拟样本且不代表真实历史证据充分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "讨论相关性检测，未涉及基线样本数。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心",
+          "reason": "党建活动报道，与信封异常基线样本数无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 与 E4 分别逐字载明 amountAnomaly 基线含 9 个模拟样本、noveltyAnomaly 基线含 29 个模拟样本，且均声明不代表真实历史证据充分，与 claim 完全吻合；其余证据无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院食堂设计及项目方案召集公告，与北京通用航天医院 LIS 系统信创改造项目询比采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院党建活动报道，与北京通用航天医院采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市工匠人才推荐汇总表，与北京通用航天医院 LIS 项目采购公告无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均涉及厦门大学附属第一医院或厦门市人才推荐，无一条提及北京通用航天医院、LIS 系统信创改造项目或 2026-09-11 的询比采购公告，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 属世界断言类：需外部独立信源确认 2026-09-11 北京通用航天医院 LIS 系统信创改造项目询比采购公告真实发布且未被更正或撤销",
+          "acceptance": "需权威登记源记录：在政府采购/公共资源交易平台或医院官方渠道检索到该公告的页面正文级证据（含项目编号 R-bab072bbcb24e1c3、采购方、发布日期），且无更正/撤销公告",
+          "failover": "若权威平台无记录，改查医院官网招标公告栏或招标代理机构页面；仍无则降级为『未获独立佐证』并转查 c10"
+        },
+        {
+          "gap": "若公告真实，需确认该公告当前状态（是否仍在有效期内、有无更正或终止公告）",
+          "acceptance": "需页面正文级证据：公告详情页显示状态为『进行中/报名中』或存在后续更正/终止公告的明确记录",
+          "failover": "若状态不可得，记录为『发布真实性已证、状态未明』，转查 c11 以补 h1 区分证据"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 LIS系统信创改造 询比采购公告",
+        "R-bab072bbcb24e1c3",
+        "北京通用航天医院 2026-09-11 采购公告"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "北京中医药大学东方医院在 2026 年发布了医疗设备维保服务采购项目（1-6 包）与（7-11 包）两份独立招标公告，两批分包合计覆盖 11 个包。",
+          "category": "采购事件",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "北京中医药大学东方医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "中国地质大学（北京）在同一轮公开招标中同时发布了地信学院智能节点地震系统项目与能源学院高分辨纳米体素显微镜系统项目两份公告。",
+          "category": "采购事件",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "中国地质大学（北京）"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "北京中医药大学东方医院医疗设备维保服务采购项目的投标截止时间为 2026 年 11 月 18 日 09 点 30 分。",
+          "category": "采购事件",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "北京中医药大学东方医院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "在京高校及高校附属医院近期公开招标采购主体",
+          "criteria": {
+            "region": "北京",
+            "entityType": "高校及其附属医院",
+            "source": "中国政府采购网公开招标公告",
+            "timeWindow": "本轮证据覆盖的公告期内"
+          },
+          "members": [
+            "中国地质大学（北京）",
+            "北京中医药大学东方医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统。",
+          "reason": "信封各字段与 claim 逐项一致（项目编号、采购方、项目名称、金额、发布日期、领域）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "仅涉及金额异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "频率异常检测，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测，不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "相关性评分，不改变信封字段判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "不同医院、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "厦门大学附属第一医院工作汇报，与北京通用航天医院信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "项目编号：GXTC-C-261560135",
+          "reason": "中国地质大学（北京）另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "项目编号：XHTC-HW-2026-1296",
+          "reason": "中国地质大学（北京）另一项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字段覆盖 claim 全部内容且一致；其余证据或为同根信号层检测器评分（不构成独立印证），或为无关公告。claim 为信封字段转录，E1 已完整支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "内容为厦门大学附属第一医院托管医院工作汇报，未提及北京通用航天医院或 LIS 信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "主题党日活动报道，与 claim 所指医院及项目无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，未涉及北京通用航天医院或 LIS 系统信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "高校设备采购公告，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "另一家医院的设备维保采购公告，未涉及北京通用航天医院或 LIS 信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "同上，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及北京通用航天医院，也未涉及 LIS 系统信创改造项目，更无独立于本公告的采购或合作关系信源，claim 缺乏任何支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该公告的采购人是中国地质大学（北京），采购标的为智能节点地震系统，预算 174.12 万元，与北京通用航天医院、LIS 或信创类采购、约 98 万元均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告的采购人是中国地质大学（北京），采购标的为高分辨纳米体素显微镜系统，预算 530 万元，与 claim 的主体、标的和金额均不符。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告的采购人是北京中医药大学东方医院，内容为医疗设备维保服务，与北京通用航天医院的 LIS 或信创类采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该公告的采购人是北京中医药大学东方医院，内容为医疗设备维保服务，与 claim 的主体和标的均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均为其他单位（中国地质大学（北京）、北京中医药大学东方医院）的招标公告，无一条涉及北京通用航天医院，也无 LIS 或信创类采购及约 98 万元金额的信息，既不能支持也不能否定 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据涉及厦门大学附属第一医院食堂设计召集，与北京通用航天医院的采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据为厦门市人才推荐汇总表，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的公开招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的公开招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的公开招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的公开招标公告，与北京通用航天医院采购方式无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及北京通用航天医院的采购记录或询比采购方式占比，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计及方案召集，与北京通用航天医院LIS系统信创改造项目是否属于其既定信息化建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "会议听取了各托管医院围绕医疗质量、学科建设、分级诊疗及运营管理等领域的专题工作汇报。",
+          "reason": "该文为厦门大学附属第一医院托管医院工作汇报会报道，提及信息化建设但主体为厦门大学附属第一医院及其托管医院，与北京通用航天医院及其LIS信创项目规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该文为厦门大学附属第一医院主题党日活动报道，与北京通用航天医院信息化规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该表为厦门市鹭岛工匠人才推荐汇总，与北京通用航天医院LIS信创项目规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购招标，与北京通用航天医院LIS信创项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购招标，与北京通用航天医院LIS信创项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院医疗设备维保服务采购，与北京通用航天医院LIS信创项目规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院医疗设备维保服务采购，与北京通用航天医院LIS信创项目规划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均不涉及北京通用航天医院及其信息化建设规划，无任何证据支持或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市鹭岛工匠人才推荐汇总表，内容为临床医师个人成果与荣誉，与 LIS 系统信创改造资质及同类项目交付记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是智能节点地震系统设备采购招标公告，采购标的与 LIS 系统信创改造无关，也未涉及本企业资质或交付记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是高分辨纳米体素显微镜系统采购招标公告，与 LIS 系统信创改造及本企业资质、交付记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是医疗设备维保服务采购公告，与 LIS 系统信创改造资质及同类项目交付记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据分别为人才推荐汇总表与三份设备/维保采购招标公告，均未涉及本企业在 LIS 系统信创改造领域的资质或同类项目交付记录，无任何证据可支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是人才培育对象推荐汇总表，与投标预期收益（中标概率、合同金额、投标成本）无任何关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "预算金额：174.120000 万元（人民币）",
+          "reason": "该证据是另一采购项目的招标公告，未涉及本企业是否参与投标、中标概率或投标成本，无法改变对本 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "预算金额：530.000000 万元（人民币）",
+          "reason": "该证据是另一采购项目的招标公告，未涉及本企业的投标参与、中标概率或成本收益，与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "预算金额：497.590500 万元（人民币）",
+          "reason": "该证据是医疗设备维保服务采购公告，未涉及本企业投标行为或收益测算，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均为其他项目的招标公告或人才推荐表，均未涉及本企业是否参与该项目投标、中标概率、合同金额或投标成本，无法支撑或反驳 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院单机医疗设备数据采集信创交互系统项目及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神，深化探索城市医疗集团体制机制建设",
+          "reason": "该文为厦门大学附属第一医院托管医院工作汇报会报道，未涉及北京通用航天医院或相关采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该文为党建活动报道，与 claim 所述采购项目关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该表为人才推荐汇总，未涉及北京通用航天医院或相关采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购，与 claim 所述医院采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购，与 claim 所述医院采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院设备维保采购，与北京通用航天医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院设备维保采购，与北京通用航天医院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及北京通用航天医院 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』或本次 LIS 系统信创改造项目，全部证据均与 claim 无关，无法判断两者是否存在重叠或延续关系。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "预算金额 980000.0 元",
+          "reason": "仅给出预算金额与项目基础字段，未涉及中位数、倍数或金额异常得分，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该检测器原文逐字包含 claim 所述全部数值与结论，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "频率异常检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "新颖性检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "厦门市人才推荐汇总表，与本项目金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统",
+          "reason": "其他单位其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "其他单位其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "其他单位其他项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "其他单位其他项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字包含 claim 全部数值（98.0 万元、11 条、中位数 151.1 万元、0.65 倍、得分 0.000），其余证据均不涉及该金额异常解释；但 E2 与 E1 同根（signal_layer），仅为单一上游来源，最终独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅提供项目基础字段，未涉及频率异常检测的数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "讲的是金额异常检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "逐字包含 claim 所述频率异常检测的全部数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与频率异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "相关性检测，与频率异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "完全不同的主题，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "其他单位的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "其他单位的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "其他单位的招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述了 claim 所述频率异常检测的全部数值（近30天3次、4个历史窗口平均3次、比值1.00、得分0.000），其余证据均不涉及该检测；但 E3 与 claim 同源于信号层检测器，属单一来源，最终独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，未涉及 noveltyAnomaly 检测器的相似项目、相似度、比较基数或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器的具体数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 与新颖性得分 0.109，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E10",
+          "direction": "无关",
+          "quote": "2025年度厦门大学附属第一医院预算单位部门决算",
+          "reason": "该证据是另一家医院的决算文件，与北京通用航天医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E11",
+          "direction": "无关",
+          "quote": "2026年厦门大学附属第一医院单位预算说明",
+          "reason": "该证据是另一家医院的预算说明，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是另一家医院的食堂设计公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神，深化探索城市医疗集团体制机制建设",
+          "reason": "该证据是厦门大学附属第一医院的托管医院工作会议报道，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是另一家医院的党建活动报道，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 的全部关键数值（最相似项目名称、2026-07-21、相似度 0.891、比较基数 36、新颖性得分 0.109），其余证据均与新颖性检测器无关。E4 与 claim 同源于 signal_layer，但 claim 本身即是对该检测器输出的转述，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "仅给出项目基础字段，未涉及相关性检测的相似度数值或阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "讨论金额异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "讨论频率异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "讨论新颖性检测的历史相似度 0.891，非本 claim 所指的 0.601 相关性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "逐字复述了 claim 的核心内容：相关性检测、相似度 0.601、阈值 0.600。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，与信封相关性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "其他单位招标公告，与北京通用航天医院项目的相关性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "其他单位招标公告，与相关性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "其他单位招标公告，与相关性检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E5 为信号层相关性检测器原文，逐字包含相似度 0.601 与阈值 0.600，直接支撑 claim；其余证据均不涉及该检测。注意 E5 与 claim 同属 signal_layer 谱系，独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统",
+          "reason": "提供采购单位、项目名称、金额与领域，支撑『采购单位、项目名称、金额与领域匹配公司业务画像』的事实基础。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "金额异常得分 0.000",
+          "reason": "直接给出金额异常得分 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.000",
+          "reason": "直接给出频率异常得分 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "直接给出 noveltyAnomaly 得分 0.109，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "支撑『领域匹配公司业务画像』这一联结。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "内容为托管医院工作汇报会，与北京通用航天医院 LIS 项目信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目",
+          "reason": "其他采购项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目",
+          "reason": "其他采购项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "其他采购项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层证据逐项给出采购单位、项目名称、金额、领域及三项得分（金额 0.000、频率 0.000、新颖性 0.109），与 claim 描述一致；其余证据与本信号无关。注意所有支持证据同根于 signal_layer，不构成独立来源印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只列出信号层基础字段，未涉及信封 contentSourceNote 的生成方式说明，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "金额异常检测结果与 contentSourceNote 是否说明未抓取官方正文无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "频率异常检测结果与信封字段说明无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测结果与 contentSourceNote 的说明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性检测结果与信封字段说明无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是另一采购项目的官方公告，与 claim 所述信封字段说明无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是另一采购项目的官方公告，与 claim 所述信封字段说明无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是另一采购项目的官方公告，与 claim 所述信封字段说明无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均未涉及信封 contentSourceNote 字段本身或其生成方式说明，无任何证据可直接支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院食堂设计召集公告，与北京通用航天医院 LIS 系统信创改造项目询比采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院党建活动报道，与 claim 所述发布行为无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市人才推荐汇总表，与 claim 所述采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的招标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的维保服务招标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的维保服务招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内七条证据均为其他机构（厦门大学附属第一医院、中国地质大学（北京）、北京中医药大学东方医院）的公告或报道，无一条提及北京通用航天医院或 LIS 系统信创改造项目询比采购公告，claim 所述发布行为缺乏任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "2026-07-21『单机医疗设备数据采集信创交互系统项目』的采购内容与范围（标的清单/技术需求）未知，无法判断与本次 LIS 系统信创改造是否重叠或延续",
+          "acceptance": "需页面正文级证据：该公告详情页正文中可逐字摘出标的名称、技术需求或采购内容描述，且能与本次 LIS 项目内容作字段级对照",
+          "failover": "若详情页正文不可得，退而取该公告的标的名称与预算金额字段级记录；仍不可得则改查该院同期其他信创类公告以间接判断方向延续性"
+        },
+        {
+          "gap": "该院是否存在成文的信息化建设规划或年度采购计划，将 LIS 信创改造列为既定项目（c13 的缺口，与 c16 同源可搭车）",
+          "acceptance": "需权威登记源记录：该院官网、上级主管单位或政府采购网公开的规划/计划文本中出现 LIS 或信创改造条目",
+          "failover": "若无成文规划公开，则以该院近两年连续的信创类采购公告序列作为规划存在的间接证据，并如实标注为间接"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 单机医疗设备数据采集信创交互系统 采购公告",
+        "北京通用航天医院 LIS系统信创改造 询比采购",
+        "北京通用航天医院 信息化建设 采购计划"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "航天信息股份有限公司（aisino.com）旗下存在以 hxlz.aisino.com 为域名的服务器与存储产品业务站点，该站点页面列示机架式与塔式服务器产品。",
+          "category": "主体业务核实",
+          "parent": "c14",
+          "entityNames": [
+            "航天信息股份有限公司",
+            "航天联志"
+          ],
+          "relationType": "供应",
+          "priority": 3,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "湖北省信息技术应用创新公共服务平台（xcpt.hbsea.org.cn）公开列示信创产品与信创产业应用服务信息，可作为信创类采购项目的第三方信源。",
+          "category": "信源可用性",
+          "parent": "c10",
+          "entityNames": [
+            "湖北省信息技术应用创新公共服务平台"
+          ],
+          "relationType": null,
+          "priority": 2,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "中国航天科工二院（fyjs.casic.cn）与航天信息股份有限公司在公开站点上分别设有独立域名与栏目，二者公开信息中是否出现同一采购或项目主体尚待核实。",
+          "category": "主体关系核实",
+          "parent": "c13",
+          "entityNames": [
+            "中国航天科工二院",
+            "航天信息股份有限公司"
+          ],
+          "relationType": "协同",
+          "priority": 2,
+          "sectionIndex": 2,
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "信创类公共服务平台信源圈",
+          "criteria": {
+            "条件": "公开运营、以信息技术应用创新（信创）产品与应用服务为内容主题的省市级公共服务平台站点",
+            "用途": "为信创类采购项目提供独立于采购公告的第三方信源佐证"
+          },
+          "members": [
+            "湖北省信息技术应用创新公共服务平台"
+          ]
+        },
+        {
+          "name": "航天系信息化主体圈",
+          "criteria": {
+            "条件": "名称含“航天”且公开站点涉及信息化、信创产品或政务/行业信息化服务的主体",
+            "用途": "区分本项目相关主体归属与潜在供应方范围"
+          },
+          "members": [
+            "航天信息股份有限公司",
+            "中国航天科工二院",
+            "航天联志"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统。",
+          "reason": "该证据逐项载明 claim 中的项目编号、采购方、项目名称、金额、发布日期与领域，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "仅涉及金额异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000。",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测不涉及 claim 所列字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "相关性评分与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "另一医院另一项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "厦门大学附属第一医院工作汇报，与北京通用航天医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "项目编号：GXTC-C-261560135",
+          "reason": "中国地质大学（北京）另一项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "项目编号：XHTC-HW-2026-1296",
+          "reason": "中国地质大学（北京）另一项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E1 逐项载明 claim 全部字段；其余证据为检测器评分或其他单位公告，不构成矛盾。但 E1 与 claim 同源于信号层，独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "内容为厦门大学附属第一医院托管医院工作汇报，未涉及北京通用航天医院或 LIS 信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "主题党日活动报道，与 claim 所指医院及项目无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，未提及北京通用航天医院或 LIS 系统信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "高校设备采购公告，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "另一家医院的设备维保采购，未涉及北京通用航天医院或 LIS 信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "同上，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "航天信息产品宣传，未提及北京通用航天医院与 LIS 系统信创改造项目的合作关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "服务器产品介绍，未涉及 claim 所指医院或项目。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及北京通用航天医院，也未涉及 LIS 系统信创改造项目，更无独立于本公告的采购或合作关系信源，claim 缺乏任何佐证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "采购人为中国地质大学（北京），标的为智能节点地震系统，预算174.12万元，与北京通用航天医院及LIS/信创类采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "采购人为中国地质大学（北京），标的为高分辨纳米体素显微镜系统，预算530万元，与claim主体和标的均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "采购人为北京中医药大学东方医院，内容为医疗设备维保服务，非北京通用航天医院、非LIS/信创类采购。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "同为北京中医药大学东方医院医疗设备维保项目，与claim主体及标的无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "内容为航天信息智慧政务产品宣传，未涉及北京通用航天医院的采购记录或金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "内容为航天联志服务器产品介绍，未涉及北京通用航天医院的采购记录或金额。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内六条证据均与北京通用航天医院近两年约98万元LIS或信创类采购记录无关，无任何证据支持或反驳该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据涉及厦门大学附属第一医院食堂设计召集，与北京通用航天医院的采购方式记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据为厦门市人才推荐汇总表，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的维保采购公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的维保采购公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该证据为服务器产品介绍，与北京通用航天医院采购方式无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及北京通用航天医院的采购记录或询比采购方式占比，全部证据均与 claim 无关，无法支持或反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院病患食堂设计及项目方案的召集公告，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "会议听取了各托管医院围绕医疗质量、学科建设、分级诊疗及运营管理等领域的专题工作汇报。",
+          "reason": "该证据是厦门大学附属第一医院托管医院工作汇报会的报道，只笼统提到信息化建设，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院的主题党日活动报道，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市鹭岛工匠人才培育对象推荐汇总表，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的设备采购招标公告，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的显微镜系统采购招标公告，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的医疗设备维保服务招标公告，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的医疗设备维保服务招标公告，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该证据是航天信息智慧政务产品的介绍，未提及北京通用航天医院或其信息化建设规划，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该证据是航天联志服务器产品介绍，与北京通用航天医院的 LIS 系统信创改造项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据提及北京通用航天医院或其 LIS 系统信创改造项目，也没有证据说明该项目是否属于该院既定信息化建设规划，因此无法支持或否定 claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市鹭岛工匠人才推荐汇总表，内容为临床医师个人成果与荣誉，与 LIS 系统信创改造资质及同类项目交付记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "本项目采购智能节点地震系统1套（节点数量不少于215个，节点自然频率≤5Hz（公差±7.5%），系统动态范围≥145dB，模数转换不小于32位，频带范围：5s-1000Hz），仅限国产设备",
+          "reason": "该证据是中国地质大学（北京）智能节点地震系统采购公告，标的与 LIS 系统信创改造无关，也未涉及本企业资质或交付记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）拟采购1台高分辨纳米体素显微镜系统。",
+          "reason": "该证据为高分辨纳米体素显微镜系统采购公告，与 LIS 系统信创改造及本企业资质、交付记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据为医疗设备维保服务采购公告，与 LIS 系统信创改造资质及同类项目交付记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器",
+          "reason": "该证据介绍服务器产品结构，未涉及 LIS 系统信创改造，也未提及本企业资质或项目交付记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E21",
+          "direction": "无关",
+          "quote": "湖北省信息技术应用创新公共服务平台—致力于提升信息技术应用创新，全面服务 信创 产品，为企业提供专业、高效的 信创 产业应用与服务",
+          "reason": "该证据仅为信创公共服务平台的介绍，未提及本企业，也未涉及 LIS 系统改造资质或交付记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内六条证据均与 LIS 系统信创改造领域的投标资质及同类项目交付记录无关，无任何证据支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院医疗设备数据采集项目及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神，深化探索城市医疗集团体制机制建设",
+          "reason": "该文为厦门大学附属第一医院托管医院工作汇报会报道，未涉及北京通用航天医院或相关采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该文为党建活动报道，与 claim 所述采购项目关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该表为人才推荐汇总，未涉及北京通用航天医院或 LIS 系统信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购，与 claim 所述医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告为中国地质大学（北京）设备采购，与 claim 所述医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院维保服务采购，与 claim 所述北京通用航天医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院维保服务采购，与 claim 所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该内容为航天信息智慧政务产品介绍，未涉及北京通用航天医院采购项目或 LIS 系统信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该内容为服务器产品介绍，与 claim 所述两个项目的关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及北京通用航天医院 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』或本次 LIS 系统信创改造项目的采购内容，无法判断二者是否存在重叠或延续关系，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，未涉及新颖性检测器的最相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据只涉及金额异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据只涉及频率异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 个历史项目以及新颖性异常得分 0.109，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据只涉及相关性检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E10",
+          "direction": "无关",
+          "quote": "2025年度厦门大学附属第一医院预算单位部门决算",
+          "reason": "该证据是另一家医院的决算文件，与北京通用航天医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E11",
+          "direction": "无关",
+          "quote": "2026年厦门大学附属第一医院单位预算说明",
+          "reason": "该证据是另一家医院的预算说明，与新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是另一家医院的食堂设计公告，与新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神，深化探索城市医疗集团体制机制建设",
+          "reason": "该证据是厦门大学附属第一医院的托管医院工作汇报，与北京通用航天医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "2026年4月19日，厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "该证据是另一家医院的党建活动报道，与新颖性检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 的全部要素（最相似项目名称、日期 2026-07-21、相似度 0.891、比较基数 36、新颖性异常得分 0.109），其余证据均与新颖性检测无关。E4 与 claim 同源于 signal_layer，但 claim 本身即是对该检测器输出的转述，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计及项目方案，与北京通用航天医院 LIS 系统信创改造项目询比采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据为厦门大学附属第一医院党建活动报道，与 claim 所述发布行为无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据为厦门市人才推荐汇总表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的招标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据为中国地质大学（北京）的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的维保服务采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据为北京中医药大学东方医院的维保服务采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该证据为航天信息智慧政务产品介绍，未涉及北京通用航天医院 LIS 项目发布行为。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器",
+          "reason": "该证据为服务器产品介绍，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据提及北京通用航天医院于 2026-09-11 发布 LIS 系统信创改造项目询比采购公告，也无更正或撤销信息；全部证据与 claim 无关，无法印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 需要独立于信封的外部信源确认 2026-09-11 北京通用航天医院 LIS 系统信创改造项目询比采购公告真实发布且未被更正或撤销",
+          "acceptance": "需权威登记源（中国政府采购网/北京市公共资源交易平台/采购单位官网）页面正文级证据，含项目编号 R-bab072bbcb24e1c3 或项目名称与发布日期 2026-09-11 的原文记录",
+          "failover": "若权威登记源无记录，改查采购单位官网公告栏或信创类公共服务平台（coh_174dd3ea0a）的转载记录；仍无则登记为未查到并转 c10"
+        },
+        {
+          "gap": "若首环锚定到公告页面，需确认该公告当前状态（有效/已更正/已撤销）及是否含更正公告",
+          "acceptance": "需页面正文级证据显示公告状态字段或更正/撤销公告的原文记录",
+          "failover": "若页面无状态字段，以公告仍可访问且无更正公告作为弱证据登记，并注明证据粒度不足"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 LIS系统信创改造 询比采购公告",
+        "R-bab072bbcb24e1c3",
+        "北京通用航天医院 2026-09-11 采购公告"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统。",
+          "reason": "信封各字段与 claim 逐项一致（项目编号、采购方、项目名称、金额、发布日期、领域）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "金额异常检测，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00",
+          "reason": "频率异常检测，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测，不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性检测，不改变信封字段判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "另一医院另一项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "厦门大学附属第一医院工作汇报，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "其他单位其他项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "其他单位其他项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信号层信封基础字段逐项覆盖 claim 全部字段且一致；其余证据为检测器评分或其他单位公告，不构成矛盾。注意 E1 与检测器证据同根（signal_layer），独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院党委书记郑林雄、院长张福星主持召开2026年托管医院上半年工作汇报会",
+          "reason": "内容为厦门大学附属第一医院托管医院工作会议，未涉及北京通用航天医院或 LIS 信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "主题党日活动报道，与 claim 主体及项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，未涉及北京通用航天医院或 LIS 项目合作关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "中国地质大学设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "北京中医药大学东方医院维保采购公告，未涉及北京通用航天医院或 LIS 信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "同上，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "航天信息智慧政务产品介绍，未提及北京通用航天医院或 LIS 信创改造项目合作关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "服务器产品介绍，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及北京通用航天医院与本次 LIS 系统信创改造项目之间的独立采购或合作关系，无任何支持或矛盾材料，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该公告的采购人是中国地质大学（北京），采购标的是智能节点地震系统，与北京通用航天医院的 LIS 或信创类采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告的采购人是中国地质大学（北京），采购标的是高分辨纳米体素显微镜系统，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告的采购人是北京中医药大学东方医院，采购标的是医疗设备维保服务，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该公告的采购人是北京中医药大学东方医院，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该内容讲的是航天信息的智慧政务产品，既未提及北京通用航天医院，也未提及约 98 万元的 LIS 或信创类采购记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该内容讲的是航天联志的服务器产品，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E22",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该公告的采购人是北京中医药大学东方医院，与北京通用航天医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何一条证据涉及北京通用航天医院，也没有任何一条证据涉及约 98 万元的 LIS 或信创类采购记录；这些证据全部指向其他采购人或其他主题，因此无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据涉及厦门大学附属第一医院食堂设计召集，与北京通用航天医院的采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市人才推荐汇总表，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该证据是北京中医药大学东方医院的招标公告，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器 系统 ，包括E3系列、E5系列双路、四路服务器，满足入门级、 中小型企业...",
+          "reason": "该证据是服务器产品介绍，与北京通用航天医院采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E22",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该证据是北京中医药大学东方医院的招标公告，与北京通用航天医院采购方式无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及北京通用航天医院的采购记录或询比采购方式占比，全部证据均与 claim 无关，无法支持或反驳该断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是厦门大学附属第一医院病患食堂设计及项目方案的召集公告，与北京通用航天医院 LIS 系统信创改造项目是否属于其既定信息化建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "加快推进信息化一体化，统筹人财物资源调配",
+          "reason": "该证据讲的是厦门大学附属第一医院托管医院工作汇报会，涉及的是该院体系的信息化一体化，与北京通用航天医院的规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院的党建活动报道，与 claim 所述项目归属无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是人才培育对象推荐汇总表，与北京通用航天医院信息化规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的设备采购招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的采购招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的设备维保招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的设备维保招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该证据是航天信息的智慧政务产品介绍，未涉及北京通用航天医院的信息化建设规划，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该证据是服务器产品介绍，与 claim 所述项目归属无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均未涉及北京通用航天医院的信息化建设规划或该 LIS 系统信创改造项目的立项归属，无任何证据支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该公告涉及厦门大学附属第一医院病患食堂设计，与北京通用航天医院单机医疗设备数据采集信创交互系统项目及 LIS 系统信创改造项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "会议听取了各托管医院围绕医疗质量、学科建设、分级诊疗及运营管理等领域的专题工作汇报。",
+          "reason": "该文为厦门大学附属第一医院托管医院工作汇报会报道，未涉及北京通用航天医院或相关采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该文为党建活动报道，与采购内容重叠或延续关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该表为人才推荐汇总，未涉及北京通用航天医院或相关采购项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目",
+          "reason": "该公告为中国地质大学（北京）智能节点地震系统采购，与医疗设备数据采集或 LIS 系统无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该公告为高校显微镜系统采购，与 claim 所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院设备维保服务采购，与北京通用航天医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "该公告为北京中医药大学东方医院设备维保服务采购，与 claim 所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该内容为航天信息智慧政务产品介绍，未涉及北京通用航天医院或 LIS 系统信创改造项目。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构",
+          "reason": "该内容为服务器产品介绍，与 claim 所述采购内容重叠或延续关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及北京通用航天医院 2026-07-21 发布的单机医疗设备数据采集信创交互系统项目，也无本次 LIS 系统信创改造项目的采购内容信息，无法判断两者是否存在重叠或延续关系。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "预算金额 980000.0 元",
+          "reason": "仅给出预算金额 98 万元，未涉及中位数 151.1 万元、0.65 倍或金额异常得分 0.000 等检测器解释内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该证据原文逐字包含 claim 所述的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "讲的是频率异常检测，与金额异常检测器解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "讲的是新颖性检测，与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "讲的是相关性检测，与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "厦门市人才推荐汇总表，与本项目金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "预算金额：174.120000 万元（人民币）",
+          "reason": "中国地质大学（北京）另一项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "预算金额：530.000000 万元（人民币）",
+          "reason": "另一采购项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "预算金额：497.590500 万元（人民币）",
+          "reason": "北京中医药大学东方医院维保项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告",
+          "reason": "另一采购项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字复述了 claim 的全部数值与结论；其余证据均不涉及金额异常检测器解释。E1 与 E2 同根（signal_layer），但 claim 本身即是对检测器输出的转述，E2 原文直接给出该输出，故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，与 claim 所述新颖性检测器对相似项目、相似度、比较基数与得分的解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据是金额异常检测结果，不涉及新颖性检测器的相似项目与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据是频率异常检测结果，与 claim 的新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 与新颖性异常得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性检测器解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E10",
+          "direction": "无关",
+          "quote": "2025年度厦门大学附属第一医院预算单位部门决算",
+          "reason": "该证据是另一家医院的决算文件标题，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E11",
+          "direction": "无关",
+          "quote": "2026年厦门大学附属第一医院单位预算说明",
+          "reason": "该证据是另一家医院的预算说明标题，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据是另一家医院的食堂设计公告标题，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神，深化探索城市医疗集团体制机制建设",
+          "reason": "该证据是托管医院工作汇报会报道，与 claim 的新颖性检测内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "2026年4月19日，厦门大学附属第一医院张福星院长带领办公室与普外党支部党员专家团队，奔赴红色故都江西瑞金",
+          "reason": "该证据是主题党日活动报道，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字包含 claim 全部要素（最相似项目名称与日期、相似度 0.891、比较基数 36、新颖性异常得分 0.109），其余证据均不涉及该检测器解释，故意见为已证实；但 E4 与 claim 同源于信号层检测器，独立印证问题由代码按谱系规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11;领域 电子病历与临床系统",
+          "reason": "提供采购单位、项目名称、金额与领域，支撑 claim 中『采购单位、项目名称、金额与领域匹配公司业务画像』的事实基础。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E2",
+          "direction": "支持",
+          "quote": "金额异常得分 0.000",
+          "reason": "直接给出金额异常得分为 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E3",
+          "direction": "支持",
+          "quote": "频率异常得分 0.000",
+          "reason": "直接给出频率异常得分为 0.000，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E4",
+          "direction": "支持",
+          "quote": "新颖性异常得分 0.109",
+          "reason": "直接给出 noveltyAnomaly 得分 0.109，与 claim 所述一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "支撑『领域匹配公司业务画像』这一联结，是相关性检测的量化依据。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E6",
+          "direction": "无关",
+          "quote": "2026年8月，为贯彻落实市政府卫生健康领域建设相关工作精神",
+          "reason": "厦门大学附属第一医院托管医院工作汇报会，与本信号项目及得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "人才推荐汇总表，与本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目",
+          "reason": "中国地质大学（北京）设备采购公告，与本信号项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目",
+          "reason": "另一高校设备采购公告，与本信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "医疗设备维保采购公告，与本信号项目及得分无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 提供采购单位、项目名称、金额与领域；E2/E3/E4 分别给出金额异常 0.000、频率异常 0.000、新颖性 0.109；E5 给出业务画像相似度 0.601 达阈值。各要素均有对应证据，其余证据与本信号无关。注意 E1-E5 同根于 signal_layer，属同一上游，不构成多源独立印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r3:E12",
+          "direction": "无关",
+          "quote": "关于厦门大学附属第一医院病患食堂设计及项目方案公开召集的公告",
+          "reason": "该证据涉及厦门大学附属第一医院的食堂设计召集，与北京通用航天医院的 LIS 信创改造询比采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E7",
+          "direction": "无关",
+          "quote": "赓续红色血脉 坚守医者初心|厦门大学附属第一医院张福星院长带队赴瑞金开展主题党日活动",
+          "reason": "该证据是厦门大学附属第一医院的党建活动报道，与 claim 所述主体和事项均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E8",
+          "direction": "无关",
+          "quote": "2026年度厦门市鹭岛工匠人才培育对象推荐汇总表",
+          "reason": "该证据是厦门市人才推荐汇总表，与北京通用航天医院的采购公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E14",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）地信学院-智能节点地震系统-地质工科人才培养能力提升（设备更新）项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的设备招标公告，与 claim 所述医院和项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E15",
+          "direction": "无关",
+          "quote": "中国地质大学（北京）能源学院高分辨纳米体素显微镜系统拔尖学生培养基地建设项目公开招标公告",
+          "reason": "该证据是中国地质大学（北京）的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E16",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（7-11包）公开招标公告",
+          "reason": "该证据是北京中医药大学东方医院的维保服务招标，与北京通用航天医院的 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E17",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该证据是北京中医药大学东方医院的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E18",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该证据是航天信息公司的产品宣传，未提及北京通用航天医院或 LIS 信创改造询比采购公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E20",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器",
+          "reason": "该证据是服务器产品介绍，与 claim 所述发布行为无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r3:E22",
+          "direction": "无关",
+          "quote": "北京中医药大学东方医院医疗设备维保服务采购项目（1-6包）公开招标公告 | 阶段:招标采购",
+          "reason": "该证据与 E17 同根，是北京中医药大学东方医院的招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据提及北京通用航天医院或 LIS 系统信创改造询比采购公告，全部证据均与 claim 无关，无法印证该发布行为，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院是否存在公开的信息化建设规划/年度预算或信息化项目清单，其中列明 LIS 系统信创改造",
+          "acceptance": "需页面正文级证据：规划/预算/项目清单原文中出现该院名称且含 LIS 或信创改造条目；仅标题或转载摘要不算",
+          "failover": "若规划文件不可得，改查该院上级主管单位（航天系）公开的信息化建设规划文件中是否含该院 LIS 条目"
+        },
+        {
+          "gap": "该院 2026-07-21 单机医疗设备数据采集信创交互系统项目与本次 LIS 项目在采购内容上是否重叠或延续（用于区分 h1 与 h2）",
+          "acceptance": "需两份公告正文级证据：采购标的/技术参数段落可逐条比对，出现同类系统模块或明确延续表述",
+          "failover": "若正文不可得，退而查两项目的中标/成交结果公告中的供应商与标的描述是否同源"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 信息化建设规划 LIS",
+        "北京通用航天医院 信创改造 项目清单",
+        "北京通用航天医院 单机医疗设备数据采集信创交互系统 采购内容"
+      ],
+      "sideTargets": [
+        "c16"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 需要独立于信封的外部信源，证明 2026-09-11 北京通用航天医院 LIS 系统信创改造项目询比采购公告真实发布且未被更正或撤销。",
+          "acceptance": "需权威登记源记录：在中国政府采购网或北京市公共资源交易平台等官方公告库中检索到与信封项目编号 R-bab072bbcb24e1c3 或项目名称一致的公告页面正文级证据，含发布日期 2026-09-11 与采购方式“询比采购”。",
+          "failover": "若官方公告库无命中，改查该采购单位官网或上级主管单位（航天系）信息公开栏的采购公告栏目，仍无则记录为“外部信源未覆盖”，转下一环。"
+        },
+        {
+          "gap": "若找到公告页面，需确认该公告当前状态为有效（未被更正、撤销或终止），以支撑 c9 的“未被更正或撤销”部分。",
+          "acceptance": "需页面正文级证据：公告页面显示“正常/有效”状态，或同一项目编号下无更正公告、废标/终止公告记录。",
+          "failover": "若发现更正或终止公告，则 c9 被证伪，记录该更正公告为反证；若页面状态不可读，降级为“发布存在但状态未知”。"
+        },
+        {
+          "gap": "若 c9 得到外部确认，顺带核对公告正文是否载明采购单位全称“北京通用航天医院”与金额 98 万元，以与信封字段交叉验证。",
+          "acceptance": "需页面正文级证据：公告正文中采购人名称与预算金额（980000 元或 98 万元）与信封一致。",
+          "failover": "若正文金额或名称与信封不一致，登记为口径差异证据，供后续 claim 重述参考。"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 LIS系统信创改造 询比采购 公告",
+        "R-bab072bbcb24e1c3 北京通用航天医院",
+        "中国政府采购网 北京通用航天医院 2026-09-11 采购公告"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 R-bab072bbcb24e1c3，采购方为北京通用航天医院，项目名称为『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，金额 980000.0 元，发布日期 2026-09-11，领域为电子病历与临床系统 [1][2][3][4][5]。\n\n关于信封内容的生成方式，目前尚未核实：信封的 contentSourceNote 说明，内容基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果 [1][2][3][4][5]。该说明本身尚未经独立核验，故上述项目要素的最终确认仍以官方正文为准。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n本节围绕北京通用航天医院 LIS 系统信创改造项目的时间线节点与关联方关系，逐项列出当前证据状态。以下各条均处于待证实状态，相关表述仅为线索性记录，不构成已核实事实。\n\n**一、公告发布行为**\n\n关于北京通用航天医院于 2026-09-11 发布 LIS 系统信创改造项目询比采购公告、且该发布行为未被更正或撤销这一事项，目前尚未核实。现有材料仅显示该公告以“[询比采购]北京通用航天医院LIS系统信创改造项目采购公告”形式出现 [1][2][3][4][5]，尚不足以确认发布主体、发布时间及后续是否存在更正或撤销记录。\n\n**二、采购方与本项目的独立关系佐证**\n\n关于北京通用航天医院与本次 LIS 系统信创改造项目之间是否存在独立于本公告的采购或合作关系信源佐证，目前尚未核实。现有证据 [1][2][3][4][5] 均围绕本公告本身展开，未见可独立于该公告之外印证双方关系的外部信源。\n\n**三、近两年同等金额采购记录**\n\n关于北京通用航天医院近两年是否存在同等金额（约 98 万元）的 LIS 或信创类采购记录，目前尚未核实。现有材料 [4][5][6][7][8] 未提供可支撑该判断的既往采购记录明细。\n\n**四、既往采购方式结构**\n\n关于北京通用航天医院既往公开采购记录中询比采购方式是否占其主要比例，目前尚未核实。现有材料 [1][3][4][5][6] 未提供其采购方式分布的统计性依据。\n\n**五、与 2026-07-21 项目的关联性**\n\n关于北京通用航天医院 2026-07-21 发布的“单机医疗设备数据采集信创交互系统项目”与本次 LIS 系统信创改造项目在采购内容上是否存在重叠或延续关系，目前尚未核实。现有材料 [1][2][3][4][5] 未提供两项目采购内容可比对的实质信息。\n\n**小结**\n\n上述五项时间线与关联方事项均处于待证实状态，尚无已证实或相互矛盾的证据口径可供对照。后续需补充公告原文、发布渠道记录、既往采购台账及两项目采购需求文件等材料，方可对发布真实性、关联方关系及项目延续性作出判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本次事件对应信封为「[询比采购]北京通用航天医院LIS系统信创改造项目采购公告」。以下按证据状态分述。\n\n**一、已证实事项**\n\n金额维度：信封的 amountAnomaly 检测器解释称，本项目金额 98.0 万元为该采购单位过去 11 条有效金额中位数（151.1 万元）的 0.65 倍，金额异常得分 0.000 [1][2][3][4][5]。\n\n频率维度：信封的 frequencyAnomaly 检测器解释称，截至当天近 30 天该采购单位采购 3 次，已完整观测的 4 个历史窗口平均 3 次，比值 1.00，频率异常得分 0.000 [3][1][2][4][5]。\n\n新颖性维度：信封的 noveltyAnomaly 检测器解释称，该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』（2026-07-21），相似度 0.891，比较基数为 36 个历史项目，新颖性异常得分 0.109 [4][1][2][3][5]。\n\n相关性维度：信封的 relevance 检测器解释称，项目与企业业务画像的语义相似度为 0.601，达到准入阈值 0.600 [5][1][2][3][4]。\n\n基线口径说明：信封的 amountAnomaly 与 noveltyAnomaly 历史基线分别含 9 个和 29 个模拟样本，不代表真实历史证据充分 [2][4][1][3][5]。\n\n**二、待证实事项**\n\n关于本次 LIS 系统信创改造项目是否属于北京通用航天医院既定信息化建设规划中的项目，目前尚未核实 [6][7][8][9][10]。该事项在现有证据下不作事实认定，其成立与否将影响对本次采购性质的判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号被解读环节定性为「商机」，其依据为：采购单位、项目名称、金额与领域均匹配公司业务画像，且金额与频率异常得分均为 0.000、noveltyAnomaly 得分 0.109，未显示负面或异动特征 [1][2][3][4][5]。该定性属已证实断言，本报告按事实表述。\n\n关于本企业能否实际参与投标，目前尚未核实。本企业在 LIS 系统信创改造领域是否具备可投标的资质与同类项目交付记录，现有证据尚不足以确认 [1][2][3][4][5]；本企业参与该项目投标的预期收益（中标概率与合同金额）在扣除投标成本后是否为正，同样目前尚未核实 [1][2][3][4][5]。上述两项均维持待证实状态，不作事实性认定。\n\n在假设层面，本次采购为采购单位常规信息化建设行为（正常大额采购）与新方向扩张两项假设均已浮现且并列主导，各自累计支持与待核实项并存，尚未完成裁定；商机成立（可投标）假设当前处于非主导地位，其可区分 claim 中，发布真实性与业务匹配度已有支持，而本企业资质与交付记录、预期收益两项仍待核实，故该假设暂不能成立为结论。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即补充核查 c9（公告发布真实性）与 c8（是否抓取官方正文）：通过官方采购平台/医院官网核对项目编号 R-bab072bbcb24e1c3 的公告原文、获取采购文件与投标截止时间，确认公告未被更正或撤销后再决定是否投入投标资源。",
+          "rationale": "c1 已证实信封载明项目编号、采购方、金额 98 万元、发布日期 2026-09-11 与领域，但 c8 明确『未抓取官方正文』且仍为待证实，c9（发布真实发生且未被撤销）亦待证实；商机成立假设 h3 的可区分 claim 正是 c9，故在核实前不宜按已成立商机推进。",
+          "basisClaimIds": [
+            "c1",
+            "c8",
+            "c9"
+          ],
+          "hypothesisLabel": "商机成立（可投标）"
+        },
+        {
+          "action": "并行开展企业侧资质与收益自查：对照采购文件梳理本企业在 LIS 系统信创改造方向的资质证书、同类项目交付记录与可投入团队，并测算中标概率×合同金额与投标成本，形成是否投标的内部评估结论。",
+          "rationale": "c5 已证实语义相似度 0.601 仅『达到准入阈值 0.600』，属勉强匹配；c14（可投标资质与交付记录）与 c15（预期收益为正）均为待证实，是 h3 的关键可区分 claim。本建议以 c14、c15 后续被证实为前提，若核查为否则应放弃投标。",
+          "basisClaimIds": [
+            "c5",
+            "c14",
+            "c15"
+          ],
+          "hypothesisLabel": "商机成立（可投标）"
+        },
+        {
+          "action": "跟踪后续机会与竞品动态：将 2026-07-21『单机医疗设备数据采集信创交互系统项目』与本项目并案跟踪，核查两者采购内容是否重叠或延续，并监测该采购单位后续信创类公告与潜在投标对手动向。",
+          "rationale": "c4 已证实历史最相似项目为 2026-07-21 单机医疗设备数据采集信创交互系统项目、相似度 0.891，但 c16（两项目内容重叠或延续）待证实；若 c16 为真则支持 h2 新方向扩张，可据此判断该院信创投入是否形成连续机会。监测重点含竞品动态与商机监测。",
+          "basisClaimIds": [
+            "c4",
+            "c16"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "风险缓释与背景核查：核查该院近两年同等金额 LIS/信创类采购记录、询比采购方式占比及本次项目是否列入既定信息化建设规划，评估采购方式与规划一致性带来的履约与合规风险。",
+          "rationale": "c2、c3 已证实金额异常得分 0.000、频率异常得分 0.000，c6 据此定性为商机；但 c7 已证实历史基线含 9 个和 29 个模拟样本、不代表真实历史证据充分，c11、c12、c13 均待证实。若 c11、c13 为真则支持 h1 正常大额采购，为假则削弱，故需补证后再定风险等级。",
+          "basisClaimIds": [
+            "c2",
+            "c3",
+            "c6",
+            "c7",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

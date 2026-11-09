@@ -1,0 +1,242 @@
+{
+ "prereg_id": "rerecord_prereg",
+ "created_at": "2026-10-22",
+ "git_head": "4c9751c",
+ "design_doc": "《实施方案/统一重录波-设计稿-20261022.md》(拍板版:方案A全开单臂/18案/转正顺序t1→corpus_bound→predicate_form/rumor来源signals.json/即刻开工)",
+ "freeze_window": {
+  "av_head": "4c9751c(2026-10-23 件6 v2 修正后重锚;原锚 7e02c13)",
+  "statement": "AV 冻结窗口:自本预注册入档起,至 Phase 4 转正入册完毕。窗口内禁止任何改变 claim 集的管道改动(去重/拦截/派生/prompt 措辞);涉 claim 集的 cherry-pick=波次重开,全部录制作废。",
+  "parallel_allowed": [
+   "E8 采集资产化纯读扫描",
+   "图片线(渲染层,不碰 claim 集)",
+   "ESS 阶段三设计(不施工)"
+  ]
+ },
+ "incident_log": [
+  {
+   "time": "2026-10-22 20:38-20:40",
+   "event": "并行会话施工 P2 续查撞号(store/db.py+ledger.py+schema.sql,+created_at 列+_resolve_claim_id 三分支)落在录制窗口(18:16-21:56)中段",
+   "assessment": "对全新 db 单次运行零行为差:_resolve_claim_id 空库走 new 分支,插入列值外与旧行为一致,仅 audit payload 增 cross_run_dup/cross_run_derived 两个空键;撞号分支仅续查注回旧事件时触发,本波 54 run 全部独立 db 不触及",
+   "boundary": "20:40:07 后启动的 run(tender_lishi_chuban_r2 起)带新 store 代码,之前为旧代码;responses/meta 格式无差异,Phase 3 读数工具对两代 db schema 均须按列名取数(勿 SELECT *)",
+   "conclusion": "录制件全部有效,AV 冻结实质未破(claim 集行为零变化);教训入账:录制批运行期间工作区应独占,并行会话施工须排队或走 worktree——本次属幸运(改动恰好无害),流程上不可依赖运气"
+  },
+  {
+   "time": "2026-10-22 22:00(Phase 1 验收发现)",
+   "event": "件 6 corpus_bound_code 第一版纯子串匹配在 live 分布上大面积否决模型正确标注:54 run 全部 claims.corpus_bound=0(含'信封载明:项目编号…'类白纸黑字复合复述),自证例外全波失灵→topkg/存量 rumor 案 0 翻正(legacy A_w 0.85-1.0 恰以此为主ource);audit=cb_code_audit changed=8/agreed=7(topkg_0_r1)",
+   "root_cause": "judge()=规范化 claim 全文须为信封语料子串;主流 corpus 条=跨字段拼接+框架词前缀'信封载明'+『』括号不在剥离表→子串必不命中。这是模块文档字符串里明示的第一版保守边界('框架词条目落 world 慢路…等真实分布数据说话')——重录波 smoke 就是那个数据,数据说:第一版窄到把自证翻正机制整个杀死",
+   "status": "已按选项A修复:corpus_bound v2 校验语义(commit 4c9751c;框架词剥离+分段确认+硬证据否决+转述尊重模型;live 回归 fixture 69 条零错杀;593 测试全绿)→ 全量重录 54 run,原 54 件转缺陷烟测件归档(runs/_rerecord_v1_defective_20261022)",
+   "note": "预注册门(G2 漏报率不劣化+G3 审计终审)正是为此设计——缺陷在出正式读数前被烟测机制拦住,体系按设计工作;predicate_form/t1_independence 两开关未见异常(独立根/判决分布正常)"
+  },
+  {
+   "time": "2026-10-24(Phase 2 终审准备期)",
+   "event": "发现 staging 三旧案(linlu/lishi/zhongshan)金标草稿与新 r1 claim 集几乎零重叠:_review_table.py 文本相似度闸(difflib≥0.45)实测 50 条非补录中 49 条同号异文/未复现(10-11 旧 run 拆法 vs 10-23 新 run,跨 run 漂移极端案例);直接用于新录制件评分将产生大面积伪漏报(仪器误差,非系统误差——对齐器 floor 闸教训的同族复现)",
+   "decision": "用户拍板方案1:三案终审时照新 8 案流程重生成金标草稿——旧 golden.json 先归档为 golden_v0_1011.json(留痕,旧 LLM review 随之作废),再 _golden_draft.py 基于 r1 重生成+LLM 辅助核对+人工终审;Phase 3 读数三案正常入池化",
+   "notes": "旧草稿系统性发现不失效(自证漏报族等结论跨 run 成立);6 条补录提案基于 _detail_fields 公告白纸黑字,重生成后由新核对轮重新提案;G1-G4 判据不变;终审工作量 +3 案",
+   "status": "已拍板,待执行(草稿重生成为离线步骤;LLM 核对为 live 步)"
+  }
+ ],
+ "arm": {
+  "type": "single-arm-all-on",
+  "definition": "三开关全 on(--predicate-form/--corpus-bound-code/--t1-independence),N=3/案,54 run",
+  "promotion_order": [
+   "t1_independence",
+   "corpus_bound_code",
+   "predicate_form"
+  ],
+  "tier3_upgrade": "触发条件与完整设计见设计稿§三方案B小节;触发后先补 Tier 3 预注册再开跑"
+ },
+ "params_uniform": {
+  "note": "统一矩阵=全默认值,偏离处逐条列出。deviation 依据:topkg/staging 全部存量 meta 实测 variant=中/assoc=entity_text/max_rounds=6/max_llm_calls=160/max_collect_calls=80/disc=true/interleave=true/calibration=false;official 4 件无 meta(2026-10-01 冻结,同期默认口径)。",
+  "variant": "中",
+  "assoc": "entity_text",
+  "max_rounds": 6,
+  "max_llm_calls": 160,
+  "max_collect_calls": 80,
+  "dry_stop_rounds": 3,
+  "disc": "on",
+  "interleave": true,
+  "calibration": "off",
+  "ask_mode": "headless",
+  "ask_gate": "on",
+  "ask_final": "off",
+  "ess": "on",
+  "predicate_form": "on",
+  "corpus_bound_code": "on",
+  "t1_independence": "on",
+  "rumor_meta_seed": "on_rumor_only",
+  "deviations_from_legacy": [
+   "official 4 件(含2离线件)历史录制 assoc=entity(默认);本波统一 entity_text(live 宽进口径,README 建议;新录制件 meta 自带新值,回放按 meta 对齐)",
+   "rumor 5 案 rumor_meta_seed=on(设计指定;10-16 转正首跑先例;存量 rumor 录制件为 off 时代,新读数属新 AV 口径)",
+   "无其他偏离:disc/interleave/calibration/预算 全部与存量实测一致(disc 默认即 on,设计稿§六'默认off'系笔误,以本文件为准)"
+  ]
+ },
+ "case_roster": {
+  "live_total": 18,
+  "runs_total": 54,
+  "existing_real_7": [
+   {
+    "case_id": "topkg_0",
+    "kind": "tender",
+    "envelope": "examples/upstream_topk/agent_top_k_samples.json",
+    "signal_index": 0,
+    "legacy_event": "evt_topkg2_0"
+   },
+   {
+    "case_id": "topkg_1",
+    "kind": "tender",
+    "envelope": "examples/upstream_topk/agent_top_k_samples.json",
+    "signal_index": 1,
+    "legacy_event": "evt_topkg2_1"
+   },
+   {
+    "case_id": "topkg_2",
+    "kind": "tender",
+    "envelope": "examples/upstream_topk/agent_top_k_samples.json",
+    "signal_index": 2,
+    "legacy_event": "evt_topkg2_2"
+   },
+   {
+    "case_id": "topkg_3",
+    "kind": "tender",
+    "envelope": "examples/upstream_topk/agent_top_k_samples.json",
+    "signal_index": 3,
+    "legacy_event": "evt_topkg2_3"
+   },
+   {
+    "case_id": "topkg_4",
+    "kind": "tender",
+    "envelope": "examples/upstream_topk/agent_top_k_samples.json",
+    "signal_index": 4,
+    "legacy_event": "evt_topkg2_4"
+   },
+   {
+    "case_id": "ai_model_release",
+    "kind": "rumor",
+    "envelope": "examples/ai_model_release/envelope.json"
+   },
+   {
+    "case_id": "xhs_opensource",
+    "kind": "rumor",
+    "envelope": "examples/xhs_opensource/envelope.json"
+   }
+  ],
+  "staging_3": [
+   {
+    "case_id": "tender_linlu_linye",
+    "kind": "tender",
+    "envelope": "eval/bench_staging/tender_linlu_linye/envelope.json",
+    "status": "草稿金标待终审(10-11/14)"
+   },
+   {
+    "case_id": "tender_lishi_chuban",
+    "kind": "tender",
+    "envelope": "eval/bench_staging/tender_lishi_chuban/envelope.json",
+    "status": "草稿金标待终审;10-16 P0验收同款信封"
+   },
+   {
+    "case_id": "tender_zhongshan_yiqi",
+    "kind": "tender",
+    "envelope": "eval/bench_staging/tender_zhongshan_yiqi/envelope.json",
+    "status": "草稿金标待终审(10-11/14)"
+   }
+  ],
+  "new_8": [
+   {
+    "slot": "tender_new_1",
+    "kind": "tender",
+    "source": "ccgp sweep 跨行业跨省挑选",
+    "status": "待装配"
+   },
+   {
+    "slot": "tender_new_2",
+    "kind": "tender",
+    "source": "ccgp sweep",
+    "status": "待装配"
+   },
+   {
+    "slot": "tender_new_3",
+    "kind": "tender",
+    "source": "ccgp sweep",
+    "status": "待装配"
+   },
+   {
+    "slot": "tender_new_4",
+    "kind": "tender",
+    "source": "ccgp sweep",
+    "status": "待装配"
+   },
+   {
+    "slot": "tender_new_5",
+    "kind": "tender",
+    "source": "ccgp sweep",
+    "status": "待装配"
+   },
+   {
+    "slot": "rumor_new_1",
+    "kind": "rumor",
+    "source": "signals_v2_rumor.json 精选",
+    "status": "待装配"
+   },
+   {
+    "slot": "rumor_new_2",
+    "kind": "rumor",
+    "source": "signals_v2_rumor.json 精选",
+    "status": "待装配"
+   },
+   {
+    "slot": "rumor_new_3",
+    "kind": "rumor",
+    "source": "signals_v2_rumor.json 精选",
+    "status": "待装配"
+   }
+  ],
+  "offline_regression_2": [
+   "supplier_b",
+   "tender_medical_ai"
+  ],
+  "run_naming": "每 run 独立 db+event_id:event_id=evt_<case_id>_r{1,2,3},db=data/rerecord/<case_id>_r{k}.db;录制件 runs/recorded/<case_id>_r{k}.json(+meta 旁车+collection 回执);新案首跑兼 smoke,信封坏→修复重录不计入"
+ },
+ "gates": {
+  "common": {
+   "G1_判负声明": "全部 54 run 过度断言=0 且 反转=0",
+   "G2_漏报率不劣化": "golden 应然已证实条漏报率 ≤ off 时代基线(E1 自证漏报族+10-14 核对 13 条)",
+   "G3_机制读数": "逐开关审计清单人工终审通过(见 per_switch)",
+   "G4_回放配对": "新录制件 meta 三键=on 落盘;手工回放抽 3 件 rc=0"
+  },
+  "per_switch": {
+   "t1_independence": [
+    "折并清单全量终审:只折逐字级同文,误折=0",
+    "边界案不折(宁漏折)",
+    "near_dup_dist 判决侧+ESS 侧口径断言延续"
+   ],
+   "corpus_bound_code": [
+    "覆写清单逐条终审",
+    "PRJ- 门保护:商机字段 claim 零覆写",
+    "confirm 确认/硬否决(v2)逐条终审:upgrade 不误升、veto 仅数字伪造(69 条零错杀契约延续)",
+    "覆写放行的自证例外条 0 过度断言"
+   ],
+   "predicate_form": [
+    "validate 回退率统计(回退=blocklist 兜底)",
+    "新增拦截逐条终审误拦=0",
+    "自证复述放行抽查(E2 查准复现)"
+   ]
+  },
+  "promotion_rule": "逐开关 flip 默认 on;每次翻转→全量测试(593)+eval 三套件+老件扰动逐条说明;改善性扰动允许(列明),恶化(过度断言/反转>0)=否决回退"
+ },
+ "readouts": [
+  "A_w:tender/rumor 分列+corpus/world 分层,均值±std+bootstrap CI",
+  "判负声明计数(全池+逐案)",
+  "V1 序一致率全量首读数(结构半151+供给半15)",
+  "ESS×A_w 2×2 复跑",
+  "漏报率 vs off 时代基线(三开关 live 定价)",
+  "E4/E5 新基线存档(新 AV 锚)",
+  "E7 检查:反转正例>0→生存分析开工;=0→如实报告",
+  "成本读数:LLM/采集/墙钟按信号类型分列",
+  "判决层反事实 Δ 表:54 录制件逐案关单开关重算判决(Tier 1,零 LLM,配对 ΔA_w+审计清单);Phase 4 每次 flip 老件扰动同步出 Δ 表(Tier 2)"
+ ],
+ "golden_plan": {
+  "principle": "金标=应然三态,AV 无关;旧 7 案 golden 增量复用,新 8 案 SOP 全量(金标核对与审核流程-20261014),押后 3 案终审置 verified",
+  "supply_half": "供给半 15 条 world 断言期望档挂终审链标注(证侧 85/75/70,待证侧 50/30/15)",
+  "qc": "抽样 1/3 双人核对+κ,入 qc_log"
+ }
+}

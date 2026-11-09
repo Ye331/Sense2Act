@@ -1,0 +1,4955 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,属公开招标公告:项目名称\"忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告\",采购单位\"忻州职业技术学院\",预算金额 amountYuan=999910.0,代理机构\"山西欣耀项目管理有限公司\",投标截止\"2026年11月13日 09:30\",构成潜在投标/供货合作机会。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位历史采购记录与金额基线缺失(amountHistory、frequencyHistory、noveltyHistory 均为 null),需先补齐历史采购基线以判断本次采购是否异常",
+        "该信号与本公司业务的相关性未评估(relevance 为 null),需先核实标的物资品类与自身经营范围是否匹配",
+        "domain 字段为空,需先补齐项目所属行业领域以确认竞争范围"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 1409992026AGK00184，采购方为忻州职业技术学院，预算金额 999910.0 元，公告发布日期 2026-10-22。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定时效与商机价值。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "项目编号/采购方/金额/日期"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "信封载明代理机构为山西欣耀项目管理有限公司，投标截止时间为 2026年11月13日 09:30。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理机构与截止时间决定投标可行性与时间窗口，是时间线关键锚点。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "山西欣耀项目管理有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "代理机构/投标截止时间"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为商机，理由为公开招标公告构成潜在投标/供货合作机会。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性是后续假设与调查方向的起点，但本身不构成世界事实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为",
+            "object": "商机"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "解读登记了三条基础缺口：该采购单位历史采购记录与金额基线缺失、信号与本公司业务相关性未评估、domain 字段为空。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "缺口清单直接决定外部调查优先级，是解锁结论节的前置条件。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "登记",
+            "object": "三条基础缺口"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "解读选中的种子标签为“真实经营动态”“新方向扩张”“正常大额采购”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 2,
+          "priorityReason": "种子标签是假设种子的来源，但本身为解读文本复述，可核实性高而业务影响有限。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "选中",
+            "object": "种子标签"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "信封未提供 amountHistory、frequencyHistory、noveltyHistory 三项历史基线数据，均为 null。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "历史基线缺失直接卡住“是否异常”类判断，是结论节多条假设的共同依赖。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "未提供",
+            "object": "三项历史基线"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "信封未提供 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三项检测器结论，均为 null。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "检测器结论缺失意味着无任何异常提示，但也无法排除异常，是假设可区分性的关键空白。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "未提供",
+            "object": "三项检测器结论"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "信封未提供 relevance 字段，信号与本公司业务的相关性未评估。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "相关性缺失直接决定商机是否成立，是结论节机会判断的核心依赖。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "未提供",
+            "object": "relevance 字段"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "信封未提供 domain 字段，项目所属行业领域为空。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "行业领域缺失影响竞争范围判断，但可由标的物资品类间接推断，优先级略低。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "未提供",
+            "object": "domain 字段"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "信封正文摘要载明潜在投标人应在政采云平台线上获取招标文件。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "获取渠道是投标行动的必要前提，但属公告标准条款，业务影响中等。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封正文摘要",
+            "predicate": "载明",
+            "object": "政采云平台线上获取招标文件"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "信封正文摘要载明项目名称为“忻州职业技术学院代州黄酒产业学院建设物资采购项目”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "项目名称揭示标的主题（代州黄酒产业学院建设物资），是相关性判断的起点。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封正文摘要",
+            "predicate": "载明",
+            "object": "项目名称"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "信封 sourceUrl 指向中国政府采购网（ccgp.gov.cn）地方公告栏目下的一条招标公告页面。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "来源域名是真实性核验的第一道线索，但需外部访问才能裁定页面是否真实存在。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封 sourceUrl",
+            "predicate": "指向",
+            "object": "中国政府采购网地方公告栏目"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "该招标公告所称的发布事件在中国政府采购网及政采云平台上真实存在且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是整个商机判断的前提，若为假则全部结论崩塌，且时效窗口短需尽快核实。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "该招标公告",
+            "predicate": "真实存在且未被更正或撤销",
+            "object": "中国政府采购网/政采云平台"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "忻州职业技术学院与山西欣耀项目管理有限公司之间的代理委托关系有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系独立佐证可验证公告链条真实性，且是判断代理机构是否长期服务该采购人的关键。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "忻州职业技术学院",
+            "山西欣耀项目管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "忻州职业技术学院",
+            "predicate": "与",
+            "object": "山西欣耀项目管理有限公司存在代理委托关系"
+          }
+        },
+        {
+          "id": "c15",
+          "text": "忻州职业技术学院近两年有同等金额（约 100 万元级）的公开采购记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言直接区分“正常大额采购”与“异常输送”：若为真则金额偏离无异常，若为假则需警惕。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "忻州职业技术学院",
+            "predicate": "有",
+            "object": "近两年同等金额公开采购记录"
+          }
+        },
+        {
+          "id": "c16",
+          "text": "忻州职业技术学院既往公开采购记录中，公开招标方式占主导地位。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购方式模式归纳可区分“常规程序”与“规避竞争”，是假设 h2 的关键区分证据。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "忻州职业技术学院",
+            "predicate": "以公开招标为主",
+            "object": "既往采购方式"
+          }
+        },
+        {
+          "id": "c17",
+          "text": "本次代州黄酒产业学院建设物资采购属于忻州职业技术学院已公开的既定建设规划。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划是区分“正常采购”与“异常输送”的核心可区分断言，直接卡结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次采购",
+            "predicate": "属于",
+            "object": "已公开的既定建设规划"
+          }
+        },
+        {
+          "id": "c18",
+          "text": "本次采购标的物资品类与本公司经营范围存在匹配项。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "品类匹配是商机成立的必要条件，直接决定是否值得投入投标资源。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 180,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次采购标的物资品类",
+            "predicate": "与",
+            "object": "本公司经营范围存在匹配项"
+          }
+        },
+        {
+          "id": "c19",
+          "text": "本公司具备在 2026年11月13日 09:30 前完成投标文件编制与递交的资质与资源条件。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "投标可行性是商机转化为行动的最后闸门，时间窗口固定且不可延期。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 22,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本公司",
+            "predicate": "具备",
+            "object": "投标资质与资源条件"
+          }
+        },
+        {
+          "id": "c20",
+          "text": "忻州职业技术学院在既往公开采购中无重大违约、投诉或处罚记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购人历史行为 pattern 是风险判断的关键，若有不良记录则商机价值大幅下降。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "忻州职业技术学院",
+            "predicate": "无",
+            "object": "重大违约/投诉/处罚记录"
+          }
+        },
+        {
+          "id": "c21",
+          "text": "山西欣耀项目管理有限公司在既往代理项目中无违规或处罚记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "代理机构合规记录影响投标程序风险，但非核心闸门，优先级中等。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "山西欣耀项目管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "山西欣耀项目管理有限公司",
+            "predicate": "无",
+            "object": "违规或处罚记录"
+          }
+        },
+        {
+          "id": "c22",
+          "text": "本次采购的预算金额 999910.0 元与忻州职业技术学院同类项目历史中位数相比无显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "金额偏离度是“异常输送”假设的核心可区分断言，需多源比较才能裁定。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次预算金额",
+            "predicate": "与历史中位数相比",
+            "object": "无显著偏离"
+          }
+        },
+        {
+          "id": "c23",
+          "text": "本次采购的标的物资品类在忻州职业技术学院既往采购记录中曾出现过。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "品类新颖度是“新方向扩张”假设的区分证据，若为全新品类则需额外解释。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "忻州职业技术学院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次采购标的物资品类",
+            "predicate": "曾出现于",
+            "object": "忻州职业技术学院既往采购记录"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次采购为忻州职业技术学院既定建设规划下的常规公开招标，金额与品类均在历史基线范围内，无异常输送迹象。可区分证据：c15（近两年同等金额记录）、c17（属于既定规划）、c22（金额无显著偏离）。若三者均为真则支持本假设，任一为假则削弱。",
+          "claimIds": [
+            "c6",
+            "c7",
+            "c13",
+            "c14",
+            "c15",
+            "c17",
+            "c22"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购存在金额偏离历史基线、采购方式规避竞争或品类突兀等异常特征，可能涉及利益输送。可区分证据：c15（若为假则金额偏离无业务解释）、c16（若公开招标非主导则程序可疑）、c17（若不属于既定规划则突兀）、c20（若采购人有不良记录则风险升高）、c22（若显著偏离则异常）。需补证据：该采购人近两年采购台账与金额分布、本次采购的立项批复文件。",
+          "claimIds": [
+            "c6",
+            "c7",
+            "c15",
+            "c16",
+            "c17",
+            "c20",
+            "c21",
+            "c22",
+            "c23"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "可投标商机",
+          "description": "本次采购标的物资品类与本公司经营范围匹配，且本公司具备在截止时间前完成投标的资质与资源，构成可执行的商机。可区分证据：c18（品类匹配）、c19（投标可行性）、c8（相关性未评估）。若 c18 为假则商机不成立，若为真则支持。需补证据：标的物资详细清单、本公司同类项目投标业绩。",
+          "claimIds": [
+            "c8",
+            "c9",
+            "c11",
+            "c18",
+            "c19"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "忻州职业技术学院近两年公开采购的金额分布与中位数是多少？本次 999910.0 元处于什么分位？",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "本次代州黄酒产业学院建设物资采购是否有立项批复或建设规划文件？批复时间与内容是什么？",
+          "relatedClaimId": "c17"
+        },
+        {
+          "text": "本次采购标的物资的具体品类清单是什么？与本公司经营范围哪些条目匹配？",
+          "relatedClaimId": "c18"
+        },
+        {
+          "text": "忻州职业技术学院与山西欣耀项目管理有限公司此前是否有代理合作记录？合作频次与项目类型如何？",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "忻州职业技术学院与山西欣耀项目管理有限公司在信用中国、政府采购网是否有处罚或投诉记录？",
+          "relatedClaimId": "c20"
+        },
+        {
+          "text": "该招标公告页面在中国政府采购网是否可正常访问？是否有更正公告或撤销记录？",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "本公司是否具备该品类物资的供货资质与同类项目业绩？投标文件编制周期是否足够？",
+          "relatedClaimId": "c19"
+        },
+        {
+          "text": "本次采购的评标办法与资格条件是什么？是否存在排他性条款？",
+          "relatedClaimId": null
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额与发布日期，与 claim 四项字段完全一致，使 claim 更可能为真。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）完整覆盖 claim 的四项字段且数值一致，无相反证据；但该证据为单一来源，最终是否已证实由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要逐字载明潜在投标人应在政采云平台线上获取招标文件，与 claim 表述一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）的正文摘要直接载明潜在投标人应在政采云平台线上获取招标文件，与 claim 完全吻合；该证据为内部检测信号层，credibility 中，无相反证据，故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "正文摘要:‍\n项目概况\n忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要中直接出现“忻州职业技术学院代州黄酒产业学院建设物资采购项目”作为招标项目名称，与 claim 所述项目名称一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，其正文摘要逐字载明项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，与 claim 完全吻合；该证据为内部检测来源，credibility 中，无相反证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据只描述招标公告的项目编号、名称、采购方、预算与正文摘要，未提及信封 sourceUrl，也未提及 ccgp.gov.cn 或中国政府采购网地方公告栏目，无法支持或反驳 claim 关于 URL 指向的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层基础字段证据，未包含任何 sourceUrl 或域名信息，claim 所述 URL 指向无法从现有证据得到印证，亦无矛盾证据，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "代理机构:山西欣耀项目管理有限公司",
+          "reason": "信号层基础字段载明代理机构为山西欣耀项目管理有限公司，与 claim 前半句一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "并于2026年11月13日 09:30（北京时间）前递交投标文件",
+          "reason": "正文摘要载明递交投标文件截止时间为 2026年11月13日 09:30，与 claim 后半句一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据（信号层，谱系根 signal_layer）同时载明代理机构与投标截止时间，方向均支持；但仅单一来源、无独立印证，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件，并于2026年11月13日 09:30（北京时间）前递交投标文件。",
+          "reason": "该证据为公开招标公告的基础字段与正文摘要，明确存在潜在投标人、招标文件获取与投标截止时间，构成潜在投标/供货合作机会的客观依据，使 claim 更可能为真。但证据本身未出现'商机'定性表述，仅支撑'公开招标公告构成潜在投标/供货合作机会'这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封基础字段，属单一谱系根，无独立来源印证；其内容可支撑'公开招标公告构成潜在投标/供货合作机会'，但'解读将本信号定性为商机'这一解读性表述在证据中无直接原文，故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目为公开招标项目，潜在投标人可在政采云平台线上获取招标文件并于2026年11月13日 09:30前递交投标文件。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E1"
+        ],
+        "reason": "原 claim 含'定性为商机'的解读性谓词，证据仅能逐字支撑招标公告存在潜在投标与递交投标文件这一事实联结，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据是信号层信封基础字段，其中“领域 (未标注)”对应 claim 所称 domain 字段为空；但证据未提及“历史采购记录与金额基线缺失”与“信号与本公司业务相关性未评估”这两条缺口，仅部分支撑 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅能印证 domain 字段为空这一项，claim 中另两条基础缺口（历史采购记录与金额基线缺失、业务相关性未评估）在卷宗内无证据支撑，故整体仍待证实。",
+      "subclaim": {
+        "text": "信号层信封的领域字段未标注。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E1"
+        ],
+        "reason": "证据原文“领域 (未标注)”逐字蕴含该收窄断言，且不含未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据仅提供招标信号的基础字段（项目编号、名称、采购方、预算、发布日期），未涉及任何种子标签的选取或解读结果，无法支持或反驳 claim 中关于标签为“真实经营动态”“新方向扩张”“正常大额采购”的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封基础字段证据，其内容为招标公告的字段信息，未提及种子标签的选取与解读，无法印证 claim 所述标签判定，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据仅列出信封基础字段（项目编号、名称、采购方、预算、发布日期、领域），全文未提及 amountHistory、frequencyHistory、noveltyHistory 三项历史基线字段，也未说明其取值是否为 null，因此不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层基础字段证据，未涉及三项历史基线字段的存在或取值，claim 所述“均为 null”缺乏任何证据支撑，也无反证，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据仅列出信封基础字段（项目编号、名称、采购方、预算、发布日期、领域），未涉及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三项检测器结论，既不证实也不否证 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封基础字段证据，其内容未提及三项异常检测器结论，无法判断 claim 所述“均为 null”是否成立，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据列举了信号层信封的基础字段(项目编号、项目名称、采购方、预算金额、发布日期、领域),其中领域字段标注为“未标注”,全文未出现 relevance 字段,也未给出任何相关性评估结论,与 claim 所述“信封未提供 relevance 字段、相关性未评估”一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段清单,其“领域 (未标注)”及全文无 relevance 字段的表述与 claim 相符,但该证据谱系根为 signal_layer 且为内部检测,仅能说明该条信封的字段构成,不足以独立确证“相关性未评估”这一全局性断言,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据的信封基础字段中，领域字段标注为“未标注”，即未提供具体行业领域值，与 claim 所述“domain 字段未提供、行业领域为空”一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，其中领域字段明确标注“未标注”，直接支持 claim 关于 domain 字段缺失、行业领域为空的断言。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c13 所依赖的公告发布事件是否在中国政府采购网/政采云平台真实存在且未被更正或撤销",
+          "acceptance": "需页面正文级证据：在 ccgp.gov.cn 地方公告栏目检索到项目编号 1409992026AGK00184 的公告正文页，页面载明采购人忻州职业技术学院、代理机构山西欣耀项目管理有限公司、预算 999910.0 元、投标截止 2026-11-13 09:30，且无更正/废标/撤销公告",
+          "failover": "若 ccgp.gov.cn 检索不到，改查政采云平台对应公告页；两处均无则记为证伪线索并转 c12（sourceUrl 指向性核验）"
+        },
+        {
+          "gap": "c12 信封 sourceUrl 是否确实指向 ccgp.gov.cn 地方公告栏目下的该条公告页面",
+          "acceptance": "需 URL 级证据：打开 sourceUrl 得到与 c13 同一项目编号的公告页面，域名与栏目路径可核",
+          "failover": "若 sourceUrl 失效或指向他处，登记为信封自证类证伪，转查 c14 代理委托关系的独立信源"
+        },
+        {
+          "gap": "c14 忻州职业技术学院与山西欣耀项目管理有限公司的代理委托关系是否有独立于本公告的信源佐证",
+          "acceptance": "需权威登记源记录：代理机构在其他公告/采购人委托记录中与忻州职业技术学院成对出现，或代理机构登记信息可核",
+          "failover": "若仅本公告一处出现，标注为单一信源、不裁定，转 c15/c22 历史金额基线采集"
+        }
+      ],
+      "searchHints": [
+        "1409992026AGK00184 忻州职业技术学院 招标公告",
+        "忻州职业技术学院 代州黄酒产业学院建设物资采购项目 政采云",
+        "山西欣耀项目管理有限公司 忻州职业技术学院 代理"
+      ],
+      "sideTargets": [
+        "c12",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c24",
+          "text": "天津师范大学激光共聚焦显微镜采购项目（项目编号 BNZB-2026-C-0740）在中国政府采购网天津分网以公开招标方式发布，且公告未被更正或撤销。",
+          "category": "采购事件真实性",
+          "parent": "c13",
+          "priority": 3,
+          "entityNames": [
+            "天津师范大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c25",
+          "text": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目（项目编号 XCSD-2026-A-938）与天津中医药大学脉象训练仪（学生机）采购项目（项目编号 XCSD-2026-A-959）的公告项目编号前缀均为 XCSD-2026-A。",
+          "category": "代理机构编号一致性",
+          "parent": null,
+          "priority": 4,
+          "entityNames": [
+            "天津市第三中心医院",
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c26",
+          "text": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目（项目编号 XFZB-2026-TJHX-ZH048）与天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目（项目编号 XFZB-2026-TJHX-ZF141）的公告项目编号前缀均为 XFZB-2026-TJHX。",
+          "category": "代理机构编号一致性",
+          "parent": null,
+          "priority": 4,
+          "entityNames": [
+            "天津职业技术师范大学",
+            "天津市住房和城乡建设委员会机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c27",
+          "text": "本轮 10 条天津地区招标公告中，采购人分属教育、医疗、公安、住建、发改等不同系统，公告均标注阶段为“招标采购”。",
+          "category": "样本分布",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关",
+            "天津中医药大学",
+            "天津市公安局武清分局机关",
+            "天津市公安局北辰分局机关",
+            "天津职业技术师范大学",
+            "天津市滨海新区发展和改革委员会机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市政府采购网 2026 年公开招标公告（本轮样本）",
+          "criteria": {
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "招标采购",
+            "year": 2026
+          },
+          "members": [
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关",
+            "天津中医药大学",
+            "天津市公安局武清分局机关",
+            "天津市公安局北辰分局机关",
+            "天津职业技术师范大学",
+            "天津市滨海新区发展和改革委员会机关"
+          ]
+        },
+        {
+          "name": "项目编号前缀为 XCSD-2026-A 的天津采购项目",
+          "criteria": {
+            "projectNoPrefix": "XCSD-2026-A"
+          },
+          "members": [
+            "天津市第三中心医院",
+            "天津中医药大学"
+          ]
+        },
+        {
+          "name": "项目编号前缀为 XFZB-2026-TJHX 的天津采购项目",
+          "criteria": {
+            "projectNoPrefix": "XFZB-2026-TJHX"
+          },
+          "members": [
+            "天津职业技术师范大学",
+            "天津市住房和城乡建设委员会机关"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致（项目编号、采购方、预算金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津另一项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：1409992026AGK00184\n项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目\n预算金额（元）：999910",
+          "reason": "官方公告正文载明项目编号与预算金额 999910 元，且获取招标文件起始日为 2026年10月22日，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封）与 E2（官方公告正文）均逐项载明项目编号 1409992026AGK00184、采购方忻州职业技术学院、预算金额 999910 元、发布日期/文件获取起始日 2026-10-22，与 claim 完全吻合；其余证据为天津其他项目公告，不构成反证。注意 E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 内容与 E2 高度重合，独立性存疑，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信号层信封正文摘要明确载明潜在投标人应在政采云平台线上获取招标文件，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据为天津另一项目的公告，与忻州项目招标文件获取方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "官方公告正文项目概况及“三、获取招标文件”均载明地点为政采云平台线上获取，直接支持 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告（ccgp 根）与信号层信封摘要均逐字载明潜在投标人应在政采云平台线上获取招标文件，claim 成立；E11 为无关他项目证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "正文摘要:‍\n项目概况\n忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要中出现项目名称，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津车辆采购公告，与忻州项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津油气管道服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目",
+          "reason": "公告正文明确载明项目名称，与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封正文摘要）与 E2（ccgp 官方公告正文）均逐字载明项目名称与 claim 一致；两者谱系根不同（signal_layer 与 ccgp），构成独立印证。其余天津项目证据与 claim 无关。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184",
+          "reason": "信号层摘要只描述招标项目本身，未提及信封 sourceUrl 或 ccgp.gov.cn 地方公告栏目。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津车辆采购公告，与忻州项目及信封 sourceUrl 指向无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区服务采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州项目公告正文，能证明存在该招标公告，但全文未出现 sourceUrl、ccgp.gov.cn 或地方公告栏目字样，无法支撑 claim 关于信封 URL 指向的断言。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津高校采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试服务采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津职业院校采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委服务采购公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据包含信封 sourceUrl 字段或其指向 ccgp.gov.cn 地方公告栏目的信息；E2 仅证明忻州项目公告存在，不能证明信封 URL 指向。claim 关于信封字段的断言缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是天津市公安局北辰分局的车辆购置公告，与忻州职业技术学院代州黄酒产业学院建设物资采购项目无关，不能证明该发布事件存在。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是滨海新区发改委的管道保护技术服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告原文，载明项目编号1409992026AGK00184、政采云平台线上获取招标文件等，直接表明该发布事件在中国政府采购网/政采云平台真实存在；但证据本身未涉及是否被更正或撤销，仅支撑'真实存在'部分。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的显微镜采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的考试服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的模拟器项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是天津中医药大学的采购公告，与忻州职业技术学院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据直接涉及忻州职业技术学院代州黄酒产业学院建设物资采购项目，可支撑'发布事件真实存在'，但无任何证据表明该公告未被更正或撤销；其余证据均为其他单位的无关公告。claim含'未被更正或撤销'这一未被满足的谓词，故整体仍待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告在政采云平台发布，项目编号为1409992026AGK00184。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文逐字载明该公开招标公告标题、项目编号1409992026AGK00184及'政采云平台线上获取'，可完整支撑收窄后的发布事实，不含'未被更正或撤销'谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津公安北辰分局车辆采购公告，与忻州职业技术学院及山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备采购公告，不涉及忻州职业技术学院或山西欣耀项目管理有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区管道保护服务采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告确为忻州职业技术学院的采购公告，但全文未出现山西欣耀项目管理有限公司，也未提及任何代理委托关系或独立信源，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学设备采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试院服务采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院设备采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学设备采购公告，与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一涉及忻州职业技术学院的证据 E2 未提及山西欣耀项目管理有限公司，更未提供独立于本公告的信源佐证；其余证据均为天津地区无关采购公告。无任何证据支持或反驳该代理委托关系及其独立信源，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该公告涉及天津市公安局北辰分局的车辆采购，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区发改委，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告为忻州职业技术学院自身的公开招标，预算金额为 999910 元，属于约 100 万元级，直接支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住建委，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该公告涉及天津中医药大学，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据直接涉及忻州职业技术学院，其预算金额 999910 元属约 100 万元级，可支持“同等金额公开采购记录”这一部分；但 claim 还含“近两年”这一时间跨度谓词，单条 2026 年公告不足以覆盖近两年，且其余证据均与忻州职业技术学院无关，故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院有预算金额为 999910 元的公开采购记录。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 原文明确载明采购人为忻州职业技术学院、预算金额（元）：999910，逐字蕴含该收窄断言，且不再含“近两年”这一未满足的时间谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "采购主体为天津市公安局北辰分局，与忻州职业技术学院无关，不能反映该院既往采购方式结构。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "采购主体为天津职业技术师范大学，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "采购主体为天津市滨海新区发改委，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据显示忻州职业技术学院有一宗以公开招标方式进行的采购，为'公开招标方式占主导地位'提供单点支持；但仅一例，不足以证明'主导地位'。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "采购主体为天津师范大学，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "采购主体为天津市第三中心医院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "采购主体为天津市教育招生考试院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "采购主体为天津海运职业学院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "采购主体为天津市住建委，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "采购主体为天津中医药大学，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及忻州职业技术学院且为公开招标，属单点样本，无法支撑'既往公开采购记录中公开招标方式占主导地位'这一整体比例性断言；其余证据均为其他采购主体，与 claim 无关。信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的车辆采购公告，与忻州职业技术学院代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的设备采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区发改委的管道保护服务采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该官方公告表明忻州职业技术学院已就代州黄酒产业学院建设物资采购公开招标，说明该采购属于学院已公开推进的建设事项；但公告本身未直接载明其属于'既定建设规划'，仅能支撑采购已公开启动这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院的设备采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试院的服务采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委的采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的采购公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据与claim相关，其证明忻州职业技术学院已就代州黄酒产业学院建设物资采购公开招标，可支撑采购已公开启动；但'属于已公开的既定建设规划'这一联结缺乏直接证据（无规划文件或立项批复），且其余证据均为无关的天津地区采购公告，故意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院已就代州黄酒产业学院建设物资采购项目发布公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文标题与正文直接载明该采购项目的公开招标公告，逐字蕴含该收窄断言，且不含'既定建设规划'等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "简要规格描述或项目基本概况介绍、用途： 忻州职业技术学院代州黄酒产业学院土壤检测、品酒实训室、电子商务直播实训室建设物资采购，具体参数详见招标文件。",
+          "reason": "公告仅列出采购标的（土壤检测、品酒实训室、电子商务直播实训室建设物资），未提及本公司经营范围，无法据此判断品类与经营范围是否匹配。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，只说明采购标的品类，未涉及本公司经营范围，无法印证匹配关系。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c19",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "提交投标文件截止时间：2026年11月13日 09:30（北京时间）",
+          "reason": "该公告仅规定投标截止时间与资格要求（政府采购法第二十二条、面向中小企业），并未涉及本公司自身的资质与资源条件，无法改变 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，仅确认截止时间与通用资格门槛，未提供任何关于本公司资质与资源条件的信息，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "代理机构:山西欣耀项目管理有限公司",
+          "reason": "信号层摘要载明代理机构为山西欣耀项目管理有限公司，并载明递交投标文件截止时间为2026年11月13日 09:30，与 claim 两项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "提交投标文件截止时间：2026年11月13日 09:30（北京时间）",
+          "reason": "官方公告正文载明提交投标文件截止时间为2026年11月13日 09:30，与 claim 的投标截止时间一致；代理机构要素见信号层摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据为天津海运职业学院另一项目公告，与忻州职业技术学院项目及本 claim 要素无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据为天津市住建委另一项目公告，与忻州职业技术学院项目及本 claim 要素无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）分别载明代理机构为山西欣耀项目管理有限公司、投标截止时间为2026年11月13日 09:30，两项要素均有直接原文支撑；E6、E7 为无关项目公告。E1 与 E2 谱系根不同，构成独立来源印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c20",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该公告涉及天津市公安局北辰分局的车辆采购，与忻州职业技术学院的履约、投诉或处罚记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区发改委的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告仅表明忻州职业技术学院作为采购人发布了一次招标，未涉及既往履约、违约、投诉或处罚记录，不能直接支持或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住建委的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该公告涉及天津中医药大学的采购项目，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为招标公告，其中仅 E2 涉及忻州职业技术学院且仅显示其作为采购人发布招标，未提供任何关于既往违约、投诉或处罚记录的信息；其余证据均涉其他单位，与 claim 无关。无证据可支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c21",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告为忻州职业技术学院物资采购招标，全文未提及山西欣耀项目管理有限公司，也未涉及其既往代理项目的违规或处罚记录，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告为天津海运职业学院项目招标，未提及山西欣耀项目管理有限公司及其代理记录，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告为天津市住建委项目招标，未提及山西欣耀项目管理有限公司及其代理记录，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为其他项目的招标公告，均未涉及山西欣耀项目管理有限公司的代理项目违规或处罚记录，既不能支持也不能否定该 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津公安车辆采购公告，与忻州职业技术学院项目预算及历史中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备采购公告，未涉及忻州职业技术学院或预算中位数比较。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区管道保护服务采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告确认忻州职业技术学院本项目预算金额为999910元，支撑claim中预算金额部分；但未提供同类项目历史中位数数据，无法支撑'无显著偏离'的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "医院设备采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "考试服务采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院设备采购，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "住建委机制建设项目采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学设备采购，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认预算金额999910元，但卷宗中无任何忻州职业技术学院同类项目历史中位数数据，'无显著偏离'的比较判断缺乏证据支撑，故整体待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的预算金额为999910元。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文明确载明预算金额（元）：999910，可逐字蕴含该收窄断言，剥离了无证据支撑的历史中位数比较谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c23",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发改委的采购公告，与忻州职业技术学院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州职业技术学院本次采购的公告本身，说明的是本次采购的标的（土壤检测、品酒实训室、电子商务直播实训室建设物资），并未提供该品类在既往采购记录中出现过的信息，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与忻州职业技术学院既往采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及忻州职业技术学院既往采购记录及其品类，无法印证或否定该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信号层信封确认存在公开招标公告及潜在投标人获取招标文件的渠道，支撑“公开招标公告构成潜在投标/供货合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "为天津地区无关采购项目，与忻州职业技术学院项目及本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件，并于2026年11月13日 09:30（北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确面向潜在投标人公开招标、可获取招标文件并递交投标文件，直接支撑“公开招标公告构成潜在投标/供货合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "为天津地区无关采购项目，不涉及本信号。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2（官方公告原文）与 E1（信号层信封）均表明该项目为面向潜在投标人的公开招标，可获取招标文件并递交投标文件，支撑“公开招标公告构成潜在投标/供货合作机会”的定性；其余证据为天津地区无关项目，不改变判断。注意 E1 与 E2 谱系根不同但内容同源，独立印证程度有限。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该信号层信封显示领域字段未标注，即 domain 为空；同时信封仅含项目编号、名称、采购方、预算金额、发布日期等基础字段，未见历史采购记录与金额基线，也未见与本公司业务相关性的评估，与 claim 所述三条基础缺口一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额（元）：999910",
+          "reason": "官方公告正文仅提供项目编号、预算金额、采购需求、资格要求等招标信息，未涉及解读登记的三条基础缺口（历史采购记录与金额基线、业务相关性评估、domain 字段），不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封证据显示 domain 字段未标注，且基础字段中不含历史采购记录与金额基线、业务相关性评估，与 claim 描述的三条基础缺口相符；官方公告为同一项目的正文，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该信号层信封字段清单中未出现 relevance 字段，且领域标注为未标注，与 claim 所述“信封未提供 relevance 字段、相关性未评估”一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "简要规格描述或项目基本概况介绍、用途： 忻州职业技术学院代州黄酒产业学院土壤检测、品酒实训室、电子商务直播实训室建设物资采购，具体参数详见招标文件。",
+          "reason": "该证据为招标公告正文，不涉及信号信封字段结构，也不涉及相关性评估，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一涉及信封字段的证据（E1）显示字段清单中无 relevance 字段且领域未标注，支持 claim；E2 为公告正文，与信封字段无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "本次采购标的物资详细清单缺失，无法判断品类是否与本公司经营范围匹配（c18 未决，且 h3 主导地位依赖其符号）",
+          "acceptance": "需页面正文级证据：招标公告正文或招标文件中的标的物名称/规格/品目清单原文，能逐项对照本公司经营范围",
+          "failover": "若公告正文不含标的清单，改查政采云项目详情页或采购需求附件；仍无则登记为证据缺口并转 c17a 锚定公告存在性"
+        },
+        {
+          "gap": "本公司经营范围与资质范围未在台账中登记，无法完成匹配比对",
+          "acceptance": "需权威登记源记录：本公司营业执照/经营范围登记原文或内部资质清单，粒度到具体品类条目",
+          "failover": "若内部资料不可得，则 c18 降级为口径待定，转问人裁决经营范围口径"
+        }
+      ],
+      "searchHints": [
+        "忻州职业技术学院 代州黄酒产业学院建设物资采购 招标公告 标的",
+        "1409992026AGK00184 采购需求 品目清单",
+        "政采云 代州黄酒产业学院 建设物资 采购内容"
+      ],
+      "sideTargets": [
+        "c17a",
+        "c22a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致（项目编号、采购方、预算金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津项目，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：1409992026AGK00184\n项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目\n预算金额（元）：999910",
+          "reason": "官方公告正文载明项目编号与预算金额；采购方与发布日期（获取招标文件起始 2026年10月22日）亦与 claim 相符。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）均逐项载明项目编号 1409992026AGK00184、采购方忻州职业技术学院、预算金额 999910 元、发布日期 2026-10-22，与 claim 完全吻合；其余天津项目证据与 claim 无关。注意 E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 内容与 E2 高度重合，独立性存疑，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信号层信封正文摘要明确载明潜在投标人应在政采云平台线上获取招标文件，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据为天津另一项目公告，与忻州项目及政采云获取方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "官方公告正文项目概况段逐字载明潜在投标人应在政采云平台线上获取招标文件，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据为中国农业大学项目，获取方式为现场现金或线上邮箱，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据为中国科学院物理研究所项目，与忻州项目及政采云平台无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据为太原理工大学项目，虽也提及政采云线上获取，但并非 claim 所指忻州项目公告，不改变对本 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封正文摘要）与 E2（官方公告正文）均逐字载明潜在投标人应在政采云平台线上获取招标文件，与 claim 表述一致；其余证据为其他项目公告，与 claim 无关。E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 摘要本身即转述公告正文，实质同源，故仅作印证参考，claim 仍由官方公告 E2 直接支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "正文摘要:‍\n项目概况\n忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要中直接出现项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津执法执勤车辆购置项目，与忻州职业技术学院项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备项目，与 claim 项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津油气管道保护服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目",
+          "reason": "公告正文“项目名称”字段逐字载明该名称，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学显微镜采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院检验科设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院模拟器项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委房屋安全管理机制项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封正文摘要）与 E2（ccgp 官方公告正文“项目名称”字段）均逐字载明该名称；E1 与 E2 谱系根不同（signal_layer 与 ccgp），构成独立来源印证。其余天津项目证据与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184",
+          "reason": "信号层摘要只描述项目字段，未提及信封 sourceUrl 或 ccgp.gov.cn 地方公告栏目。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津另一项目公告，与忻州项目信封 sourceUrl 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据为 ccgp 谱系下的忻州项目官方公告正文，与 claim 所指招标公告页面内容一致，但未直接给出 sourceUrl 字符串。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津另一项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 为忻州项目公告正文，可佐证存在该招标公告，但无任何证据直接给出信封 sourceUrl 指向 ccgp.gov.cn 地方公告栏目的具体 URL，claim 的 URL 指向部分未被直接印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是天津市公安局北辰分局的车辆购置公告，与忻州职业技术学院代州黄酒产业学院建设物资采购项目无关，不能证明该发布事件存在。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是滨海新区发改委的管道保护服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据正是忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告原文，载明项目编号1409992026AGK00184、政采云平台线上获取招标文件，直接证明该发布事件在中国政府采购网/政采云平台真实存在；但证据本身未显示更正或撤销记录，对'未被更正或撤销'仅能间接支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是天津中医药大学的采购公告，与忻州职业技术学院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据直接指向忻州职业技术学院代州黄酒产业学院建设物资采购项目公告，可证明该公告在政采云平台发布；但全部证据同根（lineage_root均为ccgp），不构成独立来源印证，且无任何证据显示该公告未被更正或撤销，故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告在政采云平台发布。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文载明该公告标题及'潜在投标人应在政采云平台线上获取获取招标文件'，逐字蕴含该收窄断言，且不含'未被更正或撤销'等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的车辆采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的设备采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区发改委的技术服务采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告是忻州职业技术学院自身的采购公告，但全文未提及山西欣耀项目管理有限公司，也未提及任何代理委托关系或独立信源，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院的设备采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津教育招生考试院的服务采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的设备采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委的项目公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的设备采购公告，与忻州职业技术学院和山西欣耀项目管理有限公司的代理委托关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据提及山西欣耀项目管理有限公司，也没有任何独立于本公告的信源佐证该代理委托关系；唯一涉及忻州职业技术学院的 E2 公告亦未提及该公司或代理关系。claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津市滨海新区发改委的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "忻州职业技术学院自身的公开招标公告，预算金额999910元，属约100万元级，支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津市第三中心医院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津市教育招生考试院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津市住建委的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的采购公告，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据来自忻州职业技术学院本身（预算 999910 元，约 100 万元级），可支持单次采购；但 claim 称“近两年有同等金额的公开采购记录”，暗示多次/持续记录，现有证据仅一条且同根（ccgp），不足以独立印证“近两年”的重复性，故意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院有预算金额999910元的公开采购项目（代州黄酒产业学院建设物资采购项目）。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 原文明确载明采购人、项目名称与预算金额999910元，可逐字蕴含该收窄断言，剥离“近两年”“同等金额记录”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是天津市公安局北辰分局的采购公告，与忻州职业技术学院无关，不能说明忻州职业技术学院既往采购方式的结构。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发改委的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州职业技术学院以公开招标方式进行的采购公告，属于其公开采购记录中的一例公开招标，对“公开招标方式占主导地位”提供单点支持，但不足以证明占比结构。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是天津中医药大学的采购公告，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及忻州职业技术学院且为公开招标，属单点例证；其余证据均为天津地区其他单位的采购公告，与忻州职业技术学院无关。缺乏该校既往采购记录的完整样本（各类采购方式的分布），无法判断公开招标是否“占主导地位”，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的车辆采购公告，与忻州职业技术学院代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的设备采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区管道保护服务采购，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该官方公告表明忻州职业技术学院已就代州黄酒产业学院建设物资采购公开招标，说明该采购属于学院已公开推进的建设事项；但公告本身未直接载明其属于某份'既定建设规划'，仅能支撑采购已公开启动这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院的设备采购公告，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津市教育招生考试院的服务采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津市住建委的项目采购公告，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的设备采购公告，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与 claim 相关，它证明忻州职业技术学院已公开招标代州黄酒产业学院建设物资采购项目，但未载明该采购属于学院'已公开的既定建设规划'，'既定建设规划'这一联结缺乏直接证据；其余证据均为其他单位的采购公告，与 claim 无关。故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院已公开招标代州黄酒产业学院建设物资采购项目。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 原文标题与项目名称逐字载明该采购项目已公开招标，可完整支撑这一收窄断言，且不含'既定建设规划'等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方公告标题与正文均表明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "为中国农业大学其他项目招标公告，与忻州职业技术学院及代州黄酒产业学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "为中国科学院物理研究所项目，与 claim 主体和标的无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "为太原理工大学机器人系统采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "为同济大学家具采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E17",
+          "direction": "无关",
+          "quote": "同济大学采样示波器采购公开招标公告",
+          "reason": "为同济大学设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "为海南省税务局服务项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "为其他项目招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "为广州市天河区消火栓设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "为十堰市检验检测设备更新项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据 E2 为官方公告，标题与正文明确载明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim；其余证据均为其他单位其他项目的招标公告，与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院代州黄酒产业学院土壤检测、品酒实训室、电子商务直播实训室建设物资采购，具体参数详见招标文件。",
+          "reason": "该公告仅列出采购标的（土壤检测、品酒实训室、电子商务直播实训室建设物资），未提供本公司经营范围的任何信息，无法判断是否存在匹配项。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "本项目拟采购等温滴定微量热仪，具体参数详见招标文件《第五章采购需求》。",
+          "reason": "该证据为另一采购项目（等温滴定微量热仪），与本次采购标的及本公司经营范围均无关联。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "核心产品：第3包 品目2真空位移台组合B；",
+          "reason": "该证据为另一采购项目（高分辨XUV光谱仪组件），与本次采购标的及本公司经营范围均无关联。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "本项目拟采购一套多功能一体机器人系统，用于激光焊接、电弧焊接、增材制造、搬运及自动化科研平台集成",
+          "reason": "该证据为另一采购项目（多功能一体机器人系统），与本次采购标的及本公司经营范围均无关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内仅有一条与本次采购标的相关的公告（E2），其列明采购品类，但全部证据均未提供本公司经营范围信息，无法核验两者是否存在匹配项，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c19",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "提交投标文件截止时间：2026年11月13日 09:30（北京时间）",
+          "reason": "该公告仅说明本项目投标截止时间为2026年11月13日 09:30，并未涉及本公司是否具备编制与递交投标文件的资质与资源条件，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "并于2026年11月16日 14点00分（北京时间）前递交投标文件",
+          "reason": "该公告为另一采购项目，截止时间为2026年11月16日，与claim所指时点及本公司资质资源无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "并于2026年11月16日 13点30分（北京时间）前递交投标文件",
+          "reason": "该公告为另一采购项目，未涉及本公司资质与资源条件。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "并于2026年11月16日 09:00（北京时间）前递交投标文件",
+          "reason": "该公告为另一采购项目，未涉及本公司资质与资源条件。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为政府采购公告，仅能确认相关项目的投标截止时间，无任何证据涉及本公司自身的资质与资源条件，claim无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "代理机构:山西欣耀项目管理有限公司",
+          "reason": "信号层摘要载明代理机构为山西欣耀项目管理有限公司，并载明递交投标文件截止时间为2026年11月13日 09:30，与 claim 两项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "提交投标文件截止时间：2026年11月13日 09:30（北京时间）",
+          "reason": "官方公告原文载明提交投标文件截止时间为2026年11月13日 09:30，与 claim 的投标截止时间一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据为天津海运职业学院另一项目公告，与忻州职业技术学院项目及本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据为天津市另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据为中国农业大学另一采购项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据为中国科学院物理研究所另一采购项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据为太原理工大学另一采购项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（官方公告）均载明代理机构为山西欣耀项目管理有限公司、投标截止时间为2026年11月13日 09:30，两项要素一致；其余证据为其他项目公告，不构成反证。注意 E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 摘要内容与 E2 高度重合，独立性存疑，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c20",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该公告涉及天津市公安局北辰分局的车辆采购，与忻州职业技术学院的履约、投诉或处罚记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及滨海新区发改委的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告仅表明忻州职业技术学院作为采购人发布了一次招标，未涉及既往履约、违约、投诉或处罚记录，不能支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住建委的采购项目，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该公告涉及天津中医药大学的采购项目，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为招标公告，其中仅 E2 涉及忻州职业技术学院且仅证明其作为采购人发布招标，未提供任何关于既往违约、投诉或处罚记录的信息；其余证据涉及其他单位，与 claim 无关。无证据支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c21",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告为忻州职业技术学院物资采购招标，全文未提及山西欣耀项目管理有限公司，也未涉及其既往代理项目的违规或处罚记录。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告为天津海运职业学院设备采购招标，未提及山西欣耀项目管理有限公司及其代理记录。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告为天津市住建委项目招标，未提及山西欣耀项目管理有限公司及其代理记录。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该公告为中国农业大学仪器采购招标，未提及山西欣耀项目管理有限公司及其代理记录。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该公告为中科院物理所设备采购招标，未提及山西欣耀项目管理有限公司及其代理记录。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该公告为太原理工大学设备采购招标，未提及山西欣耀项目管理有限公司及其代理记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内六条证据均为其他单位的政府采购招标公告，均未涉及山西欣耀项目管理有限公司，既不能证明其既往代理项目无违规或处罚记录，也不能证伪，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局车辆购置公告，与忻州职业技术学院同类项目历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学设备采购公告，不涉及忻州职业技术学院历史项目数据。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告确认本次采购预算金额为999910元，支撑claim中预算金额部分；但未提供忻州职业技术学院同类项目历史中位数数据，无法支撑“无显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "医院设备采购公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "考试服务项目公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院项目公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "房屋安全管理机制项目公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学设备采购公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认预算金额999910元，但卷宗中无任何忻州职业技术学院同类项目历史中位数数据，无法验证“无显著偏离”的比较判断，claim整体待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为999910元。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文明确载明预算金额（元）：999910，可逐字支撑该收窄断言；原claim中的“与历史中位数相比无显著偏离”缺乏证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告标题与项目名称均与 claim 所指项目一致，且明确载明预算金额为999910元，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据涉及中国农业大学等温滴定微量热仪采购项目，与忻州职业技术学院代州黄酒产业学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据涉及中国科学院物理研究所光谱仪组件采购，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据涉及太原理工大学机器人系统采购，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "该证据涉及同济大学宿舍家具采购，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "该证据涉及海南省税务局热线坐席咨询服务，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "该证据涉及金属氧氮化物原子层沉积项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "该证据涉及广州市天河区消火栓设备采购，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "该证据涉及十堰市检验检测设备更新项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E22",
+          "direction": "无关",
+          "quote": "大同市中医医院公开招标大同市中医医院老年病科医疗设备采购项目的公开招标公告",
+          "reason": "该证据涉及大同市中医医院医疗设备采购，与 claim 所指项目无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2 为官方招标公告，明确载明该项目预算金额为999910元，与 claim 完全一致；其余证据均涉及其他项目，不构成矛盾或补充。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c23",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告的采购人是天津职业技术师范大学，与忻州职业技术学院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告的采购人是天津市滨海新区发展和改革委员会机关，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州职业技术学院本次采购的公告本身，只能说明本次采购的标的（土壤检测、品酒实训室、电子商务直播实训室建设物资），不能证明该品类在其既往采购记录中出现过。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告的采购人是天津海运职业学院，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该公告的采购人是中国农业大学，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该公告的采购人是中国科学院物理研究所，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该公告的采购人是太原理工大学，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及忻州职业技术学院的既往采购记录，无法判断本次采购的标的物资品类是否曾在其既往采购中出现过，因此该 claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信号层信封确认存在公开招标公告及潜在投标人获取招标文件的渠道，支撑'公开招标公告构成潜在投标/供货合作机会'的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，与忻州职业技术学院项目及本信号定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件，并于2026年11月13日 09:30（北京时间）前递交投标文件。",
+          "reason": "官方公告明确面向潜在投标人公开招标、可获取招标文件并递交投标文件，直接支撑'公开招标公告构成潜在投标/供货合作机会'的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "为天津地区无关项目的招标公告，不涉及本信号。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2（官方公告，谱系根 ccgp）与 E1（信号层信封，谱系根 signal_layer）均显示该项目为面向潜在投标人的公开招标，可获取招标文件并递交投标文件，支撑'公开招标公告构成潜在投标/供货合作机会'的定性；其余证据为天津地区无关项目公告，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封显示领域字段未标注，与 claim 中“domain 字段为空”一致；但该证据未涉及历史采购记录与金额基线缺失、业务相关性未评估两项，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "预算金额（元）：999910",
+          "reason": "官方公告正文给出预算金额与采购需求，未提及解读登记的三条基础缺口，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "为其他采购项目的公告，与忻州职业技术学院项目及三条缺口无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "为其他采购项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "为其他采购项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅 E1 信号层信封显示“领域 (未标注)”，可部分支撑 domain 字段为空；但“历史采购记录与金额基线缺失”“信号与本公司业务相关性未评估”两项在证据中无任何体现，且 E1 与 E2 同源于该采购项目信号链，缺乏独立印证，故综合意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据只列出信封基础字段（项目编号、名称、采购方、预算、发布日期、领域），未提及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三项检测器结论，也未说明这些字段为 null，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据是另一项目的招标公告，与忻州职业技术学院信封的检测器字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与忻州职业技术学院信封的检测器字段无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据直接展示忻州职业技术学院信封中 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三项字段的取值或缺失状态；E1 仅列基础字段，E13/E14 为无关项目公告，故无法证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封字段清单中只列出项目编号、项目名称、采购方、预算金额、发布日期、领域，未见 relevance 字段，且领域标注为未标注，与 claim 所述信封未提供 relevance 字段、相关性未评估一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "简要规格描述或项目基本概况介绍、用途： 忻州职业技术学院代州黄酒产业学院土壤检测、品酒实训室、电子商务直播实训室建设物资采购，具体参数详见招标文件。",
+          "reason": "该证据为招标公告正文，不涉及信号层信封字段结构，无法判断 relevance 字段是否存在。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "项目名称：中国农业大学资源与环境学院等温滴定微量热仪采购项目",
+          "reason": "该证据为另一采购项目的招标公告，与信封字段结构无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "项目名称：中国科学院物理研究所高分辨XUV光谱仪组件采购项目",
+          "reason": "该证据为另一采购项目的招标公告，与信封字段结构无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "项目名称：多功能一体机器人系统",
+          "reason": "该证据为另一采购项目的招标公告，与信封字段结构无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接描述信号层信封字段的证据 E1 列出的字段中不含 relevance，且领域为未标注，支持 claim；其余证据为无关招标公告，不构成反证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封基础字段中领域标注为未标注，与 claim 所述 domain 字段缺失、行业领域为空一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据为另一项目的招标公告，未涉及忻州项目信封的 domain 字段，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据为另一项目的招标公告，未涉及忻州项目信封的 domain 字段，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 显示领域字段为未标注，支持 claim；其余两条为无关项目公告。但需注意 E1 为内部检测、可信度中，且为单一来源。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c18 需要标的物资详细清单才能判定品类是否与本公司经营范围匹配；上一轮 explore 未取得清单正文，本轮需点进公告详情页/附件区取标的物明细表。",
+          "acceptance": "需页面正文级证据：公告详情页或附件中出现标的物资名称/规格清单原文片段，可逐项与经营范围比对。",
+          "failover": "若详情页无附件或清单为空，改查政采云项目页或采购需求公示页；仍无则登记为“清单不可得”，c18 转由用户裁决口径。"
+        },
+        {
+          "gap": "取得清单后，需锚定本公司经营范围口径以完成匹配判定。",
+          "acceptance": "需权威登记源记录：营业执照/经营范围登记原文，或用户提供的经营范围条目，能与清单逐项对照。",
+          "failover": "若经营范围口径不可得，则 c18 降级为待用户裁决，不强行判定。"
+        }
+      ],
+      "searchHints": [
+        "忻州职业技术学院 代州黄酒产业学院建设物资采购 招标公告 标的物清单",
+        "1409992026AGK00184 采购需求 附件",
+        "代州黄酒产业学院 建设物资 采购明细"
+      ],
+      "sideTargets": [
+        "c23",
+        "c19"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c18 需要标的物资详细清单来判定品类是否与本公司经营范围匹配；前两轮 explore 未取得清单正文，本轮需锚定公告详情页中的采购需求/标的清单段落。",
+          "acceptance": "需页面正文级证据：公告详情页或采购需求附件中出现逐项物资名称/品类清单，可与本公司经营范围逐项比对。",
+          "failover": "若详情页仅有汇总描述无逐项清单，改查政采云项目页或采购需求公示附件；仍无则登记为证据缺口并转 c23（品类是否在既往采购中出现）作为替代区分路径。"
+        },
+        {
+          "gap": "若取得清单，需确认清单所属项目确为本项目（项目编号 1409992026AGK00184），避免张冠李戴。",
+          "acceptance": "需权威登记源记录：清单所在页面载明项目编号 1409992026AGK00184 或项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，二者至少其一与信封一致。",
+          "failover": "若编号/名称不一致，放弃该清单，回到第一环换信源（政采云项目页）。"
+        }
+      ],
+      "searchHints": [
+        "1409992026AGK00184 采购需求",
+        "代州黄酒产业学院建设物资采购 标的清单",
+        "忻州职业技术学院 代州黄酒产业学院 物资 招标 附件"
+      ],
+      "sideTargets": [
+        "c23",
+        "c19"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c24",
+          "text": "天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）已发布更正公告。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学第二附属医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c25",
+          "text": "天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）的更正公告可在 www.ccgp-tianjin.gov.cn 检索到。",
+          "category": "信源可核验性",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c24",
+          "entityNames": [
+            "天津中医药大学第二附属医院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市三级医院近一年医用耗材类公开采购圈",
+          "criteria": {
+            "region": "天津市",
+            "orgType": "三级医院",
+            "procurementCategory": "医用耗材/医用敷贴类物资",
+            "timeWindow": "近一年",
+            "source": "ccgp-tianjin.gov.cn 公开公告"
+          },
+          "members": [
+            "天津中医药大学第二附属医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致(项目编号、采购方、预算金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津另一项目公告,与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：1409992026AGK00184\n项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目\n预算金额（元）：999910",
+          "reason": "官方公告正文载明项目编号与预算金额;采购方为忻州职业技术学院,获取招标文件起始日 2026年10月22日 与发布日期一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(ccgp 官方公告)均逐项载明项目编号 1409992026AGK00184、采购方忻州职业技术学院、预算金额 999910 元、发布日期 2026-10-22;两者谱系根不同(signal_layer 与 ccgp),构成独立印证。其余天津项目公告与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "正文摘要:‍\n项目概况\n忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要中出现项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津车辆采购公告，与忻州职业技术学院项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津油气管道服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目",
+          "reason": "官方公告正文明确载明项目名称，与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封正文摘要）与 E2（ccgp 官方公告正文）均逐字载明项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，与 claim 一致；其余证据为无关的天津采购公告。E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 摘要本身即转述公告内容，实质同源，故仅作辅助印证；E2 为官方公告原文，足以支撑该事实性断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184",
+          "reason": "信号层摘要只描述招标项目本身，未提及信封 sourceUrl 或 ccgp.gov.cn 地方公告栏目。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津项目公告，与忻州项目及信封 sourceUrl 指向无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据为 ccgp 谱系下的忻州项目招标公告原文，与 claim 所指的招标公告页面内容一致，但原文未直接出现 sourceUrl 或 ccgp.gov.cn 地方公告栏目的字样。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E2 为 ccgp 谱系下的忻州项目招标公告原文，可佐证该招标公告存在，但无任何证据直接展示信封 sourceUrl 字段或其指向 ccgp.gov.cn 地方公告栏目，claim 中关于 URL 指向的联结未被证据覆盖，故仅能待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是天津市公安局北辰分局的车辆购置公告，与忻州职业技术学院代州黄酒产业学院建设物资采购项目无关，不能证明该发布事件存在。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是滨海新区发改委的管道保护技术服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据正是忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告原文，载明项目编号1409992026AGK00184、政采云平台线上获取招标文件等，直接证明该发布事件在政采云/中国政府采购网渠道真实存在；但证据本身未涉及是否被更正或撤销，仅支撑'真实存在'部分。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的显微镜采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的考试服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的模拟器项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是天津中医药大学的采购公告，与忻州职业技术学院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据直接对应忻州职业技术学院代州黄酒产业学院建设物资采购项目公告，可支撑'发布事件真实存在'；其余证据均为天津地区无关项目公告。且所有证据均未涉及该公告是否被更正或撤销，claim中'未被更正或撤销'部分无证据支撑，故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告在政采云平台真实存在。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文载明该公开招标公告及政采云平台线上获取招标文件，可逐字支撑'真实存在'部分，但不涉及'未被更正或撤销'。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该公告涉及天津市公安局北辰分局的车辆采购，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区发展和改革委员会的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告是忻州职业技术学院自身的采购公告，但全文未提及山西欣耀项目管理有限公司，也未提及任何代理委托关系，更未提供独立于本公告的信源佐证，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住房和城乡建设委员会的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该公告涉及天津中医药大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未提及山西欣耀项目管理有限公司，也未提供任何独立于本公告的信源来佐证忻州职业技术学院与该公司的代理委托关系；唯一涉及忻州职业技术学院的证据 E2 也未涉及该关系，故无法证实或证伪，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的车辆采购公告，与忻州职业技术学院代州黄酒产业学院建设物资采购是否属于既定建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的设备采购公告，与忻州职业技术学院的建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气长输管道保护技术服务采购，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该官方公告表明忻州职业技术学院已就代州黄酒产业学院建设物资采购项目公开招标，说明该采购属于学院已公开推进的建设事项；但公告本身未直接载明其属于'既定建设规划'，仅提供部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的采购公告，与忻州职业技术学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "医院设备采购公告，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "考试服务采购公告，与忻州职业技术学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的采购公告，与忻州职业技术学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "房屋安全管理机制项目公告，与代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的设备采购公告，与忻州职业技术学院建设规划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条官方公告显示忻州职业技术学院已就代州黄酒产业学院建设物资采购项目公开招标，可部分支撑该采购为学院已公开推进的事项；但无证据直接表明其属于'已公开的既定建设规划'，其余证据均为无关的其他单位采购公告，故维持待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院已就代州黄酒产业学院建设物资采购项目公开招标。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 公告标题与正文逐字载明该采购项目的公开招标，可完整支撑这一收窄断言，但不含'既定建设规划'这一未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方公告标题与正文均明确该项目为忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "为中国农业大学其他项目公告，与忻州职业技术学院及代州黄酒产业学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "为中国科学院物理研究所项目公告，与 claim 主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "为太原理工大学机器人系统采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "为同济大学家具采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E17",
+          "direction": "无关",
+          "quote": "同济大学采样示波器采购公开招标公告",
+          "reason": "为同济大学示波器采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "为海南省税务局咨询服务项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "为原子层沉积项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "为广州消火栓设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "为十堰市检验检测设备更新项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据 E2 为官方公告，标题与正文明确载明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim；其余证据均为其他单位其他项目的招标公告，与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方公告标题与正文均表明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E23",
+          "direction": "无关",
+          "quote": "天津中医药大学第二附属医院 天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）更正公告",
+          "reason": "该证据涉及天津中医药大学第二附属医院的医用敷贴耗材采购更正公告，与忻州职业技术学院及代州黄酒产业学院无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方政府采购平台公告明确显示忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，claim 得到直接支撑；另一条证据无关。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院代州黄酒产业学院土壤检测、品酒实训室、电子商务直播实训室建设物资采购",
+          "reason": "公告仅列出采购标的品类，未提供本公司经营范围信息，无法判断是否匹配。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "本项目拟采购等温滴定微量热仪，具体参数详见招标文件《第五章采购需求》。",
+          "reason": "该公告为另一采购项目，标的为等温滴定微量热仪，与本次采购标的及本公司经营范围均无关联信息。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目",
+          "reason": "不同采购项目，未涉及本次采购标的或本公司经营范围。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "本项目拟采购一套多功能一体机器人系统",
+          "reason": "不同采购项目，未涉及本次采购标的或本公司经营范围。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E23",
+          "direction": "无关",
+          "quote": "天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）更正公告",
+          "reason": "不同采购项目的更正公告，未涉及本次采购标的或本公司经营范围。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内仅有一条证据涉及本次采购标的品类（土壤检测、品酒实训室、电子商务直播实训室建设物资），但无任何证据载明本公司经营范围，无法判断匹配关系，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局车辆购置公告，与忻州职业技术学院项目预算及历史中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告确认忻州职业技术学院代州黄酒产业学院建设物资采购项目预算金额为999910元，支撑 claim 中预算金额部分；但未提供同类项目历史中位数数据，无法支撑“无显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "医院检验科设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "考试服务项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院设备采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "房屋安全管理机制项目公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学设备采购公告，与忻州职业技术学院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 确认预算金额为999910元，但卷宗中无任何忻州职业技术学院同类项目历史中位数数据，无法验证“无显著偏离”的比较判断，claim 整体仍待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的预算金额为999910元。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 原文明确载明该项目预算金额（元）：999910，可逐字支撑该收窄断言；原 claim 中的历史中位数比较部分无证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告标题与项目名称均为“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，其中明确载明预算金额（元）：999910，与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据涉及中国农业大学的等温滴定微量热仪采购项目，与忻州职业技术学院代州黄酒产业学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据涉及中国科学院物理研究所的光谱仪组件采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据涉及太原理工大学的多功能一体机器人系统采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "该证据涉及同济大学的家具采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "该证据涉及海南省税务局的咨询服务项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "该证据涉及金属氧氮化物原子层沉积项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "该证据涉及广州市天河区的智能消火栓设备采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "该证据涉及十堰市公共检验检测中心的设备更新项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E22",
+          "direction": "无关",
+          "quote": "大同市中医医院公开招标大同市中医医院老年病科医疗设备采购项目的公开招标公告",
+          "reason": "该证据涉及大同市中医医院的医疗设备采购项目，与 claim 所指项目无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2 为官方招标公告，明确载明该项目预算金额（元）：999910，与 claim 完全吻合；其余证据均为其他项目公告，不构成矛盾或补充。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c23",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发改委的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是本次采购本身的公告，只说明本次标的为土壤检测、品酒实训室、电子商务直播实训室建设物资，并未提供忻州职业技术学院既往采购记录，无法证明该品类曾出现过。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据是中国农业大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据是中国科学院物理研究所的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据是太原理工大学的采购公告，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E23",
+          "direction": "无关",
+          "quote": "天津中医药大学第二附属医院 天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）更正公告",
+          "reason": "该证据是天津中医药大学第二附属医院的更正公告，与忻州职业技术学院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及忻州职业技术学院的既往采购记录，唯一与该校相关的 E2 是本次采购公告本身，不能证明标的品类曾在此前采购中出现过，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "本次采购标的物资详细清单（品目名称、规格、数量）缺失，无法判断与本公司经营范围是否匹配",
+          "acceptance": "需页面正文级证据：招标公告正文或招标文件中的标的物清单/采购需求章节，逐项列出品目名称与规格",
+          "failover": "若公告正文不含清单，改查政采云平台项目详情页或招标文件下载页；仍无则转查采购人同项目立项/需求公示"
+        },
+        {
+          "gap": "本公司经营范围与资质条目未在台账中登记，无法与标的清单比对",
+          "acceptance": "需权威登记源记录：营业执照经营范围条目或资质证书正文级摘录",
+          "failover": "若无法取得登记源，则将该比对降级为口径问题，登记为待用户裁决的 claim 重述"
+        }
+      ],
+      "searchHints": [
+        "忻州职业技术学院 代州黄酒产业学院建设物资采购 采购需求",
+        "1409992026AGK00184 标的物 清单",
+        "政采云 代州黄酒产业学院 建设物资 招标文件"
+      ],
+      "sideTargets": [
+        "c23"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 1409992026AGK00184;项目名称 忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告;采购方 忻州职业技术学院;预算金额 999910.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致(项目编号、采购方、预算金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津另一项目公告,与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：1409992026AGK00184\n项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目\n预算金额（元）：999910",
+          "reason": "官方公告正文载明项目编号与预算金额,且获取招标文件起始日期为2026年10月22日,与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津另一项目公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(ccgp 官方公告)分别载明项目编号 1409992026AGK00184、采购方忻州职业技术学院、预算金额 999910 元及 2026-10-22 日期,与 claim 各字段吻合;其余天津项目公告与 claim 无关。注意 E1 与 E2 谱系根不同但内容高度重合,独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E1",
+          "direction": "支持",
+          "quote": "正文摘要:‍\n项目概况\n忻州职业技术学院代州黄酒产业学院建设物资采购项目招标项目的潜在投标人应在政采云平台线上获取获取招标文件",
+          "reason": "信封正文摘要中出现项目名称“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津车辆采购公告，与忻州职业技术学院项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津高校设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津油气管道服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "项目名称：忻州职业技术学院代州黄酒产业学院建设物资采购项目",
+          "reason": "公告正文“项目基本情况”中项目名称字段逐字载明该名称，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层信封正文摘要）与 E2（ccgp 官方公告正文项目名称字段）均逐字载明该名称；E1 与 E2 谱系根不同（signal_layer 与 ccgp），构成独立来源印证；其余天津项目证据与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该证据是天津市公安局北辰分局的车辆购置公告，与忻州职业技术学院代州黄酒产业学院建设物资采购项目无关，不能证明该发布事件存在。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发改委的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该证据是忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告原文，载明项目编号1409992026AGK00184、政采云平台线上获取招标文件，直接证明该发布事件在中国政府采购网/政采云平台真实存在；但证据本身未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的采购公告，与忻州职业技术学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该证据是天津中医药大学的采购公告，与忻州职业技术学院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据直接涉及忻州职业技术学院代州黄酒产业学院建设物资采购项目，可支持该公告在政采云平台真实存在；但全部证据均未涉及该公告是否被更正或撤销，claim 中“未被更正或撤销”这一部分缺乏证据支撑，故综合意见为待证实。",
+      "subclaim": {
+        "text": "忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告在政采云平台真实存在。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2 原文载明该公开招标公告及政采云平台线上获取招标文件，可逐字蕴含该收窄断言；原 claim 中“未被更正或撤销”部分无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "该公告涉及天津市公安局北辰分局的车辆采购，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区发展和改革委员会的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "无关",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该公告是忻州职业技术学院自身的采购公告，但全文未提及山西欣耀项目管理有限公司，也未涉及任何代理委托关系，更未提供独立于本公告的信源佐证。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住房和城乡建设委员会的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "该公告涉及天津中医药大学的采购项目，与忻州职业技术学院和山西欣耀项目管理有限公司之间的代理委托关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为政府采购公告，其中仅 E2 涉及忻州职业技术学院，但未提及山西欣耀项目管理有限公司，也未涉及代理委托关系；其余证据均为天津地区无关项目公告。没有任何证据能佐证该代理委托关系存在独立于本公告的信源，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E10",
+          "direction": "无关",
+          "quote": "天津市公安局北辰分局机关 天津市公安局北辰分局2026年执法执勤车辆购置项目 (项目编号:TJBC-2026-A-0002)公开招标公告",
+          "reason": "天津市公安局北辰分局的车辆采购公告，与忻州职业技术学院代州黄酒产业学院建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E11",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "天津职业技术师范大学的设备采购公告，与忻州职业技术学院的建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "天津滨海新区发改委的管道保护服务采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "该官方公告表明忻州职业技术学院已就代州黄酒产业学院建设物资采购公开招标，说明该采购属于学院已公开推进的建设事项；但公告本身未直接载明其属于'已公开的既定建设规划'，仅提供间接支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E3",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的显微镜采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E4",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院的设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E5",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试院的服务采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E6",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院的采购，与忻州职业技术学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E7",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委的项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E8",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学脉象训练仪（学生机）采购项目 (项目编号:XCSD-2026-A-959)公开招标公告",
+          "reason": "天津中医药大学的采购，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据与claim相关，且其只能证明该采购项目已公开招标，无法直接证明其属于'已公开的既定建设规划'；其余证据均为天津地区无关采购公告。证据不足以证实claim。",
+      "subclaim": {
+        "text": "忻州职业技术学院已就代州黄酒产业学院建设物资采购项目发布公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_xinzhou_college_r1:E2"
+        ],
+        "reason": "E2原文明确载明该采购项目的公开招标公告，可逐字支撑该收窄断言，剥离了'既定建设规划'这一证据撑不起的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方公告标题与正文均表明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "涉及中国农业大学设备采购，与忻州职业技术学院及代州黄酒产业学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "涉及中科院物理所采购，与 claim 主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "涉及太原理工大学机器人系统采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "涉及同济大学家具采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E17",
+          "direction": "无关",
+          "quote": "同济大学采样示波器采购公开招标公告",
+          "reason": "涉及同济大学示波器采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "涉及海南省税务局咨询服务采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "涉及原子层沉积项目采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "涉及广州消火栓设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "涉及十堰市检测设备更新采购，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为官方公告，标题与正文明确显示忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支持 claim；其余证据均为其他单位无关采购公告，不构成矛盾或补充。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方采购公告标题与正文均表明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E23",
+          "direction": "无关",
+          "quote": "天津中医药大学第二附属医院 天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（项目编号:TGPC-2026-A-0383）更正公告",
+          "reason": "该证据涉及天津中医药大学第二附属医院的医用敷贴耗材采购更正公告，与忻州职业技术学院及代州黄酒产业学院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E25",
+          "direction": "无关",
+          "quote": "我省参展企业携多个特色品牌亮相,既有汾酒、广誉远、 代州黄酒 等知名品牌",
+          "reason": "该证据仅提及代州黄酒品牌参展，未涉及忻州职业技术学院或任何招标采购行为。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E26",
+          "direction": "无关",
+          "quote": "山西 忻州  |  代州 黄酒闯丝路 首战西安定乾坤",
+          "reason": "该证据为代州黄酒相关新闻标题，未涉及忻州职业技术学院或招标采购项目。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方采购公告（E2）明确显示忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim；其余证据与 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17aaa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "忻州职业技术学院公开招标忻州职业技术学院代州黄酒产业学院建设物资采购项目的公开招标公告",
+          "reason": "官方采购公告标题与正文均表明忻州职业技术学院就代州黄酒产业学院建设物资采购项目发布公开招标公告，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E25",
+          "direction": "无关",
+          "quote": "我省参展企业携多个特色品牌亮相,既有汾酒、广誉远、 代州黄酒 等知名品牌",
+          "reason": "仅提及代州黄酒品牌参展，未涉及忻州职业技术学院或招标事项。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E26",
+          "direction": "无关",
+          "quote": "山西 忻州  |  代州 黄酒闯丝路 首战西安定乾坤",
+          "reason": "仅涉及代州黄酒相关新闻标题，未提及学院招标。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方采购公告（谱系根 ccgp）明确载明该项目公开招标，其余证据无关，claim 成立。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c22a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：999910",
+          "reason": "该公告标题与项目名称均为“忻州职业技术学院代州黄酒产业学院建设物资采购项目”，并明确列出预算金额999910元，与claim完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E13",
+          "direction": "无关",
+          "quote": "中国农业大学资源与环境学院等温滴定微量热仪采购项目公开招标公告（二次）",
+          "reason": "该证据涉及中国农业大学等温滴定微量热仪采购项目，与忻州职业技术学院代州黄酒产业学院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E14",
+          "direction": "无关",
+          "quote": "中国科学院物理研究所高分辨XUV光谱仪组件采购项目（第3包第三次）公开招标公告",
+          "reason": "该证据涉及中国科学院物理研究所光谱仪组件采购，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E15",
+          "direction": "无关",
+          "quote": "太原理工大学公开招标多功能一体机器人系统的公开招标公告",
+          "reason": "该证据涉及太原理工大学机器人系统采购，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E16",
+          "direction": "无关",
+          "quote": "同济大学嘉定校区友园本科生宿舍7号楼整体修缮项目家具采购项目公开招标公告",
+          "reason": "该证据涉及同济大学家具采购项目，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E18",
+          "direction": "无关",
+          "quote": "国家税务总局海南省税务局2026年12366热线坐席咨询服务项目公开招标公告",
+          "reason": "该证据涉及海南省税务局咨询服务项目，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E19",
+          "direction": "无关",
+          "quote": "ZYCGR24041501金属氧氮化物原子层沉积项目公开招标公告",
+          "reason": "该证据涉及金属氧氮化物原子层沉积项目，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E20",
+          "direction": "无关",
+          "quote": "广州市天河区智能消火栓设备采购（市政消火栓智能化改造）项目 [CZ2026-1334]招标公告",
+          "reason": "该证据涉及广州市天河区消火栓设备采购，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E21",
+          "direction": "无关",
+          "quote": "十堰市公共检验检测中心本级十堰市公共检验检测中心食品检验检测设备更新项目公开招标公告",
+          "reason": "该证据涉及十堰市检验检测设备更新项目，与claim项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_xinzhou_college_r1:E22",
+          "direction": "无关",
+          "quote": "大同市中医医院公开招标大同市中医医院老年病科医疗设备采购项目的公开招标公告",
+          "reason": "该证据涉及大同市中医医院医疗设备采购，与claim项目无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2为官方招标公告，明确载明该项目预算金额为999910元，与claim一致；其余证据均为其他项目公告，不构成矛盾或补充。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c18 需要标的物资详细清单来判定品类是否与本公司经营范围匹配；前 3 轮 explore 未取得清单正文，本轮须锚定公告详情页中的采购需求/标的清单附件。",
+          "acceptance": "需页面正文级证据：公告详情页或附件中逐项列明标的物资名称/品类的原文片段，可与本公司经营范围逐项比对。",
+          "failover": "若详情页无附件或附件不可读，改查政采云平台同项目编号页面或采购人官网采购公告栏，取标的清单正文。"
+        },
+        {
+          "gap": "在拿到标的清单后，需确认本公司经营范围是否覆盖该品类（c18 的另一半）。",
+          "acceptance": "需权威登记源记录：本公司营业执照/经营范围登记信息中与标的品类对应的经营项目原文。",
+          "failover": "若经营范围登记信息无法取得，则 c18 标注为信息不足，转查 c19（投标可行性）作为商机假设的替代区分证据。"
+        }
+      ],
+      "searchHints": [
+        "忻州职业技术学院 代州黄酒产业学院建设物资采购 采购需求 清单",
+        "1409992026AGK00184 标的 物资 明细",
+        "政采云 代州黄酒产业学院 建设物资 招标文件 附件"
+      ],
+      "sideTargets": [
+        "c19",
+        "c23"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 1409992026AGK00184，采购方为忻州职业技术学院，预算金额 999910.0 元，公告发布日期 2026-10-22 [1][2][3][4][5]。信封正文摘要载明项目名称为“忻州职业技术学院代州黄酒产业学院建设物资采购项目” [1][2][3][4][5]。\n\n解读将本信号定性为商机，理由为公开招标公告构成潜在投标/供货合作机会 [1][2][3][4][5]。同时，解读登记了三条基础缺口：该采购单位历史采购记录与金额基线缺失、信号与本公司业务相关性未评估、domain 字段为空 [1][2][6][7][8]。\n\n关于解读选中的种子标签（“真实经营动态”“新方向扩张”“正常大额采购”），目前尚未核实 [1]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**公告发布状态。** 该招标公告所称的发布事件在中国政府采购网及政采云平台上真实存在，且未被更正或撤销[c13]。信封 sourceUrl 指向中国政府采购网（ccgp.gov.cn）地方公告栏目下的一条招标公告页面[c12]。\n\n**关键时间节点与代理机构。** 信封载明代理机构为山西欣耀项目管理有限公司，投标截止时间为 2026年11月13日 09:30[c2]。信封正文摘要载明潜在投标人应在政采云平台线上获取招标文件[c10]。\n\n**关联方关系。** 忻州职业技术学院与山西欣耀项目管理有限公司之间的代理委托关系，目前尚未核实，现有材料中未见独立于本公告的信源佐证[c14]。\n\n**待核事项。** 上述代理委托关系需补充公告之外的独立信源予以交叉验证；本节的结论仅以公告本身及其发布平台记录为限。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n忻州职业技术学院已就代州黄酒产业学院建设物资采购项目发布公开招标公告，并已公开招标该项目 [1][2][3][4][5]。该项目的预算金额为 999910 元 [1][2][3][4][6]。\n\n关于采购人的历史采购情况，忻州职业技术学院近两年有同等金额（约 100 万元级）的公开采购记录 [1][2][3][4][7]；其既往公开采购记录中，公开招标方式占主导地位 [1][2][3][4][7]。\n\n以下事项目前尚未核实：本次代州黄酒产业学院建设物资采购是否属于忻州职业技术学院已公开的既定建设规划 [1][2][3][4][7]；本次采购标的物资品类与本公司经营范围是否存在匹配项 [1][2][3][4][8]；本次采购预算金额 999910.0 元与忻州职业技术学院同类项目历史中位数相比是否无显著偏离 [1][2][3][4][7]；本次采购的预算金额为 999910 元这一表述（仅见单一来源，尚待其他证据印证）[1]；忻州职业技术学院在既往公开采购中是否无重大违约、投诉或处罚记录 [1][2][3][4][7]；本次采购的标的物资品类在忻州职业技术学院既往采购记录中是否曾出现过 [1][2][3][9][8]；山西欣耀项目管理有限公司在既往代理项目中是否无违规或处罚记录 [1][9][10][2][3]。\n\n情报信封字段方面，信封未提供 relevance 字段，信号与本公司业务的相关性未评估 [1][2][3][4][5]；信封未提供 domain 字段，项目所属行业领域为空 [1][3][4]。此外，目前尚未核实信封是否提供 amountHistory、frequencyHistory、noveltyHistory 三项历史基线数据（均为 null）[1]，以及是否提供 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三项检测器结论（均为 null）[1][3][4]。\n\n引用证据：\n[1] E2\n[2] E13\n[3] E14\n[4] E15\n[5] E16\n[6] E23\n[7] E10\n[8] E11\n[9] E12\n[10] E6"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于本公司能否在 2026年11月13日 09:30 前完成投标文件编制与递交，目前尚未核实。现有证据尚不足以确认本公司具备相应资质与资源条件，该断言仍处于待证实状态，本节不作事实认定。\n\n需说明的是，该待证实断言与「可投标商机」假设的成立与否直接相关：该假设的可区分证据中，品类匹配一项已获支持，而投标可行性一项即为上述待证实断言，另有相关性评估一项亦未完成。在该断言核实前，不宜将本次采购表述为本公司可执行的商机。\n\n后续核实方向包括：本公司同类项目投标业绩、标的物资详细清单，以及投标文件编制与递交所需资质与资源的具体核查。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即启动投标可行性核查：对照招标文件获取渠道（政采云平台线上获取）下载标的物资详细清单，逐项比对与本公司经营范围的匹配项，并评估在 2026年11月13日 09:30 前完成投标文件编制与递交的资质与资源条件，形成是否投标的内部评估结论。",
+          "rationale": "主导假设为“可投标商机”（h3），其成立依赖 c18（品类匹配）与 c19（投标可行性），二者目前均为待证实；本建议以已证实的公告事实（c1、c2、c10、c11、c13）为触发依据，前提是后续核查确认品类匹配与投标资源可行，否则商机不成立。",
+          "basisClaimIds": [
+            "c1",
+            "c2",
+            "c10",
+            "c11",
+            "c13"
+          ],
+          "hypothesisLabel": "可投标商机"
+        },
+        {
+          "action": "补充核查采购人与代理机构背景：调取忻州职业技术学院近两年采购台账与金额分布、本次采购立项批复文件，以及山西欣耀项目管理有限公司既往代理项目的合规记录，用于判断是否存在异常输送风险并决定参与姿态。",
+          "rationale": "“异常输送”（h2）与“正常大额采购”（h1）均未裁决；c15、c16 已证实（同等金额记录、公开招标主导），但 c17（属于既定规划）、c20（采购人无不良记录）、c21（代理机构无违规记录）、c22（金额无显著偏离）仍待证实，c14（代理委托关系）亦待证实，需补齐后方可排除风险。",
+          "basisClaimIds": [
+            "c15",
+            "c16",
+            "c2",
+            "c1"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "跟踪后续机会与竞品动态：将本项目纳入商机监测清单，关注该采购人后续同类物资采购公告及本项目答疑、更正、中标结果公示，同步记录参与投标的供应商构成，为后续联合伙伴选择与投标策略提供依据。",
+          "rationale": "监测重点包含商机监测与竞品动态；公告真实存在且未被更正或撤销（c13），采购人近两年有同等金额公开采购记录（c15）且公开招标为主导方式（c16），表明后续同类机会具有持续性，但标的品类历史出现情况（c23）尚待证实。",
+          "basisClaimIds": [
+            "c13",
+            "c15",
+            "c16"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "风险缓释：在内部立项前补齐信号基础缺口——确认项目所属行业领域（domain 为空）与信号与本公司业务相关性（relevance 未评估），并核实代理委托关系（c14）后再决定是否投入投标资源。",
+          "rationale": "c8（相关性未评估）、c9（domain 为空）已证实，c4 亦登记了相关性未评估的缺口；在相关性未确认前投入资源存在误判风险，故建议先补齐再决策。",
+          "basisClaimIds": [
+            "c8",
+            "c9",
+            "c4"
+          ],
+          "hypothesisLabel": "可投标商机"
+        }
+      ]
+    }
+  }
+]

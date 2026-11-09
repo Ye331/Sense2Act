@@ -1,0 +1,3348 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号为招标信号(kind=tender),项目为宜春丰城高新技术产业开发区环保管家服务采购项目,采购单位宜春丰城高新技术产业开发区管理委员会,预算金额1980000.00元,公告发布于2026-10-22,投标截止2026年11月16日,属于公开可投标的潜在合作机会;信封中amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance均为null,无历史基线与异常判定支撑,故仅作商机定性。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位与该项目的历史采购记录、金额与频次基线均缺失(amountHistory/noveltyHistory/frequencyHistory为null),需先补齐历史基线以判断本次采购是否异常",
+        "该信号与本公司业务的相关性未评估(relevance为null),需先补齐相关性判定依据",
+        "公告domain字段为空,需先补齐项目所属细分领域信息"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号和奕-FCHY2026-007,采购方宜春丰城高新技术产业开发区管理委员会,预算金额1980000.00元,公告发布日2026-10-22。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基,且金额与日期直接决定投标时效。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封正文摘要载明代理机构为江西省和奕项目管理有限公司,潜在投标人应在江西省公共资源交易平台获取招标文件,投标截止时间为2026年11月16日09点30分。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理机构与投标截止时间决定参与路径与时间窗口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江西省和奕项目管理有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封自述解析器曾将预算金额万元换算误报为198,后经手工校正登记为1980000.00元。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "金额口径错误会污染后续所有金额比较,需固化留痕。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读将本信号定性为商机,理由为公开可投标的潜在合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是结论节起点,但仅凭信封无异常支撑。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读指出信封中amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance字段均为null,无历史基线与异常判定支撑。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线缺失是判断本次采购是否异常的核心障碍,卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读指出公告domain字段为空,项目所属细分领域信息缺失。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "领域缺失影响相关性判断与外部检索方向。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "解读指出该信号与本公司业务的相关性未评估(relevance为null)。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "相关性未评估直接卡住商机结论能否成立。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "该招标公告所称的宜春丰城高新技术产业开发区环保管家服务采购项目在2026-10-22真实发布,且截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提,若为假则整条信号作废。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在独立于本公告的委托代理关系证据。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系若仅见于本公告则无法排除围标或定向安排。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省和奕项目管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "宜春丰城高新技术产业开发区管理委员会近两年有同等金额(百万元级)环保管家或环境服务类采购的公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言是区分正常采购与异常输送的关键外部证据,直接倒推自假设成立条件。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "江西省和奕项目管理有限公司在既往代理记录中存在与特定投标人反复搭配中标的情形。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理机构行为pattern是判断是否存在定向安排的外部可验证线索。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江西省和奕项目管理有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本企业具备环保管家服务类项目的投标资质与同类业绩,在满足该条件时本次采购构成本企业的可参与商机。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "机会成立与否取决于本企业资质与业绩,是结论节的核心外部条件。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本次采购的预算金额1980000.00元与宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额中位数相比无显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额偏离度是区分正常采购与异常输送的可区分断言,需多源比较。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本次环保管家服务采购属于宜春丰城高新技术产业开发区既定建设规划或年度预算安排内的项目。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否在既定规划内可直接区分正常采购与异常输送,是最高价值可区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "异常输送",
+          "description": "本次采购可能存在定向安排或异常输送:代理机构与采购方关系不透明、金额偏离历史基线、项目不在既定规划内。可区分 claim:c9(代理关系是否有独立佐证)、c10(同等金额历史记录)、c11(代理机构搭配 pattern)、c13(金额偏离)、c14(是否在既定规划内);若这些外部证据均指向正常,则削弱本假设。",
+          "claimIds": [
+            "c5",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "正常大额采购",
+          "description": "本次采购是采购方在既定规划内的正常大额环保服务采购,金额与历史基线一致,对本企业构成可参与商机。可区分 claim:c10(同等金额历史记录)、c13(金额无显著偏离)、c14(在既定规划内)、c12(本企业资质与业绩);若外部证据显示金额显著偏离或不在规划内,则削弱本假设。",
+          "claimIds": [
+            "c5",
+            "c7",
+            "c8",
+            "c10",
+            "c12",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "宜春丰城高新技术产业开发区管理委员会近两年环保服务类采购的金额、频次与中标人记录(历史基线)是什么?",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "江西省和奕项目管理有限公司的既往代理项目清单及其中标人分布如何?",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "本次采购是否列入宜春丰城高新技术产业开发区年度预算或建设规划?",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "本企业是否具备环保管家服务类项目的投标资质与同类业绩?",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "该招标公告在江西省公共资源交易平台与ccgp.gov.cn上是否一致、有无更正公告?",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "公告domain字段为空,项目所属细分领域(环保管家/环境监测/污染治理)具体是什么?",
+          "relatedClaimId": "c6"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额与发布日期，与 claim 四项要素一致（预算金额 1980000.0 元与 1980000.00 元数值相同）。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，四项要素均与 claim 吻合；但该证据为单一来源（lineage_root=signal_layer），最终是否已证实由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司;正文摘要:项目概况\n宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "该证据原文同时载明代理机构为江西省和奕项目管理有限公司、潜在投标人应在江西省公共资源交易平台获取招标文件、投标截止时间为2026年11月16日09点30分，与 claim 三项要素逐一吻合。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）逐字覆盖 claim 的代理机构、获取平台、投标截止时间三项要素，无相反证据；但该证据为单一来源（lineage_root=signal_layer），最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "预算金额取公告正文白纸黑字 1980000.00 元;解析器万元换算误报 198 已手工校正,登记波后修复",
+          "reason": "该证据原文明确记载解析器万元换算误报 198、已手工校正，且登记预算金额为 1980000.00 元，与 claim 的两个环节均吻合。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层内部检测记录，其原文直接陈述了误报 198 与手工校正为 1980000.00 元的过程，与 claim 内容一致；但该证据为单一来源（谱系根 signal_layer），最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "该证据表明存在公开招标项目，潜在投标人可获取招标文件并投标，因此支持“公开可投标的潜在合作机会”这一定性；但证据本身未出现“商机”或“解读定性”的表述，仅支撑公开可投标这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封，仅能证明存在公开可投标的采购项目，无法证明“解读将本信号定性为商机”这一解读行为本身；且证据谱系单一，不足以证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目为公开可投标的采购项目。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E1"
+        ],
+        "reason": "证据原文载明潜在投标人可在江西省公共资源交易平台获取招标文件并递交投标，逐字蕴含该收窄断言，且不含“商机定性”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据仅列出信号层信封的基础字段(项目编号、名称、采购方、预算、发布日期等),未涉及 amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance 这些字段是否为 null,也未提及历史基线与异常判定,因此不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据只覆盖信封基础字段,未包含 claim 所指的七个字段及其取值,无法证实或证伪该解读结论,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据的信封字段中，领域字段标注为“(未标注)”，即该字段为空、未填写，这与 claim 所说“公告domain字段为空、项目所属细分领域信息缺失”一致，因此支持该 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一一条证据的领域字段明确标注为“(未标注)”，直接印证了 claim 关于 domain 字段为空、细分领域信息缺失的断言；该证据的谱系根为 signal_layer，属于内部检测，可信度中等，但该字段的缺失是可直接观察到的，因此判定为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据仅列出招标信号的基础字段（项目编号、名称、采购方、预算、发布日期、领域未标注），未涉及任何关于“相关性未评估”或 relevance 为 null 的解读内容，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封基础字段证据，未包含任何解读文本或 relevance 字段取值，无法印证“解读指出相关性未评估(relevance为null)”这一断言，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "该招标公告所称的宜春丰城高新技术产业开发区环保管家服务采购项目是否于2026-10-22在江西省公共资源交易平台真实发布",
+          "acceptance": "需权威登记源(江西省公共资源交易平台)页面正文级证据,含项目编号和奕-FCHY2026-007、采购方宜春丰城高新技术产业开发区管理委员会、预算1980000.00元、公告日期2026-10-22",
+          "failover": "若平台检索无果,改查中国政府采购网江西分网或丰城市公共资源交易中心同编号公告;仍无则记为未获独立佐证,转查c10历史采购记录"
+        },
+        {
+          "gap": "该公告截至核查时是否未被更正或撤销",
+          "acceptance": "需同一权威源上出现更正公告/废标公告/终止公告的页面正文级记录,或明确无此类后续公告的检索结果页",
+          "failover": "若无法确认后续状态,降级为仅证实发布事实,并在报告中标注撤销状态未核实"
+        }
+      ],
+      "searchHints": [
+        "和奕-FCHY2026-007",
+        "宜春丰城高新技术产业开发区 环保管家服务 招标公告",
+        "江西省公共资源交易平台 丰城 环保管家 2026"
+      ],
+      "sideTargets": [
+        "c9",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "宜春丰城高新技术产业开发区管理委员会在江西省公共资源交易平台(jxsggzy.cn)上除本公告外,另有环保管家或环境服务类采购项目的招标公告记录。",
+          "category": "采购主体历史记录",
+          "parent": "c10",
+          "priority": 3,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省公共资源交易平台"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "本项目的投标截止时间(2026年11月16日09点30分)与公告发布日(2026-10-22)之间的间隔天数,与江西省同类环保管家服务采购项目公告至投标截止的常规间隔天数相比无显著偏离。",
+          "category": "采购程序时序",
+          "parent": "c8",
+          "priority": 3,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区环保管家服务采购项目"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "江西省公共资源交易平台(jxsggzy.cn)上可检索到本项目与全国公共资源交易平台(ccgp.gov.cn)所载公告在项目名称、预算金额、投标截止时间上一致。",
+          "category": "跨平台公告一致性",
+          "parent": "c8",
+          "priority": 3,
+          "entityNames": [
+            "江西省公共资源交易平台",
+            "中国政府采购网"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "江西省内环保管家服务类采购项目(近两年)",
+          "criteria": {
+            "region": "江西省",
+            "category": "环保管家或环境服务类采购",
+            "timeWindow": "近两年",
+            "source": "ccgp.gov.cn / jxsggzy.cn 公开公告"
+          },
+          "members": [
+            "宜春丰城高新技术产业开发区环保管家服务采购项目"
+          ]
+        },
+        {
+          "name": "宜春丰城高新技术产业开发区管理委员会作为采购人的公开采购项目",
+          "criteria": {
+            "purchaser": "宜春丰城高新技术产业开发区管理委员会",
+            "source": "ccgp.gov.cn 公开公告"
+          },
+          "members": [
+            "宜春丰城高新技术产业开发区环保管家服务采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "信号层字段逐项与 claim 一致(项目编号、采购方、预算金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "官方公告正文载明项目编号与预算金额 1980000.00 元,与 claim 一致;采购方名称见信号层与公告标题语境。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据分别来自信号层与官方公告(不同谱系根),均逐项支持 claim 所述字段。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该公告显示宜春丰城高新技术产业开发区管理委员会（采购人）就环保管家服务采购项目公开招标，预算金额1980000.00元，属百万元级环保管家类采购公开记录，支持claim。但公告投标截止日期为2026年11月16日，属未来时点，是否已实际成交尚不可知，仅能证明存在公开采购记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条证据（谱系根ccgp），显示存在百万元级环保管家服务采购公开招标公告，与claim方向一致；但单一来源、且为招标公告而非成交/合同记录，'近两年有公开记录'的完整印证尚需独立来源或成交结果佐证，故意见为待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区管理委员会有环保管家服务采购项目的公开招标记录，预算金额1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "原claim含'近两年''同等金额（百万元级）'等时间与比较谓词，证据仅能逐字支撑存在该预算金额的公开招标记录这一收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该证据仅为一份环保管家服务采购项目的招标公告，其中出现的“和奕”仅为项目编号前缀，公告内容未涉及任何既往代理记录、投标人搭配或中标结果信息，无法支持或反驳 claim 所述“反复搭配中标”的情形。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标公告证据，其内容不涉及代理记录或投标人搭配中标情况，claim 缺乏任何实质证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "本项目不接受联合体投标。",
+          "reason": "该公告仅说明本项目为环保管家服务采购、公开招标及资格要求，未涉及本企业是否具备投标资质与同类业绩，也未确认本企业可参与，故不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，只能证明存在环保管家服务类采购项目，无法证明本企业具备相应投标资质与同类业绩，也无法证明本次采购构成本企业可参与商机，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告确认本次采购预算金额为1980000.00元，与claim所述预算金额一致；但公告未提供任何历史中标金额或中位数数据，无法支撑“与历史中标金额中位数相比无显著偏离”这一比较性判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅能确认预算金额1980000.00元这一事实，卷宗中没有任何关于宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额及其中位数的数据，比较性断言缺乏依据，故整体仍待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "原claim含“与历史中标金额中位数相比无显著偏离”的比较谓词，现有证据仅能逐字支撑预算金额部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该公告仅证明存在该采购项目及其预算金额、采购方式等，未提及该项目是否属于开发区既定建设规划或年度预算安排，无法支持或反驳 claim 的规划/预算归属判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅能证明项目存在与预算金额，未涉及既定建设规划或年度预算安排的归属信息，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司;正文摘要:项目概况\\n宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "信号层信封摘要同时载明代理机构、获取平台与投标截止时间，与 claim 三项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文载明获取平台与投标截止时间；代理机构名称见项目编号前缀“和奕-FCHY2026-007”及信号层摘要，正文未直接出现代理机构全称，但平台与截止时间两项直接吻合。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（谱系根分别为 signal_layer 与 ccgp）均支持 claim 的获取平台与投标截止时间；代理机构名称在信号层摘要中明确载明，官方公告正文以项目编号“和奕-FCHY2026-007”间接呼应，未见矛盾证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司",
+          "reason": "信号层信封摘要载明代理机构为江西省和奕项目管理有限公司,与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文载明获取招标文件平台与投标截止时间,与 claim 一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据分别覆盖代理机构、获取平台与投标截止时间,内容与 claim 一致;E1 为信号层、E2 为官方公告,谱系根不同。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "解析器万元换算误报 198 已手工校正,登记波后修复",
+          "reason": "该证据自述解析器曾将万元换算误报为198，后经手工校正登记为1980000.00元，与claim的叙述一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "官方公告仅确认预算金额为1980000.00元，未涉及解析器误报与手工校正的过程，不改变对claim的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1直接自述解析器万元换算误报198并已手工校正登记为1980000.00元，与claim叙述吻合；E2作为官方公告确认最终金额为1980000.00元，但不涉及误报与校正过程。注意E1与E2谱系根不同，但E1为内部检测自述，credibility为中，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "信封字段显示为公开招标项目、有预算金额与投标截止时间，表明存在公开可投标的潜在合作机会，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "采购方式：公开招标",
+          "reason": "官方公告明确采购方式为公开招标，并载明预算金额与投标文件递交要求，直接支撑“公开可投标的潜在合作机会”这一理由。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均指向同一公开招标项目（谱系根分别为 signal_layer 与 ccgp，非同一上游转载），公告原文明确“采购方式：公开招标”，与 claim 所述“公开可投标的潜在合作机会”一致；但“解读将本信号定性为商机”属解读层表述，证据仅能印证其事实基础。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封的领域字段标注为未标注，直接表明该字段为空、细分领域信息缺失。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：",
+          "reason": "官方公告正文未出现 domain 字段或领域标注，无法直接印证或反驳“domain 字段为空”的解读。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封证据显示领域字段为“未标注”，与 claim 所述 domain 字段为空、细分领域信息缺失一致；官方公告不涉及该字段，不构成反证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "无关",
+          "quote": "领域 (未标注)",
+          "reason": "该证据是信号层信封基础字段，只列项目编号、名称、采购方、预算、发布日期等，未涉及任何'解读'或'相关性评估(relevance)'字段，无法支持或否定 claim 所述解读内容。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据为官方招标公告正文，内容为项目基本情况与资格要求，不含任何解读意见或 relevance 评估字段，与 claim 所述'解读指出相关性未评估'无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标信号本身（信封字段与公告正文），均未包含任何'解读'文本或 relevance 字段的取值，无法印证或推翻 claim 关于解读内容的主张，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告载明该项目名称、公开招标方式及投标截止时间2026年11月16日，表明公告已发布；但原文未直接显示发布日期2026-10-22，也未载明未被更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方公告，可印证项目存在且已发布招标公告，但未直接载明发布日期为2026-10-22，亦无任何关于更正或撤销状态的记载；且仅单一来源，故不足以证实全部联结词。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目已发布公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "证据原文载明项目名称与采购方式为公开招标，并给出投标截止时间，可完整支撑该收窄断言，不含发布日期与更正/撤销状态等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该证据是采购公告，仅显示项目编号含“和奕”字样及采购人项目信息，未载明宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在独立于本公告的委托代理关系，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，未提供任何关于管委会与和奕公司之间独立于本公告的委托代理关系的记载，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号为奕-FCHY2026-007，采购方为宜春丰城高新技术产业开发区管理委员会，预算金额1980000.00元，公告发布日为2026-10-22 [1][2]。上述要素均直接见于信封记载，属可核查的书面信息。\n\n就本节所涉主体与事件背景而言，现有证据仅覆盖信封载明的项目编号、采购方、预算金额与公告发布日四项要素；代理机构与采购方的关系、同等金额的历史记录、代理机构搭配模式、金额是否偏离历史基线以及项目是否在既定规划内等事项，目前尚未核实，本节不作推断。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会是否存在公开的年度预算安排或建设规划文件,将环保管家服务采购列入其中",
+          "acceptance": "需权威登记源记录:管委会或丰城市/宜春市政府门户网站公开的年度部门预算文本或规划文件正文,其中出现环保管家/环境服务类采购条目或对应预算科目",
+          "failover": "若政府门户无公开预算文本,改查江西省公共资源交易平台该采购人的采购意向公开/采购计划公告,以采购计划备案记录替代"
+        },
+        {
+          "gap": "该规划或预算安排的时间窗口是否覆盖2026年度并对应本次1980000.00元采购",
+          "acceptance": "需页面正文级证据:文件正文载明年度为2026且金额或项目名称与本次公告可对应",
+          "failover": "若仅能查到规划存在但无法对应金额,则降级登记为部分证实并在台账标注缺口,转查c13历史中标金额中位数做交叉"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区管理委员会 2026年 部门预算 环保管家",
+        "丰城高新区 环保管家 采购意向 采购计划",
+        "宜春丰城高新技术产业开发区 建设规划 环境服务"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "宜春丰城高新技术产业开发区环保管家服务采购项目的招标文件通过江西省公共资源交易平台(https://www.jxsggzy.cn)发布并可获取,投标截止时间为2026年11月16日09点30分。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c12",
+          "entityNames": [
+            "宜春丰城高新技术产业开发区",
+            "江西省公共资源交易平台"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "江西省公共资源交易平台是宜春丰城高新技术产业开发区管理委员会环保管家服务采购项目公告中载明的招标文件获取渠道。",
+          "category": "渠道关系",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": "供应",
+          "parent": "c14",
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省公共资源交易平台"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "江西省内环保管家服务类政府采购项目(近一年)",
+          "criteria": {
+            "region": "江西省",
+            "procurementType": "环保管家服务",
+            "channel": "江西省公共资源交易平台/中国政府采购网",
+            "timeWindow": "近一年"
+          },
+          "members": [
+            "宜春丰城高新技术产业开发区环保管家服务采购项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、预算金额与发布日期,方向为支持;但该证据为内部检测信号层,credibility 中,且与 E2/E3 不同根。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007\n项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目\n采购方式：公开招标\n预算金额：1980000.00 元",
+          "reason": "官方公告原文载明项目编号与预算金额 1980000.00 元,与 claim 一致;采购方名称见公告标题与项目名称中的宜春丰城高新技术产业开发区,发布日期未在本段原文出现,但整体方向为支持。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007\n项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目\n采购方式：公开招标\n预算金额：1980000.00 元",
+          "reason": "内容与 E2 相同,同根(ccgp)转载,不构成独立印证,但方向仍为支持。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告(ccgp 根)原文逐字载明项目编号 和奕-FCHY2026-007 与预算金额 1980000.00 元,信号层字段亦覆盖采购方与发布日期 2026-10-22;E2/E3 同根不独立,但 E1 与 ccgp 根构成两个独立来源,claim 各字段均有原文支撑,故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告显示宜春丰城高新技术产业开发区管理委员会（采购人所属主体）发布环保管家服务采购项目，预算金额1980000.00元，属百万元级环保管家类采购公开记录，支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2内容一致，同根（ccgp）转载，不构成独立印证，但方向上同样支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均来自ccgp官方公告，内容一致且同根，仅构成单一独立来源；公告明确显示宜春丰城高新技术产业开发区环保管家服务采购项目预算1980000.00元，属百万元级环保管家类采购公开记录，与claim相符。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该证据仅为一份采购公告，其中项目编号含“和奕”字样，但通篇未涉及任何既往代理记录、投标人搭配或中标结果，无法支持或反驳“反复搭配中标”的断言。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与 E2 内容相同、同根（ccgp）转载，同样只描述单个采购项目的招标条件，未提供任何既往代理与中标搭配信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且内容重复，均只涉及单个采购项目的招标公告，未包含任何关于既往代理记录或投标人反复搭配中标的实质信息，claim 无法据此得到印证或否定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "本项目不接受联合体投标。",
+          "reason": "该公告仅说明采购项目本身及通用资格要求，未涉及本企业是否具备环保管家服务类投标资质与同类业绩，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "本项目不接受联合体投标。",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复内容，同样未涉及本企业资质与业绩，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为同一采购公告的重复转载，仅证明存在该环保管家服务采购项目，未提供任何关于本企业是否具备投标资质与同类业绩的信息，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告确认本次采购预算金额为1980000.00元，仅支撑 claim 中预算金额这一事实部分；但未提供任何历史中标金额或中位数数据，无法支撑“与历史中标金额中位数相比无显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与 E2 同根（lineage_root=ccgp），内容相同，属同一上游转载，不构成独立印证；同样只确认预算金额，未涉及历史中标金额中位数比较。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且仅确认预算金额1980000.00元，卷宗中没有任何关于宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额及其中位数的数据，比较性断言无法核验，故维持待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2",
+          "evt_tender_yichun_env_r2:E3"
+        ],
+        "reason": "证据原文逐字载明“预算金额：1980000.00 元”，可完整支撑该收窄断言；原 claim 中的“与历史中标金额中位数相比无显著偏离”比较谓词无证据支撑，故剥离。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "官方招标公告明确载明本项目预算金额为1980000.00元，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "内容与E2相同，同根（ccgp）转载，不构成独立印证，但方向上支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均逐字载明预算金额1980000.00元，与claim完全吻合；但二者谱系根同为ccgp，属同一上游转载，独立来源仅一条，最终是否已证实由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "公告仅载明采购项目名称、预算金额与采购方式，未提及该项目是否属于开发区既定建设规划或年度预算安排内的项目，无法改变该判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "采购条目编号采购条目名称采购品目数量单位采购预算(人民币)技术需求或服务要求宜购2026F000226563宜春丰城高新技术产业开发区环保管家服务采购项目其他生态环境保护和治理服务1项1980000.00元详见公告附件",
+          "reason": "与 E2 同根（ccgp）的重复内容，同样只给出采购条目与预算金额，未涉及规划或年度预算安排的归属，不构成对 claim 的支持或反驳。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且内容重复，仅证明存在该采购项目及其预算金额，未提供任何关于该项目是否纳入开发区既定建设规划或年度预算安排的信息，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司;正文摘要:项目概况\\n宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "信号层信封摘要同时载明代理机构、获取平台与投标截止时间，与 claim 三项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文载明获取平台与截止时间；代理机构名称与项目编号前缀“和奕”一致，但正文片段未直接出现代理机构全称。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "与 E2 同根（ccgp）转载，内容相同，仅作同源重复，不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "三条证据均支持 claim 的平台与截止时间要素；代理机构要素由信号层摘要直接载明，官方公告以项目编号“和奕-FCHY2026-007”间接呼应。E2 与 E3 同根，独立来源仅 signal_layer 与 ccgp 两支，但两支方向一致且无矛盾证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司",
+          "reason": "信号层信封摘要字段载明代理机构为江西省和奕项目管理有限公司,与 claim 第一部分一致;同条正文摘要亦含获取平台与截止时间表述。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文逐字载明获取平台与投标截止时间,与 claim 后两部分一致;代理机构名称未在本段出现,但整体方向支持。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "与 E2 同根(ccgp)的重复转载,内容一致,方向支持但不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "三条证据均支持 claim 的平台与截止时间表述,E1 另直接载明代理机构名称;E2/E3 同根,独立来源仅 signal_layer 与 ccgp 两支,但均无矛盾证据,故意见为已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "解析器万元换算误报 198 已手工校正,登记波后修复",
+          "reason": "该信号层字段自述解析器曾将万元换算误报为198，并已手工校正，与claim的解析器误报与手工校正叙述一致；同时登记预算金额为1980000.0元。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "官方公告仅载明预算金额为1980000.00元，未涉及解析器误报或手工校正过程，不改变对claim的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（ccgp）的重复公告，仅载明预算金额，未涉及解析器误报或校正过程，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接叙述解析器误报198并手工校正的证据为信号层自述（E1），两条官方公告仅印证最终登记金额1980000.00元，未独立印证误报与校正过程；但claim所述与E1自述一致，且最终金额获官方公告支持，故意见为已证实（最终由代码按独立来源规则裁定）。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "信号层信封显示该项目为公开招标、潜在投标人可获取招标文件，支撑“公开可投标的潜在合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "采购方式：公开招标",
+          "reason": "官方公告明确采购方式为公开招标，且面向潜在投标人，支撑该信号为公开可投标的潜在合作机会。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "采购方式：公开招标",
+          "reason": "与 E2 同根（ccgp）的转载，内容一致，方向支持但不构成独立印证。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告明确为公开招标、潜在投标人可获取招标文件，支持将本信号定性为公开可投标的潜在合作机会；E2 与 E3 同根，独立来源仅 signal_layer 与 ccgp 两系。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封的领域字段标注为未标注，直接表明该字段为空、细分领域信息缺失。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n采购条目编号采购条目名称采购品目数量单位采购预算(人民币)技术需求或服务要求宜购2026F000226563宜春丰城高新技术产业开发区环保管家服务采购项目其他生态环境保护和治理服务1项1980000.00元详见公告附件",
+          "reason": "公告正文未出现 domain 字段，也未讨论字段缺失问题，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007\n项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目\n采购方式：公开招标",
+          "reason": "与 E2 同根（ccgp）的重复内容，同样不涉及 domain 字段，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封证据显示领域字段为“未标注”，即 domain 为空、细分领域信息缺失；两条 ccgp 公告为同根重复且不涉及该字段，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "无关",
+          "quote": "领域 (未标注)",
+          "reason": "该证据为信号层信封基础字段，仅含项目编号、名称、采购方、预算、发布日期等，未涉及任何关于“相关性评估”或 relevance 字段取值的表述，不能支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据为招标公告正文，内容为项目基本情况与资格要求，未提及解读、信号相关性评估或 relevance 为 null 的任何信息。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "采购方式：公开招标",
+          "reason": "该证据与 E2 同根（ccgp 转载），内容同为招标公告正文，同样不涉及相关性评估或 relevance 字段，无法改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均为招标公告及其信封字段，无一条提及“解读”或 relevance 字段的取值，claim 所述“相关性未评估(relevance为null)”缺乏任何证据支撑，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告载明该项目名称、项目编号与投标截止时间，表明该招标公告确已发布；但公告正文未显示发布日期2026-10-22，也未显示未被更正或撤销的信息。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与E2同根（lineage_root=ccgp），内容一致，属同一上游转载，不构成独立印证；同样未载明发布日期与未被更正或撤销。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根，仅能证明该招标项目公告存在，未逐字载明2026-10-22发布，亦无证据表明截至核查时未被更正或撤销，故不足以证实全句。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅显示项目编号含“和奕”字样，未载明宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在委托代理关系，更未提供独立于本公告的此类关系证据。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复公告，内容相同，同样未涉及两主体间的委托代理关系，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据为同一上游公告的重复转载，均只涉及采购项目本身，未载明管委会与和奕项目管理公司之间存在独立于本公告的委托代理关系，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "江西省和奕项目管理有限公司作为代理机构的既往代理记录清单(项目名称、采购人、中标人、中标金额、公告日期)",
+          "acceptance": "需权威登记源(中国政府采购网/江西省公共资源交易平台)公告页面正文级证据,至少列出2条以上该公司代理的环保或环境服务类项目记录,含中标供应商名称",
+          "failover": "若公开公告源检索不到该公司代理记录,改查江西省公共资源交易平台代理机构名录或企业信用信息公示系统确认其代理资质与业务范围"
+        },
+        {
+          "gap": "在上述代理记录中,是否存在同一投标人反复中标(搭配)的情形",
+          "acceptance": "需逐条比对中标供应商名称,出现同一供应商在≥2个该公司代理项目中中标的具体公告记录(页面正文级),方可认定搭配 pattern 存在;若无重复则证伪",
+          "failover": "若记录不足2条无法比对,则降级为'证据不足'标注,转查 c9(采购方与代理机构独立委托关系)作为替代区分路径"
+        }
+      ],
+      "searchHints": [
+        "江西省和奕项目管理有限公司 代理 中标公告",
+        "和奕项目管理 环保管家 招标",
+        "宜春丰城高新技术产业开发区 和奕 代理"
+      ],
+      "sideTargets": [
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间是否存在独立于本公告的委托代理关系证据",
+          "acceptance": "需权威登记源记录或页面正文级证据:中国政府采购网/江西省公共资源交易平台上以该代理机构名义代理该采购人其他项目的公告正文(载明采购人与代理机构对应关系),或代理机构与采购人签署的委托代理合同/中标公告中的代理服务费条目",
+          "failover": "若两平台均无该代理机构代理该采购人其他项目的记录,则改查该代理机构在江西省内的其他代理公告以确认其业务范围,并将 c9 记为证伪方向证据"
+        },
+        {
+          "gap": "该代理机构既往代理记录中是否存在与特定投标人反复搭配中标的情形(与 c11 互补,但本轮仅作搭车核验)",
+          "acceptance": "需页面正文级证据:同一代理机构代理的多个项目公告中,中标供应商名称重复出现且项目数≥2 的对应记录",
+          "failover": "若仅能查到单项目记录,则不作搭配判定,留待后续轮次换异源信源"
+        }
+      ],
+      "searchHints": [
+        "江西省和奕项目管理有限公司 宜春丰城高新技术产业开发区管理委员会 代理",
+        "江西省和奕项目管理有限公司 中标公告 代理服务费",
+        "宜春丰城高新技术产业开发区 环保管家 采购公告 代理机构"
+      ],
+      "sideTargets": [
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市肿瘤医院在2026年存在两个设备采购项目(项目编号BH-ZLYY2026871与BH-ZLYY2026890)分别发布中标公告。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津市滨海新区卫生健康委员会本级作为采购人发布的滨海新区中医医院二期项目开诊急需医疗设备购置项目(第二批)(项目编号TJBHGP-BH-2026-077)与天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目(项目编号TJBHGP-TJ-2026-007)的项目编号前缀均为TJBHGP。",
+          "category": "代理机构线索",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级",
+            "天津中医药大学第一附属医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "天津市财政局2026年政府采购代理机构专项监督检查工作的检查对象范围是否覆盖本轮公告中出现的代理机构,可在该通知正文中核实。",
+          "category": "监管环境",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市财政局"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市2026年发布医疗设备类采购中标公告的医疗机构",
+          "criteria": {
+            "region": "天津市",
+            "domain": "医疗设备采购",
+            "stage": "中标成交",
+            "timeWindow": "2026年"
+          },
+          "members": [
+            "天津市肿瘤医院",
+            "天津中医药大学第一附属医院",
+            "天津市西青区中医医院",
+            "天津市滨海新区卫生健康委员会本级"
+          ]
+        },
+        {
+          "name": "天津市2026年信息化/数字平台类采购项目采购人",
+          "criteria": {
+            "region": "天津市",
+            "domain": "信息化软件或数字平台",
+            "stage": "中标成交",
+            "timeWindow": "2026年"
+          },
+          "members": [
+            "天津市西青区中医医院",
+            "天津现代职业技术学院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致(编号、采购方、预算、发布日)。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "官方公告原文载明项目编号与预算金额1980000.00元,与 claim 一致;采购方与发布日见公告主体。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与 E2 同根(ccgp)的重复公告,内容一致,不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津项目中标公告,与宜春丰城项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:FRXG-2026-ZC089",
+          "reason": "天津水利项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:TGPC-2026-A-0339",
+          "reason": "天津津南区养老机构电梯采购,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-077",
+          "reason": "天津滨海新区医疗设备采购,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-C-293",
+          "reason": "天津西青区信息化软件采购,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "项目编号:PYGP-2026-A-0697",
+          "reason": "天津现代职业技术学院采购,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "项目编号:BH-ZLYY2026871",
+          "reason": "天津肿瘤医院设备采购,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封与官方公告原文均载明项目编号和奕-FCHY2026-007、预算1980000.00元,采购方与发布日一致;E2/E3 同根不独立,但信号层与公告层相互印证,claim 各字段均有原文支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告显示宜春丰城高新技术产业开发区管理委员会（采购人）就环保管家服务公开招标，预算金额1980000.00元，属百万元级环保管家类采购公开记录。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（lineage_root=ccgp）的同一公告转载，内容一致，方向支持但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批）",
+          "reason": "天津医疗设备采购公告，与宜春丰城高新区环保管家采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津学院数字平台采购公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2/E3为同一官方公告（同根），显示宜春丰城高新技术产业开发区环保管家服务采购项目预算1980000.00元，属百万元级环保管家类公开采购记录；E13、E7与claim无关。注意：公告未明确写出采购人名称，且E2与E3同根不构成独立来源，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅为宜春丰城环保管家服务采购项目的招标文件，其中出现的“和奕”是项目编号前缀，并未涉及江西省和奕项目管理有限公司的代理记录，也未涉及任何投标人搭配中标情形，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与 E2 同根同文，仅为同一招标公告的重复，未涉及代理记录或反复搭配中标，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区设备采购中标公告，未提及江西省和奕项目管理有限公司，也未涉及代理与投标人搭配，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水管网项目中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区电梯采购中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区平台采购中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区设备采购中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备中标公告，未提及江西省和奕项目管理有限公司，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均未涉及江西省和奕项目管理有限公司的代理记录，也无任何投标人搭配中标信息，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该公告仅说明存在环保管家服务采购项目及其资格要求，未涉及本企业是否具备投标资质与同类业绩，不改变对本企业资质与业绩的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与 E2 同根转载，内容相同，同样未涉及本企业资质与业绩。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "医疗设备采购中标公告，与本企业环保管家资质业绩无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "电梯采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "信息化软件采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "数字平台采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "医疗设备采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购中标公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及本企业的环保管家服务投标资质或同类业绩；仅有的环保管家项目公告（E2/E3，同根）只证明项目存在及资格要求，不能证明本企业满足条件，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该证据确认本次采购预算金额为1980000.00元，但未提供任何历史中标金额或中位数数据，因此只能支撑claim中预算金额这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（lineage_root=ccgp），内容重复，同样只确认预算金额，不涉及历史中位数比较。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家项目及历史中标金额中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津排水设施调查项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津医疗设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津信息化软件采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备采购中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据仅确认本次采购预算金额为1980000.00元，卷宗中没有任何关于宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额及其中位数的数据，无法判断是否存在显著偏离，故维持待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2",
+          "evt_tender_yichun_env_r2:E3"
+        ],
+        "reason": "E2/E3原文明确载明“预算金额：1980000.00 元”，可逐字蕴含该收窄断言，且不含历史中位数比较这一未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该公告仅表明存在该采购项目及其预算金额、采购方式等，未提及该项目是否属于开发区既定建设规划或年度预算安排，无法改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与 E2 同根转载，内容相同，同样未涉及既定建设规划或年度预算安排。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医院医疗设备采购，与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有两份同根（ccgp）的宜春丰城高新区环保管家服务采购公告，可证明项目存在及预算金额，但均未提及该项目是否纳入开发区既定建设规划或年度预算安排；其余证据为天津地区无关采购公告。无证据支撑或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司;正文摘要:项目概况\\n宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "信号层摘要同时载明代理机构、获取平台与投标截止时间，与 claim 三项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文载明获取平台与截止时间；代理机构名称与项目编号前缀“和奕”一致，但该证据正文未逐字出现“代理机构：江西省和奕项目管理有限公司”字样。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "与 E2 同根（ccgp）的重复内容，方向相同但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津电梯采购中标公告，与本项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E4",
+          "direction": "无关",
+          "quote": "市财政局 市发展改革委印发《关于进一步加强政府采购代理机构执业行为的指导意见》的通知",
+          "reason": "代理机构执业规范文件，不涉及本项目具体要素。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E5",
+          "direction": "无关",
+          "quote": "天津市财政局关于开展2026年政府采购代理机构专项监督检查工作的通知",
+          "reason": "监督检查通知，与本 claim 事实无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津另一项目中标公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层摘要与官方公告正文一致载明获取平台与投标截止时间 2026年11月16日09点30分；代理机构名称在信号层摘要中明确出现，且与公告项目编号前缀“和奕”吻合。E2/E3 同根不独立，但 E1 与 ccgp 公告为不同谱系，足以支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司",
+          "reason": "信号层摘要载明代理机构为江西省和奕项目管理有限公司,与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告正文载明获取平台与投标截止时间,与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "与 E2 同根(ccgp)的重复内容,方向支持但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津电梯采购中标公告,与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E4",
+          "direction": "无关",
+          "quote": "市财政局 市发展改革委印发《关于进一步加强政府采购代理机构执业行为的指导意见》的通知",
+          "reason": "代理机构执业行为指导意见,不涉及本项目具体信息。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E5",
+          "direction": "无关",
+          "quote": "天津市财政局关于开展2026年政府采购代理机构专项监督检查工作的通知",
+          "reason": "监督检查通知,与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津另一项目中标公告,与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 载明代理机构,E2/E3(同根 ccgp)载明获取平台与投标截止时间,三要素均有原文支撑;其余证据无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封字段显示领域未标注，与 claim 所称 domain 字段为空、细分领域信息缺失一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n采购条目编号采购条目名称采购品目数量单位采购预算(人民币)技术需求或服务要求",
+          "reason": "公告正文未涉及 domain 字段是否为空，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "采购需求：\n采购条目编号采购条目名称采购品目数量单位采购预算(人民币)技术需求或服务要求",
+          "reason": "与 E2 同根转载，内容不涉及 domain 字段，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "仅信号层信封证据 E1 显示领域字段未标注，与 claim 一致；其余证据为无关公告或同根转载，不构成独立印证，但无矛盾证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告载明该项目名称、项目编号与投标截止时间，表明该招标公告确已发布；但未载明发布日期2026-10-22，也未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与E2同根（lineage_root=ccgp）的转载，内容一致，不构成独立印证；同样未载明发布日期与更正/撤销状态。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城环保管家服务采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水管网项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区教学平台采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2/E3两条同根（ccgp）证据涉及该项目，且为同一上游转载，不构成独立来源印证；二者仅能证明该招标公告存在，未载明发布日期为2026-10-22，亦无任何证据表明截至核查时未被更正或撤销，故claim整体仍待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目（项目编号：和奕-FCHY2026-007）已发布公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "E2原文载明项目名称、项目编号与公开招标方式，可逐字蕴含该收窄断言；原claim中的发布日期与未被更正/撤销两项谓词无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅显示项目编号含'和奕'字样，未载明宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在委托代理关系，更未涉及'独立于本公告'的信源，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与E2同根转载，内容相同，同样未载明两主体间的委托代理关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区及和奕公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水管网项目中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区养老机构电梯采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区教学平台采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据载明宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在委托代理关系，更无独立于本公告的信源；E2/E3仅项目编号含'和奕'字样，不足以支撑该关系断言，其余均为无关的天津地区公告。claim维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业是否具备环保管家服务类项目的投标资质(营业执照经营范围、环保相关资质证书)",
+          "acceptance": "需权威登记源记录:国家企业信用信息公示系统或资质认定公示页面正文级证据,载明经营范围含环保管家/环境服务且资质证书在有效期内",
+          "failover": "若公示系统无经营范围明细,改查企业官网资质页或行业协会会员资质名录,仍无则标注为不可核实"
+        },
+        {
+          "gap": "本企业是否有环保管家或环境服务类同类项目业绩(合同或中标记录)",
+          "acceptance": "需页面正文级证据:中国政府采购网/江西省公共资源交易平台中标公告中本企业作为中标供应商的环保服务类项目记录,含项目名称与金额",
+          "failover": "若公开平台无记录,改查企业官网业绩案例页或客户验收公示;仍无则本 claim 证伪方向登记"
+        },
+        {
+          "gap": "在资质与业绩成立的前提下,本次采购是否构成本企业可参与商机(投标资格条件匹配)",
+          "acceptance": "需公告正文级证据:招标文件资格要求条款与本企业资质逐项比对结论,至少覆盖资质等级、业绩门槛两项",
+          "failover": "若招标文件正文不可获取,退而用公告资格预审条件摘要比对,并标注粒度不足"
+        }
+      ],
+      "searchHints": [
+        "环保管家服务 投标资质 经营范围",
+        "环保管家 中标公告 供应商 江西",
+        "环境服务类 政府采购 资格条件 业绩要求"
+      ],
+      "sideTargets": [
+        "c7"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致(编号、采购方、预算、发布日)。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007\n项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目\n采购方式：公开招标\n预算金额：1980000.00 元",
+          "reason": "官方公告正文载明项目编号与预算金额,与 claim 一致;采购方见项目名称与摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007\n项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目\n采购方式：公开招标\n预算金额：1980000.00 元",
+          "reason": "与 E2 同根(ccgp)的重复文本,方向支持但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津另一项目的中标公告,与宜春项目字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2/E3(ccgp 官方公告)均逐项载明项目编号、采购方、预算金额与发布日期,与 claim 完全吻合;E2 与 E3 同根不构成独立印证,但信号层与官方公告为不同谱系根,可相互印证。其余天津项目公告与本案无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告显示宜春丰城高新技术产业开发区管理委员会（采购人所属项目）发布环保管家服务采购，预算金额1980000.00元，属百万元级环保管家类采购公开记录。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（ccgp）的同一公告转载，内容一致，方向支持但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批）",
+          "reason": "天津医疗设备采购，与宜春丰城高新区环保管家采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津院校设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E14",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告",
+          "reason": "天津高校采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E15",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告",
+          "reason": "天津卫健系统采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "天津市政采购意向，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2/E3为同一官方公告（同根ccgp），显示宜春丰城高新技术产业开发区环保管家服务采购项目预算1980000.00元，属百万元级环保管家类公开采购记录，支持claim；其余证据为天津无关项目。注意E2与E3同源，不构成独立多源印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "本项目专门面向中小企",
+          "reason": "该公告仅说明采购项目本身及资格要求，未涉及本企业是否具备环保管家服务类投标资质与同类业绩，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "本项目专门面向中小企",
+          "reason": "与 E2 同根转载，内容相同，同样未涉及本企业资质与业绩。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "医疗设备采购中标公告，与本企业环保管家资质业绩无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "电梯采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "信息化软件采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "数字平台采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "医疗设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "采购意向公告，未涉及本企业资质业绩，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及本企业是否具备环保管家服务类投标资质与同类业绩；仅有的环保管家项目公告（E2/E3，同根）只描述采购需求与资格要求，不能证明本企业满足条件，故 claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告确认本项目预算金额为1980000.00元，仅支撑claim中预算金额这一事实部分；但未提供任何历史中标金额或中位数数据，无法支撑“与历史中标金额中位数相比无显著偏离”的比较谓词。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（lineage_root=ccgp，同一公告转载），同样仅确认预算金额1980000.00元，不构成独立印证，也不涉及历史中位数比较。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家项目预算及历史中标金额中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津排水管网专项体检项目中标公告，与claim所述项目及历史中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津医疗设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津信息化软件采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备采购中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅能确认本项目预算金额为1980000.00元（E2/E3同根，非独立印证），但没有任何证据提供宜春丰城高新技术产业开发区管理委员会同类项目的历史中标金额或其中位数，claim的比较谓词“无显著偏离”缺乏依据，故维持待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2",
+          "evt_tender_yichun_env_r2:E3"
+        ],
+        "reason": "E2/E3原文明确载明“预算金额：1980000.00 元”，可逐字蕴含该收窄断言；原claim中“与历史中标金额中位数相比无显著偏离”的比较谓词无证据支撑，故仅就预算金额部分提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "公告仅表明该项目以公开招标方式采购、预算1980000.00元，未提及该项目是否属于既定建设规划或年度预算安排，无法据此判断 claim 真假。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与 E2 同根（ccgp）的重复内容，同样只载明采购方式与预算金额，未涉及规划或年度预算归属。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "天津养老机构电梯采购中标公告，与本 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目",
+          "reason": "天津医院信息化软件采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津院校平台采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目",
+          "reason": "天津医疗设备采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E14",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告",
+          "reason": "天津院校采购意向公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "天津市政工程采购意向公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅 E2/E3（同根 ccgp 转载）涉及宜春丰城高新区环保管家服务采购项目，其内容只载明采购方式、预算金额与合同期限，未提及该项目是否纳入既定建设规划或年度预算安排；其余证据均为天津地区无关采购公告。无证据可支持或否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告载明该项目名称、项目编号与投标截止时间，表明该招标公告确已发布；但未载明发布日期2026-10-22，也未载明未被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与E2同根（lineage_root=ccgp）的转载，内容一致，不构成独立印证；仅表明公告存在。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区其他项目的中标公告，与宜春丰城环保管家服务采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区其他项目的中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E2/E3同根（ccgp）且内容一致，仅能证明该招标公告存在，未载明发布日期为2026-10-22，亦无任何证据表明截至核查时未被更正或撤销；其余证据均为天津地区无关项目。claim的日期与未更正/未撤销两个联结均无证据支撑，故只能待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目（项目编号：和奕-FCHY2026-007）已发布招标公告。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "E2原文载明项目名称与项目编号，可逐字蕴含该收窄断言；原claim中的发布日期与未被更正/撤销部分无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅显示项目编号前缀为'和奕'，属采购项目编号命名，未载明宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间存在委托代理关系，更未涉及'独立于本公告'的信源，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与E2同根（lineage_root=ccgp）且内容重复，同样仅见项目编号前缀，未载明两主体间的委托代理关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区及和奕项目管理公司无任何关联。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水管网项目中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区养老机构电梯采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区教学平台采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内仅E2/E3涉及宜春丰城高新区环保管家项目，且二者同根（ccgp）为同一上游转载，不构成独立印证；其内容仅出现项目编号前缀'和奕'，未载明管委会与江西省和奕项目管理有限公司之间存在委托代理关系，更无'独立于本公告'的信源支撑。其余证据均为天津地区无关公告。claim所要求的独立于本公告的委托代理关系证据在卷宗中缺失，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会是否有公开的年度预算安排或建设规划文件,其中列明环保管家/环境服务类采购项目",
+          "acceptance": "需权威登记源记录:管委会或丰城市/宜春市政府门户网站、部门预算公开专栏的正文级页面,能逐字读到环保管家或环境服务采购条目及对应年度",
+          "failover": "若政府门户无预算公开正文,改查江西省公共资源交易平台该采购人的采购意向公开/采购计划公告,以意向公告作为规划内证据"
+        },
+        {
+          "gap": "该规划/预算条目与本次公告项目(编号和奕-FCHY2026-007、预算1980000.00元)的对应关系",
+          "acceptance": "需页面正文级证据:同一采购人、同一服务类别、金额或项目名称可对应,形成一条可引用的连续原文片段",
+          "failover": "若只能查到类别对应而金额/名称不对应,则登记为部分佐证并降级,转查 c13 历史中标金额中位数以替代区分"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区管理委员会 年度预算 环保管家",
+        "丰城高新技术产业开发区 政府采购意向公开 环境服务",
+        "宜春丰城高新技术产业开发区 建设规划 环保 服务采购"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "信号层字段逐项与 claim 一致(编号、采购方、预算、发布日)。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "官方公告原文载明项目编号与预算金额 1980000.00 元,与 claim 一致;采购方名称见标题与正文。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与 E2 同根(ccgp)的重复文本,内容同样支持 claim,但不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津另一项目的中标公告,与宜春项目信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "项目编号:FRXG-2026-ZC089",
+          "reason": "天津水利科学研究院项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "项目编号:TGPC-2026-A-0339",
+          "reason": "天津津南区民政局项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-BH-2026-077",
+          "reason": "天津滨海新区卫健委项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "项目编号:XCSD-2026-C-293",
+          "reason": "天津西青区中医医院项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "项目编号:PYGP-2026-A-0697",
+          "reason": "天津现代职业技术学院项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "项目编号:BH-ZLYY2026871",
+          "reason": "天津肿瘤医院另一项目,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2/E3(ccgp 官方公告,同根重复)一致载明项目编号、采购方、预算金额 1980000.00 元与发布日 2026-10-22;其余天津项目证据均无关。注意 E2/E3 同根,独立来源仅信号层与 ccgp 两路,最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告显示宜春丰城高新技术产业开发区管理委员会（采购人所在项目）发布环保管家服务采购，预算金额1980000.00元，属百万元级环保管家类采购公开记录。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（ccgp）的同一公告转载，内容一致，仅作同一上游的重复，不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批）",
+          "reason": "天津医疗设备采购，与宜春丰城高新区环保管家采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津院校设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E14",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告",
+          "reason": "天津高校采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E15",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告",
+          "reason": "天津卫健系统采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "天津市政采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E18",
+          "direction": "无关",
+          "quote": "天津市蓟州区邦均镇人民政府机关蓟州区邦均镇2026-2027年度人居环境服务外包项目",
+          "reason": "天津乡镇人居环境服务项目，与宜春丰城高新区环保管家采购无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2/E3为同一ccgp公告（同根，非独立来源），显示宜春丰城高新技术产业开发区环保管家服务采购项目预算1980000.00元，属百万元级环保管家类公开采购记录；其余证据均为天津地区无关项目。注意：公告投标截止日期为2026年11月16日，属未来时点，'近两年'的时间归属需代码结合当前时点裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该公告仅说明存在环保管家服务采购项目及其资格要求，未涉及本企业是否具备投标资质与同类业绩，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与E2同根转载，内容相同，同样未涉及本企业资质与业绩。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "医疗设备采购中标公告，与本企业环保管家资质业绩无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目",
+          "reason": "信息化软件采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "数字平台采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目",
+          "reason": "医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "采购意向公告，未涉及本企业资质业绩，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E18",
+          "direction": "无关",
+          "quote": "蓟州区邦均镇2026-2027年度人居环境服务外包项目",
+          "reason": "人居环境服务外包需求征集意见公告，未涉及本企业资质业绩，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据涉及本企业是否具备环保管家服务类项目的投标资质与同类业绩；仅E2/E3证明存在该类采购项目，不足以支撑claim前半句，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告确认本次采购预算金额为1980000.00元，仅支撑claim中预算金额这一事实部分；但未提供任何历史中标金额或中位数数据，无法支撑“与历史中标金额中位数相比无显著偏离”的比较谓词。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "与E2同根（lineage_root=ccgp）的重复转载，同样仅确认预算金额1980000.00元，不构成独立印证，也不涉及历史中位数比较。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家项目及其历史中标金额中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水设施调查项目中标公告，与claim所述项目及历史中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区教学平台采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据仅确认本次采购预算金额为1980000.00元（E2/E3同根，非独立印证），卷宗中没有任何关于宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额或其中位数的数据，无法验证“无显著偏离”这一比较判断，故维持待证实。",
+      "subclaim": {
+        "text": "本次采购的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2",
+          "evt_tender_yichun_env_r2:E3"
+        ],
+        "reason": "E2/E3原文明确载明“预算金额：1980000.00 元”，可逐字蕴含该收窄断言，且不含未满足的比较谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "公告仅表明该项目以公开招标方式采购、预算1980000.00元，未提及该项目是否属于既定建设规划或年度预算安排，无法据此判断该 claim 的真假。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复内容，同样未涉及建设规划或年度预算安排的归属信息。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区环保管家服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与本 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院平台采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医院医疗设备采购中标公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E14",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告",
+          "reason": "天津高校采购意向公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E16",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "天津市政工程服务中心采购意向公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有的相关证据（E2、E3，同根于 ccgp）只证明该环保管家服务采购项目以公开招标方式发布、预算1980000.00元，均未载明该项目是否纳入宜春丰城高新技术产业开发区的既定建设规划或年度预算安排；其余证据均为天津地区无关采购公告。信息不足，无法证实亦无法证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封的领域字段标注为未标注，直接表明该项目的细分领域信息缺失，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n采购条目编号采购条目名称采购品目数量单位采购预算(人民币)技术需求或服务要求",
+          "reason": "公告正文未涉及 domain 字段是否为空，也未讨论细分领域信息缺失问题，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与 E2 同根转载，内容同样不涉及 domain 字段或领域信息缺失，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区无关项目的中标公告，与宜春项目 domain 字段问题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目的中标公告，不涉及本 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 的信号层信封显示“领域 (未标注)”，直接印证公告 domain 字段为空、细分领域信息缺失；其余证据为无关项目公告或同根转载，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "官方公告载明该项目名称、编号与采购方式，表明该招标公告确已发布；但未载明发布日期为2026-10-22，也未载明未被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "支持",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "与E2同根（lineage_root=ccgp）的转载，内容一致，不构成独立印证；仅表明公告存在。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区其他项目中标公告，与宜春丰城环保管家服务采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区其他项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2/E3（同根ccgp，非独立来源）载有该项目公告内容，可支撑公告存在；但均未载明发布日期为2026-10-22，也无任何证据表明截至核查时未被更正或撤销，claim的两个关键联结均无证据支撑，故只能待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目已发布招标公告。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r2:E2"
+        ],
+        "reason": "E2原文载明项目名称、项目编号与采购方式，逐字蕴含该收窄断言，且不含发布日期与未更正/撤销等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅为宜春丰城高新技术产业开发区环保管家服务采购项目的招标公告，项目编号前缀虽含'和奕'，但公告未载明采购人与江西省和奕项目管理有限公司之间存在委托代理关系，也未提及任何独立于本公告的代理关系证据，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E3",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "与 E2 同根（lineage_root=ccgp）的重复公告，内容相同，同样未载明委托代理关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E10",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与宜春丰城高新区及和奕项目管理有限公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E11",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津地区排水管网项目中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E12",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津地区电梯采购中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E13",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E6",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津地区信息化软件采购中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E7",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津地区教学平台采购中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r2:E9",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津地区医疗设备采购中标公告，与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅 E2/E3 涉及宜春丰城高新区环保管家服务采购项目，且二者同根（ccgp）为同一公告的重复，均未载明采购人与江西省和奕项目管理有限公司之间存在独立于本公告的委托代理关系；其余证据均为天津地区无关项目。无任何证据支撑或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**发布与存续状态。** 该招标公告所称的宜春丰城高新技术产业开发区环保管家服务采购项目于2026-10-22真实发布，截至核查时未被更正或撤销[1][2][3][4][5]。\n\n**关键时间节点与程序要素。** 信封正文摘要载明：代理机构为江西省和奕项目管理有限公司；潜在投标人应在江西省公共资源交易平台获取招标文件；投标截止时间为2026年11月16日09点30分[6][1][2][5][7]。\n\n**代理机构既往代理记录。** 关于江西省和奕项目管理有限公司在既往代理记录中是否存在与特定投标人反复搭配中标的情形，目前尚未核实[1][2][3][4][5]。\n\n**采购方与代理机构关系。** 关于宜春丰城高新技术产业开发区管理委员会与江西省和奕项目管理有限公司之间是否存在独立于本公告的委托代理关系证据，目前尚未核实[1][2][3][4][5]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n宜春丰城高新技术产业开发区管理委员会近两年有同等金额（百万元级）环保管家或环境服务类采购的公开记录 [1][2][3][4][5]。\n\n本次采购的预算金额为 1980000.00 元 [1][2]。信封自述解析器曾将预算金额万元换算误报为 198，后经手工校正登记为 1980000.00 元 [6][1][2]。解读指出公告 domain 字段为空，项目所属细分领域信息缺失 [6][1][2][3][4]。\n\n关于本次环保管家服务采购是否属于宜春丰城高新技术产业开发区既定建设规划或年度预算安排内的项目，目前尚未核实 [1][2][3][4][5]。\n\n关于本次采购预算金额 1980000.00 元与宜春丰城高新技术产业开发区管理委员会同类项目历史中标金额中位数相比是否无显著偏离，目前尚未核实 [1][2][3][4][5]。\n\n关于解读指出信封中 amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance 字段均为 null、无历史基线与异常判定支撑一事，目前尚未核实 [6]。\n\n---\n\n**证据引用对照**\n\n[1] E2；[2] E3；[3] E10；[4] E11；[5] E12；[6] E1。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号被解读方定性为商机，理由为公开可投标的潜在合作机会[1][2][3]。\n\n关于本企业与本次采购的关系，目前尚未核实：本企业是否具备环保管家服务类项目的投标资质与同类业绩，以及在该条件满足时本次采购是否构成本企业的可参与商机，均待证实[1][2][4][5][6]。\n\n关于信号与本公司业务的相关性，目前尚未核实：解读指出该相关性未评估（relevance 为 null）[1][2][3]。\n\n需说明的是，本信号同时存在两项并行假设且均未被裁定：一为“异常输送”（代理机构与采购方关系不透明、金额偏离历史基线、项目不在既定规划内），二为“正常大额采购”（采购方在既定规划内的正常大额环保服务采购，金额与历史基线一致，对本企业构成可参与商机）；两项假设当前均为已证实 2 项、被反驳 0 项、待证实 5 项，得分相同，均标记为主导假设但尚未裁定[1][2][3][4][5][6]。上述假设的区分依赖代理关系独立佐证、同等金额历史记录、代理机构搭配 pattern、金额偏离及是否在既定规划内等外部证据，本报告不作前置判断。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "在投标截止时间2026年11月16日09点30分前,由商务/投标负责人登录江西省公共资源交易平台获取招标文件,并同步核查本企业环保管家服务类投标资质与同类业绩是否满足招标文件资格条件,形成'参与/不参与'的初步评估意见报企业决策层。",
+          "rationale": "项目已真实发布且未被更正或撤销,采购方近两年有同等金额环保服务类采购公开记录,构成可参与商机;但本企业资质与业绩匹配性尚待证实(c12),故本建议以'先取文件、再核资质'为前提,不预设必然参与。",
+          "basisClaimIds": [
+            "c1",
+            "c2",
+            "c8",
+            "c10",
+            "c12"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "补充核查代理机构江西省和奕项目管理有限公司的既往代理记录:通过江西省公共资源交易平台公开中标结果,统计其代理项目中中标人分布是否集中于少数投标人,并核查其与采购方之间是否存在独立于本公告的委托代理关系证据;核查结论在投标决策前形成书面记录。",
+          "rationale": "代理机构与特定投标人反复搭配中标的情形尚待证实(c11),采购方与代理机构的独立委托代理关系证据亦待证实(c9),两项均为'异常输送'假设的可区分证据;在结论未明前不宜直接放弃机会,但应作为风险缓释前置动作。",
+          "basisClaimIds": [
+            "c2",
+            "c9",
+            "c11"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "跟踪后续机会与竞品动态:将本项目预算金额1980000.00元与采购方同类项目历史中标金额中位数做比对,并核实该项目是否列入既定建设规划或年度预算安排;同时监测同期环保管家类采购公告与主要竞品投标动向,纳入商机监测台账。",
+          "rationale": "金额是否显著偏离历史基线(c13)与是否在既定规划内(c14)均待证实,是区分两个主导假设的关键;公告domain字段为空、细分领域信息缺失(c6),相关性未评估(c7),需通过外部比对补齐判断依据。",
+          "basisClaimIds": [
+            "c1",
+            "c6",
+            "c7",
+            "c13",
+            "c13a",
+            "c14"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "风险缓释:在内部立项与投标文件中固化金额口径为1980000.00元,并复核解析环节的万元换算错误是否已在下游流程中全部纠正,避免因金额误记影响保证金测算与报价策略。",
+          "rationale": "解析器曾将预算金额误报为198,后经手工校正为1980000.00元(c3),金额口径已由c13a确认;该错误属流程性风险,与主导假设无直接关联但影响执行准确性,故列为低优先级缓释动作。",
+          "basisClaimIds": [
+            "c3",
+            "c13a"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

@@ -66,6 +66,27 @@
    "origin": "eval/topk",
    "migrated_at": "2026-10-11",
    "notes": "金标随原件迁移,内容逐字未改;新增 claim_kind 为机械标注(口径见 MANIFEST)"
+  },
+  {
+   "case_id": "v0.6-重录波入册(15案)",
+   "golden_verified": true,
+   "origin": "eval/bench_staging(重录波 r1 全量重录金标)",
+   "migrated_at": "2026-10-25",
+   "notes": "Phase2 终审落地:用户人工抽查改判通过(6案135条含64改判,通过率100%)后整体采纳 LLM 二稿;15案 golden verified=true+case.json enabled=true+meta.qc.checked_by=Jiu-26。κ 抽检读数 1.000/1.000 系\"终值=LLM二稿落盘+人工抽查确认\"协议的必然结果,度量的是抽检确认非全量独立双标注,不可与 DRBench κ=0.683 横比;有效读数为人工抽检通过率。三旧案 linlu/lishi/zhongshan 已完成 LLM 核对(46条:agree 34/改判12[待→已7自证漏报族+已→待5过度断言族]),顶层 verified 留待人工终审后补入(届时17→20案升v1.0)。回放配对修复:align_from_meta 白名单改 META_KEYS 同源派生(新增开关不再漏),evaluate flag_map 补全+布尔 on/off 序列化。"
+  },
+  {
+   "case_id": "v1.0-全量入册(20案)",
+   "golden_verified": true,
+   "origin": "eval/bench_staging(重录波 r1 全量重录金标)",
+   "migrated_at": "2026-10-25",
+   "notes": "三旧案(linlu/lishi/zhongshan)用户终审通过(46 条零改动,agree 34/改判 12 已采),置位后迁入;17→20 案升 v1.0。protocol=LLM 辅助核对+人工终审(重录波全量)。供给半 15 条已并入 strength(2026-10-25)。"
+  },
+  {
+   "case_id": "(dataset)",
+   "golden_verified": null,
+   "origin": "v1.0",
+   "migrated_at": "2026-10-25",
+   "notes": "规模更正:MANIFEST 原记 382(corpus 255/world 127,自 v0.6 的 336 起带 +38 偏移)与逐文件实加不符;按 20 案 golden.json 逐案重计=344(corpus 176/world 168,kind 全显式无缺失),domains 同步按 meta 实测更正(未标注 8,非 13)。评测读数不受影响(打分器按 golden 文件实数计,A_w 分母未变)。"
   }
  ]
 }

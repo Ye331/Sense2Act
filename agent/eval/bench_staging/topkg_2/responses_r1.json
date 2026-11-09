@@ -1,0 +1,4190 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender，tender.projectName 为“DR数字化摄影机采购项目公开招标公告”，采购单位为“北京市密云区中医医院”，金额 158.0 万元，属于公开招标形成的潜在投标/合作机会；relevance.explanation 显示“项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600”，且 domain 为“医学影像与PACS”，与企业画像中的医学影像、PACS 方向吻合，故定性为商机。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "正常大额采购",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "该采购单位历史金额基线含 4 个模拟样本（amountHistory.simulatedHistoryCount=4），不代表真实历史证据充分，需先补齐真实历史采购金额基线",
+        "该采购单位历史最相似项目为模拟样本（noveltyHistory.mostSimilarProject.dataOrigin=simulated），需补充真实历史项目以核实本次采购的新颖性",
+        "contentSourceNote 说明未抓取官方正文，需补齐招标公告官方正文以核实金额、参数与采购需求"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-d748c0de48ea423c，项目名称“DR数字化摄影机采购项目公开招标公告”，采购方北京市密云区中医医院，金额 1580000.0 元，发布日期 2026-09-17。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定后续异常判断。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封 amountAnomaly 检测器记录：本项目金额 158.0 万元，为该采购单位过去 5 条有效金额中位数（34.0 万元）的 4.65 倍，金额异常得分 0.704。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "金额偏离是“异常输送”假设的核心触发点，且该数字断言被多条假设依赖。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封 frequencyAnomaly 检测器记录：截至当天近 30 天该采购单位采购 1 次，已完整观测的 4 个历史窗口平均 0.5 次，比值 2.00，频率异常得分 0.500。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "频次与金额同时异常是异常输送假设的事实组成部分，需独立固化。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "信封 noveltyAnomaly 检测器记录：该采购单位历史最相似项目为“【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）”（2025-10-29/模拟样本），相似度 0.736，新颖性异常得分 0.264。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "新颖性基线含模拟样本，影响“新方向扩张”假设的可信度。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "信封 relevance 检测器记录：项目与企业业务画像的语义相似度为 0.608，达到准入阈值 0.600。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "相关性是商机定性的准入依据，但仅略高于阈值，需外部核实实际业务匹配。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读将本信号定性为“商机”，理由为公开招标形成的潜在投标/合作机会，且领域“医学影像与PACS”与企业画像吻合。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是结论节起点，但其依据含模拟样本与未抓取正文的缺口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "信封 amountHistory 与 noveltyHistory 均含 4 个模拟样本（simulatedHistoryCount=4），历史基线不代表真实历史证据充分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱金额与新颖性异常的证明力，是结论节的关键限定。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "信封 contentSourceNote 说明：基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "未抓取官方正文意味着金额与采购需求均未经第一方原文核实，是全部外部调查的起点。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "北京市密云区中医医院在 2026-09-17 发布了“DR数字化摄影机采购项目公开招标公告”这一采购公告。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "公告是否真实发布是全部商机判断的前提，若为误发或撤销则整条信号失效。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "该招标公告在官方渠道（如中国政府采购网或北京市公共资源交易平台）存在对应原文，且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "官方原文与撤销状态决定信号真实性，是结论节能否成立的第一道闸门。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "北京市密云区中医医院与本次 DR 设备供应商（若已确定）之间存在独立于本公告的供应关系信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "供应关系是否有独立佐证可区分正常采购与异常输送。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "供应",
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "北京市密云区中医医院近两年有同等金额（百万元级）医疗设备采购的公开记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "若为真则支持正常大额采购假设、若为假则削弱该假设，是金额异常的关键区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "北京市密云区中医医院既往公开采购记录中，采购方式以公开招标为主。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "采购方式模式可区分正常采购与规避竞争式输送。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本次 DR 数字化摄影机采购属于北京市密云区中医医院既定年度设备购置或建设规划的一部分。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划可区分“正常大额采购”与“异常输送”，是核心可区分断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "本企业（医疗AI/医学影像方向）具备参与 DR 数字化摄影机采购项目的资质与产品能力。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "本企业能否投标决定商机是否成立，是影响与后果方向的关键断言。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "本次采购的招标文件对投标人资格（如医疗器械经营许可、注册证）设有本企业可满足的门槛。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "资格门槛决定本企业能否实际参与，是机会成立的条件性断言。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c17",
+          "text": "北京市密云区中医医院既往采购项目中存在与本次金额量级相当且由同一供应商连续承接的记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "若为真则支持异常输送假设、若为假则削弱该假设，是假设倒推的可区分断言。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c18",
+          "text": "北京市密云区中医医院在 2025-10-29 前后发布过“2025年度设备购置采购项目”公告，且该公告为真实记录而非模拟样本。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "核实最相似项目是否真实存在，决定新颖性异常与“新方向扩张”假设的基线可信度。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京市密云区中医医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "异常输送",
+          "description": "金额为历史中位数 4.65 倍且频次同时异常，可能存在非正常利益输送；成立条件是金额偏离无业务解释、采购方式规避竞争、且既往存在同供应商连续承接记录。可区分 claim：c12（同等金额采购记录）、c14（是否属于既定规划）、c17（同供应商连续承接）。",
+          "claimIds": [
+            "c2",
+            "c3",
+            "c7",
+            "c8",
+            "c12",
+            "c14",
+            "c17"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "正常大额采购",
+          "description": "本次为医院设备更新或扩容的正常公开招标，金额偏离可由设备单价与配置解释；成立条件是既往有同等金额采购、采购方式以公开招标为主、且属于既定规划。可区分 claim：c12、c13、c14。",
+          "claimIds": [
+            "c2",
+            "c7",
+            "c8",
+            "c12",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张",
+          "description": "医院在医学影像与PACS方向新增投入，对本企业构成可参与的新商机；成立条件是公告真实、本企业具备资质与产品能力、且招标门槛可满足。可区分 claim：c10（公告真实未撤销）、c15（本企业能力）、c16（资格门槛）。",
+          "claimIds": [
+            "c4",
+            "c5",
+            "c8",
+            "c10",
+            "c15",
+            "c16",
+            "c18"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "官方招标公告原文（含完整采购需求、技术参数、预算明细）在何处可获取？",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "北京市密云区中医医院真实（非模拟）历史采购金额基线是多少？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "本次采购是否已确定供应商或是否存在倾向性条款？",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "本企业是否具备 DR 设备或医学影像相关投标资质与注册证？",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "该公告是否在发布后被更正、延期或撤销？",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "北京市密云区中医医院既往公开采购中是否存在质疑投诉或违规记录？",
+          "relatedClaimId": "c13"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院;预算金额 1580000.0 元;发布日期 2026-09-17",
+          "reason": "该证据逐项载明 claim 中的项目编号、项目名称、采购方、金额与发布日期，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍",
+          "reason": "仅讨论金额异常评分，不改变信封字段本身真伪的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.736(比较基数 5 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608",
+          "reason": "相关性评分与信封字段真伪无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 一条信号层证据支持信封字段，其余为异常检测评分；且所有证据同根（signal_layer），不构成独立来源印证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 1580000.0 元",
+          "reason": "基础字段给出预算金额 1580000.0 元，与 claim 中 158.0 万元一致，为金额数值提供旁证。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704。",
+          "reason": "该证据逐字复述了 claim 的全部数值与倍数关系，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测与金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.264",
+          "reason": "新颖性检测不涉及金额或中位数。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608",
+          "reason": "相关性检测与金额异常无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字给出 claim 全部数值（158.0 万元、中位数 34.0 万元、4.65 倍、得分 0.704），E1 独立佐证预算金额 1580000.0 元；其余证据与金额无关。注意 E2 自述历史基线含 4 个模拟样本，但 claim 仅陈述检测器记录内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院",
+          "reason": "仅提供项目基础字段，不含频率异常检测数值，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "该证据讲的是金额异常检测，与频率异常检测的数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "该证据逐字给出 claim 所述的全部频率异常检测数值，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与频率异常数值无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述了 claim 的全部数值（近 30 天 1 次、4 个历史窗口平均 0.5 次、比值 2.00、得分 0.500），其余证据为其他检测器或基础字段，不构成矛盾；claim 为对检测器记录的事实性转述，故意见为已证实（最终由代码按独立来源规则裁定）。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院",
+          "reason": "仅提供项目基础字段，未涉及新颖性检测器的最相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测结果，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "频率异常检测结果，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）』(2025-10-29/模拟样本),相似度 0.736(比较基数 5 个历史项目),新颖性异常得分 0.264",
+          "reason": "逐字包含 claim 所述最相似项目名称、日期、模拟样本标注、相似度 0.736 与新颖性异常得分 0.264，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测结果，与新颖性检测器记录无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E4 逐字复现了 claim 的全部关键数值与项目名称，其余证据为其他检测器输出，不构成矛盾；但 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "该证据只给出项目基础字段，未涉及相关性检测得分或阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "该证据讨论金额异常得分，与语义相似度 0.608 及阈值 0.600 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "该证据讨论频率异常得分，与相关性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讨论新颖性得分，与相关性检测的相似度数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "该证据逐字给出语义相似度 0.608 并声明达到准入阈值 0.600，直接支撑 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E5 逐字记载相似度 0.608 达到阈值 0.600，与 claim 完全一致；其余证据为其他检测器输出，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "该证据表明本项目为公开招标公告，且领域为医学影像与PACS，支持“公开招标形成的潜在投标/合作机会”与“领域吻合”这两部分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测",
+          "reason": "金额异常检测只说明金额偏离历史中位数，不涉及商机定性或领域吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与商机定性、领域吻合无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测不改变对商机定性或领域吻合的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "语义相似度达到准入阈值，支持“领域与企业画像吻合”这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据支持公开招标属性与领域吻合，但“商机”定性本身及“潜在投标/合作机会”的解读仅由同一信号层谱系证据支撑，缺乏独立来源印证，故意见为待证实。",
+      "subclaim": {
+        "text": "该采购项目为公开招标公告，领域为医学影像与PACS，与企业业务画像的语义相似度达到准入阈值。",
+        "evidenceIds": [
+          "evt_topkg_2_r1:E1",
+          "evt_topkg_2_r1:E5"
+        ],
+        "reason": "原 claim 含“商机”定性与“潜在投标/合作机会”解读，证据仅能支撑公开招标属性与领域吻合这一收窄部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "仅列基础字段，未涉及 amountHistory/noveltyHistory 的模拟样本数量。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "支持",
+          "quote": "历史基线含 4 个模拟样本,不代表真实历史证据充分。",
+          "reason": "直接陈述金额异常检测历史基线含 4 个模拟样本且不代表真实历史证据充分，支撑 claim 的 amountHistory 部分与结论。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "已完整观测的 4 个历史窗口平均 0.5 次",
+          "reason": "频率检测提及 4 个历史窗口，但未说明其为模拟样本，也未涉及 amountHistory/noveltyHistory。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "支持",
+          "quote": "历史基线含 4 个模拟样本,不代表真实历史证据充分。",
+          "reason": "新颖性检测直接陈述历史基线含 4 个模拟样本且不代表真实历史证据充分，支撑 claim 的 noveltyHistory 部分与结论。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测未涉及历史样本构成。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 与 E4 分别逐字陈述 amountHistory 与 noveltyHistory 历史基线含 4 个模拟样本且不代表真实历史证据充分，与 claim 一致；但二者同根（signal_layer），不构成独立印证，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院;预算金额 1580000.0 元;发布日期 2026-09-17;领域 医学影像与PACS。",
+          "reason": "该证据只列出信号层基础字段，未涉及信封 contentSourceNote 的生成方式，也未说明是否抓取官方正文或补造字段，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704。",
+          "reason": "该证据讨论金额异常检测得分，与 contentSourceNote 是否基于已有字段生成、是否抓取正文无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500。",
+          "reason": "该证据讨论频率异常检测，与信封 contentSourceNote 的生成来源说明无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）』(2025-10-29/模拟样本),相似度 0.736(比较基数 5 个历史项目),新颖性异常得分 0.264。",
+          "reason": "该证据讨论新颖性检测，不涉及 contentSourceNote 的生成方式或是否抓取官方正文。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600。",
+          "reason": "该证据讨论相关性检测得分，与 contentSourceNote 的生成来源说明无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层基础字段与检测器评分，没有任何一条描述信封 contentSourceNote 的生成方式、是否抓取官方正文或是否补造字段，无法印证或反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c10 属世界断言类：需在官方渠道（中国政府采购网或北京市公共资源交易平台）找到与信封字段（项目编号 R-d748c0de48ea423c、项目名称“DR数字化摄影机采购项目公开招标公告”、采购方北京市密云区中医医院、金额 1580000.0 元、发布日期 2026-09-17）对应的公告原文，确认其存在且未被更正或撤销。",
+          "acceptance": "需页面正文级证据：官方站点公告详情页正文中同时出现采购单位名称、项目名称与金额（或项目编号），且页面无更正/撤销/终止公告标记；仅搜索结果摘要或转载页不算。",
+          "failover": "若官方站点检索无果，改用北京市公共资源交易平台或密云区政府采购栏目二次检索；仍无果则记录为“官方渠道未检索到”，转查 c9（公告发布事实）的异源佐证，并考虑将 c10 标为证伪候选。"
+        },
+        {
+          "gap": "若 c10 原文锚定成功，进一步核对该公告是否附带招标文件或资格条件章节，以支撑 c16（投标人资格门槛）与 c15（本企业能力匹配）的后续查证。",
+          "acceptance": "需公告详情页或附件级证据：出现资格要求条款（如医疗器械经营许可、注册证）原文片段；仅有公告标题不算。",
+          "failover": "若公告页无附件或资格条款不可见，则 c16 改由其他采购公告的资格条款样本类比，并在台账标注证据粒度降级。"
+        }
+      ],
+      "searchHints": [
+        "北京市密云区中医医院 DR数字化摄影机采购项目 公开招标公告",
+        "中国政府采购网 密云区中医医院 DR 1580000",
+        "R-d748c0de48ea423c 招标公告"
+      ],
+      "sideTargets": [
+        "c9",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）在 2026 年同期发布了编号为 HYGP-2026-C-185 与 HYGP-2026-C-186 的两个储备地块看护及除草、苫盖服务公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）上述两个公告（HYGP-2026-C-185、HYGP-2026-C-186）的采购预算金额、服务期限与中标结果可在官方渠道查到原文。",
+          "category": "采购行为",
+          "parent": "c19",
+          "entityNames": [
+            "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心）"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "天津市第一中心医院在 2026 年发布了编号为 GLZB2026-F-170 的病理科基础设备租赁项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市第一中心医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c22",
+          "text": "天津市第一中心医院近两年有病理科相关设备采购或租赁的公开记录。",
+          "category": "采购行为",
+          "parent": "c21",
+          "entityNames": [
+            "天津市第一中心医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c23",
+          "text": "天津市药品检验研究院在 2026 年发布了编号为 YHCG2026-S-042 的药品安全检验检测设备更新项目（第二批第2次）公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市药品检验研究院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c24",
+          "text": "天津市药品检验研究院该设备更新项目标注为“第二批第2次”，此前存在同项目第一批或首次招标的公开记录。",
+          "category": "采购行为",
+          "parent": "c23",
+          "entityNames": [
+            "天津市药品检验研究院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c25",
+          "text": "天津财经大学在 2026 年发布了编号为 TGPC-2026-A-0401 的多媒体设备采购项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津财经大学"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c26",
+          "text": "天津科技大学在 2026 年发布了编号为 SHGP-2026-A367 的循环反应精馏实验设备等设备采购项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津科技大学"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c27",
+          "text": "天津市滨海新区发展和改革委员会机关在 2026 年发布了编号为 TJBHGP-BH-2026-080 的油气长输管道保护技术服务项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区发展和改革委员会机关"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c28",
+          "text": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局）在 2026 年发布了编号为 ECOGP-TDZX-2026-005 的环境检测服务项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局）"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c29",
+          "text": "天津市滨海新区卫生健康委员会本级在 2026 年发布了编号为 JTXG-2026-ZC-036 的新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c30",
+          "text": "天津市河东区机关事务服务中心机关在 2026 年发布了编号为 TJHD-2026-A-0003 的车辆购置项目公开招标公告。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市河东区机关事务服务中心机关"
+          ],
+          "priority": 2,
+          "sectionIndex": 2,
+          "relationType": null,
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市 2026 年发布公开招标公告的市级医疗卫生机构",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "招标采购",
+            "orgType": "医疗卫生机构（医院、药品检验研究院、卫生健康委员会）"
+          },
+          "members": [
+            "天津市第一中心医院",
+            "天津市药品检验研究院",
+            "天津市滨海新区卫生健康委员会本级"
+          ]
+        },
+        {
+          "name": "天津市 2026 年发布公开招标公告的高等院校",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "招标采购",
+            "orgType": "高等院校"
+          },
+          "members": [
+            "天津财经大学",
+            "天津科技大学"
+          ]
+        },
+        {
+          "name": "天津市 2026 年发布公开招标公告的区级政府机关及事业单位",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "招标采购",
+            "orgType": "区级政府机关/事业单位"
+          },
+          "members": [
+            "天津市滨海新区发展和改革委员会机关",
+            "天津市河东区机关事务服务中心机关",
+            "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局）"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院;预算金额 1580000.0 元;发布日期 2026-09-17",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 158.0 万元",
+          "reason": "金额异常检测仅复述金额并给出异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.736(比较基数 5 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608",
+          "reason": "相关性检测与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "项目编号:YHCG2026-S-042",
+          "reason": "天津药品检验研究院的另一项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "项目编号:ECOGP-TDZX-2026-005",
+          "reason": "中新天津生态城环境检测服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "项目编号:JTXG-2026-ZC-036",
+          "reason": "滨海新区卫健委项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "项目编号:GLZB2026-F-170",
+          "reason": "天津市第一中心医院设备租赁项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJHD-2026-A-0003",
+          "reason": "河东区机关事务服务中心车辆购置项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E1 逐项载明与 claim 完全一致的信封字段；其余证据为检测器评分或无关的天津项目公告，不构成矛盾。注意 E1 与检测器证据同根（signal_layer），独立来源有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告无关，不能证明其存在或未被更正撤销。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内十条证据均为其他项目的招标公告，无一条对应 claim 所指的特定招标公告，既不能证明其在官方渠道存在，也不能证明其未被更正或撤销；且各证据同根（ccgp），不构成独立印证。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市药品检验研究院的设备更新招标公告，与北京市密云区中医医院及其 DR 设备供应商均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津滨海新区的医疗服务招标公告，不涉及密云区中医医院或 DR 设备供应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市第一中心医院的设备租赁项目，与密云区中医医院及其 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津科技大学的实验设备采购公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津财经大学的多媒体设备采购公告，与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部五条证据均为天津地区其他单位的招标公告，均未涉及北京市密云区中医医院或其 DR 设备供应商，无法为 claim 提供任何独立于本公告的供应关系佐证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院无关，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该公告涉及中新天津生态城生态环境局的环境检测服务采购，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区卫生健康委员会的基本医疗和基本公共卫生服务项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及天津市第一中心医院的病理科基础设备租赁项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及天津市河东区机关事务服务中心的车辆购置项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及天津科技大学的实验设备采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该公告涉及天津市土地利用事务中心的储备地块看护及除草、苫盖服务，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该公告涉及天津市土地利用事务中心的储备地块看护及除草、苫盖服务，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及天津财经大学的多媒体设备采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及天津市滨海新区发展和改革委员会的油气长输管道保护技术服务项目，与北京市密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市各单位的招标采购公告，无一涉及北京市密云区中医医院，也未提供该院近两年医疗设备采购金额的任何信息，无法支持或反驳 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市药品检验研究院的采购公告，与北京市密云区中医医院无关，不能说明该院的采购方式分布。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是中新天津生态城生态环境局的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市第一中心医院的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是天津市河东区机关事务服务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津科技大学的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津财经大学的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发展和改革委员会的采购公告，与北京市密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的采购公告，无一条涉及北京市密云区中医医院的采购记录，无法支持或反驳该院采购方式以公开招标为主的断言；且证据同根于 ccgp，不构成独立印证。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津市第一中心医院的病理科设备租赁项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津市河东区机关事务服务中心的车辆购置项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的实验设备采购项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的储备地块看护服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的储备地块看护服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位的采购公告，无一涉及北京市密云区中医医院或其DR数字化摄影机采购，无法支持或反驳该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品检验检测设备更新项目，与DR数字化摄影机采购及本企业资质产品能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务采购，与DR设备及医疗AI企业能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗与公共卫生服务项目，未涉及DR数字化摄影机采购或企业资质产品能力。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科基础设备租赁，非DR数字化摄影机采购，亦不反映本企业资质与产品能力。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与医疗AI/医学影像及DR设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购，与DR数字化摄影机及本企业能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "地块看护除草服务，与医疗影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "地块看护除草服务，与医疗影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购，与DR数字化摄影机及医疗AI企业资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务，与医疗影像设备采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为与DR数字化摄影机采购及本企业资质产品能力无关的其他招标公告，无任何证据支持或反驳该claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "仅含项目名称与编号，未涉及投标人资格条款内容。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据仅为招标公告标题与项目编号，均未载明投标人资格门槛（医疗器械经营许可、注册证等）的具体内容，无法判断本企业是否可满足，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市各单位的招标公告，未涉及北京市密云区中医医院，也未提及任何既往采购记录、金额量级或同一供应商连续承接的信息，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市的药品检验机构，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及天津生态城的环境检测服务，与密云区中医医院的设备购置公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的医疗服务项目，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津的医院设备租赁，与密云区中医医院的设备购置公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津的车辆购置，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津的油气管道保护服务，与密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为天津市其他单位的招标采购公告，无一提及北京市密云区中医医院或“2025年度设备购置采购项目”，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 1580000.0 元",
+          "reason": "基础字段确认项目金额 158 万元，与 claim 中金额一致，但未涉及中位数与异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "该检测器记录逐字包含 claim 的全部数值与倍数关系，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与金额异常 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测与金额异常 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测与金额异常 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次）",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器记录逐字包含 claim 全部数值（158.0 万元、中位数 34.0 万元、4.65 倍、得分 0.704），E1 独立确认金额 158 万元；其余证据无关。注意 E2 自述历史基线含 4 个模拟样本，但 claim 仅陈述检测器记录内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院",
+          "reason": "仅提供项目基础字段，不含频率异常检测数值，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "逐字包含 claim 所述全部数值，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与频率异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "其他采购单位公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述 claim 全部数值（近30天1次、4窗口均值0.5、比值2.00、得分0.500），其余证据无关；但 E3 与 claim 同源于信号层检测器，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院",
+          "reason": "仅提供项目基础字段，未涉及新颖性检测器的最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "频率异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）』(2025-10-29/模拟样本),相似度 0.736(比较基数 5 个历史项目),新颖性异常得分 0.264",
+          "reason": "逐字包含 claim 所述最相似项目名称、日期、模拟样本标记、相似度 0.736 与新颖性异常得分 0.264，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "天津其他采购公告，与密云区中医医院新颖性检测记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 的全部关键数值与项目名称，其余证据均不涉及新颖性检测器记录，故该 claim 成立。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "仅提供项目基础字段，未涉及相关性检测得分或阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测，与语义相似度无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与相关性检测得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "该证据逐字包含 claim 所述相似度 0.608 与阈值 0.600 及达标结论。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim 的检测记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "其他地区无关项目公告，不涉及本 claim 的检测记录。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E5 为信号层相关性检测器原始记录，逐字载明相似度 0.608 达到阈值 0.600，与 claim 完全一致；其余证据均为其他检测器或其他项目，不改变判断。注意 E5 与 claim 同属 signal_layer 谱系，最终独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "该证据表明本项目是公开招标公告，且领域为医学影像与PACS，支持“公开招标形成的潜在投标/合作机会”以及“领域与企业画像吻合”这两点。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测",
+          "reason": "金额异常检测不涉及商机定性，也不涉及领域吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与商机定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测与商机定性无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "该证据直接支持“领域与企业画像吻合”这一判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次）",
+          "reason": "这是另一采购单位的公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目",
+          "reason": "这是另一采购单位的公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目",
+          "reason": "这是另一采购单位的公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "这是另一采购单位的公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "这是另一采购单位的公告，与本案 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 表明本项目是公开招标公告，且领域为医学影像与PACS；E5 表明项目与企业业务画像的语义相似度达到准入阈值。这两条证据共同支持该 claim 的定性。其余证据与本案无关。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市的药品检验设备更新项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及天津生态城的环境检测服务采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的医疗服务项目，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津市第一中心医院的设备租赁，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津河东区的车辆购置，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的实验设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津储备地块看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津储备地块看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的油气管道保护服务，与密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各单位的招标采购公告，无一条提及北京市密云区中医医院或“DR数字化摄影机采购项目”，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 为世界断言类未决 claim：需在官方渠道找到 2026-09-17 北京市密云区中医医院“DR数字化摄影机采购项目公开招标公告”的原文记录，以确认公告真实存在（信封自证类 c1-c8 已全部裁定，剩余价值只在外部信源）。",
+          "acceptance": "需页面正文级证据：官方采购公告页面载明采购单位、项目名称、公告日期与金额，且与信封字段一致；仅搜索摘要或转载标题不算查到。",
+          "failover": "若官方门户检索无结果，改查北京市公共资源交易平台或区级政府采购栏目；仍无则记录为未查到并转 c10 的撤销/更正核查。"
+        },
+        {
+          "gap": "在锚定公告原文后，核对公告是否被更正或撤销（c10 的核心缺口），以区分“公告真实有效”与“已撤销/更正”。",
+          "acceptance": "需权威登记源记录：同一项目编号下存在更正公告或撤销公告条目，或明确无此类条目的官方列表页。",
+          "failover": "若无法获取更正/撤销状态，降级为仅确认原文存在，并在报告中标注撤销状态未核实。"
+        }
+      ],
+      "searchHints": [
+        "北京市密云区中医医院 DR数字化摄影机采购项目 公开招标公告",
+        "密云区中医医院 2026 设备采购 招标 中国政府采购网",
+        "R-d748c0de48ea423c 招标公告"
+      ],
+      "sideTargets": [
+        "c10",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京市密云区中医医院是否存在公开可查的年度设备购置/建设规划或预算文件，且其中列有 DR 数字化摄影机（或医学影像设备）采购条目",
+          "acceptance": "需权威登记源记录：医院官网、区卫健委/财政局公开的预算或采购意向公开文本中出现该院年度设备购置计划条目，且条目可对应 DR 或医学影像设备；仅第三方转载或摘要不算",
+          "failover": "若查不到规划文件，改查该院 2026 年度部门预算公开表中的设备购置科目金额，以预算科目级证据替代"
+        },
+        {
+          "gap": "该院既往（近两年）公开采购记录中是否存在百万元级医疗设备采购，以判断本次金额是否属常规量级",
+          "acceptance": "需页面正文级证据：中国政府采购网或北京市公共资源交易平台上的中标/成交公告正文，含采购单位、金额、设备类别字段",
+          "failover": "若官方平台检索受限，改查北京市密云区人民政府网站政务公开栏目的采购结果公示，仍无则登记为查无并转 c13"
+        }
+      ],
+      "searchHints": [
+        "北京市密云区中医医院 2026年度 设备购置 预算",
+        "密云区中医医院 DR 数字化摄影机 采购意向",
+        "密云区中医医院 医疗设备 中标公告 2025"
+      ],
+      "sideTargets": [
+        "c12",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "天津市数据发展中心机关在 2026 年发布了至少两个独立编号的信息化运维服务项目中标公告（TGPC-2026-D-1078 与 TGPC-2026-D-1082）。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市数据发展中心机关"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c20",
+          "text": "天津市滨海新区卫生健康委员会本级在 2026 年就滨海新区中医医院二期项目发布了至少两个独立编号的医疗设备购置中标公告（TJBHGP-BH-2026-077 与 XCSD-2026-A-836）。",
+          "category": "采购行为",
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c21",
+          "text": "天津市人民医院急诊改造配套医疗设备采购项目（TGPC-2026-A-0351）与天津市第一中级人民法院 UPS 系统改造项目（TGPC-2026-A-0350）的项目编号前缀同为 TGPC-2026-A，且序号相邻。",
+          "category": "编号特征",
+          "parent": null,
+          "entityNames": [
+            "天津市人民医院",
+            "天津市第一中级人民法院机关"
+          ],
+          "priority": 2,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c22",
+          "text": "天津市红桥区应急管理局机关与天津市滨海新区融媒体中心在 2026 年均发布了政府采购意向公告，且截至本轮证据未见对应中标公告。",
+          "category": "采购阶段",
+          "parent": null,
+          "entityNames": [
+            "天津市红桥区应急管理局机关",
+            "天津市滨海新区融媒体中心"
+          ],
+          "priority": 2,
+          "sectionIndex": 2
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市 2026 年发布信息化运维类中标公告的市级机关单位",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "中标成交",
+            "keyword": "信息化运维"
+          },
+          "members": [
+            "天津市数据发展中心机关"
+          ]
+        },
+        {
+          "name": "天津市 2026 年发布医疗设备购置类中标公告的医疗机构及主管单位",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "中标成交",
+            "keyword": "医疗设备"
+          },
+          "members": [
+            "天津市滨海新区卫生健康委员会本级",
+            "天津市人民医院"
+          ]
+        },
+        {
+          "name": "天津市 2026 年发布采购意向公告但未见中标公告的机关单位",
+          "criteria": {
+            "region": "天津市",
+            "year": 2026,
+            "stage": "采购意向",
+            "followUp": "无对应中标公告"
+          },
+          "members": [
+            "天津市红桥区应急管理局机关",
+            "天津市滨海新区融媒体中心"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院;预算金额 1580000.0 元;发布日期 2026-09-17",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 158.0 万元",
+          "reason": "仅复述金额并做异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测，与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.736(比较基数 5 个历史项目)",
+          "reason": "新颖性检测，不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608",
+          "reason": "相关性评分，与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "其他采购单位、其他项目编号的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明与 claim 完全一致的信封字段；其余证据为检测评分或其他项目公告，不构成矛盾。注意 E1 与检测器证据同根（signal_layer），独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告无对应关系，不能证明其存在或未被更正撤销。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指公告无对应关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内十条证据均为其他项目的招标公告，无一条对应 claim 所指的特定招标公告，既不能证明其在官方渠道存在，也不能证明其未被更正或撤销；且全部证据同根（ccgp），不构成独立印证。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告涉及天津市的药品检验设备，与北京市密云区中医医院及 DR 设备供应商均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告涉及天津滨海新区的基层医疗服务项目，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及天津的医院病理科设备租赁，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及高校实验设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及高校多媒体设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及天津滨海新区中医医院的医疗设备购置，与北京市密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及天津滨海新区中医医院的医疗设备购置，与北京市密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E18",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津人民医院的急诊设备采购，与密云区中医医院及 DR 供应商无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区的招标或中标公告，未涉及北京市密云区中医医院，也未涉及任何 DR 设备供应商，无法佐证该供应关系，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "采购主体为天津市药品检验研究院，与北京市密云区中医医院无关，不涉及该院设备采购记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "采购主体与内容均与密云区中医医院医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "为天津滨海新区基本医疗服务项目，非密云区中医医院设备采购。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "主体为天津市第一中心医院且为设备租赁，与密云区中医医院采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "为车辆购置项目，与医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "主体为天津科技大学，设备为实验设备，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "为地块看护除草服务，与医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "为地块看护除草服务，与医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "主体为天津财经大学，采购多媒体设备，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "为油气管道保护技术服务，与医疗设备采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的招标采购公告，无一条涉及北京市密云区中医医院，也未提供该院近两年百万元级医疗设备采购的任何记录，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的采购项目，与北京市密云区中医医院无关，不能说明该院的采购方式分布。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城生态环境局的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津市滨海新区卫生健康委员会的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津市第一中心医院的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津市河东区机关事务服务中心的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津市滨海新区发展和改革委员会的采购项目，与北京市密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的公开招标公告，无一条涉及北京市密云区中医医院的采购记录，无法支持或反驳该院采购方式以公开招标为主的断言，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及天津市第一中心医院的病理科设备租赁，与密云区中医医院DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及车辆购置，与DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及天津科技大学的实验设备采购，与密云区中医医院DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该公告涉及地块看护服务，与医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该公告涉及地块看护服务，与医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及多媒体设备采购，与密云区中医医院DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E18",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院设备采购，与密云区中医医院DR采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的采购公告，无一涉及北京市密云区中医医院或其DR数字化摄影机采购，无法证实或证伪该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品检验检测设备更新项目，与DR数字化摄影机采购及本企业资质产品能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务项目，与DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，非设备采购，不涉及DR设备或企业资质能力。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科基础设备租赁项目，与DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与医疗影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与DR数字化摄影机无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "地块看护及除草服务项目，与医疗AI/医学影像及DR设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "地块看护及除草服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购项目，与DR数字化摄影机及医疗影像资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购网其他项目的招标公告标题，无一条涉及DR数字化摄影机采购项目，也无任何关于本企业资质或产品能力的信息，无法支持或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "仅给出项目名称与编号，未涉及投标人资格门槛内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "仅项目标题与编号，无资格条件信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "仅项目标题与编号，未提及医疗器械经营许可或注册证等门槛。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "仅项目标题与编号，无资格要求内容。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目标题，与医疗器械资格门槛无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "仅项目标题与编号，无投标人资格条款。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "服务类项目标题，未涉及医疗器械资格门槛。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "同上，无资格条件信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购标题，与医疗器械经营许可、注册证门槛无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "技术服务项目标题，未涉及投标人资格门槛。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据仅为招标公告标题与项目编号，均未包含招标文件中投标人资格条款（医疗器械经营许可、注册证等）的具体内容，无法判断门槛是否为本企业可满足，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市药品检验研究院的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是中新天津生态城生态环境局的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市第一中心医院的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是天津市河东区机关事务服务中心的车辆购置招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津科技大学的设备采购招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的看护及除草服务招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的看护及除草服务招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津财经大学的多媒体设备采购招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发展和改革委员会的油气管道保护技术服务招标公告，与北京市密云区中医医院既往采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为天津市各单位的招标采购公告，无一涉及北京市密云区中医医院，也未提及任何既往采购项目、金额量级或同一供应商连续承接的记录，对 claim 不构成支持或矛盾，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市的药品检验机构，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及天津生态城的环境检测服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的医疗服务项目，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津的医院设备租赁，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津的车辆购置，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津的管道保护服务，与密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位的招标采购公告，无一涉及北京市密云区中医医院或其“2025年度设备购置采购项目”，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 1580000.0 元",
+          "reason": "基础字段确认项目金额为158.0万元，与claim金额一致，但不涉及中位数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "该检测器记录逐字包含claim全部要素：金额、中位数、倍数、得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次）",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2检测器记录逐字包含claim全部数值要素，E1佐证金额；其余证据无关。注意E2自述历史基线含4个模拟样本，但claim仅陈述检测器记录内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告",
+          "reason": "仅提供项目基础字段，未涉及新颖性检测器的最相似项目、相似度或新颖性得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）』(2025-10-29/模拟样本),相似度 0.736(比较基数 5 个历史项目),新颖性异常得分 0.264",
+          "reason": "逐字包含 claim 所述最相似项目名称、日期、相似度 0.736 与新颖性异常得分 0.264，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "其他地区无关公告，不涉及本 claim 的新颖性检测记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "其他地区无关公告，不涉及本 claim 的新颖性检测记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "其他地区无关公告，不涉及本 claim 的新颖性检测记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "其他地区无关公告，不涉及本 claim 的新颖性检测记录。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "其他地区无关公告，不涉及本 claim 的新颖性检测记录。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 所述新颖性检测记录的全部要素（最相似项目名称、2025-10-29/模拟样本、相似度 0.736、新颖性异常得分 0.264），其余证据与该检测记录无关。注意 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市的药品检验设备更新项目，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及天津生态城的环境检测服务采购，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的医疗服务项目，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津第一中心医院的病理科设备租赁，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津河东区的车辆购置，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的实验设备采购，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津储备地块的看护服务，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津储备地块的看护服务，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与密云区中医医院的DR采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的油气管道保护服务，与密云区中医医院的DR采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各单位的招标采购公告，无一涉及北京市密云区中医医院或“DR数字化摄影机采购项目”，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c17",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京市密云区中医医院既往采购项目中，是否存在与本次金额量级（百万元级）相当且由同一供应商连续承接的记录",
+          "acceptance": "需权威登记源（中国政府采购网/北京市公共资源交易平台）的公告正文级记录，能逐条列出同一供应商在该院承接的百万元级项目及时间序列",
+          "failover": "若官方渠道检索不到连续承接记录，改查中标公告聚合类信源（如招标网中标公示栏目）并标注信源等级；仍无则记为未证实"
+        },
+        {
+          "gap": "若存在同一供应商连续承接，该供应商身份与承接项目金额、时间是否可锚定",
+          "acceptance": "需页面正文级证据载明供应商名称、项目金额与中标日期，可与本次公告采购方名称对应",
+          "failover": "若仅能锚定供应商名称而无法锚定金额/日期，降级为部分证实并登记缺口"
+        }
+      ],
+      "searchHints": [
+        "密云区中医医院 中标公告 供应商",
+        "北京市密云区中医医院 医疗设备 采购 中标",
+        "密云区中医医院 DR 数字化摄影机 中标"
+      ],
+      "sideTargets": [
+        "c12",
+        "c13"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "天津市肿瘤医院在 2026 年发布了项目编号为 BH-ZLYY2026891 的设备采购项目中标公告。",
+          "category": "采购公告存在性",
+          "parent": "c10",
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c20",
+          "text": "天津市肿瘤医院在 2026 年发布了项目编号为 BH-ZLYY2026886 的设备采购项目中标公告。",
+          "category": "采购公告存在性",
+          "parent": "c10",
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c21",
+          "text": "天津市肿瘤医院同一批设备采购项目存在两个相邻项目编号（BH-ZLYY2026891 与 BH-ZLYY2026886）的中标公告。",
+          "category": "采购模式",
+          "parent": "c19",
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c22",
+          "text": "天津医科大学眼科医院在 2026 年发布了项目编号为 TGPC-2026-D-1105 的物业管理项目中标公告。",
+          "category": "采购公告存在性",
+          "parent": "c10",
+          "entityNames": [
+            "天津医科大学眼科医院"
+          ],
+          "priority": 3,
+          "sectionIndex": 2
+        },
+        {
+          "id": "c23",
+          "text": "上述三条中标公告的官方原文页面可访问，且公告中载明的中标供应商名称可被逐字摘录。",
+          "category": "证据可核验性",
+          "parent": "c19",
+          "entityNames": [
+            "天津市肿瘤医院",
+            "天津医科大学眼科医院"
+          ],
+          "priority": 4,
+          "sectionIndex": 2
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市三级专科医院近一年有公开采购中标记录",
+          "criteria": {
+            "region": "天津市",
+            "orgType": "三级专科医院",
+            "timeWindow": "近一年",
+            "signal": "在中国政府采购网天津分网有中标成交公告"
+          },
+          "members": [
+            "天津市肿瘤医院",
+            "天津医科大学眼科医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院;预算金额 1580000.0 元;发布日期 2026-09-17",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "本项目金额 158.0 万元",
+          "reason": "金额异常检测仅复述金额并给出异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 1 次",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "相似度 0.736(比较基数 5 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.608",
+          "reason": "相关性评分与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "项目编号:YHCG2026-S-042",
+          "reason": "天津另一采购项目公告，与密云区中医医院信封无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "项目编号:ECOGP-TDZX-2026-005",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "项目编号:JTXG-2026-ZC-036",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "项目编号:GLZB2026-F-170",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "项目编号:TJHD-2026-A-0003",
+          "reason": "无关项目公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一直接对应信封字段的 E1 与 claim 完全一致，但 E1 与 E2–E5 同根（signal_layer），不构成独立来源印证；E10–E14 为无关的天津项目公告。缺乏独立第二来源，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是另一项目的招标公告，与 claim 所指的特定招标公告是否在官方渠道存在原文、是否被更正或撤销无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内十条证据均为其他项目的招标公告，未涉及 claim 所指的特定招标公告，既不能证明其在官方渠道存在原文，也不能证明其未被更正或撤销，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院及其 DR 设备供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告涉及天津滨海新区的基层医疗服务项目，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及天津市第一中心医院的病理科设备租赁，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及天津科技大学的实验设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及天津财经大学的多媒体设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京市密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京市密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E18",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院的急诊设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E26",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院的设备采购，与密云区中医医院及 DR 供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E27",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院的设备采购，与密云区中医医院及 DR 供应商无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的招标或中标公告，未涉及北京市密云区中医医院，也未涉及任何 DR 设备供应商，无法佐证该院与供应商之间存在独立于本公告的供应关系信源。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院无关，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城生态环境局的环境检测服务采购，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津市滨海新区卫生健康委员会的基本医疗和基本公共卫生服务项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津市第一中心医院的病理科基础设备租赁项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津市河东区机关事务服务中心的车辆购置项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津科技大学的实验设备采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的储备地块看护及除草、苫盖服务，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津市土地利用事务中心的储备地块看护及除草、苫盖服务，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购项目，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津市滨海新区发展和改革委员会的油气长输管道保护技术服务项目，与北京市密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的招标采购公告，无一涉及北京市密云区中医医院，也未提供任何关于该院近两年医疗设备采购金额的公开记录，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市药品检验研究院的采购公告，与北京市密云区中医医院无关，不能说明该院的采购方式。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是中新天津生态城生态环境局的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市第一中心医院的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是天津市河东区机关事务服务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津科技大学的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津财经大学的采购公告，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发展和改革委员会的采购公告，与北京市密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他单位的采购公告，无一条涉及北京市密云区中医医院，无法支持或反驳该院既往采购方式以公开招标为主的断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告涉及天津市药品检验研究院的设备更新项目，与北京市密云区中医医院的年度设备购置或建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告涉及天津市第一中心医院的病理科设备租赁，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告涉及天津市河东区机关事务服务中心的车辆购置，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告涉及天津科技大学的实验设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该公告涉及天津市土地利用事务中心的看护及除草服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该公告涉及天津市土地利用事务中心的看护及除草服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及天津财经大学的多媒体设备采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E18",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院的急诊改造配套设备采购，与密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他单位的采购公告，无一涉及北京市密云区中医医院或其年度设备购置/建设规划，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品检验检测设备更新项目，与DR数字化摄影机采购及本企业资质产品能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务项目，与DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，非设备采购，不涉及DR设备或企业资质能力。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科基础设备租赁项目，与DR数字化摄影机采购无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与医疗AI/医学影像及DR设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "实验设备采购项目，与DR数字化摄影机无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "地块看护及除草服务项目，与DR设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "地块看护及除草服务项目，与DR设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购项目，与DR数字化摄影机及医疗影像无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与DR设备采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购网其他项目的招标公告，无一条涉及DR数字化摄影机采购项目，也无任何关于本企业资质或产品能力的信息，无法支持或反驳该claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据是天津市药品检验研究院的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据是中新天津生态城生态环境局的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据是天津市第一中心医院的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据是天津市河东区机关事务服务中心的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据是天津科技大学的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据是天津市土地利用事务中心的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据是天津财经大学的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据是天津市滨海新区发展和改革委员会的招标公告，与北京市密云区中医医院既往采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市各单位的招标公告，无一提及北京市密云区中医医院、其既往采购项目、金额量级或同一供应商连续承接情况，对 claim 不构成任何支持或反驳，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市的药品检验机构，与北京市密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及天津的生态环境局，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及天津滨海新区的卫生健康委员会，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该证据涉及天津市的医院，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该证据涉及天津的车辆采购，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该证据涉及天津的高校，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该证据涉及天津的土地看护服务，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津的高校，与密云区中医医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及天津的管道保护服务，与密云区中医医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各单位的招标采购公告，无一条提及北京市密云区中医医院或“2025年度设备购置采购项目”，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "支持",
+          "quote": "预算金额 1580000.0 元",
+          "reason": "基础字段确认项目金额为158.0万元，与claim金额一致，但不含中位数与得分信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "支持",
+          "quote": "本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "该检测器记录逐字复述了claim的全部数值与倍数、得分，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，不涉及金额中位数或金额异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次）",
+          "reason": "其他采购单位公告，与claim数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目",
+          "reason": "其他采购单位公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2检测器记录逐字包含claim全部数值（158.0万元、中位数34.0万元、4.65倍、得分0.704），E1基础字段佐证金额158万元；其余证据无关。注意E2自述历史基线含4个模拟样本，但claim仅陈述检测器记录内容，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-d748c0de48ea423c;项目名称 DR数字化摄影机采购项目公开招标公告;采购方 北京市密云区中医医院",
+          "reason": "仅提供项目基础字段，未涉及新颖性检测器的最相似项目、相似度或异常得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 158.0 万元,为该采购单位过去 5 条有效金额中位数(34.0 万元)的 4.65 倍,金额异常得分 0.704",
+          "reason": "金额异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 1 次,已完整观测的 4 个历史窗口平均 0.5 次,比值 2.00,频率异常得分 0.500",
+          "reason": "频率异常检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）』(2025-10-29/模拟样本),相似度 0.736(比较基数 5 个历史项目),新颖性异常得分 0.264",
+          "reason": "逐字包含 claim 所述最相似项目名称、日期、模拟样本标记、相似度 0.736 与新颖性异常得分 0.264，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.608,达到准入阈值 0.600",
+          "reason": "相关性检测，与新颖性检测器记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "天津其他采购公告，与密云区中医医院新颖性检测记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "天津其他采购公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 所述新颖性检测记录的全部要素（最相似项目名称、2025-10-29/模拟样本、相似度 0.736、新颖性异常得分 0.264），其余证据均不涉及该检测器输出。注意该记录本身基于含 4 个模拟样本的历史基线，但 claim 仅陈述检测器记录内容，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_2_r1:E10",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告的采购人是天津市药品检验研究院，项目为药品安全检验检测设备更新，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E11",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该公告的采购人是中新天津生态城生态环境局，项目为环境检测服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E12",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告的采购人是天津市滨海新区卫生健康委员会本级，项目为基本医疗和基本公共卫生服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E13",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "该公告的采购人是天津市第一中心医院，项目为病理科基础设备租赁，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E14",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "该公告的采购人是天津市河东区机关事务服务中心机关，项目为车辆购置，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E15",
+          "direction": "无关",
+          "quote": "天津科技大学 天津科技大学循环反应精馏实验设备等设备采购项目 (项目编号:SHGP-2026-A367)公开招标公告",
+          "reason": "该公告的采购人是天津科技大学，项目为循环反应精馏实验设备等设备采购，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E6",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（五） (项目编号:HYGP-2026-C-185)公开招标公告",
+          "reason": "该公告的采购人是天津市土地利用事务中心，项目为储备地块看护及除草、苫盖服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E7",
+          "direction": "无关",
+          "quote": "天津市土地利用事务中心（天津市中国国际矿业大会综合服务中心） 2026-2028年度储备地块看护及除草、苫盖服务（六） (项目编号:HYGP-2026-C-186)公开招标公告",
+          "reason": "该公告的采购人是天津市土地利用事务中心，项目为储备地块看护及除草、苫盖服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E8",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告的采购人是天津财经大学，项目为多媒体设备采购，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_2_r1:E9",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告的采购人是天津市滨海新区发展和改革委员会机关，项目为油气长输管道保护技术服务，与北京市密云区中医医院的DR数字化摄影机采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各单位的公开招标公告，采购人与项目内容均与“北京市密云区中医医院”“DR数字化摄影机采购项目”无关，既不能支持也不能否定该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "官方渠道（中国政府采购网或北京市公共资源交易平台）是否存在与信封字段（项目编号 R-d748c0de48ea423c、项目名称“DR数字化摄影机采购项目公开招标公告”、采购方北京市密云区中医医院、金额 1580000.0 元、发布日期 2026-09-17）对应的公告原文",
+          "acceptance": "需官方登记源页面正文级证据：页面须同时出现项目编号或项目名称与采购单位名称，且金额、发布日期与信封一致；仅标题命中不算查到",
+          "failover": "若官方渠道无对应记录，改查北京市密云区中医医院官网或区卫健委公告栏的同名公告，仍无则记为证伪线索并转 c9 口径重述"
+        },
+        {
+          "gap": "该公告是否被更正、废标或撤销（即当前是否仍为有效在办状态）",
+          "acceptance": "需官方页面上的更正/废标/撤销公告记录，或原公告页面仍在线且无更正标注；需页面正文级证据",
+          "failover": "若无法判定状态，降级为“存在但状态未明”，并在报告中标注不确定性，不再追加调用"
+        }
+      ],
+      "searchHints": [
+        "中国政府采购网 北京市密云区中医医院 DR数字化摄影机 公开招标公告",
+        "R-d748c0de48ea423c 招标公告",
+        "北京市公共资源交易平台 密云区中医医院 数字化摄影机"
+      ],
+      "sideTargets": [
+        "c9",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京市密云区中医医院近两年是否存在百万元级医疗设备采购的公开记录（c12 为 h1 与 h2 的关键区分点：若存在同等金额记录，则 h2「正常大额采购」得分上升；若不存在，则 h1「异常输送」的金额偏离无业务解释条件更受支持）",
+          "acceptance": "需权威登记源记录：在中国政府采购网或北京市公共资源交易平台检索到该采购单位近两年（2024-09 至 2026-09）单笔金额≥100 万元的医疗设备类采购公告或中标公告，需页面正文级证据含采购单位名称、金额、日期、项目名称",
+          "failover": "若官方平台无检索结果，改查北京市密云区人民政府网站财政公开/采购公告栏目，或北京市卫健委设备采购公示；仍无则记为「未检索到公开记录」，不得以推测填补"
+        },
+        {
+          "gap": "若第一环锚定到该采购单位身份与历史项目列表，进一步核对其采购方式分布（公开招标 vs 单一来源/竞争性磋商），以同时服务 c13",
+          "acceptance": "需页面正文级证据：至少 2 条该单位历史采购公告的「采购方式」字段原文",
+          "failover": "若历史项目列表不可得，仅保留第一环结论，c13 留待后续轮次"
+        }
+      ],
+      "searchHints": [
+        "北京市密云区中医医院 医疗设备 采购公告",
+        "密云区中医医院 中标公告 2025",
+        "中国政府采购网 密云区中医医院 DR"
+      ],
+      "sideTargets": [
+        "c13",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本节的证据显示，北京市密云区中医医院作为采购方，其采购项目的基本要素已在信封信息中得到确认。信封载明：项目编号 R-d748c0de48ea423c，项目名称“DR数字化摄影机采购项目公开招标公告”，采购方北京市密云区中医医院，金额 1580000.0 元，发布日期 2026-09-17 [1][2][3][4][5]。上述项目编号、项目名称、采购方、金额与发布日期均属已证实信息。\n\n关于该院于 2026-09-17 发布“DR数字化摄影机采购项目公开招标公告”这一采购公告行为本身，目前尚未核实；现有证据仅指向信封所载要素，尚不足以将该发布行为确认为事实 [6][7][8][9][10]。\n\n需说明的是，本节仅就主体与事件背景作事实投影，不涉及金额偏离、采购方式或供应商承接等情形的研判，相关判断留待后续章节处理。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n本节围绕“DR数字化摄影机采购项目公开招标公告”相关时间线与关联方关系，逐项列示各待核实事项的当前证据状态。以下各项均属待证实断言，目前尚未核实，不得作为事实引用。\n\n**一、公告原文与存续状态。** 关于该招标公告在官方渠道（如中国政府采购网或北京市公共资源交易平台）存在对应原文且未被更正或撤销的说法，目前尚未核实。给定证据列表 [1][2][3][4][5] 为该项的候选来源，但现有摘录不足以确认官方渠道原文的存在及其未被更正或撤销的状态。\n\n**二、同等金额采购记录。** 关于北京市密云区中医医院近两年有同等金额（百万元级）医疗设备采购公开记录的说法，目前尚未核实。候选证据 [1][2][3][4][5] 尚不能支撑该结论。\n\n**三、既定规划归属。** 关于本次 DR 数字化摄影机采购属于该院既定年度设备购置或建设规划一部分的说法，目前尚未核实。候选证据 [1][4][5][6][7] 未提供可确认其归属既定规划的连续原文。\n\n**四、与供应商的独立供应关系。** 关于北京市密云区中医医院与本次 DR 设备供应商（若已确定）之间存在独立于本公告的供应关系信源佐证的说法，目前尚未核实。候选证据 [1][3][4][6][8] 未显示可确认的独立信源佐证；且供应商是否已确定本身亦未在给定上下文中得到确认。\n\n**五、既往采购方式结构。** 关于该院既往公开采购记录中采购方式以公开招标为主的说法，目前尚未核实。候选证据 [1][2][3][4][5] 未提供可支撑该比例结构的记录。\n\n**六、同供应商连续承接记录。** 关于该院既往采购项目中存在与本次金额量级相当且由同一供应商连续承接的记录的说法，目前尚未核实。候选证据 [1][2][3][4][5] 未显示此类连续承接记录。\n\n**七、2025-10-29 前后设备购置公告。** 关于该院在 2025-10-29 前后发布过“2025年度设备购置采购项目”公告、且该公告为真实记录而非模拟样本的说法，目前尚未核实。候选证据 [1][2][3][4][5] 尚不能确认该公告的发布时间与真实性。\n\n**小结。** 上述七项均处于待证实状态，本节不作事实认定。相关假设的成立与否，取决于上述事项后续能否取得官方渠道原文及可核查的公开采购记录予以印证。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本节的记录对象为“DR数字化摄影机采购项目公开招标公告”。以下各项均按信封（envelope）检测器记录如实列出。\n\n**金额异常。** 信封 amountAnomaly 检测器记录：本项目金额 158.0 万元，为该采购单位过去 5 条有效金额中位数（34.0 万元）的 4.65 倍，金额异常得分 0.704 [1][2][3][4][5]。\n\n**频率异常。** 信封 frequencyAnomaly 检测器记录：截至当天近 30 天该采购单位采购 1 次，已完整观测的 4 个历史窗口平均 0.5 次，比值 2.00，频率异常得分 0.500 [3][1][2][4][5]。\n\n**新颖性异常。** 信封 noveltyAnomaly 检测器记录：该采购单位历史最相似项目为“【模拟】密云区中医医院2025年度设备购置采购项目公开招标公告（2025年10月第1期）”（2025-10-29/模拟样本），相似度 0.736，新颖性异常得分 0.264 [4][1][2][3][5]。\n\n**相关性。** 信封 relevance 检测器记录：项目与企业业务画像的语义相似度为 0.608，达到准入阈值 0.600 [5][1][2][3][4]。\n\n**历史基线构成。** 信封 amountHistory 与 noveltyHistory 均含 4 个模拟样本（simulatedHistoryCount=4），历史基线不代表真实历史证据充分 [2][4][1][3][5]。\n\n**内容来源说明。** 信封 contentSourceNote 说明：基于本条记录已有字段生成，未抓取官方正文，未补造金额、参数或中标结果。该项目前尚未核实 [1][2][3][4][5]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号被解读为“商机”，其依据是公开招标形成的潜在投标/合作机会，且招标领域“医学影像与PACS”与企业画像吻合 [1][2][3][4][5]。该定性已获证实。\n\n关于本企业（医疗AI/医学影像方向）是否具备参与 DR 数字化摄影机采购项目的资质与产品能力，目前尚未核实 [1][2][3][4][5]。\n\n关于本次采购的招标文件是否对投标人资格（如医疗器械经营许可、注册证）设有本企业可满足的门槛，目前尚未核实 [1][2][3][4][5]。\n\n上述两项待证实事项分别对应“新方向扩张”假设的成立条件之一，在核实前不宜作为事实引用。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "补充核查：通过官方渠道（中国政府采购网/北京市公共资源交易平台）核验该公告原文是否存在、是否被更正或撤销，并调取招标文件确认投标人资格门槛（医疗器械经营许可、注册证等）与本企业资质匹配情况。",
+          "rationale": "公告真实性（c10）与资格门槛（c16）均为待证实，而这两项是判断能否参与的前置条件；c8 已证实当前记录未抓取官方正文，仅基于已有字段生成，故须先补证再谈参与。本建议不依赖单一主导假设，为后续所有动作的共同前提。",
+          "basisClaimIds": [
+            "c10",
+            "c16",
+            "c8",
+            "c1"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "跟踪后续机会：将本项目纳入商机监测清单，持续跟踪公告进展与中标结果，同时评估本企业在医学影像/PACS 方向的产品能力与 DR 整机采购要求的差距，形成是否投标的初步评估意见供企业决策。",
+          "rationale": "c5 显示语义相似度 0.608 刚过准入阈值 0.600，c6 已证实该信号被定性为商机且领域与企业画像吻合，但 c15（本企业具备资质与产品能力）仍待证实，故建议以评估与跟踪为主，不预设投标结论。前提：若 c15 核查为否，则本建议降级为纯监测。",
+          "basisClaimIds": [
+            "c5",
+            "c6",
+            "c15"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "风险缓释：在参与评估中同步核查该采购单位近两年同等金额设备采购记录、既往采购方式分布及是否存在同供应商连续承接情形，作为判断本次采购竞争性与合规性的依据。",
+          "rationale": "主导假设为“异常输送”（h1），其成立条件依赖 c12、c13、c17，三者均待证实；c2 已证实金额为中位数 4.65 倍、c3 已证实频次比值 2.00，异常信号客观存在但尚无业务解释。本建议用于验证或排除 h1，避免在信息不足时贸然投入投标资源。",
+          "basisClaimIds": [
+            "c2",
+            "c3",
+            "c12",
+            "c13",
+            "c17"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "补充核查：确认历史基线数据的真实性——核实 2025-10-29“2025年度设备购置采购项目”公告是否为真实记录，并评估 4 个模拟样本对金额与新颖性基线的影响，必要时重建该采购单位的真实历史画像。",
+          "rationale": "c7 已证实 amountHistory 与 noveltyHistory 各含 4 个模拟样本，c4 显示最相似项目本身为模拟样本，c18 待证实；若基线失真，则 c2 的 4.65 倍偏离与 h1/h2 的区分依据均需重新评估。本建议为上述判断提供数据基础，不直接指向参与决策。",
+          "basisClaimIds": [
+            "c7",
+            "c4",
+            "c18",
+            "c2"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

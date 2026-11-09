@@ -1,0 +1,40 @@
+{
+  "case_id": "tender_zhongshan_yiqi",
+  "title": "中山大学柔性电子学院高分辨显微成像系统采购项目",
+  "source": "real",
+  "envelope": "eval/bench/tender_zhongshan_yiqi/envelope.json",
+  "responses": "eval/bench/tender_zhongshan_yiqi/responses_r1.json",
+  "event_id": "evt_tender_zhongshan_yiqi_r1",
+  "run_args": {
+    "max_rounds": 6,
+    "assoc": "entity_text"
+  },
+  "budget": {
+    "s6_opinion_max": 40,
+    "llm_calls_max": 60
+  },
+  "enabled": true,
+  "recorded_at": "2026-10-23 重录波 r1(统一 18 案全量重录)",
+  "pipeline_note": "统一重录波 AV=4c9751c,三开关 on;金标照新案流程基于 r1 重生成(旧稿归档 golden_v0_1011.json)",
+  "meta": {
+    "kind": "tender",
+    "domain": "科研仪器设备",
+    "difficulty": {
+      "n_clues": null,
+      "clue_sources": null,
+      "same_source_ratio": null,
+      "history_pollution": null,
+      "distractors": null
+    },
+    "claims_total": 14,
+    "claims_corpus": 14,
+    "claims_world": 0,
+    "qc": {
+      "verified": true,
+      "checked_by": "Jiu-26",
+      "checked_at": "2026-10-25",
+      "protocol": "LLM 辅助核对 + 人工终审(三旧案重生成稿终审通过,2026-10-25)",
+      "origin_suite": "bench 回灌首批(2026-10-11)"
+    }
+  }
+}

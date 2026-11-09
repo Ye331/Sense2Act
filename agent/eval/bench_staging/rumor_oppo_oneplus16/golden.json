@@ -1,0 +1,286 @@
+{
+  "case_id": "rumor_oppo_oneplus16",
+  "event_id": "evt_rumor_oppo_oneplus16_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明:事件编号 evt_news_e6b0586431959dc8e455239b,主体名 OPPO,主体信用代码为空,传闻摘要为 OnePlus 15 vs OnePlus 16: What are the upgrades?,来源 other,信号时间 2026-10-13T03:31:53+00:00。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "线索正文称 OnePlus 16 与 OnePlus 15 共享相似设计:6.78 英寸直屏、窄边框、直角边框。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:6.78 英寸直屏/窄边框/直角边框相似设计系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "解读指出该传闻仅有 Gizmochina 单一媒体转述,缺少 OPPO/OnePlus 官方信源与发布时间。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "解读指出 subjectCreditCode 为空,主体身份未经工商编码核验。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "OnePlus 16 的发布事件在 OPPO/OnePlus 官方渠道真实发生,且未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "OPPO 与 OnePlus 之间存在品牌归属或母子关系,且该关系有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "OnePlus 与高通之间存在芯片供应关系,且该关系有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c16",
+      "text": "OnePlus 与苹果公司在高端智能手机市场构成竞争关系,且该关系有独立于本公告的信源佐证。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c17",
+      "text": "OPPO/OnePlus 近两年有按代际节奏发布旗舰机型的公开记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c18",
+      "text": "Gizmochina 近两年有对未发布产品进行前瞻性报道且事后被官方证实的公开记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:待证实保守正确;claim_kind=corpus 系 S1b 标注方差(核对面为 Gizmochina 历史报道记录,实质 world),终审可复核 kind"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c19",
+      "text": "OnePlus 16 的 2nm Snapdragon 芯片、9,000mAh 电池、200MP 主摄等规格在官方发布或权威评测中得到独立确认。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "信封 watchFocus 要求核实 OPPO 该传闻是否属实、确认官方信源与发布时间,并评估对监测企业苹果公司的影响。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c20",
+      "text": "OnePlus 16 的升级规格在高端智能手机市场对苹果公司构成可量化的竞争压力(如价格带重叠、份额变化)。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "verified": true
+    },
+    {
+      "draft_id": "c21",
+      "text": "OnePlus 16 的发布信息在 2026-10-13 之后出现官方更正、撤回或辟谣。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "verified": true
+    },
+    {
+      "draft_id": "c22",
+      "text": "OnePlus 16 的发布信息在 2026-10-13 前后被多家独立媒体同步报道,而非仅 Gizmochina 一家。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "解读将本信号定性为竞情,理由为线索内容属竞争对手产品动态而非采购机会或主体负面异动。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读定性(竞情)为解读台账自身内容,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "解读登记了三个候选种子标签:真实经营动态、市场误读、信源讹传。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读登记的三候选种子标签(真实经营动态/市场误读/信源讹传)为解读台账自身内容,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "线索 rss_b70d333935dbb5747137711e 由 Gizmochina 于 2026-10-13T03:31:53Z 发布,标题为 OnePlus 15 vs OnePlus 16: What are the upgrades?,作者类型为媒体。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统终态一致(字段/正文可核)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "线索正文称 OnePlus 16 相对 OnePlus 15 的升级包括 2nm Snapdragon 芯片、9,000mAh 电池、200MP 主摄、全系统 165Hz 刷新率屏幕。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:2nm Snapdragon/9000mAh/200MP 主摄/165Hz 全系统刷新系线索卡 E1 原文对应,忠实复述应然已证实;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "线索正文称 OnePlus 16 有线充电从 120W 降至 100W,潜望长焦从 3.5x 降至 3x 光学变焦。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:120W→100W 有线充电/3.5x→3x 潜望长焦系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "线索正文称 OnePlus 16 的 Wind Chaser Game Core 额定 185fps,而 OnePlus 15 第一代支持最高 165fps。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:OnePlus 15 一代 165fps/OnePlus 16 额定 185fps 系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "线索正文称 OnePlus 声称新均热板效能提升 40%、导热凝胶提升 50%。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:均热板效能 +40%/导热凝胶 +50%(OnePlus claims 报道层级忠实)系 E1 原文对应;系统漏报",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 11,
+    "flipped": 7,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

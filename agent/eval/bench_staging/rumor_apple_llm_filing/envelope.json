@@ -1,0 +1,35 @@
+{
+  "kind": "rumor",
+  "eventId": "evt_news_52c5d1d3cb84ce6d65ccc3af",
+  "tender": null,
+  "rumor": {
+    "subjectName": "苹果公司",
+    "subjectCreditCode": "",
+    "summary": "苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+    "source": "other",
+    "signalTime": "2026-10-14T05:51:51+00:00",
+    "watchFocus": "核实苹果公司该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。",
+    "clues": [
+      {
+        "clueId": "cnt_7ea07b4f4cadf535f964ce40",
+        "source": "IT之家",
+        "platform": "ithome",
+        "title": "苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+        "content": "IT之家 10 月 14 日消息，据IT之家小伙伴反馈，苹果多款 iPhone 手机于 9 月 29 日国行备案换证，增加搭载的大模型备案编号：\nShanghai-AppleZhiNeng-202506160057\nShanghai-TongYiWanXiang-202410090024\nZheJiang-TongYiQianWen-20230901\nIT之家查询发现， 苹果 iPhone 15 Pro / Pro Max 及后续机型 均在 9 月 29 日增加了大模型备案编号，包括 iPhone Air 、 iPhone Duo 。苹果 iPhone 15 和 iPhone 15 Plus 并没有更新备案。\n这一备案信息和 苹果 Apple 智能的支持机型相吻合 ，Apple 智能支持 iPhone 15 Pro 系列及后续机型。\n网信中国公众号今年 7 月发布 7 款提供手机端侧生成式人工智能服务已备案信息的公告，其中苹果技术开发（上海）有限公司的 “Apple 智能”大模型已于 2026 年 7 月 8 日备案 ，适用场景为苹果手机，这意味着国行版 iPhone 的 AI 功能有望加速上线。\n据证券时报报道，阿里巴巴称， 阿里千问将作为 AI 能力集成至 Apple 智能 ，为 iOS、 iPad OS、macOS 和 visionOS 的中国用户带来智能体验。用户无需在应用间切换，即可在 Apple 设备上直接体验千问的文本与图像理解、内容生成等能力。",
+        "url": "https://www.ithome.com/1/012/818.htm",
+        "publishedAt": "2026-10-14T05:51:51Z",
+        "authorType": "媒体"
+      },
+      {
+        "clueId": "cnt_6343ef0d767a269ba01a56dc",
+        "source": "IT之家",
+        "platform": "ithome",
+        "title": "苹果 iPhone Duo 国行备案新增大模型编号：Apple 智能、通义万相、通义千问",
+        "content": "IT之家 10 月 14 日消息，据IT之家小伙伴反馈，苹果 iPhone Duo 折叠屏手机国行版（型号 A3721）在今年 9 月 2 日获得试用批文许可证后，于 9 月 29 日换证， 增加搭载的大模型备案编号 。\nIT之家从备案信息获悉，该设备搭载的大模型备案编号为：\nShanghai-AppleZhiNeng-202506160057\nShanghai-TongYiWanXiang-202410090024\nZheJiang-TongYiQianWen-20230901\n网信中国公众号今年 7 月发布 7 款提供手机端侧生成式人工智能服务已备案信息的公告，其中苹果技术开发（上海）有限公司的 “Apple 智能”大模型已于 2026 年 7 月 8 日备案 ，适用场景为苹果手机，这意味着国行版 iPhone 的 AI 功能有望加速上线。\n据证券时报报道，阿里巴巴称， 阿里千问将作为 AI 能力集成至 Apple 智能 ，为 iOS、 iPad OS、macOS 和 visionOS 的中国用户带来智能体验。用户无需在应用间切换，即可在 Apple 设备上直接体验千问的文本与图像理解、内容生成等能力。\niPhone Duo 是苹果首款折叠屏手机，国行 10 月 16 日晚 8 点开启预购，10 月 23 日正式发售，定价 15999 元起。\n相关阅读：\n《 苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万象、通义千问 》",
+        "url": "https://www.ithome.com/1/012/814.htm",
+        "publishedAt": "2026-10-14T05:33:40Z",
+        "authorType": "媒体"
+      }
+    ]
+  }
+}

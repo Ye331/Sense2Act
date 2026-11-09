@@ -42,17 +42,13 @@ _BUYER_RE = re.compile(r"采购人[:：]\s*([^\s<]+)")
 # 详情页字段(移植自 ccgp_spider.py,经真实页面校验)
 _BUDGET_RE = re.compile(
     r"预算金额[：:\s]*[￥¥]?\s*([0-9][0-9,，]*(?:\.[0-9]+)?)\s*(亿元|万元|万|元)")
-_CN_DT = r"20\d{2}年\d{1,2}月\d{1,2}日\s*\d{1,2}(?:[:：]|点)\d{2}"   # 时刻写作 08:35 或 09点00分
-# 正文条款优先、页首摘要表兜底:摘要表的"开标时间"偶有误填(2026-10-18 实抓湖北公告把
-# 投标"开始时间"填进了开标时间),正文"提交投标文件截止时间、开标时间和地点"一节才是准的
 _DEADLINE_RES = (
-    re.compile(rf"投标截止时间[：:\s]+({_CN_DT})"),
-    re.compile(rf"提交投标文件截止时间[：:\s]+({_CN_DT})"),
-    re.compile(rf"提交投标文件截止时间[^。]{{0,80}}?截止时间[：:\s]+({_CN_DT})"),
-    re.compile(rf"开标时间[：:\s]+({_CN_DT})"),
+    re.compile(r"投标截止时间[：:\s]+(20\d{2}年\d{1,2}月\d{1,2}日\s*\d{1,2}[:：]\d{2})"),
+    re.compile(r"提交投标文件截止时间[：:\s]+(20\d{2}年\d{1,2}月\d{1,2}日\s*\d{1,2}[:：]\d{2})"),
+    re.compile(r"开标时间[：:\s]+(20\d{2}年\d{1,2}月\d{1,2}日\s*\d{1,2}[:：]\d{2})"),
 )
 _CN_DT_RE = re.compile(
-    r"(20\d{2})年(\d{1,2})月(\d{1,2})日\s*(\d{1,2})(?:[:：]|点)(\d{2})")
+    r"(20\d{2})年(\d{1,2})月(\d{1,2})日\s*(\d{1,2})[:：](\d{2})")
 _DETAIL_NO_RE = re.compile(r"项目编号[：:\s]+([^\s]+)")
 _AGENCY_RE = re.compile(r"代理机构名称[：:\s]+(.{2,60}?)(?=\s*代理机构地址)")
 _CONTACT_RE = re.compile(r"项目联系人[：:\s]+([^\s]{2,30})")
@@ -235,20 +231,10 @@ class CcgpAdapter:
                             for item in result.items]
         return result
 
-    def harvest(self) -> AdapterResult:
-        """全量清单 + 8 态回执(不过滤,含地域/采购人/阶段)——供常驻采集(collector)。
-
-        与 sweep 同源,区别是失败不吞:列表被拦/改版/全部超时如实回失败态,
-        采集端据此回报源健康度;详情补抓由采集端按自己的礼貌上限决定。
-        """
-        items, failure = self._sweep_lists()
-        if failure:
-            return failure
-        return AdapterResult(status="success" if items else "empty", items=items)
-
     def sweep(self) -> list[dict]:
         """全量清单(不过滤,含地域/采购人/阶段)——供成果转储,不进 S3 回执。"""
-        return self.harvest().items
+        items, _ = self._sweep_lists()
+        return items
 
     # ------------------------------------------------------------------
 
@@ -317,27 +303,32 @@ class CcgpAdapter:
 
     def _precise_match(self, items: list[dict], buyer: str, project_no: str,
                        limit: int) -> AdapterResult:
-        """定向精确匹配:采购人 + 项目编号 子串命中(替代宽词,避免误命中无关
-        公告)。采购人优先匹配列表页抽取的 buyer 字段,兜底标题;项目编号剥
-        PRJ- 前缀(信封 project_id 带前缀,标题里是无前缀形式)。"""
-        matched: list[dict] = []
-        for item in items:
-            if buyer:
-                hay = f"{item.get('buyer') or ''} {item['title']}"
-                if buyer not in hay:
-                    continue
-            if project_no:
-                core = project_no.replace("PRJ-", "")
-                if core not in item["title"] and project_no not in item["title"]:
-                    continue
-            matched.append(item)
+        """定向精确匹配:采购人/项目编号任一命中即入选,双命中优先(OR 评分)。
+
+        2026-10-21 live 实证修正:原 AND 语义在 project_no 为合成 ID(信封
+        projectId 兜底,非公告真实编号)时会连采购人已命中的目标一并排除
+        (哈医大附一院事件定向检索空手而归)。OR 评分 = buyer命中 + 编号命中,
+        零分剔除;排序:评分降序 -> 发布时间新者优先。"""
+        core = project_no.replace("PRJ-", "") if project_no else ""
+
+        def score(item: dict) -> int:
+            s = 0
+            if buyer and buyer in f"{item.get('buyer') or ''} {item['title']}":
+                s += 1
+            if core and (core in item["title"] or project_no in item["title"]):
+                s += 1
+            return s
+
+        matched = [(score(i), i) for i in items if score(i) > 0]
         if not matched:
             return AdapterResult(
                 status="empty",
                 message=f"定向检索(采购人『{buyer}』/项目编号『{project_no}』)"
                         f"在窗口内未命中")
-        matched.sort(key=lambda i: i["published_at"] or "", reverse=True)
-        return AdapterResult(status="success", items=matched[:limit])
+        matched.sort(key=lambda p: (p[1]["published_at"] or ""), reverse=True)
+        matched.sort(key=lambda p: -p[0])
+        return AdapterResult(status="success",
+                             items=[i for _, i in matched[:limit]])
 
     def _parse_list(self, page: str, page_url: str) -> list[dict] | None:
         try:

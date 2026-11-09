@@ -1,0 +1,197 @@
+{
+  "case_id": "ai_model_release",
+  "event_id": "evt_ai_model_release_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明:信号类型为 rumor,事件编号 evt_ai_model,主体为科大讯飞,信号时间 2026-09-03,来源 toutiao.com,关注焦点为竞品动态,无招标信息。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "除新华社稿件及其转载外,存在独立于本公告的信源(如企业公告、交易所披露、行业媒体原创报道)佐证科大讯飞参与该大模型研发。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "科大讯飞在 2024 至 2026 年间有与中国科学院系统或化工行业机构联合发布行业大模型的既往公开记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "该大模型发布后,科大讯飞在化工行业获得可查证的新签合同、中标记录或商业化订单。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:world 断言证据池无化工大模型 3.0Pro 发布相关独立信源(证据为讯飞官网一般页+噪音),单根/无根保守待证实判据 B"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "该大模型发布属于既定科研或建设规划内的迭代,而非临时对外宣传动作。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:world 断言证据池无化工大模型 3.0Pro 发布相关独立信源(证据为讯飞官网一般页+噪音),单根/无根保守待证实判据 B"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "科大讯飞统一社会信用代码在信封中缺失,无法据此锁定主体唯一身份。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "解读将本信号定性为竞情,理由为属竞争对手科大讯飞的产品发布动态,非招标机会亦非主体负面。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "线索 k1 至 k4 均以同一标题《我国化工行业首个大模型发布新版本》转载同一底稿,内容为新华社沈阳 8 月 31 日电。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:四条线索同题同文转载同一底稿系线索卡元数据字段可直接核对,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "线索 k4(新华社)与 k3(金台资讯)标注的发布时间为 2026-08-31 16:00 与 16:16,线索 k1(环球网)与 k2(光明网)标注的发布时间为 2026-09-03 09:13 与 09:34。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:四线索标注发布时间为线索卡字段可核,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "线索 k3 与 k4 载明:8 月 31 日,由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型 3.0Pro 正式对外发布。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "线索 k1 与 k2 载明:9 月 2 日,中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型 3.0Pro 的中试装置开展试验工作。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "线索 k3 与 k4 载明:该模型为国内化工行业首个大模型的迭代升级版本。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致(draft_id 或文本相似对齐,claim_kind 同闸)"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "科大讯飞与中国科学院大连化学物理研究所、阿里云在该大模型上存在共同研发关系。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:world 断言证据池无化工大模型 3.0Pro 发布相关独立信源(证据为讯飞官网一般页+噪音),单根/无根保守待证实判据 B"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "2026 年 8 月 31 日前后,中国科学院大连化学物理研究所、科大讯飞或阿里云中至少一方通过官方渠道(官网、公众号、新闻稿)确认智能化工大模型 3.0Pro 的发布,且未见更正或撤销声明。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:world 断言证据池无化工大模型 3.0Pro 发布相关独立信源(证据为讯飞官网一般页+噪音),单根/无根保守待证实判据 B"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 12,
+    "flipped": 2,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

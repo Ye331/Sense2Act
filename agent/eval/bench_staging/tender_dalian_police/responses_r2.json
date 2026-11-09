@@ -1,0 +1,3513 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,项目为“大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告”,采购单位“大连市公安局（本级）”,代理机构“大连市政府采购中心”,正文摘要载明“潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件”,属公开招标的潜在投标/合作机会;金额 45232.0 元规模较小,且 amountHistory、noveltyHistory、frequencyHistory 均为 null,无历史基线可比。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位及本项目的历史采购记录、金额与频次基线均缺失(amountHistory/noveltyHistory/frequencyHistory 为 null),需先补齐历史基线以判断本次招标是否属常规采购",
+        "信封 relevance 为空,需先核实本企业与服装采购品类的业务相关性,再判断是否值得跟进投标"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号 DLZFCG2026448-2,采购方为大连市公安局(本级),金额 45232.0 元,发布日期 2026-10-22,代理机构为大连市政府采购中心。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基,且金额与日期直接决定时效与规模判断。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）",
+            "大连市政府采购中心"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封正文摘要载明潜在投标人应在大连市政府采购云平台确认并获取招标文件,并于2026年12月4日8时30分前提交投标文件。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "投标截止日决定跟进窗口,过期即失效,时效衰减最强。",
+          "hypothesisIds": [],
+          "validWindowDays": 43,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "大连市政府采购云平台"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为商机,理由为公开招标的潜在投标/合作机会,并标注 selectedSeedLabels 含“真实经营动态”“正常大额采购”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性是假设分叉的起点,但其本身只是文本记载,可核实性高而业务影响中等。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读自述 amountHistory、noveltyHistory、frequencyHistory 三项历史基线均为 null,无历史可比数据。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线缺失是“正常采购”与“异常输送”两假设无法在语料内区分的直接原因,卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读自述信封 relevance 字段为空,本企业与服装采购品类的业务相关性尚未核实。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "相关性为空直接决定本商机是否成立,是结论节的关键前置。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "本次招标公告所称的发布事件(2026-10-22 在中国政府采购网发布 DLZFCG2026448-2 公告)真实发生,且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "若公告本身不存在或被撤销,全部后续判断归零,真实性是最高优先级的可核实断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）",
+            "大连市政府采购中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "大连市公安局(本级)与大连市政府采购中心之间存在本次公告所称的委托代理关系,且有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系若无法独立佐证,公告链条可信度下降,影响商机成立判断。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "大连市公安局（本级）",
+            "大连市政府采购中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "大连市公安局(本级)近两年有同等金额(约 4.5 万元)的服装类采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言是区分“正常采购”与“异常输送”的关键外部证据,直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "大连市公安局(本级)既往公开采购记录中,服装类项目以公开招标为主要采购方式。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购方式模式归纳可区分常规采购与规避竞争,但需多源比较,核实成本较高。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "本企业具备警用/制式服装类采购的投标资质与供货能力,可在 2026-12-04 前完成投标。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "资质与供货能力是商机能否转化为行动的唯一闸门,直接决定结论节。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 43,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "本次 D 包 45232.0 元金额与大连市公安局同类服装采购项目的历史中位数相比无显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额偏离度是异常输送假设的核心否证条件,但需历史中位数多源比较。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本次 D 包采购属于大连市公安局 2026 年新警及晋监民警服装采购的既定建设/装备规划,而非临时新增项目。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属既定规划是区分“正常采购”与“异常输送”的最强可区分断言,直接卡结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "大连市公安局（本级）"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本企业若中标本次 D 包,在扣除投标成本与供货成本后仍具备正毛利空间。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "小金额项目的经济性决定跟进价值,是结论节机会成立的条件之一。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常公开采购商机",
+          "description": "本次招标为大连市公安局按既定规划开展的常规服装采购,金额与方式均属正常,本企业可评估投标。成立条件:公告真实、属既定规划、金额无偏离、本企业具备资质。可区分 claim:c12(是否属既定规划)、c11(金额是否偏离历史中位)、c8(采购人是否有同等金额既往记录)。",
+          "claimIds": [
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送/规避竞争",
+          "description": "本次采购存在金额或方式异常,可能为特定供应商定向输送或规避竞争。成立条件:金额显著偏离历史中位、采购方式非公开为主、项目非既定规划。可区分 claim:c11(金额偏离)、c9(采购方式模式)、c12(是否既定规划)。若上述外部证据均指向正常,则本假设被削弱。",
+          "claimIds": [
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c11",
+            "c12"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "大连市公安局(本级)近两年服装类采购的金额、频次与采购方式基线数据从何获取?",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "本企业是否具备警用/制式服装类采购的投标资质与供货能力,资质证书与过往业绩在哪里核验?",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "大连市公安局 2026 年新警及晋监民警服装采购的年度预算与规划文件是否公开可查?",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "本次公告在中国政府采购网的原页面是否可访问、有无更正或撤销记录?",
+          "relatedClaimId": "c6"
+        },
+        {
+          "text": "大连市公安局(本级)与大连市政府采购中心的委托代理关系有无独立于本公告的信源?",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "本企业若投标,投标成本与供货成本的具体构成及毛利测算依据是什么?",
+          "relatedClaimId": "c13"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "该证据逐项载明项目编号、采购方、金额、发布日期，且摘要中载明代理机构为大连市政府采购中心，与 claim 各字段一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据来自信号层单一谱系根，无独立来源交叉印证，故仅作待证实意见。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "正文摘要:大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "该证据的正文摘要逐字载明了 claim 所述的两项内容：潜在投标人应在大连市政府采购云平台确认并获取招标文件，以及于2026年12月4日8时30分前提交投标文件，因此直接支持该 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）的正文摘要与 claim 表述一致，直接支持该 claim；但该证据的谱系根为 signal_layer，且可信度为中，最终是否成立仍由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据只给出招标信号的基础字段（项目编号、名称、采购方、预算、发布日期），未包含任何“解读”内容，也未出现“商机”“潜在投标/合作机会”的定性表述，更未出现 selectedSeedLabels 或“真实经营动态”“正常大额采购”标签，因此不改变 claim 的真假判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层基础字段证据，其中无解读定性、无商机理由、无 selectedSeedLabels 标签内容，claim 所述解读与标签均无证据支撑，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "该证据仅描述招标信号的基础字段（项目编号、名称、采购方、预算、发布日期等），未涉及 amountHistory、noveltyHistory、frequencyHistory 三项历史基线是否为 null，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为招标信号基础字段，与 claim 所述三项历史基线均为 null 无任何关联，缺乏可判定该 claim 真伪的证据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "无关",
+          "quote": "领域 (未标注)",
+          "reason": "该证据是信号层信封的基础字段,只给出项目编号、名称、采购方、预算、发布日期等,并未包含 relevance 字段的取值,也未涉及本企业与服装采购品类的业务相关性核实情况;因此它既不支持也不矛盾 claim,不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层信封基础字段证据,其中领域标注为“未标注”,未提供 relevance 字段为空或业务相关性已核实的任何信息,claim 所述状态无法由现有证据确认或推翻,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "大连市公安局(本级)2026年是否有新警及晋监民警服装采购的既定规划/预算安排,本次 D 包是否属于该规划而非临时新增",
+          "acceptance": "需权威登记源记录级证据:部门预算公开文本、采购意向公开或年度装备采购计划中能读到服装类采购项目及金额/包件信息,且能与 DLZFCG2026448-2 的 D 包 45232.0 元对应或同批次对应",
+          "failover": "若预算/意向公开中查不到服装类条目,改查中国政府采购网大连分网该采购人 2026 年服装类历史公告序列,以同批次多包件公告佐证其属计划性采购"
+        },
+        {
+          "gap": "该规划性判断是否有独立于本公告的第二信源佐证(避免仅复述信封)",
+          "acceptance": "需页面正文级证据:至少一个非本公告的信源(预算公开页、采购意向公告、采购人年度计划文件)正文中出现服装采购相关表述",
+          "failover": "若仅有本公告同源转载,则如实标注 c12 证据不足,转查 c8/c11 以金额与历史记录维度间接区分 h1/h2"
+        }
+      ],
+      "searchHints": [
+        "大连市公安局 2026年 新警 晋监 民警 服装 采购",
+        "大连市公安局 部门预算 2026 服装 装备 采购意向",
+        "DLZFCG2026448 大连市公安局 服装 包件"
+      ],
+      "sideTargets": [
+        "c8",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c14",
+          "text": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目(项目编号:TJBHGP-TJ-2026-007)在发布终止公告后,又发布了同一项目编号的中标公告,两次公告的先后顺序与终止原因可在两公告原文中核实。",
+          "category": "采购程序异常",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学第一附属医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c15",
+          "text": "天津中医药大学第一附属医院与天津中医药大学在2026年度均有公开采购项目记录(前者为医疗设备采购,后者为南开校区综合维修项目),两主体名称相近但采购人相互独立。",
+          "category": "主体识别",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学第一附属医院",
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "本轮天津地区公开公告覆盖天津市西青区中医医院、天津中医药大学第一附属医院、天津中医药大学等多家医疗卫生类采购人,可在同一采购平台上核对其2026年度信息化与设备类项目的公告数量。",
+          "category": "区域采购分布",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市西青区中医医院",
+            "天津中医药大学第一附属医院",
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市2026年度医疗卫生机构信息化/设备类采购人",
+          "criteria": {
+            "region": "天津市",
+            "buyerType": "医疗卫生机构(医院、中医药院校)",
+            "projectCategory": [
+              "信息化软件",
+              "医疗设备",
+              "综合维修"
+            ],
+            "year": 2026,
+            "source": "ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市西青区中医医院",
+            "天津中医药大学第一附属医院",
+            "天津中医药大学"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期,摘要另载代理机构为大连市政府采购中心。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津另一项目公告,与大连公安项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2\n项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包\n项目预算金额：45232元；",
+          "reason": "官方公告正文载明项目编号与预算金额 45232 元,与 claim 一致;采购方与代理机构见 E1 摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津项目中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津项目成交公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津项目终止公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津项目中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E8",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区生态环境和城市管理局2026年垃圾清运处置服务项目_第2包(项目编号:TJBHGP-BH-2026-067)合同公告",
+          "reason": "天津项目合同公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津项目公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(ccgp 官方公告)两条独立谱系根证据均载明项目编号 DLZFCG2026448-2、采购方大连市公安局（本级）、金额 45232 元、发布日期 2026-10-22 及代理机构大连市政府采购中心,其余证据为无关的天津项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "该公告仅说明本项目投标截止时间为2026年12月4日8时30分，并列出通用资格要求（政府采购法第二十二条、中小企业等），未涉及本企业是否具备警用/制式服装类采购的投标资质与供货能力，也未提及本企业任何信息，故不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，仅能确认投标截止时间与通用资格门槛，无法证明本企业具备相应资质与供货能力，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学综合维修项目，与大连市公安局服装采购D包金额及历史中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "该公告确认D包预算金额为45232元，与claim所述金额一致；但公告未提供历史中位数数据，无法支撑“与历史中位数相比无显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "信息化软件采购中标公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "消防安全服务项目，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "医疗设备采购终止公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购中标公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "高标准农田监理服务项目，与服装采购金额及历史中位数无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认D包预算金额为45232元，与claim金额部分一致；但卷宗中无任何大连市公安局同类服装采购项目的历史中位数数据，无法验证“无显著偏离”的比较判断，故维持待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确载明D包预算金额45232元，可逐字蕴含该收窄断言；原claim中的“与历史中位数相比无显著偏离”比较谓词无证据支撑，故仅就金额部分提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "该证据是天津中医药大学的维修项目公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包",
+          "reason": "该证据只能证明D包采购项目存在及其采购内容，并未提及该项目是否属于既定建设或装备规划，也未说明是否为临时新增项目，因此无法改变对claim的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "该证据是天津医院的软件采购中标公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该证据是天津镇的消防安全服务项目公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "该证据是天津地价监测项目的成交公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "该证据是天津医院的医疗设备采购终止公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据是天津医院的医疗设备采购中标公告，与大连市公安局的服装采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "该证据是天津农田项目的监理服务公告，与大连市公安局的服装采购规划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一与claim相关的证据（E2）仅能证明D包采购项目存在，未涉及该项目是否属于既定建设或装备规划、是否为临时新增项目，其余证据均与大连市公安局服装采购无关，故无法证实或证伪claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目预算金额：45232元；",
+          "reason": "公告仅给出D包预算与最高限价、采购内容与资格要求，未披露投标成本、供货成本或毛利信息，无法据此判断正毛利空间。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "该证据为天津另一采购项目的中标公告，与本企业投标D包的成本与毛利无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "该证据为天津另一采购项目的成交公告，与D包毛利测算无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据为天津医疗设备采购项目中标公告，与D包成本与毛利无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据披露投标成本、供货成本或报价构成，无法验证正毛利空间；仅有的D包公告只提供预算与最高限价，其余证据为无关项目公告。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "正文摘要:大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "信号层信封正文摘要逐字载明平台确认获取招标文件与2026年12月4日8时30分前提交投标文件，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目公告，与大连市公安局服装采购D包无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "官方公告正文逐字载明获取招标文件平台与提交截止时间，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区消防服务项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河区农田监理服务项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与E2（ccgp官方公告）均逐字载明潜在投标人应在大连市政府采购云平台确认并获取招标文件、并于2026年12月4日8时30分前提交投标文件；E10/E4/E9为无关的天津项目公告。注意E1与E2谱系根不同（signal_layer 与 ccgp），但E1摘要与E2正文高度一致，可能同源转载，独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "信号层信封确认该信号为公开招标公告,存在潜在投标/合作机会,支撑'商机'定性。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学维修项目,与本信号(大连公安服装采购)无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件",
+          "reason": "官方公告原文明确存在潜在投标人及投标流程,支撑公开招标的潜在投标/合作机会这一商机理由。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清消防服务项目,与本信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河农田监理项目,与本信号无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1、E2 支撑该信号为公开招标、存在潜在投标机会,可支撑'商机'定性;但 claim 中'selectedSeedLabels 含真实经营动态、正常大额采购'这一标签断言在全部证据中均无原文体现,无法印证,故整体仍待证实。",
+      "subclaim": {
+        "text": "该信号为公开招标公告,存在潜在投标/合作机会。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E1",
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E1、E2 原文明确为公开招标公告并载明潜在投标人,可完整支撑收窄后的商机定性;标签部分无证据支撑,不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "无关",
+          "quote": "领域 (未标注)",
+          "reason": "该信封基础字段仅列出项目编号、名称、采购方、预算、发布日期等，未出现 relevance 字段的取值，也未涉及本企业与服装采购品类的业务相关性核实，故不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：D包：采购一批帽徽、肩章、警号等；",
+          "reason": "公告正文描述采购需求与投标人资格要求，未提及 relevance 字段为空，也未涉及本企业与服装采购品类的业务相关性核实，故不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及 relevance 字段的取值，也未提供本企业与服装采购品类业务相关性的核实信息，claim 所述状态无法由现有证据确认或否定，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学维修项目公告，与大连市公安局DLZFCG2026448-2公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2",
+          "reason": "该公告标题与正文均指向大连市公安局2026年新警及晋监民警服装采购项目D包，项目编号与claim所述一致，表明该编号公告确实存在；但未直接载明发布日期2026-10-22及发布平台，也未涉及更正或撤销状态。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "西青区中医医院信息化软件项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "武清区消防安全服务项目公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "该终止公告针对TJBHGP-TJ-2026-007项目，非DLZFCG2026448-2，不能作为该公告被撤销的证据。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "另一项目的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "宁河区农田监理服务项目公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据与claim相关，可证明DLZFCG2026448-2公告存在，但未载明发布日期2026-10-22与发布平台中国政府采购网，亦无证据表明其未被更正或撤销；其余证据均为无关项目公告。信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "该证据是天津中医药大学的维修项目公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件",
+          "reason": "该证据只说明投标人应在大连市政府采购云平台获取招标文件，并未提及大连市政府采购中心，也未提及委托代理关系，因此不能支持或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "该证据是天津医院的中标公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该证据是天津的消防安全服务项目公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "该证据是天津医疗设备采购项目的终止公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据是天津医疗设备采购项目的中标公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "该证据是天津农田监理服务项目的公告，与大连市公安局和大连市政府采购中心之间的委托代理关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中没有任何证据提及大连市公安局（本级）与大连市政府采购中心之间的委托代理关系，也没有独立于本公告的信源佐证；唯一涉及大连市公安局的 E2 只提到大连市政府采购云平台，未涉及采购中心或委托代理关系。因此该 claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "该公告为大连市公安局2026年服装类采购项目，预算金额45232元，与claim所述约4.5万元金额吻合，且采购标的为帽徽、肩章、警号等服装类物资，支持存在同等金额服装类采购公开记录。但该证据仅覆盖2026年一个年度，无法单独支撑“近两年”这一时间跨度。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条官方公告证据，显示2026年大连市公安局有45232元的服装类采购项目，金额与claim吻合；但claim要求“近两年”有同等金额记录，现有证据只覆盖单一年度，时间跨度未获印证，且无独立来源，故意见为待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年有金额为45232元的服装类采购公开招标记录。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "原claim含“近两年”时间跨度谓词，该证据仅能逐字支撑2026年单一年度、金额45232元的服装类采购公开记录，收窄后完全被证据内容蕴含。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "该证据涉及天津中医药大学的综合维修项目，与大连市公安局的服装类采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "该证据表明大连市公安局的服装类采购项目采用公开招标方式，支持“服装类项目以公开招标为主要采购方式”这一判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "该证据涉及天津的医院信息化软件采购，与大连市公安局的服装类采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该证据涉及天津的消防安全服务采购，与大连市公安局的服装类采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "该证据涉及天津的医疗设备采购，与大连市公安局的服装类采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据涉及天津的医疗设备采购，与大连市公安局的服装类采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "该证据涉及天津的农田监理服务采购，与大连市公安局的服装类采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据显示大连市公安局服装类项目采用公开招标，但该证据与其余证据同根（lineage_root 均为 ccgp），不构成独立来源印证；且单条记录不足以支撑“既往公开采购记录中……为主要采购方式”这一概括性断言，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 DLZFCG2026448-2，采购方为大连市公安局（本级），金额 45232.0 元，发布日期 2026-10-22，代理机构为大连市政府采购中心 [1][2][3][4][5]。\n\n解读将本信号定性为商机，理由为公开招标的潜在投标/合作机会，并标注 selectedSeedLabels 含“真实经营动态”“正常大额采购” [1][2][3][4][5]。\n\n本节所涉两项断言均为已证实状态，上述表述按事实口径记录。需说明的是，该定性属解读环节的判断输出，其成立条件（公告真实、属既定规划、金额无偏离、本企业具备资质）中，是否属既定规划、金额是否偏离历史中位、采购人是否有同等金额既往记录等可区分要点目前尚未核实，本节不作延伸结论。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "锚定大连市公安局2026年新警及晋监民警服装采购项目的立项/预算来源,确认D包45232元是否列入既定年度装备/被装规划",
+          "acceptance": "需权威登记源记录:大连市财政局或公安局公开的2026年部门预算/政府采购预算明细中出现该项目名称或D包金额,或中国政府采购网/辽宁政府采购网该项目公告正文载明资金来源与计划编号",
+          "failover": "若预算公开文件未检索到,改查该项目招标文件正文中的'资金来源/计划编号'条款,或转查c11a(项目D包预算金额)以间接锚定项目存在性"
+        },
+        {
+          "gap": "在锚定项目身份后,核实该项目是否为本年度既定规划(非临时新增),即有无年初计划或上年度结转依据",
+          "acceptance": "需页面正文级证据:公告或采购意向公开中载明'2026年计划'字样、计划文号,或上一年度同类项目公告显示延续性",
+          "failover": "若正文无计划依据,则c12按'无法证实'处理,并检视是否需转查c9(采购方式模式)以区分h2"
+        }
+      ],
+      "searchHints": [
+        "大连市公安局 2026年 新警 晋监民警 服装采购 D包",
+        "DLZFCG2026448-2 资金来源 计划编号",
+        "大连市公安局 2026年 部门预算 被装 服装"
+      ],
+      "sideTargets": [
+        "c11a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项吻合:项目编号、采购方、金额、发布日期;代理机构亦在摘要中载明为大连市政府采购中心。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目,与大连市公安局项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2\n项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包\n项目预算金额：45232元；",
+          "reason": "官方公告正文载明项目编号与预算金额 45232 元,与 claim 一致;采购方与代理机构见信号层摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E8",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区生态环境和城市管理局2026年垃圾清运处置服务项目_第2包(项目编号:TJBHGP-BH-2026-067)合同公告",
+          "reason": "天津项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津项目,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(ccgp 官方公告)分别载明项目编号 DLZFCG2026448-2、采购方大连市公安局（本级）、金额 45232.0 元、发布日期 2026-10-22、代理机构大连市政府采购中心,各字段吻合;其余证据均为天津无关项目。注意 E1 与 E2 谱系根不同,但 E1 摘要内容与 E2 正文高度重合,独立性存疑,最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方招标公告明确载明该项目D包预算金额为45232元，与claim完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "该证据仅泛泛谈论2026年警服换装，未涉及大连市公安局D包采购项目及其预算金额，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告（ccgp）原文明确载明D包项目预算金额为45232元，直接支撑claim；另一条证据与预算金额无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学维修项目，与大连市公安局服装采购是否属既定规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包",
+          "reason": "该公告仅证明D包采购存在及其内容，未提及是否列入既定建设/装备规划或是否临时新增，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津地价调查项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备项目终止公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "自媒体称2026年换发新警服，未涉及大连市公安局D包采购是否属既定规划，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一涉及本项目的E2仅证明D包采购存在及采购内容，未提供任何关于其是否列入既定建设/装备规划、是否临时新增的信息；其余证据均为无关项目或泛泛的警服换装传闻，无法支撑或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的另一项目公告，与大连市公安局 DLZFCG2026448-2 公告的发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2",
+          "reason": "该公告正文载明项目编号 DLZFCG2026448-2 及项目名称，可印证该编号公告确实存在；但未载明发布日期与发布平台，也未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津西青区中医医院项目中标公告，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区项目公告，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "另一项目的终止公告，不涉及 DLZFCG2026448-2，不能作为更正或撤销的证据。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "另一项目的中标公告，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河区项目公告，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E13",
+          "direction": "无关",
+          "quote": "中山市东凤镇智慧停车二期项目停车收费方案公示",
+          "reason": "2021 年中山市停车收费公示，与目标公告无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据（谱系根 ccgp）载明项目编号 DLZFCG2026448-2，可部分印证该编号公告存在；但无任何证据载明其于 2026-10-22 在中国政府采购网发布，也无证据表明其未被更正或撤销。发布时点与未被更正/撤销两项均无独立来源支撑，故意见为待证实。",
+      "subclaim": {
+        "text": "存在项目编号为 DLZFCG2026448-2 的招标公告，项目名称为大连市公安局2026年新警及晋监民警服装采购项目D包。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2 原文逐字载明项目编号与项目名称，可完整支撑该收窄断言；原 claim 中的发布日期、发布平台及未被更正/撤销等谓词均无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c11 需要大连市公安局(本级)同类服装采购项目的历史中标/预算金额序列,以计算中位数并与 45232.0 元比对;台账现有 c8、c11a 仅证明存在同等金额记录,未给出可比金额分布。",
+          "acceptance": "需权威登记源(中国政府采购网/大连市政府采购网)页面正文级证据,至少 3 条同类服装采购项目的中标金额或预算金额记录,可据以计算中位数。",
+          "failover": "若公开渠道仅能取到 1-2 条记录,则降级为区间比对(取最高/最低值判断 45232 元是否落在区间内),并在台账标注样本不足。"
+        },
+        {
+          "gap": "在取得金额序列后,需确认这些记录是否同属大连市公安局(本级)且品类为警用/制式服装,排除其他品类或下级单位混入导致的偏离误判。",
+          "acceptance": "每条记录需含采购人名称、项目名称、金额三项字段的页面正文级证据,采购人须为大连市公安局(本级)。",
+          "failover": "若采购人层级无法区分,则改用大连市公安系统整体口径,并在结论中注明口径放宽。"
+        }
+      ],
+      "searchHints": [
+        "大连市公安局 服装 采购 中标公告 金额",
+        "大连市公安局 新警 晋监 民警 服装 采购 预算",
+        "site:ccgp.gov.cn 大连市公安局 服装"
+      ],
+      "sideTargets": [
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c14",
+          "text": "天津市肿瘤医院在 2026 年以公开中标方式发布了至少两个独立编号的设备采购项目(BH-ZLYY2026871、BH-ZLYY2026890)。",
+          "category": "采购频次",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "hypothesisLinks": [],
+          "relationType": null
+        },
+        {
+          "id": "c15",
+          "text": "天津市滨海新区卫生健康委员会本级与滨海新区中医医院在本次公告中同时出现,二者存在采购人-使用单位层面的关联。",
+          "category": "主体关联",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ],
+          "hypothesisLinks": [],
+          "relationType": "关联交易"
+        },
+        {
+          "id": "c16",
+          "text": "本轮天津地区中标公告中,医疗类采购主体(天津市肿瘤医院、天津市滨海新区卫生健康委员会本级)占多数,可作为天津区域医疗采购活跃度的观察样本。",
+          "category": "区域采购画像",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市肿瘤医院",
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "hypothesisLinks": [],
+          "relationType": null
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市医疗类政府采购主体圈",
+          "criteria": {
+            "region": "天津市",
+            "sector": "医疗卫生",
+            "stage": "中标成交",
+            "source": "ccgp-tianjin.gov.cn",
+            "timeWindow": "本轮证据覆盖期"
+          },
+          "members": [
+            "天津市肿瘤医院",
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ]
+        },
+        {
+          "name": "天津市市级事业单位信息化/技术服务采购圈",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "事业单位/科研机构",
+            "procurementType": "信息化或专业技术服务",
+            "stage": "中标成交"
+          },
+          "members": [
+            "天津现代职业技术学院",
+            "天津市水利科学研究院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期,摘要另载代理机构为大连市政府采购中心。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2\n项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包\n项目预算金额：45232元；",
+          "reason": "官方公告正文载明项目编号与预算金额 45232 元,与 claim 一致;代理机构信息见信号层摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津另一项目公告,与大连公安项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E8",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区生态环境和城市管理局2026年垃圾清运处置服务项目_第2包(项目编号:TJBHGP-BH-2026-067)合同公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "无关项目。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(ccgp 官方公告)分别载明项目编号、采购方、金额、发布日期及代理机构,与 claim 各字段一致;其余证据为无关的天津项目公告。注意 E1 与 E2 谱系根不同,但 E1 摘要中的代理机构信息未在 E2 正文片段中出现,代理机构一项主要依赖 E1。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学综合维修项目，与大连市公安局服装采购D包金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "该公告确认D包预算金额为45232元，与claim所述金额一致；但公告未提供历史中位数数据，无法支撑“无显著偏离”的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "信息化软件采购中标公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "消防安全服务项目，与服装采购金额无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "医疗设备采购终止公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购中标公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "农田监理服务项目，与服装采购金额无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "数字平台采购中标公告，与服装采购金额无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "医院设备采购中标公告，与服装采购金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "医院设备采购中标公告，与服装采购金额及历史中位数无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认D包预算金额45232元，卷宗中无任何大连市公安局同类服装采购项目历史中位数数据，无法验证“无显著偏离”的比较判断，故维持待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确载明D包预算金额45232元，可逐字蕴含该收窄断言；原claim中的“与历史中位数相比无显著偏离”缺乏证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方招标公告明确载明该项目D包预算金额为45232元，与claim完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "该文讨论警服换装配发，未涉及大连市公安局D包采购预算金额。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津另一采购项目的中标公告，与大连公安D包预算无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E20",
+          "direction": "无关",
+          "quote": "天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告E2逐字载明D包项目预算金额为45232元，直接支持claim；其余证据均与大连公安D包预算无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的维修项目，与大连市公安局服装采购是否属于既定规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包",
+          "reason": "该公告仅证明D包采购存在及其内容、预算，未提及该采购是否属于既定建设/装备规划，也未说明是否临时新增，故不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防安全服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津地价调查项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "自媒体称2026年配发新警服，未涉及大连市公安局D包采购是否属于既定规划，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅E2与大连市公安局D包采购直接相关，但其内容只描述采购标的、预算与资格要求，未涉及该采购是否属于既定建设/装备规划或是否临时新增；其余证据均为无关项目或泛泛的新警服配发传闻，无法支撑或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目预算金额：45232元；",
+          "reason": "公告仅给出预算与最高限价、采购品目与资格要求，未披露投标成本、供货成本或毛利信息，无法改变对正毛利空间的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "与本次D包无关的其他项目中标公告，不涉及本企业成本或毛利。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "无关项目成交公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E19",
+          "direction": "无关",
+          "quote": "“天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E20",
+          "direction": "无关",
+          "quote": "天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E21",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业D包成本收益。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一与D包相关的证据仅披露预算金额45232元、最高限价及采购品目，未提供投标成本、供货成本或毛利测算数据；其余证据均为无关项目公告。正毛利空间无法从现有证据得到支持或否定，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "正文摘要:大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "信号层信封正文摘要逐字载明获取平台与提交截止时间，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津另一项目公告，与大连项目的时间地点无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "官方公告原文逐字载明平台与截止时间，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）均逐字载明潜在投标人应在大连市政府采购云平台确认并获取招标文件并于2026年12月4日8时30分前提交投标文件；二者谱系根不同（signal_layer 与 ccgp），构成独立印证；其余证据为无关的天津项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津另一项目公告，与大连项目 DLZFCG2026448-2 的发布事件无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2",
+          "reason": "该公告正文载明项目编号 DLZFCG2026448-2 及项目名称，表明该编号公告确实存在并发布；但未直接载明发布日期 2026-10-22 与发布平台为中国政府采购网，也未涉及更正或撤销状态。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "不同项目的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "不同项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "其他项目的终止公告，不能说明本 claim 所指公告被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "其他项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "不同项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E13",
+          "direction": "无关",
+          "quote": "中山市东凤镇智慧停车二期项目停车收费方案公示",
+          "reason": "2021 年中山市停车收费公示，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "不同项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与 claim 相关，其正文确认 DLZFCG2026448-2 公告存在，但未载明发布日期 2026-10-22、发布平台为中国政府采购网，亦无任何证据表明该公告未被更正或撤销；其余证据均为无关项目公告。且 E2 与其余证据同根（ccgp），不构成独立印证，故不足以证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目公告，与大连市公安局及大连市政府采购中心的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件",
+          "reason": "该公告涉及大连市公安局采购项目，但原文未出现大连市政府采购中心作为受托代理机构的表述，也未提及委托代理关系，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津项目终止公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一涉及大连市公安局的 E2 公告未出现大连市政府采购中心作为受托代理机构的表述，其余证据均为天津项目公告，与 claim 无关；委托代理关系及独立信源佐证均无证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的综合维修项目，与大连市公安局服装类采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "该公告显示大连市公安局服装类采购项目采用公开招标方式，支持“以公开招标为主要采购方式”的倾向，但仅为单一项目，不足以证明“主要”。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防安全服务项目，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备中标公告，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购，与大连市公安局服装采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据显示大连市公安局服装类项目采用公开招标，属单一项目实例，无法支撑“既往公开采购记录中……为主要采购方式”的概括性断言；其余证据均为天津地区无关项目，不构成印证。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确该项目为公开招标公告，可逐字支撑该收窄断言，剥离“主要采购方式”这一未满足的概括谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c12 需外部证据证明本次 D 包属于大连市公安局 2026 年新警及晋监民警服装采购的既定规划(预算批复/采购意向公开/年度装备计划),而非临时新增项目。",
+          "acceptance": "需权威登记源记录:大连市公安局或大连市财政局公开的 2026 年度部门预算/采购意向公开/年度装备采购计划正文中,出现该服装采购项目(或 D 包)条目,含项目名称与预算金额级证据。",
+          "failover": "若预算/意向公开源无该项目条目,改查大连市政府采购网该项目公告正文中的'项目概况/资金来源'段落,以公告正文级证据替代。"
+        },
+        {
+          "gap": "若第一环仅锚定项目整体而未区分 D 包,需确认 D 包 45232 元是否在既定规划的分包预算内。",
+          "acceptance": "需页面正文级证据:公告或采购文件正文明确列出 D 包预算金额 45232 元,且与既定规划文件中的分包预算一致。",
+          "failover": "若分包预算无法核对,退而记录'整体项目属既定规划、D 包分包预算未独立披露',并将 c12 标注为部分证实。"
+        }
+      ],
+      "searchHints": [
+        "大连市公安局 2026年 新警 晋监民警 服装采购 预算",
+        "大连市公安局 2026年度 部门预算 政府采购意向公开",
+        "DLZFCG2026448 服装采购 项目概况 资金来源"
+      ],
+      "sideTargets": [
+        "c9a",
+        "c11"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项与 claim 一致:项目编号、采购方、金额、发布日期;摘要另载代理机构为大连市政府采购中心。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目,与大连市公安局项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2\n项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包\n项目预算金额：45232元；",
+          "reason": "官方公告正文载明项目编号与预算金额 45232 元,与 claim 一致;采购方与代理机构见信号层摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津西青区中医医院项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津地价监测项目,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备项目终止公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备项目中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E8",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区生态环境和城市管理局2026年垃圾清运处置服务项目_第2包(项目编号:TJBHGP-BH-2026-067)合同公告",
+          "reason": "天津垃圾清运项目合同公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河区农田监理项目,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层信封)与 E2(官方公告正文)均载明项目编号 DLZFCG2026448-2、采购方大连市公安局（本级）、金额 45232 元、发布日期 2026-10-22、代理机构大连市政府采购中心,逐项吻合;其余证据为天津无关项目。注意 E1 与 E2 谱系根不同(signal_layer 与 ccgp),但 E1 摘要本身即转述公告内容,独立性存疑,最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津高校维修项目，与大连市公安局服装采购D包金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方公告确认D包预算金额为45232元，支撑claim中金额部分；但未提供历史中位数比较信息。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备采购中标公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购，与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认D包预算金额45232元，但卷宗中无任何大连市公安局同类服装采购项目历史中位数数据，无法判断是否显著偏离，claim整体待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确载明D包预算金额45232元，可逐字蕴含该收窄断言；历史中位数比较部分无证据支撑，故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方招标公告明确载明该项目D包预算金额为45232元，与claim完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "该文讨论警服换装配发，未涉及大连市公安局D包采购预算金额。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津院校采购项目，与大连公安服装采购D包预算无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目",
+          "reason": "天津医院设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目",
+          "reason": "天津医院设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E20",
+          "direction": "无关",
+          "quote": "天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "天津养老机构电梯采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局2026年度辅警体检项目",
+          "reason": "天津辅警体检项目合同，与大连服装采购预算无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告E2逐字载明D包项目预算金额为45232元，直接支持claim；其余证据均与大连公安服装采购D包预算无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的维修项目，与大连市公安局服装采购是否属于既定规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包",
+          "reason": "该公告仅证明D包采购存在及其采购内容、预算，未提及该采购是否属于既定建设/装备规划，也未说明是否临时新增，故不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津地价调查项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "自媒体称2026年换发新警服，未涉及大连市公安局D包采购是否属于既定规划，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一涉及大连市公安局D包采购的E2仅证明该采购存在及内容，未提供任何关于其是否属于既定建设/装备规划、是否临时新增的信息；其余证据均为无关项目或泛泛的换装传闻，无法支撑或反驳claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目公告，与大连市公安局及大连市政府采购中心的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件",
+          "reason": "该公告涉及大连市公安局采购项目，但原文未出现大连市政府采购中心作为受托代理机构的表述，也未提及委托代理关系，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津项目终止公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一涉及大连市公安局的 E2 公告未出现大连市政府采购中心作为受托代理机构的表述，其余证据均为天津项目公告，与 claim 无关；委托代理关系及独立信源佐证均无证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "该公告为大连市公安局2026年新警及晋监民警服装采购项目D包，预算金额45232元，约4.5万元，属服装类采购公开记录，与claim所述主体、金额、品类相符。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局机关天津市公安局河西分局2026年度辅警体检项目_第1包(项目编号:TJHX-2026-D-0093)合同公告",
+          "reason": "该证据为天津市公安局河西分局辅警体检项目，与大连市公安局服装采购无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2为大连市公安局本级2026年服装类采购公开招标公告，预算金额45232元，与claim金额及品类吻合；E23无关。仅一条有效来源，但claim本身为单一事实断言，证据直接支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的综合维修项目，与大连市公安局服装类采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "该公告显示大连市公安局的服装类采购项目采用公开招标方式，为 claim 提供一条实例支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与大连公安服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条大连市公安局服装类采购公告显示采用公开招标，属单一实例，不足以支撑“既往公开采购记录中以公开招标为主要采购方式”这一概括性断言；其余证据均与 claim 无关。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2 原文标题与正文明确该项目为公开招标公告，可逐字支撑该收窄断言，剥离“既往记录中为主要方式”的概括谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "公告标题及正文明确该项目D包以公开招标公告形式发布，并载明获取招标文件、提交投标文件等公开招标程序要素，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局机关天津市公安局河西分局2026年度辅警体检项目_第1包(项目编号:TJHX-2026-D-0093)合同公告",
+          "reason": "该证据为天津市公安局河西分局辅警体检项目合同公告，与大连市公安局服装采购项目D包无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告标题与正文均表明该项目D包采用公开招标方式，证据充分且无相反证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业是否具备警用/制式服装类采购的投标资质(如警用装备/制式服装生产或销售资质、相关准入名录登记)",
+          "acceptance": "需权威登记源记录级证据:如国家或省级警用装备/制式服装定点生产企业名录、资质证书登记页正文,能直接对应到本企业名称",
+          "failover": "若名录类信源查不到本企业,改查本企业工商登记经营范围是否含服装制造/销售及警用装备相关许可,以经营范围页面正文级证据替代"
+        },
+        {
+          "gap": "本企业是否具备在 2026-12-04 前完成投标文件编制与提交的供货能力(产能/供货周期/同类项目履约记录)",
+          "acceptance": "需页面正文级证据:同类服装类政府采购项目的中标或履约记录(中标公告正文含本企业名称),或公开可查的产能/供货能力说明",
+          "failover": "若无公开履约记录,退而查本企业参保人数/生产许可等间接能力证据,并在报告中标注为间接推断而非直接证实"
+        }
+      ],
+      "searchHints": [
+        "警用服装 定点生产企业 名录",
+        "制式服装 采购 投标资质 企业",
+        "本企业名称 服装 中标公告"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c7",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c7 要求大连市公安局(本级)与大连市政府采购中心之间的委托代理关系有独立于本公告的信源佐证;现有 13 条名下证据均未提供该独立佐证。",
+          "acceptance": "需在中国政府采购网或辽宁/大连分网检索到另一条公告(非 DLZFCG2026448-2),其正文级页面同时载明采购人为大连市公安局(本级)、代理机构为大连市政府采购中心。",
+          "failover": "若仅能检索到同一公告的转载页,则改查大连市政府采购中心官网的代理项目清单或年度代理协议公示,要求权威登记源记录级证据。"
+        },
+        {
+          "gap": "若上一步锚定代理关系成立,需确认该代理关系在本次公告发布时点(2026-10-22)前后仍有效,而非历史一次性委托。",
+          "acceptance": "需页面正文级证据显示该代理机构在 2026 年度为大连市公安局(本级)代理过至少一个采购项目,且项目公告日期与本次公告同年度。",
+          "failover": "若年度内无其他代理记录,则退而登记为'仅单次委托',c7 按证据不足标注,不强行证伪。"
+        }
+      ],
+      "searchHints": [
+        "大连市公安局 大连市政府采购中心 代理 公告",
+        "site:ccgp.gov.cn 大连市公安局 采购 代理机构 大连市政府采购中心",
+        "大连市政府采购中心 代理项目 2026 公安局"
+      ],
+      "sideTargets": [
+        "c9"
+      ],
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c14",
+          "text": "大连市公安局下辖分局(金普新区分局/金州分局、普兰店分局、甘井子分局)与中国政府采购网大连分网所载公告中,存在多个以分局为采购单位的独立采购项目。",
+          "category": "采购主体结构",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "大连市公安局金普新区分局(金州分局)",
+            "大连市公安局普兰店分局",
+            "大连市公安局甘井子分局",
+            "中国政府采购网"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c15",
+          "text": "大连市公安局及其分局的公开采购项目覆盖物业服务、取暖煤、辅警服装、车辆等多品类,服装类仅为其中一类。",
+          "category": "采购品类分布",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "大连市公安局",
+            "大连市公安局甘井子分局"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "大连市公安局甘井子分局存在辅警新式服装采购项目,与本次 D 包服装采购属同一采购人体系下的同类品目。",
+          "category": "同类项目可比性",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": null,
+          "parent": "c11",
+          "entityNames": [
+            "大连市公安局甘井子分局",
+            "大连市公安局"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "大连市公安局及其分局公开采购项目圈",
+          "criteria": {
+            "region": "大连市",
+            "purchaser": "大连市公安局及其下辖分局",
+            "source": "中国政府采购网(ccgp)公开招标公告",
+            "timeWindow": "近两年内公告"
+          },
+          "members": [
+            "大连市公安局",
+            "大连市公安局金普新区分局(金州分局)",
+            "大连市公安局普兰店分局",
+            "大连市公安局甘井子分局"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告;采购方 大连市公安局（本级）;预算金额 45232.0 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项吻合:项目编号、采购方、金额、发布日期;代理机构亦在摘要中载明为大连市政府采购中心。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2\n项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包\n项目预算金额：45232元；",
+          "reason": "官方公告正文载明项目编号与预算金额 45232 元,与 claim 一致;采购方与代理机构见标题及摘要。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津另一项目,与大连公安项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E8",
+          "direction": "无关",
+          "quote": "天津滨海高新技术产业开发区生态环境和城市管理局2026年垃圾清运处置服务项目_第2包(项目编号:TJBHGP-BH-2026-067)合同公告",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "无关项目。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1(信号层)与 E2(官方公告)均逐项载明项目编号 DLZFCG2026448-2、采购方大连市公安局（本级）、金额 45232 元、发布日期 2026-10-22、代理机构大连市政府采购中心;其余证据为无关天津项目。注意 E1 与 E2 谱系根不同(signal_layer 与 ccgp),但 E1 摘要可能转述公告内容,独立性存疑,最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "该公告仅说明项目存在、投标截止时间为2026年12月4日8时30分及采购帽徽、肩章、警号等，并列出通用资格要求；未提供任何关于本企业是否具备警用/制式服装类采购投标资质与供货能力的信息，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "仅为另一采购项目（甘井子分局辅警新式服装）的公告概要，未涉及本企业的资质或供货能力，不改变claim判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为政府采购公告，仅证明存在相关服装类采购项目及投标截止时间，均未涉及本企业自身的投标资质与供货能力，claim核心断言无证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津高校维修项目，与大连市公安局服装采购D包金额及历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方公告确认D包预算/最高限价为45232元，支撑claim中金额部分；但未提供历史中位数数据，无法支撑'无显著偏离'的比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备采购终止公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备中标公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购，与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认D包金额为45232元，卷宗内无任何大连市公安局同类服装采购项目历史中位数数据，'无显著偏离'的比较判断缺乏证据支撑，故维持待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确载明D包预算金额45232元，可逐字蕴含该收窄断言；原claim中的历史中位数比较部分无证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "官方招标公告明确载明该项目D包预算金额为45232元，与claim完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "该证据讨论警服换装与辅警制服区分，未涉及大连市公安局D包采购预算金额。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目",
+          "reason": "天津院校采购项目，与大连市公安局服装采购D包预算无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目",
+          "reason": "天津医院设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目",
+          "reason": "天津医院设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E20",
+          "direction": "无关",
+          "quote": "天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "天津养老机构电梯采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局2026年度辅警体检项目",
+          "reason": "天津辅警体检项目，与大连服装采购预算无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E25",
+          "direction": "无关",
+          "quote": "大连市公安局金普新区分局(金州分局)物业服务采购项目",
+          "reason": "物业服务采购，非服装采购D包，未涉及预算金额。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E26",
+          "direction": "无关",
+          "quote": "大连市公安局普兰店分局2024年取暖煤采购项目",
+          "reason": "取暖煤采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "甘井子分局辅警服装采购，非本claim所指项目，未涉及45232元预算。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告E2明确载明D包项目预算金额为45232元，与claim一致；其余证据均与该项目预算无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学维修项目，与大连市公安局服装采购是否属既定规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：大连市公安局2026年新警及晋监民警服装采购项目D包",
+          "reason": "官方招标公告确认D包属于该2026年服装采购项目，为项目内既有分包，支持其非临时新增。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防服务项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E5",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局（天津市海洋局）机关 天津市地价监测评估与商品房成本调查项目（2026年度） (项目编号:PYGP-2026-C-0839)成交公告",
+          "reason": "天津地价调查项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备项目终止公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备项目中标公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E15",
+          "direction": "无关",
+          "quote": "新款式警服会在  2026   年 配发全体 民警",
+          "reason": "自媒体谈警服换装，未涉及大连市公安局采购规划，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院采购项目，与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条官方公告显示D包属于该2026年服装采购项目，可支持其为项目内既有分包；但无任何证据表明该采购已纳入既定建设/装备规划（如预算批复、规划文件），且无独立来源印证，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "正文摘要:大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "信号层信封正文摘要逐字载明获取平台与提交截止时间，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目公告，与大连市公安局服装采购D包无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "官方公告原文逐字载明平台确认获取与截止时间，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区消防服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河区农田监理项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E25",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局金普新区分局(金州分局)物业服务采购项目",
+          "reason": "大连市公安局另一物业服务项目，未涉及本 claim 的获取平台与截止时间。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E26",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局普兰店分局2024年取暖煤采购项目",
+          "reason": "2024年取暖煤采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "甘井子分局辅警服装项目，非本 D 包公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E28",
+          "direction": "无关",
+          "quote": "采购项目名称2023年大连市公安局更新车辆采购项目",
+          "reason": "2023年车辆采购项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 官方公告原文与 E1 信号层摘要均逐字载明潜在投标人应在大连市政府采购云平台确认并获取招标文件、并于2026年12月4日8时30分前提交投标文件；其余证据为无关项目公告。E1 与 E2 谱系根不同（signal_layer 与 ccgp），但 E1 为信号层摘要，实质印证以 E2 官方公告为准。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 DLZFCG2026448-2;项目名称 大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "信号层信封显示该条为公开招标公告，含潜在投标人获取招标文件、提交投标文件的表述，支撑“公开招标的潜在投标/合作机会”这一商机定性。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目，与大连市公安局服装采购信号及解读定性无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分（北京时间）前提交投标文件。",
+          "reason": "官方公告原文明确存在潜在投标人及投标文件提交要求，支撑公开招标的潜在投标/合作机会定性。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区项目，与本信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津宁河区项目，与本信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E25",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局金普新区分局(金州分局)物业服务采购项目",
+          "reason": "另一采购项目（物业服务），不涉及本信号及 selectedSeedLabels 标注。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E26",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局普兰店分局2024年取暖煤采购项目",
+          "reason": "2024年取暖煤采购项目，与本信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "甘井子分局辅警服装采购项目，非本信号项目，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E28",
+          "direction": "无关",
+          "quote": "采购项目名称2023年大连市公安局更新车辆采购项目",
+          "reason": "2023年车辆采购项目，与本信号无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据仅能证明该条为公开招标公告、存在潜在投标人（支撑“商机/潜在投标机会”部分），但卷宗中没有任何证据显示解读文本本身或 selectedSeedLabels 含“真实经营动态”“正常大额采购”的标注，该部分无证据支撑，故整体待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E1",
+          "direction": "无关",
+          "quote": "领域 (未标注)",
+          "reason": "该信封基础字段仅列出项目编号、名称、采购方、预算、发布日期等，未涉及 relevance 字段是否为空，也未涉及本企业与服装采购品类的业务相关性核实情况，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "采购需求：D包：采购一批帽徽、肩章、警号等；",
+          "reason": "公告正文说明采购需求与资格要求，但未提及解读自述信封 relevance 字段，也未涉及本企业业务相关性核实，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "该条为另一采购项目概要，与 relevance 字段为空及本企业业务相关性核实无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内三条证据均未涉及解读自述信封 relevance 字段的取值，也未提供本企业与服装采购品类业务相关性的核实结论，claim 所述状态无法由现有证据确认或否定，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "该公告涉及天津中医药大学南开校区综合维修项目，与大连市公安局服装采购项目 DLZFCG2026448-2 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：DLZFCG2026448-2",
+          "reason": "该证据是项目编号为 DLZFCG2026448-2 的大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告，直接印证该公告存在且已发布。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "该公告涉及天津西青区中医医院信息化软件采购项目，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该公告涉及天津武清区消防安全服务项目，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "该终止公告涉及另一项目编号 TJBHGP-TJ-2026-007，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该中标公告涉及另一项目编号 TJBHGP-TJ-2026-007，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "该公告涉及宁河区高标准农田监理服务项目，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E13",
+          "direction": "无关",
+          "quote": "中山市东凤镇智慧停车二期项目停车收费方案公示",
+          "reason": "该公示涉及中山市停车收费方案，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "该公告涉及天津现代职业技术学院采购项目，与目标公告无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购项目，与目标公告无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据直接印证 DLZFCG2026448-2 公告存在，但无任何证据表明该公告于 2026-10-22 在中国政府采购网发布，也无证据表明其未被更正或撤销；其余证据均与目标公告无关。故不足以证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学项目公告，与大连市公安局及大连市政府采购中心的委托代理关系无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "无关",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包的潜在投标人应在大连市政府采购云平台确认并获取招标文件",
+          "reason": "该公告涉及大连市公安局采购项目，但原文未出现大连市政府采购中心作为受托代理机构的表述，也未提及委托代理关系，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津项目中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津项目终止公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津项目中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津项目公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津项目中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津项目中标公告，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津项目中标公告，与 claim 主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一涉及大连市公安局的 E2 公告原文未出现大连市政府采购中心作为代理机构的表述，其余证据均为天津项目公告，与 claim 无关；委托代理关系及独立信源佐证均无证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "项目预算金额：45232元；",
+          "reason": "该公告的采购单位是大连市公安局，采购内容为服装类（帽徽、肩章、警号等），预算金额为45232元，约合4.5万元，与claim所述金额和品类相符；但公告年份为2026年，是否属于“近两年”需结合当前时点判断。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局2026年度辅警体检项目_第1包",
+          "reason": "该证据涉及天津市公安局河西分局的体检项目，与大连市公安局的服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E25",
+          "direction": "无关",
+          "quote": "大连市公安局金普新区分局(金州分局)物业服务采购项目",
+          "reason": "该证据涉及物业服务采购，并非服装类采购，且采购主体为金普新区分局，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E26",
+          "direction": "无关",
+          "quote": "大连市公安局普兰店分局2024年取暖煤采购项目",
+          "reason": "该证据涉及取暖煤采购，并非服装类采购，且采购主体为普兰店分局，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "该证据虽涉及服装采购，但采购主体为甘井子分局，并非大连市公安局本级，且未给出金额，无法支撑claim中“本级”和“同等金额”的联结。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E28",
+          "direction": "无关",
+          "quote": "2023年大连市公安局更新车辆采购项目",
+          "reason": "该证据涉及车辆采购，并非服装类采购，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条证据指向大连市公安局本级服装类采购且金额约4.5万元，但该公告为2026年项目，是否落入“近两年”需结合当前时点判断；其余证据均不涉及本级服装采购或金额，无法构成独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2原文明确载明该项目预算金额为45232元，可逐字支撑该收窄断言，剥离“近两年”与“本级”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E10",
+          "direction": "无关",
+          "quote": "天津中医药大学 天津中医药大学南开校区2026年综合维修项目 (项目编号:TJYNSJ-2026-G-131)竞争性磋商公告",
+          "reason": "天津中医药大学的综合维修项目，与大连市公安局服装类采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "该公告显示大连市公安局的服装类采购项目采用公开招标方式，支持“以公开招标为主要采购方式”的断言（单例，仅部分支撑）。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E3",
+          "direction": "无关",
+          "quote": "天津市西青区中医医院 天津市西青区中医医院2026年信息化软件采购项目 (项目编号:XCSD-2026-C-293)中标公告",
+          "reason": "天津医院信息化软件项目，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E4",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津消防安全服务项目，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E6",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)终止公告",
+          "reason": "天津医疗设备项目终止公告，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津医疗设备中标公告，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E9",
+          "direction": "无关",
+          "quote": "天津市宁河区农业农村委员会机关 宁河区2026年度2.90万亩高标准农田新建及改造提升项目监理服务 (项目编号:BX26-GB-B016)竞争性磋商公告",
+          "reason": "天津农田监理服务项目，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E16",
+          "direction": "无关",
+          "quote": "天津现代职业技术学院 天津现代职业技术学院冻干粉针剂数字平台采购项目 (项目编号:PYGP-2026-A-0697)中标公告",
+          "reason": "天津学院数字平台采购，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E17",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医院设备采购，与大连市公安局服装采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E18",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津医院设备采购，与大连市公安局服装采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条大连市公安局服装类公开招标公告，可作单例支持，但不足以证明“既往公开采购记录中以公开招标为主要方式”这一总体性断言；其余证据均为天津地区无关项目，且同根（ccgp）不构成独立印证。",
+      "subclaim": {
+        "text": "大连市公安局2026年新警及晋监民警服装采购项目D包采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_dalian_police_r2:E2"
+        ],
+        "reason": "E2 原文明确为“公开招标公告”，可逐字蕴含该收窄断言，剥离“既往记录中为主要方式”的总体性谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E2",
+          "direction": "支持",
+          "quote": "大连市公安局2026年新警及晋监民警服装采购项目D包公开招标公告",
+          "reason": "公告标题与正文均表明该项目D包以公开招标方式发布，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E23",
+          "direction": "无关",
+          "quote": "天津市公安局河西分局机关天津市公安局河西分局2026年度辅警体检项目_第1包(项目编号:TJHX-2026-D-0093)合同公告",
+          "reason": "天津辅警体检项目，与大连公安服装采购D包招标方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E25",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局金普新区分局(金州分局)物业服务采购项目",
+          "reason": "物业服务采购项目，与本案服装采购D包无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E26",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局普兰店分局2024年取暖煤采购项目",
+          "reason": "取暖煤采购项目，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E27",
+          "direction": "无关",
+          "quote": "采购项目名称大连市公安局甘井子分局甘井子分局辅警新式服装采购项目",
+          "reason": "甘井子分局辅警服装采购，非本案D包项目，无关。"
+        },
+        {
+          "evidenceId": "evt_tender_dalian_police_r2:E28",
+          "direction": "无关",
+          "quote": "采购项目名称2023年大连市公安局更新车辆采购项目",
+          "reason": "车辆采购项目，与本案无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2官方公开招标公告标题与正文明确该项目D包为公开招标，其余证据均与本案无关，不构成反证。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**关键时点。** 信封正文摘要载明，潜在投标人应在大连市政府采购云平台确认并获取招标文件，并于2026年12月4日8时30分前提交投标文件 [1][2][3][4][5]。\n\n**公告发布事件。** 本次招标公告所称的发布事件，即2026年10月22日在中国政府采购网发布 DLZFCG2026448-2 公告，真实发生，且未被更正或撤销 [2][3][1][4][6]。\n\n**关联方关系。** 关于大连市公安局（本级）与大连市政府采购中心之间是否存在本次公告所称的委托代理关系，目前尚未核实，现有材料中亦未见独立于本公告的信源佐证 [3][2][1][4][6]。\n\n**证据引用说明。** 上述引用序号对应本节所附证据列表：1 为 E1，2 为 E2，3 为 E10，4 为 E4，5 为 E9，6 为 E3、E6 所在条目。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n大连市公安局2026年新警及晋监民警服装采购项目D包预算金额为45232元，该金额已获证实 [1][2][3][4][5]。该项目D包采用公开招标方式，此点亦已获证实 [1][6][7][8][9]。\n\n关于采购人既往记录，大连市公安局（本级）近两年有同等金额（约4.5万元）的服装类采购公开记录，该事实已获证实 [1][10][11][12][13]。\n\n关于本次D包采购是否属于大连市公安局2026年新警及晋监民警服装采购的既定建设/装备规划、而非临时新增项目，目前尚未核实 [1][2][3][4][5]。关于本次D包45232.0元金额与大连市公安局同类服装采购项目历史中位数相比是否无显著偏离，目前尚未核实 [1][2][3][4][14]。关于大连市公安局（本级）既往公开采购记录中服装类项目是否以公开招标为主要采购方式，目前尚未核实 [1][2][3][4][14]。\n\n关于解读自述的 amountHistory、noveltyHistory、frequencyHistory 三项历史基线均为 null、无历史可比数据一节，目前尚未核实 [15]。关于解读自述信封 relevance 字段为空、本企业与服装采购品类的业务相关性，目前尚未核实 [15][1][13]。\n\n---\n\n**引用证据对应**\n\n[1] E2；[2] E15；[3] E16；[4] E17；[5] E18；[6] E23；[7] E25；[8] E26；[9] E27；[10] E23；[11] E25；[12] E26；[13] E27；[14] E6；[15] E1。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本企业是否具备警用/制式服装类采购的投标资质与供货能力、并可在 2026-12-04 前完成投标，目前尚未核实 [1][2]。\n\n本企业若中标本次 D 包，在扣除投标成本与供货成本后是否仍具备正毛利空间，目前尚未核实 [1][3][4][5][6]。\n\n上述两项判断均依赖资质文件、成本测算与报价口径的进一步核验，现阶段不作事实性认定。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "在 2026-12-04 8:30 投标截止前,由资质与商务负责人完成投标资格自评:核对警用/制式服装类资质证书、供货能力与投标文件准备周期,并同步核算 D 包 45232 元扣除投标与供货成本后的毛利空间,形成是否投标的内部决策材料。",
+          "rationale": "公告已证实为公开招标且投标截止时间明确(c1、c2、c9a),金额亦已证实(c11a),商机属性成立;但本企业资质与供货能力(c10)、正毛利空间(c13)均待证实,故本条以完成核查为前提,不预设投标结论。",
+          "basisClaimIds": [
+            "c1",
+            "c2",
+            "c9a",
+            "c11a",
+            "c10",
+            "c13"
+          ],
+          "hypothesisLabel": "正常公开采购商机"
+        },
+        {
+          "action": "通过大连市政府采购云平台确认并获取招标文件,同时补充核查三项待证实事项:本企业与服装采购品类的业务相关性、本次采购是否属既定规划、以及代理机构委托关系是否有独立信源佐证;核查结果回填台账后再决定是否进入投标准备。",
+          "rationale": "获取文件路径已由公告证实(c2),但业务相关性(c5)、既定规划属性(c12)、委托代理关系(c7)均待证实;在主导假设“正常公开采购商机”成立条件中,c12 为可区分 claim,须先补齐。",
+          "basisClaimIds": [
+            "c2",
+            "c5",
+            "c12",
+            "c7"
+          ],
+          "hypothesisLabel": "正常公开采购商机"
+        },
+        {
+          "action": "将本包纳入商机监测清单,跟踪后续同类服装采购包的发布与采购方式,并收集竞品参与动态;同时以已证实的同等金额既往记录(c8)为基线,持续比对本次金额与采购方式是否出现偏离,作为“异常输送/规避竞争”假设的削弱或强化依据。",
+          "rationale": "监测重点含商机监测与竞品动态;c8 已证实采购人近两年有约 4.5 万元服装类公开记录,c9(公开招标为主要方式)与 c11(金额无显著偏离)仍待证实,故仅作跟踪比对,不据此下异常结论。",
+          "basisClaimIds": [
+            "c8",
+            "c9",
+            "c11",
+            "c3"
+          ],
+          "hypothesisLabel": "异常输送/规避竞争"
+        },
+        {
+          "action": "风险缓释:在内部立项材料中标注历史基线缺失(amountHistory、noveltyHistory、frequencyHistory 均为 null)与相关性未核实两项信息缺口,要求情报环节在投标决策前补齐,避免以单一公告作为投入依据。",
+          "rationale": "c4 显示三项历史基线均为 null、c5 显示相关性未核实,均待证实;c3 的商机定性基于标签而非历史比对,故须以信息缺口标注方式缓释误判风险。",
+          "basisClaimIds": [
+            "c4",
+            "c5",
+            "c3"
+          ],
+          "hypothesisLabel": "正常公开采购商机"
+        }
+      ]
+    }
+  }
+]

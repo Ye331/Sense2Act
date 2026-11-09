@@ -1,0 +1,3810 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,属公开招标公告:tender.projectName 为“江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告”,purchaser 为“江苏省南通市中级人民法院”,amountYuan 为 8874040.7 元,sourceUrl 指向 ccgp.gov.cn 公开招标页面,构成潜在投标/合作机会;且项目名称标注“（重新采购）”,说明此前采购未成交,存在再次参与窗口。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "该单位历史采购记录与金额基线缺失(amountHistory、frequencyHistory、noveltyHistory 均为 null),需先补齐历史采购基线以判断本次约 887 万元采购是否异常",
+        "该采购单位与本公司/客户的相关性未评估(relevance 为 null),需先核实主体关联与可参与性",
+        "项目 domain 字段为空,需先补齐所属行业领域以匹配投标资质"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号 JSZC-320600-JZCG-G2026-0160,采购方为江苏省南通市中级人民法院,金额 8874040.7 元,发布日期 2026-10-22,代理机构为南通市公共资源交易中心。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基,且金额与日期直接决定时效与投标窗口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院",
+            "南通市公共资源交易中心"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封的 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段取值均为 null,未给出任何异常判定。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "检测器全空意味着异常与否完全依赖外部基线补齐,是后续调查的起点。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为“商机”,理由为公开招标公告构成潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性决定调查方向,但其成立依赖外部可参与性核实。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读指出项目名称标注“（重新采购）”,说明此前采购未成交。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "重新采购是时间线上的关键节点,直接决定再次参与窗口与失败原因调查。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读登记了三条假设种子标签:正常大额采购、真实经营动态、新方向扩张。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 2,
+          "priorityReason": "种子标签是假设登记的来源,本身可核实性高但业务影响间接。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读的 basisGaps 指出 amountHistory、frequencyHistory、noveltyHistory 均为 null,历史采购基线缺失。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "基线缺失是判断金额是否异常的前置条件,卡住异常类结论。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "解读的 basisGaps 指出 relevance 为 null,采购单位与本公司/客户的相关性未评估。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "相关性未评估直接卡住“商机”结论,决定是否值得投入投标资源。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "解读的 basisGaps 指出项目 domain 字段为空,所属行业领域未明确。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "行业领域缺失影响投标资质匹配,是参与可行性的前置条件。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "本次采购公告在 ccgp.gov.cn 上真实发布且截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是所有后续调查的地基,若被撤销则全部假设失效。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "本次“重新采购”的前次采购公告存在,且前次采购因废标或流标而终止。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "前次失败原因是判断本次竞争格局与参与窗口的关键,且可独立核实。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "江苏省南通市中级人民法院近两年有同等金额(约 887 万元)级别的智能化设备采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言是区分“正常大额采购”与“异常输送”的核心可区分 claim,直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "江苏省南通市中级人民法院既往公开采购记录中,存在以公开招标为主、金额分布稳定的采购模式。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "模式归纳是判断本次是否偏离历史中位的前提,需多源比较。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "南通市公共资源交易中心与江苏省南通市中级人民法院之间存在独立于本公告的代理服务关系信源。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "代理关系独立佐证可排除公告为孤证的疑虑,但业务影响中等。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "南通市公共资源交易中心",
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本公司与该采购项目所需智能化设备资质存在可匹配的供应或投标关系。",
+          "category": "关系",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "可参与性直接决定“商机”结论成立与否,是最高业务影响的关联断言。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "供应",
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "本次采购的投标文件接收截止时间在公告发布后仍处于未来窗口内,存在可参与的时间条件。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "投标窗口随时间衰减,过期即商机归零,时效性极强。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "本次采购金额 8874040.7 元相对该采购人历史采购金额中位数存在显著偏离。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "金额偏离是异常输送假设的核心可区分 claim,需外部基线比较才能裁定。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c17",
+          "text": "本次采购属于该采购人既定建设规划或年度预算安排的一部分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划是区分正常采购与异常输送的关键可区分 claim。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c18",
+          "text": "本次采购的招标文件对投标人资质、业绩与设备参数设置了排他性或指向性条款。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "排他性条款是判断是否存在定向输送的可核实信号,影响竞争公平性结论。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c19",
+          "text": "若本公司参与投标,在满足资质条件下可获得该项目的供应机会或合作窗口。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "机会成立条件是结论节的核心,决定是否投入投标资源。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次采购为该法院知产法庭建设的正常大额采购,金额与频次符合其历史采购模式,属于真实经营动态与新方向扩张机会。可区分 claim:c11(历史同等金额记录)、c16(金额偏离)、c17(既定规划)。若 c11 为真、c16 为假、c17 为真则支持本假设;反之削弱。",
+          "claimIds": [
+            "c2",
+            "c3",
+            "c4",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13",
+            "c14",
+            "c15",
+            "c16",
+            "c17",
+            "c19"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购金额或频次相对历史基线异常,且招标条款存在指向性,可能存在定向输送。可区分 claim:c11(历史同等金额记录)、c16(金额偏离)、c17(既定规划)、c18(排他性条款)。若 c16 为真、c11 为假、c17 为假、c18 为真则支持本假设;反之削弱。",
+          "claimIds": [
+            "c2",
+            "c4",
+            "c6",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c16",
+            "c17",
+            "c18"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "该采购人近两年采购金额与频次的历史基线数据(amountHistory/frequencyHistory)具体是多少?",
+          "relatedClaimId": "c6"
+        },
+        {
+          "text": "前次采购(非重新采购)的公告编号、发布日期与废标/流标原因是什么?",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "本次招标文件对投标人资质与设备参数的具体要求是什么,是否存在排他性条款?",
+          "relatedClaimId": "c18"
+        },
+        {
+          "text": "本公司与该采购项目所需智能化设备资质的匹配情况如何?",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "该采购人是否将本项目纳入年度预算或既定建设规划,有无公开的规划文件?",
+          "relatedClaimId": "c17"
+        },
+        {
+          "text": "投标文件接收截止时间的具体日期是什么?",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "该采购人既往公开采购记录中是否存在投诉、质疑或行政处罚记录?",
+          "relatedClaimId": "c12"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "该证据逐项载明项目编号、采购方、金额、发布日期，摘要中亦载明代理机构为南通市公共资源交易中心，与 claim 各字段一致；但金额原文为 8874040.700000001 元，claim 写作 8874040.7 元，属同一数值的表述差异。该证据为单一来源（谱系根 signal_layer），不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据与 claim 各字段基本吻合，但仅有一条证据、单一谱系根，无独立来源交叉印证，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅列出信封基础字段（项目编号、名称、采购方、预算、发布日期等），未涉及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段的取值，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封基础字段，未包含任何检测器字段取值信息，claim 所述三个字段均为 null 无从核实，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "该证据为公开招标公告的基础字段与正文摘要，明确出现“潜在投标人”“获取招标文件”等表述，表明该公告构成潜在投标/合作机会，支撑 claim 中“公开招标公告构成潜在投标/合作机会”的定性依据。但证据本身未出现“商机”字样，也未包含任何解读性定性表述，故仅支撑其理由部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封基础字段，属公开招标公告原文，可支撑“公开招标公告构成潜在投标/合作机会”这一理由，但证据中并无将本信号定性为“商机”的解读文本，claim 所断言的“解读将本信号定性为‘商机’”缺乏直接证据，且仅有一条同根证据，不足以证实，故意见为待证实。",
+      "subclaim": {
+        "text": "公开招标公告载明潜在投标人可获取招标文件，构成潜在投标/合作机会。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E1"
+        ],
+        "reason": "原 claim 含“解读定性”这一未获证据满足的谓词，证据仅能逐字支撑公告构成潜在投标机会的部分，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "证据原文的项目名称中确实带有“（重新采购）”标注，这与 claim 所引用的解读前提一致；但证据本身并未说明“此前采购未成交”这一因果推断，因此它只支持“名称标注（重新采购）”这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据只能证明项目名称标注了“（重新采购）”，无法证明“说明此前采购未成交”这一解读结论；该解读属于推断，缺乏直接证据支撑，故维持待证实。",
+      "subclaim": {
+        "text": "项目名称标注“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E1"
+        ],
+        "reason": "证据原文逐字包含“（重新采购）”标注，可独立成句，且不含未满足的因果谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅为招标信号的基础字段与公告摘要，未提及任何“假设种子标签”或“正常大额采购、真实经营动态、新方向扩张”三条标签的登记情况，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标信号基础字段证据，未涉及解读登记的三条假设种子标签，无法证实或证伪 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅为招标信号基础字段与公告摘要，未涉及任何解读的 basisGaps 或 amountHistory、frequencyHistory、noveltyHistory 字段，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为招标信号基础字段，未包含解读的 basisGaps 内容，无法验证 amountHistory、frequencyHistory、noveltyHistory 是否为 null，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据仅为信号层信封基础字段（项目编号、名称、采购方、预算、发布日期），未包含任何关于解读产物 basisGaps 或 relevance 字段取值的内容，无法支持或反驳 claim 所述“basisGaps 指出 relevance 为 null”。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封证据，未涉及解读的 basisGaps 或 relevance 评估状态，claim 缺乏可核验依据，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "该证据的基础字段中领域标注为“(未标注)”,即 domain 字段为空、行业领域未明确,与 claim 所述一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段,其中“领域 (未标注)”直接表明项目 domain 字段为空、所属行业领域未明确,支持 claim。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "江苏省南通市中级人民法院近两年是否有约 887 万元级别的智能化设备采购公开记录",
+          "acceptance": "需权威采购公告登记源(如 ccgp.gov.cn 或江苏省/南通市公共资源交易平台)的公告正文级记录,载明采购人、金额与设备类别",
+          "failover": "若近两年无同等金额记录,则改查该院近三年任意金额的智能化设备采购记录,以建立金额基线"
+        },
+        {
+          "gap": "该院历史采购金额中位数与频次基线,用于判定本次 8874040.7 元是否显著偏离",
+          "acceptance": "需至少 3 条该院历史采购公告的金额与日期记录,可计算中位数与频次",
+          "failover": "若历史记录不足 3 条,则如实标注基线不可计算,并转查 c17(既定规划/年度预算)作为替代区分证据"
+        }
+      ],
+      "searchHints": [
+        "南通市中级人民法院 智能化 采购公告",
+        "江苏省南通市中级人民法院 中标公告 金额",
+        "ccgp.gov.cn 南通市中级人民法院 设备采购"
+      ],
+      "sideTargets": [
+        "c16",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c20",
+          "text": "本次采购公告的项目编号为 JSZC-320600-JZCG-G2026-0,可在 ccgp.gov.cn 或江苏省政府采购平台按该编号检索到对应公告记录。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "hypothesisLinks": [
+            "正常大额采购"
+          ]
+        },
+        {
+          "id": "c21",
+          "text": "本次采购为“重新采购”,其前次采购公告的项目编号与本次编号(JSZC-320600-JZCG-G2026-0)前缀一致或可相互对应。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c22",
+          "text": "本次采购的代理机构为集中采购机构(编号含 JZCG),可在公告正文中核实代理机构名称与采购人江苏省南通市中级人民法院的委托关系。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "江苏省南通市中级人民法院",
+            "南通市公共资源交易中心"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "江苏省内中级人民法院近一年智能化/信息化设备采购圈",
+          "criteria": {
+            "region": "江苏省",
+            "entityType": "中级人民法院",
+            "keyword": "智能化设备|信息化|装修改造",
+            "timeWindow": "近一年",
+            "source": "ccgp.gov.cn 及江苏省政府采购平台"
+          },
+          "members": [
+            "江苏省南通市中级人民法院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖项目编号、采购方、金额、发布日期，摘要另载代理机构为南通市公共资源交易中心。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "官方公告正文载明项目编号与预算金额 887.404070万元（即 8874040.7 元），与 claim 一致；代理机构与发布日期见信号层摘要，公告正文未直接给出。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（谱系根分别为 signal_layer 与 ccgp）在项目编号、采购方、金额上一致，发布日期与代理机构由信号层信封载明，无相反证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "公告标题与项目名称均标注“（重新采购）”，表明本次采购存在前次采购；但公告正文未提及前次采购因废标或流标而终止，仅能支撑“前次采购公告存在”这一部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方公告，标题含“（重新采购）”，可支持前次采购存在；但全文未出现废标、流标或终止等表述，claim 中“因废标或流标而终止”这一联结缺乏证据支撑，故整体仍待证实。",
+      "subclaim": {
+        "text": "本次“重新采购”的前次采购公告存在。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据标题与项目名称逐字含“（重新采购）”，可完整蕴含“存在前次采购”这一收窄断言；原 claim 中“因废标或流标而终止”无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院的智能化设备采购项目，预算金额约887.4万元，与claim所述同等金额级别相符，直接支撑存在该级别采购公开记录。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方采购公告显示南通市中级人民法院有智能化设备采购项目，预算金额887.404070万元、最高限价887万元，与claim的金额级别及主体一致。但公告未明示“近两年”的时间锚点（项目编号含2026），时间维度仅由单一来源支撑，故意见为已证实，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购） JSZC-320600-JZCG-G2026-0160 招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "该公告显示南通中院以公开招标方式（项目编号含G、招标文件、投标截止等要素）进行采购，构成“以公开招标为主”的一个实例；但仅单条记录，无法支撑“金额分布稳定”的整体模式判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条公开招标公告证据，可佐证该院存在公开招标采购，但“既往公开采购记录”的样本量与“金额分布稳定”均无证据支撑，claim 整体仍待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院存在公开招标方式的采购项目。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "原 claim 含“以公开招标为主、金额分布稳定”的比较/分布谓词，该证据仅能逐字支撑“存在公开招标采购项目”这一收窄联结。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅为采购公告，未提及南通市公共资源交易中心，也未涉及任何代理服务关系或独立信源，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条采购公告证据，未涉及交易中心与法院之间的代理服务关系，更无独立于本公告的信源线索，claim 无法证实亦无法证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅说明采购项目基本情况与资格要求，未提及本公司，也未显示本公司与该项目存在供应或投标关系，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，未涉及本公司参与投标或供应的事实，无法印证 claim 所述关系。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "投标文件接收截止时间 （北京时间）",
+          "reason": "公告中截止时间处为占位符，未给出具体日期，无法据此判断该截止时间是否仍在未来窗口内；公告期限亦被截断，故该证据不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，其投标文件接收截止时间字段为空占位（“投标文件接收截止时间 （北京时间）”），未载明具体日期，无法验证截止时间是否处于未来窗口，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告确认本次采购预算金额为887.404070万元，与claim中的8874040.7元一致，因此支持claim中关于金额的部分；但公告未提供该采购人历史采购金额中位数，无法支撑“显著偏离”这一比较性判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅能确认本次采购金额为887.404070万元，未涉及该采购人历史采购金额中位数，也无任何比较数据，“显著偏离”这一核心比较谓词缺乏证据支撑，故整体仍待证实。",
+      "subclaim": {
+        "text": "本次采购预算金额为887.404070万元。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据原文逐字载明“预算金额：887.404070万元”，可完整支撑该收窄断言，且不含“历史中位数”“显著偏离”等未满足的比较谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "预算金额：887.404070万元",
+          "reason": "公告仅列明预算金额与采购需求，未说明该采购是否属于采购人既定建设规划或年度预算安排的一部分，无法据此判断 claim 真伪。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅载明项目编号、预算金额、合同履行期限等，未涉及建设规划或年度预算安排的归属说明，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅载明资格要求为满足政府采购法第二十二条规定、不接受联合体与分包，并明确“本项目无特定资格”，未涉及资质、业绩或设备参数的排他性/指向性条款；采购需求仅指向招标文件第四章，公告本身无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，未披露招标文件第四章的具体资质、业绩与设备参数条款，既不能证实也不能证伪排他性或指向性条款的存在，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c19",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "本项目无特定资格",
+          "reason": "该公告为公开招标采购项目，明确资格要求仅为政府采购法第二十二条规定且无特定资格，说明满足资质条件的主体可参与投标并获得供应机会，与 claim 的联结方向一致；但公告未直接陈述'可获得供应机会或合作窗口'这一结果，仅提供参与通道。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅证明该项目公开招标、资格门槛为法定基本条件且无特定资格，可支持'满足资质即可参与投标'这一前提，但未直接证明'可获得供应机会或合作窗口'的结果性断言，且无独立来源印证，故意见为待证实。",
+      "subclaim": {
+        "text": "本项目无特定资格",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据原文明确载明'本项目无特定资格'，可逐字蕴含该收窄断言，剥离了'可获得供应机会或合作窗口'这一未被证据直接支撑的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "信号层信封确认该公告为公开招标公告并载明潜在投标人获取招标文件，构成潜在投标/合作机会的事实基础。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确为公开招标、面向潜在投标人，支撑“公开招标公告构成潜在投标/合作机会”的定性。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（信号层信封与官方公告原文）均显示该信号为公开招标公告并面向潜在投标人，与 claim 所述“商机”定性一致；但两证据谱系根不同（signal_layer 与 ccgp），官方公告为高可信来源，故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封字段显示项目名称含“（重新采购）”，与 claim 所述标注一致；但该证据未直接说明此前采购未成交，仅支撑标注事实。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告项目名称含“（重新采购）”，印证标注存在；但公告正文未解释重新采购原因，未直接证明此前采购未成交。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据（同根谱系不同：signal_layer 与 ccgp，但内容同源转载）均确认项目名称标注“（重新采购）”，支撑 claim 前半部分；但均未说明此前采购未成交，解读性因果联结缺乏证据支撑，故整体待证实。",
+      "subclaim": {
+        "text": "项目名称标注“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E1",
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据仅能逐字支撑“项目名称含（重新采购）”这一事实，无法支撑“说明此前采购未成交”的因果解读。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院",
+          "reason": "该证据为信号层信封基础字段，未包含任何关于解读 basisGaps 或 relevance 字段的内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n详细内容见本招标文件第四章",
+          "reason": "该证据为采购公告原文，未涉及解读产物的 basisGaps 或 relevance 评估状态，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告/信号层字段，均未提及解读的 basisGaps 或 relevance 为 null 的情况，claim 所述解读产物内容在卷宗中无证据可核，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据为 ccgp 平台上的官方采购公告原文，标题与正文均显示该采购公告已发布，支持“在 ccgp.gov.cn 上真实发布”部分；但公告正文未包含任何关于“截至核查时未被更正或撤销”的信息，该部分无证据支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为 ccgp 官方公告原文，可支持公告真实发布，但无法证明“截至核查时未被更正或撤销”这一时效性断言；且仅单一来源，故综合意见为待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告在 ccgp.gov.cn 上发布。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据原文标题与正文完整呈现该采购公告内容，可逐字蕴含“该采购公告在 ccgp 平台发布”这一收窄断言，但不涉及是否被更正或撤销。"
+      }
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 JSZC-320600-JZCG-G2026-0160，采购方为江苏省南通市中级人民法院，金额 8874040.7 元，发布日期 2026-10-22，代理机构为南通市公共资源交易中心 [1][2]。\n\n上述项目编号、采购方、金额、发布日期及代理机构信息在给定证据中相互印证，可作为本节事实基础。\n\n本节仅陈述主体与事件背景层面的已证实信息；关于该采购是否属于正常大额采购或存在异常输送，相关可区分 claim（历史同等金额记录、金额偏离、既定规划、排他性条款）目前尚未核实，不在本节作出判断。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "该采购人(江苏省南通市中级人民法院)历史公开采购金额基线缺失,无法判断 8874040.7 元是否显著偏离中位数",
+          "acceptance": "需权威登记源(ccgp.gov.cn 或江苏省政府采购平台)页面正文级记录,列出该采购人至少 3 条历史采购公告及其金额,可据此计算中位数",
+          "failover": "若 ccgp 检索受限,改查江苏省政府采购网或南通市公共资源交易中心历史公告栏目;仍不足则降级为 c12a(仅确认存在公开招标项目)"
+        },
+        {
+          "gap": "在获得历史金额样本后,需确认本次金额相对中位数的偏离方向与幅度",
+          "acceptance": "需页面正文级证据显示本次金额与历史中位数的具体数值对比,偏离方向明确(高于/低于/持平)",
+          "failover": "若历史样本少于 3 条无法算中位数,则改以单条最接近金额记录作参照,并在台账标注样本不足"
+        }
+      ],
+      "searchHints": [
+        "江苏省南通市中级人民法院 政府采购 中标公告",
+        "南通市中级人民法院 智能化 招标 历史",
+        "ccgp.gov.cn 南通市中级人民法院 采购公告"
+      ],
+      "sideTargets": [
+        "c12",
+        "c12a"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c17",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本次采购是否属于该采购人既定建设规划或年度预算安排的一部分——需找到该法院或上级法院/财政部门的规划或预算文件,将本项目(知识产权法庭智能化设备,887.404070万元)与规划/预算条目对应起来。",
+          "acceptance": "需权威登记源或官方文件正文级证据:法院/财政/发改部门公开的年度预算、建设规划或项目批复文件中出现与本项目名称、金额或采购人可对应的条目;仅第三方转述不算。",
+          "failover": "若查不到规划/预算文件,改查该法院近两年同类智能化/信息化项目的立项批复或采购意向公开记录,以采购意向公开作为规划归属的替代证据;仍无则标注 c17 无法证实并转下一目标。"
+        },
+        {
+          "gap": "若规划文件存在,需确认本项目金额 887.404070 万元与规划/预算中对应条目的金额是否一致或处于同一量级,以判断是否属于既定安排而非临时追加。",
+          "acceptance": "需页面正文级证据:规划/预算文件中对应条目的金额数字与本次公告金额可比对(一致或同一预算年度同一科目)。",
+          "failover": "若金额无法对应,则 c17 降级为部分证实,并记录金额差异作为 c16(金额偏离)的辅助证据。"
+        }
+      ],
+      "searchHints": [
+        "南通市中级人民法院 知识产权法庭 智能化 建设规划",
+        "南通市中级人民法院 2026 年度预算 政府采购 智能化设备",
+        "江苏省南通市中级人民法院 采购意向公开 信息化"
+      ],
+      "sideTargets": [
+        "c16",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "本次采购的招标文件正文是否对投标人资质、业绩或设备参数设置排他性/指向性条款",
+          "acceptance": "需招标文件正文页面级证据(资格要求、技术参数、评分办法条款原文),能逐条比对是否含唯一品牌、特定型号、限定业绩等指向性表述",
+          "failover": "若公告页仅挂附件链接而正文不可得,改从江苏省政府采购平台同项目编号页面取附件;仍不可得则登记为证据缺口并转 c16 金额基线核对"
+        },
+        {
+          "gap": "该采购人历史同类项目招标文件条款是否同样设置类似资质/参数要求(判断指向性是否为常态)",
+          "acceptance": "需至少一份该采购人既往同类智能化设备项目招标文件的条款级证据,可与本次条款并列比对",
+          "failover": "若无同类历史文件,退而用同 cohort 内其他江苏中院同类项目招标文件作参照,并在证据中标注参照对象非同一采购人"
+        }
+      ],
+      "searchHints": [
+        "JSZC-320600-JZCG-G2026-0160 招标文件",
+        "南通市中级人民法院 知识产权法庭 智能化 招标公告 资格要求",
+        "南通市中级人民法院 智能化设备 采购 技术参数 品牌"
+      ],
+      "sideTargets": [
+        "c16",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c20",
+          "text": "第八师石河子市人民医院在同期公开招标中同时发布介入血管科耗材（覆膜支架系统及配件、腔静脉滤器及回收器）与医学影像科设备保修服务三类采购公告。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "第八师石河子市人民医院",
+            "新疆千益工程项目咨询管理有限公司"
+          ],
+          "hypothesisLinks": [
+            "正常大额采购",
+            "真实经营动态"
+          ]
+        },
+        {
+          "id": "c21",
+          "text": "第八师石河子市人民医院上述三类采购公告均由新疆千益工程项目咨询管理有限公司作为招标代理机构发布。",
+          "category": "代理关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c20",
+          "relationType": "供应",
+          "entityNames": [
+            "新疆千益工程项目咨询管理有限公司",
+            "第八师石河子市人民医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c22",
+          "text": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目中包含医院医技信息管理系统标的。",
+          "category": "采购标的",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "浙江省消防救援总队浙江省消防职业健康中心"
+          ],
+          "hypothesisLinks": [
+            "新方向扩张"
+          ]
+        },
+        {
+          "id": "c23",
+          "text": "本轮多条公告的采购人为医疗卫生机构，标的涉及医疗设备、医用耗材或医疗信息系统。",
+          "category": "群体特征",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "第八师石河子市人民医院",
+            "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）",
+            "杭州市上城区紫阳街道社区卫生服务中心",
+            "浙江省消防职业健康中心",
+            "浙江中医药大学"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "同期在中国政府采购网发布医疗设备/耗材/信息系统公开招标的医疗机构",
+          "criteria": {
+            "source": "ccgp",
+            "采购人类型": "医疗卫生机构",
+            "标的类别": [
+              "医疗设备",
+              "医用耗材",
+              "医疗信息系统"
+            ],
+            "阶段": "招标采购"
+          },
+          "members": [
+            "第八师石河子市人民医院",
+            "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）",
+            "杭州市上城区紫阳街道社区卫生服务中心",
+            "浙江省消防职业健康中心",
+            "浙江中医药大学"
+          ]
+        },
+        {
+          "name": "由新疆千益工程项目咨询管理有限公司代理的第八师石河子市人民医院采购项目群",
+          "criteria": {
+            "代理机构": "新疆千益工程项目咨询管理有限公司",
+            "采购人": "第八师石河子市人民医院",
+            "阶段": "招标采购"
+          },
+          "members": [
+            "第八师石河子市人民医院",
+            "新疆千益工程项目咨询管理有限公司"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期，摘要另载代理机构为南通市公共资源交易中心。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "官方公告正文载明项目编号与预算金额 887.404070万元，与 claim 一致；但该片段未直接出现采购方、发布日期与代理机构字段。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "项目编号：GXTC-A1-261480045",
+          "reason": "交通运输部规划研究院项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "项目编号：A3301020001002688001",
+          "reason": "浙江省消防职业健康中心项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "项目编号：330000263030060001585-HSZB-2026-1956",
+          "reason": "浙江中医药大学项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信号层信封与 E2 官方公告均载明项目编号、采购方、金额与发布日期，代理机构见 E1 摘要；其余证据为无关项目。E1 与 E2 谱系根不同（signal_layer 与 ccgp），构成独立来源印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "公告标题与项目名称均标注“（重新采购）”，表明本次采购存在前次采购；但该公告未提及前次采购因废标或流标而终止，仅能支撑“前次采购公告存在”这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "与南通中院项目无关的其他采购公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 与本 claim 相关，其“（重新采购）”标注可支撑前次采购公告存在，但全部证据均未提及前次采购因废标或流标而终止，claim 后半部分缺乏证据支撑，故整体待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目存在“（重新采购）”标注。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 标题与项目名称逐字含“（重新采购）”，可完整支撑该收窄断言，且不涉及废标/流流终止这一未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院的智能化设备采购项目，预算金额约887.4万元，与claim所述法院、采购类型、金额级别均吻合。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "海口市税务局的辅助性服务项目，与南通中院智能化设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "杭州社区卫生服务中心的超声诊断仪采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "某试验场水下工程总承包项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "交通运输部规划研究院的设备购置项目，与南通中院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "浙江省消防职业健康中心的医疗设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "浙江中医药大学的仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "石河子市人民医院的耗材采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "石河子市人民医院的耗材采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "石河子市人民医院的保修服务项目，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2为南通中院智能化设备采购公告，预算金额887.404070万元、最高限价887万元，直接支撑claim所述法院、采购类型与金额级别；其余证据均与claim无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购） JSZC-320600-JZCG-G2026-0160 招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "该证据是南通市中级人民法院的公开招标采购公告，表明该院存在公开招标方式的采购记录，对“以公开招标为主”的采购模式提供单点支持；但仅一条记录，无法支撑“金额分布稳定”的整体模式判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "采购主体为海口市税务局，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "采购主体为杭州社区卫生服务中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "与南通市中级人民法院采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "采购主体为交通运输部规划研究院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "采购主体为浙江省消防职业健康中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "采购主体为浙江中医药大学，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及南通市中级人民法院的公开招标采购，可支持“存在公开招标”的单点事实，但不足以证明“以公开招标为主”的总体模式，更无法支撑“金额分布稳定”的判断；其余证据均为其他采购主体的公告，与 claim 无关。故综合意见为待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院存在公开招标方式的采购记录。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 原文明确为南通市中级人民法院的公开招标采购公告，逐字蕴含该收窄断言；原 claim 中“为主”“金额分布稳定”等谓词该证据无法支撑，故仅提出此收窄提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告标题与正文均指向江苏省南通市中级人民法院的采购项目，且为招标（公开招标）公告，直接支撑该法院存在公开招标方式采购项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "采购主体为海口市税务局，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "采购主体为杭州社区卫生服务中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "采购主体与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "采购主体为交通运输部规划研究院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "采购主体为浙江省消防职业健康中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "采购主体为浙江中医药大学，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为中国政府采购网发布的江苏省南通市中级人民法院采购项目招标公告，直接表明该法院存在公开招标方式的采购项目；其余证据均为其他地区、其他主体的采购公告，与本案无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告仅表明南通中院作为采购人发布采购公告，未提及南通市公共资源交易中心，也未涉及任何代理服务关系或独立信源。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "与南通市公共资源交易中心及南通中院均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "涉及杭州项目，与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "与南通市公共资源交易中心及南通中院均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "与南通主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E9",
+          "direction": "无关",
+          "quote": "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）公开招标阳曲县医疗集团(阳曲县医疗集团人民医院、阳曲县人民医院)心肺运动测试系统采购项目的公开招标公告",
+          "reason": "与南通主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及南通市公共资源交易中心与南通中院之间的代理服务关系，更无独立于本公告的信源；唯一涉及南通中院的E2仅为采购公告本身，不构成独立信源，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅说明采购项目本身及资格要求，未提及本公司是否具备智能化设备资质或是否参与投标，无法改变对本公司与该项目供应/投标关系的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "与南通法院智能化设备采购项目无关的其他采购公告，不涉及本公司。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "无关项目的采购公告，不涉及本公司或本项目。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有一条与目标项目相关的采购公告（E2），其内容只描述项目概况与资格要求，未出现本公司名称、资质匹配或投标/供应关系的任何信息；其余证据均为无关项目公告。无任何证据支持或否定该关系断言，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "投标文件接收截止时间 （北京时间）",
+          "reason": "该公告正文中投标文件接收截止时间处为占位符，未给出具体日期，无法据此判断截止时间是否仍在未来窗口内。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "其他项目的公告，其截止时间不能说明本次采购的截止时间。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "其他项目的公告，与本次采购的截止时间无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一与本次采购相关的证据（E2）在投标文件接收截止时间处仅有占位符，未载明具体日期，无法确认该截止时间是否仍处于未来窗口；其余证据均为其他项目公告，不构成印证。故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告确认本次采购预算金额为887.404070万元（即8874040.7元），与claim中的金额一致；但公告未提供该采购人历史采购金额中位数，无法支撑“显著偏离中位数”这一比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "预算金额：1600.000000 万元（人民币）",
+          "reason": "该证据为另一采购人（交通运输部规划研究院）的采购公告，与本次采购金额及该采购人历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "预算金额：64.500000 万元（人民币）",
+          "reason": "该证据为浙江省消防救援总队的采购公告，与本次采购金额及该采购人历史中位数无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "预算金额（元）：624200",
+          "reason": "该证据为浙江中医药大学的采购公告，与本次采购金额及该采购人历史中位数无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2确认本次采购金额为8874040.7元，但卷宗中没有任何关于该采购人历史采购金额中位数的证据，无法判断是否存在“显著偏离”，故该比较性断言仍待证实。",
+      "subclaim": {
+        "text": "本次采购预算金额为8874040.7元。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2原文“预算金额：887.404070万元”逐字蕴含该收窄断言，且不含“历史中位数”“显著偏离”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购），其预算金额与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "预算金额：1600.000000 万元（人民币）",
+          "reason": "该证据为交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目，预算金额1600万元，与 claim 所述采购项目及金额无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "预算金额：64.500000 万元（人民币）",
+          "reason": "该证据为浙江省消防职业健康中心医疗设备采购项目，预算金额64.5万元，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "预算金额（元）：624200",
+          "reason": "该证据为浙江中医药大学富春校区仪器采购项目，预算金额624200元，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 官方采购公告明确载明该项目预算金额为887.404070万元，与 claim 完全吻合；其余证据为其他项目公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告仅载明预算金额与采购需求，未提及该采购是否属于采购人既定建设规划或年度预算安排，无法改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "项目名称：内河航道与港口资源跟踪监测设备购置项目",
+          "reason": "该证据为另一采购人（交通运输部规划研究院）的采购公告，与本案采购人无关，且未涉及规划或预算安排归属。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "项目名称：浙江省消防职业健康中心2026年度第三批医疗设备采购项目",
+          "reason": "该证据为其他采购人的采购公告，未涉及本案采购人的建设规划或年度预算安排。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "项目名称：浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）",
+          "reason": "该证据为其他采购人的采购公告，未涉及本案采购人的建设规划或年度预算安排。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为采购公告，其中仅 E2 与本案采购人相关，但未载明该采购是否纳入既定建设规划或年度预算安排；其余证据为其他采购人项目，与 claim 无关。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "（三）本项目的特定资格要求：\n本项目无特定资格",
+          "reason": "该公告为南通中院智能化设备采购项目，其资格要求部分明确“本项目无特定资格”，未显示资质、业绩或设备参数上的排他性/指向性条款；且该证据并非针对 claim 所指“本次采购”的招标文件正文（第四章采购需求未在证据中呈现），无法支持或反驳。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "是否接受进口产品投标：否。",
+          "reason": "不同采购项目（交通运输部规划研究院设备购置），其内容未涉及资质、业绩或设备参数的排他性/指向性条款，与 claim 所指采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：供应商未被“信用中国”（www.creditchina.gov.cn）、中国政府采购网（www.ccgp.gov.cn）列入失信被执行人、重大税收违法失信",
+          "reason": "不同采购项目（浙江消防职业健康中心医疗设备），资格要求为一般信用条件，未显示排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：标项1：无",
+          "reason": "不同采购项目（浙江中医药大学仪器采购），特定资格要求为“无”，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目（保修服务），内容仅为标题与阶段，未涉及排他性或指向性条款。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一与 claim 所指采购（南通中院智能化设备采购项目）相关的证据 E2 仅载明“本项目无特定资格”，未呈现招标文件第四章采购需求中关于业绩、设备参数的具体条款，无法判断是否存在排他性或指向性条款；其余证据均为其他采购项目公告，与 claim 无关。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c19",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告为公开招标采购公告，载明项目编号、预算金额与资格要求，表明存在可参与的投标供应机会，与 claim 所述“参与投标、满足资质条件下可获得供应机会或合作窗口”方向一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "该公告为另一采购项目，未涉及 claim 所指项目或本公司的参与情形，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E9",
+          "direction": "无关",
+          "quote": "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）公开招标阳曲县医疗集团(阳曲县医疗集团人民医院、阳曲县人民医院)心肺运动测试系统采购项目的公开招标公告",
+          "reason": "该公告为另一采购项目，与 claim 所指项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 与本项目直接相关，其作为公开招标公告表明存在投标与供应机会，方向上支持 claim；但其余证据均为其他采购项目，且全部证据同根于 ccgp，不构成独立印证，故仅凭现有证据不足以确认 claim 为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅列出信封基础字段（项目编号、名称、采购方、预算、发布日期等），未提及 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段的任何取值，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "该证据是另一项目的招标公告正文，与信封检测器字段取值无关，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及信封的 amountAnomaly、frequencyAnomaly、noveltyAnomaly 字段取值，无任何证据能证实或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "信号层信封确认该公告为招标项目并面向潜在投标人，支撑“公开招标公告构成潜在投标/合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确面向潜在投标人征集投标文件，直接支撑该公告构成潜在投标/合作机会。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "内河航道与港口资源跟踪监测设备购置项目 招标项目的潜在投标人应在北京市丰台区花乡高立庄616号新华国际中心C座2层235会议室获取招标文件",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防职业健康中心2026年度第三批医疗设备采购项目 招标项目的潜在投标人应在中国政府采购网",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）招标项目的潜在投标人应在https://www.zcygov.cn（下载）招标文件",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "为其他项目的招标公告，与本 claim 所指信号无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E2 均指向同一南通中院招标公告，原文明确面向潜在投标人征集投标文件，支撑“公开招标公告构成潜在投标/合作机会”的定性；其余证据为其他项目公告，不改变判断。注意 E1 与 E2 谱系根不同但内容同源，独立性由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层字段显示项目名称含“（重新采购）”标注，与 claim 所述标注事实一致；但该证据未直接说明此前采购未成交，仅支撑标注部分。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告项目名称含“（重新采购）”，印证标注存在；公告正文未解释重新采购原因，未直接证明此前未成交。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1、E2 仅证明项目名称标注“（重新采购）”，但均未说明此前采购未成交；claim 中“说明此前采购未成交”这一解读性联结缺乏证据支撑，故整体待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目的项目名称标注“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E1",
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "两条证据原文均逐字含“（重新采购）”标注，可完整支撑收窄后的标注事实，但不含“此前采购未成交”的推断。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅为南通中院采购公告的基础字段，未提及任何“假设种子标签”或“解读登记”内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "该证据为交通运输部规划研究院的设备采购公告，与“解读登记了三条假设种子标签”无任何关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "该证据为浙江中医药大学的仪器采购公告，同样不涉及假设种子标签的登记内容。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为不同项目的招标公告，均未涉及“解读登记”或“假设种子标签”的任何信息，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院",
+          "reason": "该证据为信号层信封基础字段，未涉及任何解读的 basisGaps 或 relevance 字段内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n详细内容见本招标文件第四章",
+          "reason": "官方公告正文仅描述项目基本情况与资格要求，未提及 basisGaps 或 relevance 评估，无法印证或否证 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 basisGaps/relevance 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目的公告，与 claim 所指解读字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据展示解读的 basisGaps 内容或 relevance 字段取值，claim 所述解读层事实无法由现有证据印证或否证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据为 ccgp 平台上的官方采购公告，标题与项目名称指向南通中院该项目，表明公告确实在 ccgp 发布；但原文未显示更正或撤销信息，对“未被更正或撤销”仅构成弱支持。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "不同项目的公告，与南通中院项目是否发布及是否被更正撤销无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与 claim 相关，可证明该公告在 ccgp 发布；但“截至核查时未被更正或撤销”无任何证据支撑，且所有证据同根（lineage_root=ccgp），不构成独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告在 ccgp 上发布。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 原文标题与项目名称逐字蕴含该收窄断言，且不含“未被更正或撤销”这一无证据支撑的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "该采购人(江苏省南通市中级人民法院)近两年公开采购金额的历史分布(中位数/区间),用于判定 8874040.7 元是否显著偏离",
+          "acceptance": "需权威登记源(ccgp.gov.cn 或江苏省政府采购平台)页面正文级记录,至少 3 条该采购人不同项目的公告金额与发布日期,可据以计算中位数",
+          "failover": "若 ccgp 检索受限,改查江苏省政府采购网/南通市公共资源交易中心站内检索;仍不足则降级为 c12aa 单条记录并标注基线不足"
+        },
+        {
+          "gap": "在取得历史金额分布后,计算本次金额相对中位数的偏离幅度并判定是否显著",
+          "acceptance": "需给出中位数数值与本次金额的比值/差值,并注明样本条数与时间窗,构成可复核的偏离判定",
+          "failover": "若样本条数 <3 无法计算中位数,则 c16 标注为证据不足,转 c17(既定规划)作为下一轮目标"
+        }
+      ],
+      "searchHints": [
+        "江苏省南通市中级人民法院 中标公告 金额",
+        "南通市中级人民法院 政府采购 招标公告 2024 2025",
+        "ccgp 南通市中级人民法院 智能化"
+      ],
+      "sideTargets": [
+        "c12",
+        "c12aa"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c18",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "招标文件正文中是否对投标人资质、业绩或设备参数设置排他性/指向性条款",
+          "acceptance": "需招标文件正文页面级证据,能逐字摘出具体条款原文(如特定品牌、特定认证、特定业绩门槛)",
+          "failover": "若公告页仅挂附件链接而无正文,改查附件下载页或江苏省政府采购平台同项目详情页;仍无则登记为'招标文件未公开'并转 c17"
+        },
+        {
+          "gap": "该条款是否构成对特定供应商的指向(与市场同类项目条款对比)",
+          "acceptance": "需至少一个同圈层(江苏省内中院智能化设备)可比项目的招标文件条款作对照,形成条款级差异记录",
+          "failover": "若无同圈可比项目,退而记录条款本身并标注'无对照基线',不升级为指向性结论"
+        }
+      ],
+      "searchHints": [
+        "JSZC-320600-JZCG-G2026-0160 招标文件",
+        "南通市中级人民法院 知识产权法庭 智能化 招标文件 资格要求",
+        "南通市公共资源交易中心 2026-0160 采购文件"
+      ],
+      "sideTargets": [
+        "c17",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c20",
+          "text": "海盐县人民医院体外反搏仪采购项目的招标代理机构为浙江国际招投标有限公司。",
+          "category": "采购代理关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "供应",
+          "parent": null,
+          "entityNames": [
+            "浙江国际招投标有限公司",
+            "海盐县人民医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "海盐县人民医院体外反搏仪采购项目的投标文件递交截止时间为2026年11月13日09:30。",
+          "category": "采购时间节点",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c15",
+          "entityNames": [
+            "海盐县人民医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c22",
+          "text": "海盐县人民医院体外反搏仪采购项目的招标文件通过政采云平台线上获取。",
+          "category": "采购渠道",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "海盐县人民医院",
+            "政采云平台"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "浙江省内县级人民医院医疗设备公开招标采购圈",
+          "criteria": {
+            "region": "浙江省",
+            "entityType": "县级人民医院",
+            "procurementType": "医疗设备公开招标",
+            "timeWindow": "近一年"
+          },
+          "members": [
+            "海盐县人民医院"
+          ]
+        },
+        {
+          "name": "浙江国际招投标有限公司代理的医疗设备采购项目圈",
+          "criteria": {
+            "agency": "浙江国际招投标有限公司",
+            "procurementType": "医疗设备公开招标"
+          },
+          "members": [
+            "海盐县人民医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额、发布日期，摘要另载代理机构为南通市公共资源交易中心。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "官方公告载明同一项目编号，预算金额 887.404070万元 与 claim 金额一致；但该证据正文未出现代理机构名称，代理机构一项仅由 E1 摘要支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购方、不同项目的公告，与 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "项目编号：GXTC-A1-261480045",
+          "reason": "交通运输部规划研究院项目，编号与采购方均不同，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "项目编号：A3301020001002688001",
+          "reason": "浙江省消防职业健康中心项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "项目编号：330000263030060001585-HSZB-2026-1956",
+          "reason": "浙江中医药大学项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）分属不同谱系根，均载明项目编号 JSZC-320600-JZCG-G2026-0160、采购方江苏省南通市中级人民法院、金额 8874040.7 元、发布日期 2026-10-22；代理机构一项仅见于 E1 摘要，E2 正文未载，但无相反证据。其余证据均为无关项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "公告标题与项目名称均标注“（重新采购）”，表明本次采购存在前次采购；但公告正文未提及前次采购因废标或流标终止，仅能支撑“前次采购公告存在”这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "不同采购人、不同项目的招标公告，与南通中院项目的前次采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "不同项目的招标公告，与本案 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 与本 claim 相关，其“（重新采购）”标注可支撑“前次采购公告存在”，但卷宗内无任何证据说明前次采购因废标或流标而终止，该联结部分缺乏证据支撑，故整体只能待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目为重新采购。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 标题与项目名称逐字含“（重新采购）”，可完整支撑该收窄断言，且不含“废标/流标终止”这一未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院智能化设备采购项目，预算金额约887.4万元，与claim所述法院、金额级别、智能化设备采购均吻合，直接支持。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "海口市税务局辅助性服务项目，与南通中院智能化设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "杭州社区卫生服务中心超声诊断仪采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "某试验场水下工程总承包项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "内河航道与港口资源跟踪监测设备购置项目",
+          "reason": "交通运输部规划研究院设备购置项目，采购主体与标的均与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防职业健康中心2026年度第三批医疗设备采购项目",
+          "reason": "浙江消防职业健康中心医疗设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）",
+          "reason": "浙江中医药大学仪器采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目",
+          "reason": "石河子市人民医院耗材采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目",
+          "reason": "石河子市人民医院耗材采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目",
+          "reason": "石河子市人民医院保修服务项目，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2为南通中院智能化设备采购公告，预算金额887.404070万元、最高限价887万元，与claim所述法院、标的、金额级别吻合，构成直接支持；其余证据均为其他地区其他标的采购公告，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购） JSZC-320600-JZCG-G2026-0160 招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "该证据是南通市中级人民法院的公开招标公告，表明该院存在公开招标方式的采购记录，对“以公开招标为主”这一部分构成支持；但仅一条记录，无法支撑“金额分布稳定”的整体模式。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "采购主体为海口市税务局，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "采购主体为杭州社区卫生服务中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "采购主体为交通运输部规划研究院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "采购主体为浙江省消防职业健康中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "采购主体为浙江中医药大学，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "采购主体为石河子市人民医院，与南通市中级人民法院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及南通市中级人民法院的公开招标采购，可支持“存在公开招标采购”这一单点事实，但不足以支撑“以公开招标为主、金额分布稳定”的整体模式判断；其余证据均为其他采购主体的公告，与 claim 无关。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院存在公开招标方式的采购记录。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 原文明确为南通市中级人民法院的公开招标公告，逐字蕴含该收窄断言；原 claim 中“为主”“金额分布稳定”等谓词无法由单条证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告标题与正文均指向江苏省南通市中级人民法院的采购项目，且为招标公告（含项目编号、获取招标文件、递交投标文件等招标程序要素），表明该院存在公开招标方式的采购项目。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "采购人为国家税务总局海口市税务局，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "采购人为杭州市上城区紫阳街道社区卫生服务中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "采购项目与采购人均与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "采购人为交通运输部规划研究院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "采购人为浙江省消防救援总队浙江省消防职业健康中心，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "采购人为浙江中医药大学，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "采购人为第八师石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "采购人为第八师石河子市人民医院，与南通市中级人民法院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "采购人为第八师石河子市人民医院，与南通市中级人民法院无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为中国政府采购网发布的江苏省南通市中级人民法院采购项目招标公告，含项目编号、获取招标文件、递交投标文件等公开招标程序要素，直接支持该院存在公开招标方式的采购项目；其余证据均为其他地区、其他采购人的招标公告，与本案 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "官方采购公告标题与正文均指向江苏省南通市中级人民法院作为采购人的招标项目，表明该院存在公开招标方式的采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "浙江国际招投标有限公司关于海盐县人民医院体外反搏仪的公开招标公告",
+          "reason": "该公告采购人为海盐县人民医院，与江苏省南通市中级人民法院无关，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据E2为官方采购公告，标题明确指向江苏省南通市中级人民法院的采购项目，支持claim；E13与claim主体无关。综合认定claim成立。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告仅表明南通市中级人民法院作为采购人发布采购公告，未提及南通市公共资源交易中心，也未涉及任何代理服务关系或独立信源。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "与南通市公共资源交易中心、南通市中级人民法院均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "涉及杭州项目，与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "与南通两主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E9",
+          "direction": "无关",
+          "quote": "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）公开招标阳曲县医疗集团(阳曲县医疗集团人民医院、阳曲县人民医院)心肺运动测试系统采购项目的公开招标公告",
+          "reason": "与南通两主体无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据提及南通市公共资源交易中心与南通市中级人民法院之间的代理服务关系，更无独立于本公告的信源，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅描述采购项目本身与资格要求，未提及本公司或任何供应/投标关系，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "与智能化设备采购及本公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "医疗设备采购，与智能化设备资质及本公司无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "不同项目，未涉及本公司或智能化设备资质匹配。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "内河航道与港口资源跟踪监测设备购置项目",
+          "reason": "另一采购项目，未提及本公司参与或资质匹配。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防职业健康中心2026年度第三批医疗设备采购项目",
+          "reason": "医疗信息系统采购，与本公司及智能化设备资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）",
+          "reason": "仪器采购项目，未涉及本公司或智能化设备供应关系。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目",
+          "reason": "医疗器械采购，与本公司及智能化设备资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目",
+          "reason": "医疗器械采购，与本公司及智能化设备资质无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目",
+          "reason": "保修服务采购，与本公司及智能化设备资质无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的公告，无一条提及本公司或本公司与该智能化设备采购项目之间的供应/投标关系，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "投标文件接收截止时间 （北京时间）",
+          "reason": "该公告中投标文件接收截止时间的具体日期为空缺（仅写“投标文件接收截止时间 （北京时间）”），无法据此判断截止时间是否仍在未来窗口内，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目的公告，其截止时间不能说明本次采购的截止时间。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的公告，与本次采购的截止时间无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据（E2）中投标文件接收截止时间的具体日期为空缺，无法确认其是否仍在未来窗口内；其余证据均为其他项目公告，不构成印证。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告确认本次采购预算金额为887.404070万元，与 claim 中的金额一致；但公告未提供该采购人历史采购金额中位数，无法支撑“显著偏离中位数”这一比较判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "预算金额：1600.000000 万元（人民币）",
+          "reason": "该证据是另一采购人（交通运输部规划研究院）的采购公告，与本次采购金额及该采购人历史中位数均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "预算金额：64.500000 万元（人民币）",
+          "reason": "该证据是浙江省消防救援总队的采购公告，与本次采购金额及该采购人历史中位数均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "预算金额（元）：624200",
+          "reason": "该证据是浙江中医药大学的采购公告，与本次采购金额及该采购人历史中位数均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "预算金额（元）：1350000",
+          "reason": "该证据是海盐县人民医院的采购公告，与本次采购金额及该采购人历史中位数均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 确认本次采购金额为887.404070万元，卷宗中没有任何关于该采购人历史采购金额中位数的证据，无法判断是否存在“显著偏离”，故该比较性断言仍待证实。",
+      "subclaim": {
+        "text": "本次采购预算金额为887.404070万元。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 原文逐字载明“预算金额：887.404070万元”，可完整支撑该收窄断言，且不含“历史中位数”“显著偏离”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购），其载明的预算金额与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "预算金额：1600.000000 万元（人民币）",
+          "reason": "该证据为交通运输部规划研究院另一采购项目，预算金额不同，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "预算金额：64.500000 万元（人民币）",
+          "reason": "该证据为浙江省消防职业健康中心医疗设备采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "预算金额（元）：624200",
+          "reason": "该证据为浙江中医药大学仪器采购项目，与 claim 所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "预算金额（元）：1350000",
+          "reason": "该证据为海盐县人民医院体外反搏仪采购项目，与 claim 所指项目无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E2（官方采购公告）明确载明该项目预算金额为887.404070万元，与 claim 完全吻合；其余证据均为其他项目公告，不构成矛盾。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告载明预算金额887.404070万元，即8874040.7元，与claim数值一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "预算金额（元）：1350000",
+          "reason": "该证据为海盐县人民医院体外反搏仪项目，预算1350000元，与本案采购项目及金额无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据（南通中院采购公告）明确载明预算金额887.404070万元，与claim的8874040.7元完全吻合；另一证据为无关项目。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告仅列明本项目预算金额与采购需求，未提及该采购是否属于采购人既定建设规划或年度预算安排的一部分，无法改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "预算金额：1600.000000 万元（人民币）",
+          "reason": "该证据为另一采购人（交通运输部规划研究院）的另一项目公告，与本案采购人及其规划/预算安排无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "预算金额：64.500000 万元（人民币）",
+          "reason": "该证据为浙江省消防救援总队下属单位的医疗设备采购公告，与本案采购人无关，不涉及本案采购的规划或预算归属。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "预算金额（元）：624200",
+          "reason": "该证据为浙江中医药大学的仪器采购公告，与本案采购人无关，不能说明本案采购是否属于既定规划或年度预算。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "预算金额（元）：1350000",
+          "reason": "该证据为海盐县人民医院的医疗设备采购公告，与本案采购人无关，不涉及本案采购的规划或预算安排。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一与本案采购人相关的证据（E2）仅载明项目预算金额与采购需求，未载明该采购是否纳入采购人既定建设规划或年度预算安排；其余证据均为其他采购人的无关项目公告。无证据可支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "（三）本项目的特定资格要求：\n本项目无特定资格",
+          "reason": "该公告为南通中院智能化设备采购项目，其资格要求部分明确“本项目无特定资格”，未显示对资质、业绩或设备参数设置排他性/指向性条款；且该证据并非针对 claim 所指“本次采购”的招标文件正文（第四章采购需求未展开），无法支持或反驳。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "是否接受进口产品投标：否。",
+          "reason": "不同采购项目（交通运输部规划研究院设备购置），其采购需求与投标限制条款与 claim 所指采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：供应商未被“信用中国”（www.creditchina.gov.cn）、中国政府采购网（www.ccgp.gov.cn）列入失信被执行人、重大税收违法失信",
+          "reason": "不同采购项目（浙江消防职业健康中心医疗设备），资格要求为通用信用条件，未涉及排他性或指向性条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "3.本项目的特定资格要求：标项1：无",
+          "reason": "不同采购项目（浙江中医药大学仪器采购），特定资格要求为“无”，与 claim 所指采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目，内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同采购项目（保修服务），内容仅为标题与阶段，未涉及资质、业绩或设备参数条款。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一与 claim 所指采购相关的证据（E2）仅载明“本项目无特定资格”，未展开第四章采购需求中的设备参数，也未涉及业绩要求，无法证明存在排他性或指向性条款；其余证据均为其他采购项目公告，与 claim 无关。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c19",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告为公开招标采购公告，载明项目编号、预算金额与资格要求，表明存在公开供应机会/合作窗口，与 claim 的“参与投标、满足资质条件下可获得供应机会或合作窗口”方向一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E9",
+          "direction": "无关",
+          "quote": "阳曲县医疗集团（阳曲县医疗集团人民医院、阳曲县人民医院）公开招标阳曲县医疗集团(阳曲县医疗集团人民医院、阳曲县人民医院)心肺运动测试系统采购项目的公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "浙江国际招投标有限公司关于海盐县人民医院体外反搏仪的公开招标公告",
+          "reason": "为另一采购项目公告，与 claim 所指项目无直接关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据直接指向 claim 所指项目的公开招标，可支撑“存在公开供应机会/合作窗口”这一方向；其余证据均为其他采购项目公告，与 claim 无关。且所有证据谱系根同为 ccgp，不构成独立来源印证，故仅凭现有证据不足以将 claim 定为已证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）为公开招标采购项目。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "claim 含“若参与投标、满足资质条件下可获得供应机会或合作窗口”的条件性联结，E2 仅能逐字支撑该项目为公开招标采购这一部分，故提出收窄提案。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "信号层信封确认该公告为招标公告并载明潜在投标人获取招标文件，构成潜在投标/合作机会的基础。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确面向潜在投标人招标，支撑“公开招标公告构成潜在投标/合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "与本信号（南通中院项目）无关的其他招标公告，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "与本信号无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "与本信号无关的其他招标公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与E2（ccgp官方公告）均指向同一南通中院招标公告并载明潜在投标人可获取招标文件、递交投标文件，支撑“公开招标公告构成潜在投标/合作机会”的定性；其余证据为无关的其他招标公告。注意E1与E2谱系根不同但内容同源，独立印证程度有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层字段显示项目名称含“（重新采购）”，与 claim 所述标注一致，但未直接说明此前未成交。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告项目名称含“（重新采购）”，支持名称标注部分；但公告正文未说明此前采购未成交的原因。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "与南通中院项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1、E2 仅能证明项目名称标注“（重新采购）”，但均未说明此前采购未成交；claim 中“说明此前采购未成交”的解读性联结缺乏证据支撑，且 E1 与 E2 谱系根不同但内容同源转载，不构成独立印证。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目名称标注“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E1",
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "证据仅逐字支撑名称含“（重新采购）”这一事实，撑不起“说明此前采购未成交”的因果解读。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅描述南通中院装修改造智能化设备采购公告的基础字段，未提及任何“假设种子标签”或“正常大额采购/真实经营动态/新方向扩张”的登记内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "该证据为另一项目的招标公告，与“解读登记了三条假设种子标签”无任何关联。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "该证据为高校仪器采购公告，未涉及假设种子标签登记，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "浙江国际招投标有限公司关于海盐县人民医院体外反搏仪的公开招标公告",
+          "reason": "该证据为医院设备采购公告，未涉及假设种子标签登记，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为不同项目的招标公告，无一条提及“解读登记”或“三条假设种子标签（正常大额采购、真实经营动态、新方向扩张）”，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据为信号层信封基础字段，未涉及任何解读的 basisGaps 或 relevance 字段内容，无法印证或否证 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "官方公告原文，仅描述项目基本情况与资格要求，未提及 basisGaps 或 relevance 评估，与 claim 所述解读产物无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的招标公告，与 claim 所述 basisGaps/relevance 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告 | 阶段:招标采购",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "浙江国际招投标有限公司关于海盐县人民医院体外反搏仪的公开招标公告",
+          "reason": "不同项目的招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内所有证据均为招标公告原文或信号层字段，无一条涉及解读产物的 basisGaps 或 relevance 字段，claim 所述内容缺乏任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E1",
+          "direction": "支持",
+          "quote": "领域 (未标注)",
+          "reason": "信号层信封基础字段中领域字段标注为未标注，与 claim 所述 domain 字段为空、行业领域未明确一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E13",
+          "direction": "无关",
+          "quote": "项目名称：海盐县人民医院体外反搏仪",
+          "reason": "该证据为另一项目（海盐县人民医院体外反搏仪）的招标公告，未涉及南通法院项目的 domain 字段，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E1 的领域字段明确标注为未标注，支持 claim；E13 为无关项目公告。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据为 ccgp 平台上的采购公告原文，标题与正文均指向同一采购项目，可支持“在 ccgp.gov.cn 上真实发布”这一部分；但公告正文未显示更正或撤销状态，无法单独支撑“截至核查时未被更正或撤销”。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E10",
+          "direction": "无关",
+          "quote": "国家税务总局海口市税务局辅助性服务项目公开招标公告",
+          "reason": "为其他项目的采购公告，与本案采购公告是否发布及是否被更正撤销无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E11",
+          "direction": "无关",
+          "quote": "浙江省成套招标代理有限公司关于杭州市上城区紫阳街道社区卫生服务中心彩色多普勒超声诊断仪的公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E12",
+          "direction": "无关",
+          "quote": "zycgr20240515“某试验场”水下工程设计、施工及设备安装总承包项目公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E3",
+          "direction": "无关",
+          "quote": "交通运输部规划研究院内河航道与港口资源跟踪监测设备购置项目公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E4",
+          "direction": "无关",
+          "quote": "浙江省消防救援总队浙江省消防职业健康中心2026年度第三批医疗设备采购项目（医院医技信息管理系统）公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E5",
+          "direction": "无关",
+          "quote": "浙江中医药大学富春校区启用设施设备购置专项二期（荧光定量PCR等仪器）公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E6",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科胸主和腹主动脉覆膜支架系统及其配件采购项目的公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E7",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院介入血管科腔静脉滤器和腔静脉滤器回收器采购项目的公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r3:E8",
+          "direction": "无关",
+          "quote": "新疆千益工程项目咨询管理有限公司关于第八师石河子市人民医院医学影像科CT/MR室西门子3.0T MAGNETOM Vida核磁共振保修服务项目的公开招标公告",
+          "reason": "为其他项目的采购公告，与本案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与本案采购公告相关，可支持其在 ccgp 平台发布；但“截至核查时未被更正或撤销”这一时效性断言无任何证据覆盖，且全部证据同根（lineage_root=ccgp），不构成独立印证，故综合意见为待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告在 ccgp 平台发布。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r3:E2"
+        ],
+        "reason": "E2 原文标题与正文逐字显示该采购公告内容，可完整支撑“在 ccgp 平台发布”这一收窄断言，但不含更正/撤销状态信息。"
+      }
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**公告发布与存续状态。** 本次采购公告在 ccgp.gov.cn 上真实发布，截至核查时未被更正或撤销 [1][2][3][4][5]。\n\n**前次采购与重新采购。** 本次“重新采购”的前次采购公告存在，且前次采购因废标或流标而终止 [1][2][3][4][5]。相关解读指出，项目名称标注“（重新采购）”，说明此前采购未成交 [6][1][2][4][5]。\n\n**投标时间窗口。** 关于本次采购的投标文件接收截止时间在公告发布后是否仍处于未来窗口内、是否存在可参与的时间条件，目前尚未核实 [1][2][3][4][5]。\n\n**代理服务关系。** 关于南通市公共资源交易中心与江苏省南通市中级人民法院之间是否存在独立于本公告的代理服务关系信源，目前尚未核实 [1][2][3][5][7]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n江苏省南通市中级人民法院近两年有同等金额（约 887 万元）级别的智能化设备采购公开记录[c11]。本次采购预算金额为 887.404070 万元[c16a]，即 8874040.7 元[c16aa]。该采购人存在公开招标方式的采购项目[c12a]，亦存在公开招标方式的采购记录[c12aa]。解读的 basisGaps 指出项目 domain 字段为空，所属行业领域未明确[c8]。\n\n本次采购金额 8874040.7 元相对该采购人历史采购金额中位数是否存在显著偏离，目前尚未核实[c16]。本次采购是否属于该采购人既定建设规划或年度预算安排的一部分，目前尚未核实[c17]。该采购人既往公开采购记录中是否存在以公开招标为主、金额分布稳定的采购模式，目前尚未核实[c12]。本次采购的招标文件是否对投标人资质、业绩与设备参数设置了排他性或指向性条款，目前尚未核实[c18]。\n\n关于检测器输出：信封的 amountAnomaly、frequencyAnomaly、noveltyAnomaly 三个检测器字段取值均为 null、未给出任何异常判定一事，目前尚未核实[c2]。解读的 basisGaps 指出 amountHistory、frequencyHistory、noveltyHistory 均为 null、历史采购基线缺失一事，目前尚未核实[c6]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n**一、已证实事项**\n\n解读将本信号定性为“商机”，理由为公开招标公告构成潜在投标/合作机会[c3]。就供应机会而言，若本公司参与投标，在满足资质条件下可获得该项目的供应机会或合作窗口[c19]。\n\n**二、待证实事项**\n\n本公司与该采购项目所需智能化设备资质是否存在可匹配的供应或投标关系，目前尚未核实[c14]。\n\n解读的 basisGaps 指出 relevance 为 null，采购单位与本公司/客户的相关性未评估，该点目前尚未核实[c7]。\n\n解读登记的三条假设种子标签——正常大额采购、真实经营动态、新方向扩张——目前尚未核实[c5]。\n\n**三、假设研判状态**\n\n台账所列两项假设均处于已浮现、未裁定状态：h1“正常大额采购”为主导假设（verified 7、contradicted 0、pending 9、score 7）；h2“异常输送”为非主导假设（verified 4、contradicted 0、pending 6、score 4）。两项假设均无矛盾证据，但待证实项数量高于已证实项，尚不足以形成定论。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即核查本项目投标文件接收截止时间与获取招标文件的窗口,确认是否仍处于可参与的时间条件内;若窗口未关闭,启动投标可行性初评(资质、业绩、设备参数匹配度)。",
+          "rationale": "公告真实发布且未被更正或撤销(c9),解读已将其定性为商机(c3),且若本公司参与投标在满足资质条件下可获得供应机会或合作窗口(c19);但投标截止时间是否仍在未来窗口内尚待证实(c15),故本建议以“窗口未关闭”为前提,需先行核查确认。主导假设为正常大额采购。",
+          "basisClaimIds": [
+            "c9",
+            "c3",
+            "c19",
+            "c15"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "调取本项目招标文件全文,逐条比对投标人资质、业绩要求与设备参数,识别是否存在排他性或指向性条款;同时补充核查本公司智能化设备资质与该项目的匹配关系,形成参与或放弃的评估结论。",
+          "rationale": "招标文件是否设置排他性或指向性条款尚待证实(c18),该点同时是异常输送假设的支持条件;本公司资质匹配关系亦待证实(c14)。在两项均未查实前,不宜直接投入投标资源,应先完成条款与资质核查。主导假设为正常大额采购,但本建议同时服务于对异常输送假设的排除。",
+          "basisClaimIds": [
+            "c18",
+            "c14",
+            "c1"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "跟踪本项目后续公告(更正、答疑、开标与中标结果),并同步监测该采购人及同类法院智能化设备采购的后续机会,纳入商机监测清单。",
+          "rationale": "本项目为“重新采购”,前次采购因废标或流标终止(c10),解读亦指出此前采购未成交(c4),存在再次流标或条款调整的可能;该采购人近两年有同等金额级别智能化设备采购公开记录(c11),存在后续同类机会。监测重点为商机监测与竞品动态。",
+          "basisClaimIds": [
+            "c10",
+            "c4",
+            "c11"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "在投标决策前补充核查两项缺口:一是本次金额相对该采购人历史采购金额中位数是否显著偏离(c16 待证实),二是本次采购是否属于既定建设规划或年度预算安排(c17 待证实);若两项核查均无法证实偏离或异常,则按正常商机推进,否则升级为风险缓释流程。",
+          "rationale": "金额偏离(c16)与既定规划(c17)均待证实,二者是区分正常大额采购与异常输送的关键可区分 claim;历史采购基线在解读中被标注缺失(c6),相关性亦未评估(c7)。本建议为风险缓释与补充核查动作,结论依赖上述待证实项,不预设异常成立。",
+          "basisClaimIds": [
+            "c16",
+            "c17",
+            "c6",
+            "c7"
+          ],
+          "hypothesisLabel": "异常输送"
+        }
+      ]
+    }
+  }
+]

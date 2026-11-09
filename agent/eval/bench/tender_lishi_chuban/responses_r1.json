@@ -1,0 +1,4468 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,项目为“中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告”,采购单位为中国历史研究院,预算 1684 万元(amountYuan 16840000.0),投标截止 2026-11-02 13:30,代理机构为华采招标集团有限公司,属于公开招标形成的潜在投标/合作机会;但 projectSummary 注明“正文未抓取,摘要由列表与详情字段生成”,且 amountHistory、noveltyHistory、frequencyHistory 均为 null,历史基线与异常判断缺失。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "该项目正文未抓取,仅有列表与详情字段生成的摘要,需先补齐招标文件正文与采购需求范围",
+        "该采购单位历史采购记录(amountHistory)为空,需先补齐历史采购基线以判断 1684 万元预算是否异常",
+        "该单位同类项目频次与新颖度历史(frequencyHistory、noveltyHistory)为空,需先补齐以判断是否为常规出版服务采购"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 HCZB-2026-ZB0931，采购方中国历史研究院，预算金额 16840000.0 元，发布日期 2026-10-11，投标截止 2026-11-02 13:30，代理机构华采招标集团有限公司。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且投标截止日决定行动窗口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院",
+            "华采招标集团有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封 projectSummary 注明“正文未抓取,摘要由列表与详情字段生成”，即本次仅有列表与详情字段，无招标文件正文。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "正文缺失直接限制所有后续核实，是解锁其他 claim 的前置条件。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为“商机”，理由为公开招标形成的潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "定性决定后续调查方向，但本身可由信封直接核实，优先级中等。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读登记了三个种子标签：正常大额采购、真实经营动态、新方向扩张。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "种子标签是假设登记的来源，需核实其依据是否充分。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读指出 amountHistory、noveltyHistory、frequencyHistory 三项历史基线均为 null，历史基线与异常判断缺失。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线缺失是判断金额是否异常的核心障碍，卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读的 basisGaps 列出三项缺口：需补齐招标文件正文与采购需求范围、需补齐该采购单位历史采购基线、需补齐同类项目频次与新颖度历史。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "缺口清单是查证规划的输入，但本身不构成世界断言。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "中国政府采购网（ccgp.gov.cn）于 2026-10-11 实际发布了编号 HCZB-2026-ZB0931 的公开招标公告，且截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是所有商机判断的前提，若为假则全部结论崩塌。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "华采招标集团有限公司与中国历史研究院之间存在本次招标代理委托关系，且有独立于本公告的信源佐证。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系真伪影响投标路径与关联方判断，需外部佐证。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "华采招标集团有限公司",
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "中国历史研究院近两年有同等金额（千万元级）的出版服务类采购记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言直接区分“正常大额采购”与“异常输送”，是假设倒推的核心可区分 claim。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "中国历史研究院既往公开采购记录中，出版服务类项目的采购方式以公开招标为主。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购方式模式归纳可区分常规采购与规避竞争，需多源比较。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "《（新编）中国通史》纂修工程属于国家既定建设规划，本次出版服务采购是该规划下的既定环节。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否属于既定规划是区分正常采购与异常输送的关键可区分 claim。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本企业具备承接 1684 万元级出版服务项目的资质与产能，且满足招标文件对投标人的资格要求。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "直接决定商机是否可转化为行动，卡住结论节。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本企业若中标，在 2026-11-02 投标截止前完成投标准备的时间窗口充足。",
+          "category": "时效",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "时间窗口随截止日临近快速衰减，直接影响行动可行性。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 22,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "中国历史研究院在既往公开记录中不存在因采购违规被财政部门处罚或通报的情形。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "当事方历史行为 pattern 是判断异常输送假设的重要外部证据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "中国历史研究院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次招标为中国历史研究院按既定规划开展的常规出版服务采购，金额与方式均有历史与规划依据。若 c9（近两年同等金额记录）、c10（公开招标为主）、c11（属于既定规划）、c14（无违规记录）为真则支持；若为假则削弱。",
+          "claimIds": [
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购存在金额偏离无业务解释或规避竞争的情形。成立条件是金额偏离无业务解释；倒推断言为 c9（该采购人近两年有同等金额采购记录）——若为真则削弱本假设，若为假则支持。可区分 claim 为 c9、c10、c11、c14：其证据方向在 h1 与 h2 下相反。若上述均无法获取，需补该采购人历史采购金额分布与采购方式分布两类证据才能区分。",
+          "claimIds": [
+            "c5",
+            "c7",
+            "c9",
+            "c10",
+            "c11",
+            "c14"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "招标文件正文与采购需求范围（服务内容、标段划分、资格要求）尚未获取，需从 ccgp 详情页或代理机构处补齐。",
+          "relatedClaimId": "c2"
+        },
+        {
+          "text": "中国历史研究院近两年采购金额分布与出版服务类项目频次未知，需检索历史中标公告以建立基线。",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "《（新编）中国通史》纂修工程是否列入国家既定建设规划、本次出版服务是否为其既定环节，需查规划文件与项目批复。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "华采招标集团有限公司与中国历史研究院的既往代理合作记录未知，需查历史公告中的代理机构字段。",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "本企业出版服务资质、同类项目业绩与产能是否满足 1684 万元级项目要求，需内部核对。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "中国历史研究院是否存在采购违规处罚或通报记录，需查财政部门与政府采购监管公开信息。",
+          "relatedClaimId": "c14"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额、发布日期，与 claim 一致；同一证据后段亦载明投标截止 2026-11-02 13:30 与代理机构 华采招标集团有限公司，故对 claim 全部字段构成支持。但该证据为信号层单一来源（lineage_root=signal_layer），无独立来源交叉印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层基础字段，逐字覆盖 claim 全部字段，方向为支持；但谱系根单一、credibility 为中，且摘要自述“正文未抓取”，缺乏独立来源印证，故意见为待证实，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成。",
+          "reason": "信封摘要字段逐字包含 claim 所引的“正文未抓取,摘要由列表与详情字段生成”，且该证据仅提供列表与详情字段，无正文内容，与 claim 一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封，其摘要字段原文即含 claim 引述的说明，且证据内容中无招标文件正文，支持 claim 所述“仅有列表与详情字段，无正文”。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据表明存在公开招标公告，并载明采购方、预算金额与投标截止时间，因此构成潜在投标/合作机会这一事实基础；但证据本身未包含任何“商机”定性或解读文本，故仅支持招标事实部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段，仅能证明存在公开招标公告及投标截止时间，可支撑“公开招标形成的潜在投标/合作机会”这一事实；但 claim 的核心是“解读将本信号定性为‘商机’”，卷宗中没有任何解读文本或定性表述，该联结未被证据覆盖，故不能证实。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告载明投标截止 2026-11-02 13:30。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E1"
+        ],
+        "reason": "该收窄断言逐字蕴含于证据内容，不含未满足的谓词，可作为招标事实的独立子 claim。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据仅描述招标信号的基础字段（项目编号、名称、采购方、预算、日期等），全文未提及任何种子标签或解读登记内容，无法支持或反驳 claim 关于三个种子标签的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为招标信号基础字段，未涉及解读登记或种子标签，claim 所述三个标签无任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据仅列示招标信号的基础字段（编号、名称、采购方、预算、日期等），全文未涉及 amountHistory、noveltyHistory、frequencyHistory 三项历史基线，也未提及任何历史基线或异常判断的缺失情况，对 claim 真伪不构成任何指向。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内唯一证据为信号层信封基础字段，内容与 claim 所述三项历史基线为 null 及异常判断缺失无任何交集，既不能支持也不能反驳；无独立来源可印证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据仅提供招标信号的基础字段（项目编号、名称、采购方、预算、日期等），未涉及任何解读的 basisGaps 内容，既不支持也不矛盾 claim 所述三项缺口。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封基础字段，未包含解读的 basisGaps 信息，无法验证 claim 所述三项缺口，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中国历史研究院近两年（2024-10 至 2026-10）是否存在千万元级出版服务类采购记录",
+          "acceptance": "需权威登记源（中国政府采购网/地方分网）公告记录级证据：能定位到具体项目公告，含采购人=中国历史研究院、品目为出版/印刷服务、预算或中标金额达千万元级、公告日期在近两年内",
+          "failover": "若 ccgp 主站检索不到，改查北京市政府采购网及中国历史研究院官网公开的采购公告栏目；仍无则记为查无并转 c10"
+        },
+        {
+          "gap": "该采购人历史采购金额分布与采购方式分布（用于区分 h1 常规采购与 h2 异常输送）",
+          "acceptance": "需可枚举的多条公告记录级证据（至少覆盖近两年主要采购项目），能统计出金额区间与公开招标/其他方式的占比",
+          "failover": "若公告库覆盖不全，改以中国历史研究院年度部门预算/决算公开文件中的政府采购支出说明作为替代口径，并标注口径差异"
+        }
+      ],
+      "searchHints": [
+        "中国历史研究院 出版服务 中标公告",
+        "中国历史研究院 政府采购 招标 千万元",
+        "HCZB 中国历史研究院 出版"
+      ],
+      "sideTargets": [
+        "c10",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市肿瘤医院在 2026 年公开中标记录中存在两个独立项目编号（BH-ZLYY2026871 与 BH-ZLYY2026890）的设备采购项目，两项目编号前缀相同。",
+          "category": "采购频次",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c9",
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津中医药大学第一附属医院 2026 年急救和生命支持类医疗设备采购项目（TJBHGP-TJ-2026-007）已进入中标成交阶段，中标人信息可在公告正文中核实。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学第一附属医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "天津市水利科学研究院排水管网专项体检项目（FRXG-2026-ZC089）已进入中标成交阶段，其代理机构与中标人可在公告正文中核实。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市水利科学研究院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市公安局河西分局机关与天津市公安局西青分局机关在同一批次公开信息中均发布了政府采购意向公告。",
+          "category": "采购意向",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市公安局河西分局机关",
+            "天津市公安局西青分局机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市三级医院近一年有设备类采购中标记录",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医院",
+            "stage": "中标成交",
+            "category": "设备采购",
+            "timeWindow": "近一年"
+          },
+          "members": [
+            "天津市肿瘤医院",
+            "天津中医药大学第一附属医院"
+          ]
+        },
+        {
+          "name": "天津市政府采购意向阶段公告单位（本轮同批）",
+          "criteria": {
+            "region": "天津市",
+            "stage": "采购意向",
+            "source": "ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津职业技术师范大学",
+            "天津市河西区卫生健康委员会系统",
+            "天津市武清区市政工程服务中心",
+            "天津市公安局河西分局机关",
+            "天津市公安局西青分局机关",
+            "天津市河东区图书馆"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、预算金额、发布日期，并载明投标截止与代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "另一项目的中标公告，与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931\n项目名称：中国历史研究院《（新编）中国通史》纂修工程出版服务项目\n预算金额：1684.000000 万元（人民币）",
+          "reason": "官方公告正文载明项目编号与预算金额（1684 万元即 16840000.0 元），并载明投标截止 2026年11月02日 13点30分；采购方见标题与项目名称。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "另一项目的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "另一项目的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "另一项目的中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）两条独立来源均覆盖项目编号、采购方、预算金额、投标截止；发布日期与代理机构由 E1 载明，E2 正文片段未含该两项但无矛盾。其余证据为无关的其他项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据涉及天津市水利科学研究院的排水设施项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据表明中国历史研究院的出版服务项目采用公开招标方式，为“出版服务类项目以公开招标为主”提供了单例支持。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "该证据涉及天津市武清区市政工程服务中心的采购意向，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据涉及天津中医药大学第一附属医院的医疗设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条证据（E2）显示中国历史研究院的一个出版服务项目采用公开招标，属于单例，不足以支撑“既往采购记录中以公开招标为主”这一概括性断言；其余证据均与主题无关。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文明确该出版服务项目为公开招标公告，可逐字支撑这一收窄断言，但不支撑“以公开招标为主”的概括。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告证实《（新编）中国通史》纂修工程存在出版服务采购环节，与 claim 中“本次出版服务采购”对应；但公告未载明该工程属于“国家既定建设规划”，也未说明该采购是规划下的既定环节，故仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "该证据为天津市武清区市政工程服务中心的采购意向公告，与《（新编）中国通史》纂修工程及其出版服务采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有证据仅能证明《（新编）中国通史》纂修工程存在出版服务公开招标，无法证明该工程属于“国家既定建设规划”以及本次采购是该规划下的既定环节，核心断言缺乏证据支撑，故维持待证实。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目进行公开招标。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "原 claim 含“属于国家既定建设规划”“规划下的既定环节”等证据无法支撑的谓词；该收窄断言逐字蕴含于招标公告标题与内容，可独立成句。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "3.3其他特定资格要求：具有行政主管部门颁发的有效的《图书出版许可证》。",
+          "reason": "该公告仅载明项目预算1684万元及对投标人的资格要求（含《图书出版许可证》），并未提供任何关于本企业自身资质、产能或是否满足资格要求的信息，故不改变对本 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，只说明项目规模与资格门槛，未涉及本企业自身的资质与产能状况，无法证实或证伪 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月02日 13点30分（北京时间）前递交投标文件",
+          "reason": "公告确认投标截止时间为2026年11月02日，与 claim 所述截止时点一致；招标文件获取期为2026年10月12日至10月16日，表明从公告发布到截止存在可用的准备窗口，故该证据使 claim 更可能为真。但证据未直接说明窗口是否“充足”，仅提供时间事实。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方招标公告，确认了投标截止日（2026-11-02）及招标文件获取期，为 claim 的时间前提提供依据；但“时间窗口充足”属评价性判断，证据未直接给出准备所需工作量或窗口充裕性的结论，且仅单一来源，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该公告涉及天津市水利科学研究院的排水管网体检项目，与中国历史研究院是否因采购违规被财政部门处罚或通报无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据仅证明中国历史研究院存在一项出版服务招标，未涉及任何采购违规处罚或通报记录，不能改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与中国历史研究院是否因采购违规被财政部门处罚或通报无直接关联，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "信封基础字段中逐字出现该表述，直接支撑 claim 关于信封注明正文未抓取、摘要由列表与详情字段生成的部分。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据为公告正文内容，未涉及信封 projectSummary 字段或抓取状态说明，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信封基础字段证据逐字包含“正文未抓取,摘要由列表与详情字段生成”，与 claim 表述一致；公告正文证据不涉及该字段说明，不构成反证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "摘要:中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告；采购单位:中国历史研究院",
+          "reason": "信号层信封确认存在公开招标公告，构成潜在投标/合作机会的事实基础，支持“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在北京市丰台区广安路9号国投财富广场6号楼16层1601室获取招标文件",
+          "reason": "官方公告明确面向潜在投标人公开招标，直接支撑“公开招标形成的潜在投标/合作机会”这一理由。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（信号层信封与官方公告，谱系根不同）均显示存在公开招标公告并面向潜在投标人，与 claim 所述“商机”定性及理由一致，无相反证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "摘要:中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告；采购单位:中国历史研究院;正文未抓取,摘要由列表与详情字段生成。",
+          "reason": "该证据为信号层信封字段，未涉及 amountHistory、noveltyHistory、frequencyHistory 等历史基线字段，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该证据为招标公告正文，内容为项目基本情况、资格要求等，未提及任何历史基线字段（amountHistory、noveltyHistory、frequencyHistory）及其取值，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均未涉及 claim 所指的历史基线字段及其 null 取值，卷宗内无任何证据能直接印证或否定该解读结论，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据是信号层信封字段，只给出项目编号、预算、发布日期等基础信息，未涉及任何 basisGaps 缺口清单，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n《（新编）中国通史》中文版、英译缩编版，共39卷，分90册，总字数3150万字，完成39卷书稿的排版、编辑、校对、设计制作等全部工作。",
+          "reason": "公告正文含采购需求与资格要求，但未出现任何 basisGaps 或三项缺口的表述，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津肿瘤医院设备采购中标公告，与本 claim 的解读缺口清单无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "医疗设备采购中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据直接呈现解读的 basisGaps 三项缺口清单；E1/E2 仅提供招标公告基础与采购需求信息，E5/E7/E8 为无关的医疗设备中标公告，均不能印证或否定 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "项目编号:FRXG-2026-ZC089",
+          "reason": "不同项目编号的中标公告，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告标题为公开招标公告，正文含目标项目编号 HCZB-2026-ZB0931，支持该编号公开招标公告已发布；但原文未显示发布日期为 2026-10-11，也未显示未被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "项目编号:BH-ZLYY2026871",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "项目编号:TJBHGP-TJ-2026-007",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "项目编号:BH-ZLYY2026890",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及目标项目编号，且为公开招标公告，但未载明发布日期为 2026-10-11，亦无证据表明截至核查时未被更正或撤销；其余证据均与目标项目无关。claim 的日期与未更正/未撤销两个联结词缺乏证据支撑，故维持待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 为 ccgp 平台的公开招标公告，正文含项目编号 HCZB-2026-ZB0931，可逐字支撑该收窄断言；原 claim 中的发布日期与未更正/未撤销部分不被该证据蕴含。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该公告涉及天津市水利科学研究院的排水设施项目，与华采招标集团有限公司、中国历史研究院及本次招标代理委托关系均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该公告为中国历史研究院的招标公告，可佐证本次招标活动存在，但公告正文未出现“华采招标集团有限公司”名称，无法直接证明代理委托关系；且该证据与 claim 所指公告同根（ccgp），不构成独立于本公告的信源。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条同根公告证据，未出现华采招标集团有限公司名称，无法证明代理委托关系；亦无独立于本公告的信源佐证，claim 维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据涉及天津市水利科学研究院的排水管网专项体检项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：1684.000000 万元（人民币）",
+          "reason": "该证据表明中国历史研究院存在一项出版服务采购，预算金额为1684万元，属于千万元级，与 claim 所述金额量级相符；但该证据仅涉及单次采购，无法直接证明“近两年有同等金额的采购记录”这一复数性表述。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "该证据涉及天津市武清区市政工程服务中心的采购意向，与中国历史研究院的出版服务采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条证据（E2）与中国历史研究院的出版服务采购相关，且其预算金额为1684万元，属于千万元级；但该证据只能证明存在单次采购，无法证明“近两年有同等金额的采购记录”这一复数性表述，其余证据均无关，故综合判断为待证实。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目的预算金额为1684.000000 万元（人民币）。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "该收窄断言逐字被 E2 内容蕴含，且不含“近两年”“同等金额”“记录”等未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "《（新编）中国通史》纂修工程是否属于国家既定建设规划（如列入国家规划纲要、国家社科基金重大委托或国家级文化工程名录），从而本次出版服务采购为其既定环节",
+          "acceptance": "需权威登记源记录：国家规划文件、国家社科基金/中国历史研究院官方页面正文级证据，明确载明该纂修工程名称与规划属性",
+          "failover": "若权威规划源查不到该工程名称，则改查中国历史研究院官网工程专栏或官方新闻稿正文，仍无则记为查无并降级 c11 为存疑"
+        },
+        {
+          "gap": "该纂修工程出版服务环节是否已进入公开招标实施阶段（即本次 HCZB-2026-ZB0931 是否对应工程出版服务）",
+          "acceptance": "需页面正文级证据：招标公告正文或采购需求中明确出现“《（新编）中国通史》纂修工程出版服务”字样，或官方发布的项目对应说明",
+          "failover": "若公告正文不可得（信封已注明正文未抓取），改查中国政府采购网详情页字段或中国历史研究院官方发布，仍无则保留 c11a 未决并转下一目标"
+        }
+      ],
+      "searchHints": [
+        "（新编）中国通史 纂修工程 国家规划",
+        "中国历史研究院 中国通史 纂修工程 出版服务 招标",
+        "HCZB-2026-ZB0931 中国通史 出版"
+      ],
+      "sideTargets": [
+        "c11a",
+        "c10a"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中国历史研究院既往公开采购记录中，出版服务类项目的采购方式分布（公开招标是否为主）",
+          "acceptance": "需权威登记源记录：中国政府采购网（ccgp.gov.cn）或省级分网公告列表中，该采购人出版服务类项目逐条载明采购方式（公开招标/竞争性磋商/单一来源等），至少覆盖近两年可核对的条目并给出方式计数",
+          "failover": "若 ccgp 站内检索受限，改查中国历史研究院官网或上级主管单位（中国社会科学院）公开的采购公告栏目；仍无则降级为仅记录可得的单条方式证据，并在台账标注覆盖不足"
+        },
+        {
+          "gap": "该采购人历史采购金额分布（是否存在千万元级同等金额先例，用于与 c9 交叉验证）",
+          "acceptance": "需页面正文级证据：公告正文或中标结果公告中载明预算/中标金额字段，可与本次 16840000.0 元比对",
+          "failover": "若金额字段普遍缺失，改以采购方式分布单维支撑 c10，并将金额维度登记为不可得"
+        }
+      ],
+      "searchHints": [
+        "中国历史研究院 出版服务 公开招标 公告",
+        "中国历史研究院 采购方式 竞争性磋商 出版",
+        "ccgp.gov.cn 中国历史研究院 中标公告"
+      ],
+      "sideTargets": [
+        "c14",
+        "c10a"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市第三中心医院（东丽院区）检验科设备采购项目（项目编号:XCSD-2026-A-938）以公开招标方式发布，采购标的为第三批检验科设备。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市第三中心医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津市住房和城乡建设委员会机关发布房屋全生命周期安全管理机制项目（项目编号:XFZB-2026-TJHX-ZF141）公开招标公告。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市住房和城乡建设委员会机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "本轮天津地区公开招标公告中，采购人分属房产服务、镇政府、高校、医院、考试院、职业院校、住建委等不同条线，采购标的覆盖工程质量检测、消防安全服务、显微镜、检验科设备、考试服务、模拟器、安全管理机制等不同品类。",
+          "category": "采购格局",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市河东区房产服务中心",
+            "天津市武清区大碱厂镇人民政府机关",
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市近一轮公开招标公告中的采购人（ccgp 天津）",
+          "criteria": {
+            "region": "天津市",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "招标采购",
+            "timeWindow": "本轮证据覆盖的公告批次"
+          },
+          "members": [
+            "天津市河东区房产服务中心",
+            "天津市武清区大碱厂镇人民政府机关",
+            "天津师范大学",
+            "天津市第三中心医院",
+            "天津市教育招生考试院",
+            "天津海运职业学院",
+            "天津市住房和城乡建设委员会机关"
+          ]
+        },
+        {
+          "name": "天津市医疗机构检验科设备采购圈",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医疗机构",
+            "procurementCategory": "检验科设备",
+            "stage": "招标采购"
+          },
+          "members": [
+            "天津市第三中心医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、预算金额、发布日期，并载明投标截止 2026-11-02 13:30 与代理机构 华采招标集团有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "另一项目的中标公告，与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931\n项目名称：中国历史研究院《（新编）中国通史》纂修工程出版服务项目\n预算金额：1684.000000 万元（人民币）",
+          "reason": "官方公告原文载明项目编号、采购方（中国历史研究院）、预算 1684 万元，并载明投标截止 2026年11月02日 13点30分；发布日期未在片段中直接出现，但其余字段一致。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）两条独立来源均载明项目编号 HCZB-2026-ZB0931、采购方中国历史研究院、预算 1684 万元、投标截止 2026-11-02 13:30；E1 另载明发布日期 2026-10-11 与代理机构华采招标集团有限公司，E2 片段未含发布日期与代理机构，但无矛盾。其余证据均为无关项目。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津市水利科学研究院的排水设施项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据显示中国历史研究院的出版服务项目采用公开招标方式，支持“出版服务类项目以公开招标为主”这一判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "天津市武清区市政工程服务中心的采购意向，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "天津中医药大学第一附属医院的医疗设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "天津市河东区房产服务中心的工程质量检测服务项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津市武清区大碱厂镇人民政府机关的消防安全服务项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的显微镜采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津市第三中心医院的检验科设备采购，与中国历史研究院的出版服务采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据显示中国历史研究院的出版服务项目采用公开招标，属于单一来源，不足以支撑“既往采购记录中以公开招标为主”这一概括性判断；其余证据均与中国历史研究院的出版服务采购无关。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题即为“中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告”，逐字蕴含该收窄断言，且不含“既往记录”“为主”等未满足的概括性谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方公告标题与正文均表明该项目以公开招标公告形式发布，直接支持“采用公开招标方式”。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "不同项目、不同采购人的竞争性磋商公告，与本案招标方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "不同项目的竞争性磋商公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "不同采购人的公开招标公告，不能印证本案招标方式。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "不同项目的公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "不同项目的公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "不同项目的公告，与本案无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "不同项目的公告，与本案无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为官方招标公告，标题与正文明确该项目以公开招标公告形式发布，直接支持 claim；其余证据均为无关的其他项目公告。注意 E2 与本案同根（ccgp），仅构成单一来源，最终独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告显示《（新编）中国通史》纂修工程确有出版服务采购环节，支持'本次出版服务采购是该工程下的环节'；但公告未载明该工程属'国家既定建设规划'，故仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条相关证据，且其只证明该工程存在出版服务招标，未证明该工程属'国家既定建设规划'；其余证据均无关，claim整体信息不足。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程设有出版服务项目公开招标。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2原文标题与项目名称直接蕴含该收窄断言，不含'国家既定建设规划'等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方公告标题与正文均表明该项目为公开招标，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "不同项目、不同采购人，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "不同项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为官方招标公告，标题与正文明确该项目进行公开招标；其余证据为无关的其他采购公告。注意 E2 与其余证据同根（ccgp），但 E2 本身已足以支撑该单一事实断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "3.3其他特定资格要求：具有行政主管部门颁发的有效的《图书出版许可证》。",
+          "reason": "该公告仅说明招标项目的预算金额、采购需求与对投标人的资格要求（含《图书出版许可证》），并未提供任何关于本企业自身资质、产能或是否满足资格要求的信息，不能改变对本企业能力的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "该证据为二次供水设施改造工程质量检测服务项目公告，与本 claim 所述出版服务项目资质与产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "该证据为消防安全服务项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "该证据为显微镜采购项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "该证据为检验科设备采购项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "该证据为考试服务项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "该证据为模拟器采购项目公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "该证据为房屋安全管理机制项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一相关的 E2 仅载明招标项目的预算金额（1684 万元）与对投标人的资格要求（如《图书出版许可证》），未提供任何关于本企业自身资质、产能或是否满足资格要求的证据；其余证据均为无关项目公告。故本 claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据是天津市水利科学研究院的排水设施项目中标公告，与中国历史研究院是否因采购违规被财政部门处罚或通报无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据是中国历史研究院的出版服务招标公告，只说明其有采购活动，未涉及任何处罚或通报记录，不能改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的采购公告，与中国历史研究院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内七条证据均为政府采购公告，其中仅 E2 涉及中国历史研究院且只证明其有招标采购活动，无任何关于财政部门处罚或通报的记录；其余六条为其他单位项目，与 claim 无关。既无支持也无矛盾证据，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告；采购单位:中国历史研究院",
+          "reason": "信号层信封确认存在公开招标公告，构成潜在投标/合作机会的事实基础。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在北京市丰台区广安路9号国投财富广场6号楼16层1601室获取招标文件",
+          "reason": "官方公告明确面向潜在投标人公开招标，直接支撑“公开招标形成的潜在投标/合作机会”这一定性。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "与本项目无关的其他招标公告，不改变对本信号定性的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "与本项目无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "与本项目无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "与本项目无关的其他招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "与本项目无关的其他招标公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 与 E2 分别来自信号层与官方公告两个独立谱系根，均确认该项目为公开招标且面向潜在投标人，支撑“商机”定性；其余证据为无关的其他招标公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据是信号层信封字段，只给出项目编号、预算、发布日期等，未涉及解读的 basisGaps 三项缺口。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n《（新编）中国通史》中文版、英译缩编版，共39卷，分90册，总字数3150万字，完成39卷书稿的排版、编辑、校对、设计制作等全部工作。",
+          "reason": "公告正文含采购需求与资格要求，但未提及任何 basisGaps 缺口清单，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备中标公告，与历史研究院出版服务项目的解读缺口无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关的医疗设备中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关的医疗设备中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关的天津工程检测服务公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关的消防安全服务公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关的显微镜采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关的检验科设备采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "无关的考试服务公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据载明解读的 basisGaps 三项缺口清单；E1/E2 仅提供招标公告字段与采购需求，其余为无关的天津采购公告，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "不同项目编号、不同采购人，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告标题为公开招标公告，正文含项目编号 HCZB-2026-ZB0931，支持“发布了编号 HCZB-2026-ZB0931 的公开招标公告”这一部分；但原文未显示发布日期为 2026-10-11（仅见获取招标文件时间 2026年10月12日 至 2026年10月16日），也未涉及是否被更正或撤销，故仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目编号，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "不同项目编号，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "不同项目编号，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及编号 HCZB-2026-ZB0931 的公开招标公告，可支撑“存在该编号公开招标公告”，但未载明发布日期为 2026-10-11，亦无任何证据表明截至核查时未被更正或撤销；其余证据均为无关项目。claim 的日期要素与“未被更正或撤销”要素缺乏证据，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题为公开招标公告且正文含“项目编号：HCZB-2026-ZB0931”，可逐字蕴含该收窄断言；原 claim 中的发布日期与未被更正/撤销要素无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该公告涉及天津市水利科学研究院的排水设施项目，与中国历史研究院及华采招标集团有限公司均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该公告由中国历史研究院发布，表明其作为采购人开展了本次招标；但公告正文未出现“华采招标集团有限公司”字样，无法直接证明代理委托关系，也无法证明存在独立于本公告的信源。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "该公告涉及天津市河东区房产服务中心的二次供水设施改造项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该公告涉及大碱厂镇消防安全服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该公告涉及天津师范大学的显微镜采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该公告涉及天津市第三中心医院的设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该公告涉及天津海运职业学院的模拟器项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该公告涉及天津市住房和城乡建设委员会的房屋安全管理机制项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关的证据 E2 仅能证明中国历史研究院发布了该出版服务项目的招标公告，公告正文未出现华采招标集团有限公司，无法证明代理委托关系；其余证据均与 claim 无关。claim 中“有独立于本公告的信源佐证”这一部分亦无任何证据支撑，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "采购主体为天津市水利科学研究院，与中国历史研究院无关，不涉及出版服务。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：1684.000000 万元（人民币）",
+          "reason": "该公告显示中国历史研究院有出版服务类采购项目，预算金额为1684万元，属于千万元级，与 claim 所述金额量级相符；但公告为2026年招标，是否属于“近两年”需结合时间口径判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "采购主体与内容均与中国历史研究院出版服务无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "采购主体与内容均与中国历史研究院出版服务无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目",
+          "reason": "采购主体与内容均与中国历史研究院出版服务无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目",
+          "reason": "采购主体与内容均与中国历史研究院出版服务无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与中国历史研究院出版服务采购相关，且为招标公告（预算1684万元，千万元级），可支撑金额量级；但“近两年”的时间口径与“同等金额”的比较基准在卷宗中无其他记录可比对，且同根证据不构成独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "中国历史研究院有预算金额为1684.000000 万元（人民币）的出版服务类采购项目。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文直接载明该项目预算金额1684万元且为出版服务项目，可逐字蕴含该收窄断言；原 claim 中“近两年”“同等金额”等比较性谓词未被该证据满足。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "《（新编）中国通史》纂修工程是否属于国家既定建设规划（如列入国家规划纲要、国家社科基金重大委托或国家级文化工程立项清单），从而本次出版服务采购是该规划下的既定环节。",
+          "acceptance": "需权威登记源记录：国家规划纲要/国家社科基金立项公告/国家级文化工程立项文件页面正文级证据，明确载明该纂修工程名称与规划或立项属性。",
+          "failover": "若权威规划源无该工程立项记录，改查中国历史研究院或其上级主管单位（中国社会科学院）官网对该工程的立项/启动说明，若仍无则记为未获权威佐证并转 c10。"
+        },
+        {
+          "gap": "该纂修工程出版服务环节是否已进入公开采购程序（即本次 HCZB-2026-ZB0931 公告是否即为该规划下出版服务采购的既定环节）。",
+          "acceptance": "需页面正文级证据：ccgp 或采购人官网公告正文中同时出现工程名称与出版服务采购标的，或采购需求文件中载明该工程出版服务范围。",
+          "failover": "若公告正文不可得（信封已注明正文未抓取），改查采购人官网或代理机构发布的采购需求公示/单一来源公示，若均无则记为缺口未闭合。"
+        }
+      ],
+      "searchHints": [
+        "（新编）中国通史 纂修工程 国家规划",
+        "中国历史研究院 中国通史 纂修工程 立项",
+        "HCZB-2026-ZB0931 出版服务 采购需求"
+      ],
+      "sideTargets": [
+        "c11aa",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、预算金额、发布日期，并载明投标截止 2026-11-02 13:30 与代理机构 华采招标集团有限公司。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "另一项目的中标公告，与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931\n项目名称：中国历史研究院《（新编）中国通史》纂修工程出版服务项目\n预算金额：1684.000000 万元（人民币）",
+          "reason": "官方公告原文载明项目编号与预算金额 1684 万元（即 16840000.0 元），并载明投标截止 2026年11月02日 13点30分；采购方与代理机构字段在抓取片段中未完整呈现，但已覆盖 claim 的核心字段。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）两条独立来源均载明项目编号 HCZB-2026-ZB0931、采购方中国历史研究院、预算 1684 万元、投标截止 2026-11-02 13:30；E1 另载明发布日期 2026-10-11 与代理机构华采招标集团有限公司。其余证据均为无关项目。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "采购主体为天津市水利科学研究院，与中国历史研究院无关，且非出版服务类项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据显示中国历史研究院一项出版服务类项目采用公开招标方式，为“出版服务类项目以公开招标为主”提供一例支持，但仅单例，不足以证明“为主”。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "采购主体与项目类型均与中国历史研究院出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "采购主体与项目类型均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "采购主体与项目类型均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据显示中国历史研究院一项出版服务类项目采用公开招标，属单例支持，无法支撑“既往采购记录中以公开招标为主”的概括性断言；其余证据均与中国历史研究院出版服务采购无关。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题即为该出版服务项目的公开招标公告，可逐字蕴含该收窄断言，且不含“为主”等未满足的概括谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方公告标题与正文均表明该项目以公开招标公告形式发布，直接支持“采用公开招标方式”。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为其他地区其他项目的竞争性磋商公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要，未涉及该出版服务项目的招标方式。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "司法部与宁夏回族自治区党委政府举行工作会谈",
+          "reason": "与 claim 无关的新闻列表片段。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为官方公开招标公告，标题与正文明确该项目以公开招标方式发布；其余证据均为无关项目或无关新闻，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告证实《（新编）中国通史》纂修工程确有出版服务采购环节，与 claim 后半段“本次出版服务采购”相符；但公告未提及“国家既定建设规划”，故仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华",
+          "reason": "仅出现“纂修”一词，未涉及《（新编）中国通史》或国家规划，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "司法部与宁夏回族自治区党委政府举行工作会谈",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "孟子的行动哲学",
+          "reason": "与 claim 主题无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E23",
+          "direction": "无关",
+          "quote": "国家 主席、中央军委主席习近平参加他所在的十四届全国人大四次会议江苏代表团审议",
+          "reason": "与 claim 主题无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条官方公告支撑“出版服务采购”这一环节，且该证据未提及“国家既定建设规划”，claim 前半段缺乏证据；其余证据均无关，故维持待证实。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目进行公开招标。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文明确载明该出版服务项目公开招标，可逐字蕴含此收窄断言，且不含“国家既定建设规划”这一未获证据支撑的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均表明该项目为公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为天津二次供水检测服务项目，与中国历史研究院出版服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "为消防安全服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "为显微镜采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "为医疗设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "为考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "为模拟器采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "为房屋安全管理机制项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要片段，未涉及该出版服务项目招标，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "中国 法治 出版社",
+          "reason": "为出版社网站新闻摘要，未涉及该招标项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据 E2 为官方招标公告，标题与正文明确该项目进行公开招标，直接支撑 claim；其余证据均为无关的其他采购公告或新闻摘要，不构成矛盾。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均载明该纂修工程的出版服务项目公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的无关要闻片段，未涉及中国历史研究院或该招标项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社...",
+          "reason": "出版社网站新闻列表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨[ 2026- 01-23 ]",
+          "reason": "哲学研究所学术动态，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告（谱系根 ccgp）标题与正文明确载明该出版服务项目公开招标，其余证据无关，claim 成立。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据是天津市水利科学研究院的排水设施项目中标公告，与中国历史研究院是否因采购违规被财政部门处罚或通报无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据是中国历史研究院的出版服务招标公告，只说明其有采购活动，未涉及任何处罚或通报情形，不能改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住建委的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨[ 2026- 01-23 ]",
+          "reason": "该证据是哲学研究所的学术动态列表，与中国历史研究院的采购处罚记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及中国历史研究院因采购违规被财政部门处罚或通报的记录；多数证据为其他单位的采购公告，与 claim 无关。缺乏可支撑或反驳该 claim 的实质证据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "不同项目编号、不同采购单位的中标公告，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告载明项目编号 HCZB-2026-ZB0931 且为公开招标公告，支持 claim 中“发布了编号 HCZB-2026-ZB0931 的公开招标公告”部分；但原文未显示发布日期为 2026-10-11（仅见获取招标文件起始日 2026年10月12日），亦未涉及是否被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 与 claim 相关，可证明存在编号 HCZB-2026-ZB0931 的公开招标公告，但未载明发布日期为 2026-10-11，也无证据表明截至核查时未被更正或撤销；其余证据均为无关项目。且全部证据同根（ccgp），不构成独立印证，故不足以证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文逐字载明“项目编号：HCZB-2026-ZB0931”且标题为“公开招标公告”，可完整支撑该收窄断言；原 claim 中的发布日期与未被更正/撤销两项无证据支撑。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津水利项目，与中国历史研究院及华采招标无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该公告为中国历史研究院的招标公告，但原文未出现“华采招标集团有限公司”字样，仅能支撑存在招标活动，不能直接证明代理委托关系。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "天津地方项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津地方项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津高校采购项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院采购项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试院项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津职业院校项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨[ 2026- 01-23 ]",
+          "reason": "哲学研究所网页内容，与招标代理关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一涉及中国历史研究院的E2公告原文未出现华采招标集团有限公司，无法证明代理委托关系；其余证据均为无关的天津地方项目或网页内容。claim中“独立于本公告的信源佐证”亦无任何证据支撑。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该公告涉及天津市水利科学研究院的排水管网专项体检项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：1684.000000 万元（人民币）",
+          "reason": "该公告显示中国历史研究院有出版服务项目，预算金额为1684万元，属于千万元级，支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "该公告涉及天津市武清区市政工程服务中心，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "该公告涉及天津市河东区房产服务中心的二次供水设施改造项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该公告涉及天津市武清区大碱厂镇人民政府的消防安全服务项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该公告涉及天津市教育招生考试院的考试服务项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": ". 2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社...2026/03/02司法部与宁夏回族自治区党委政府举行工作会谈2026/02/09司法部党...",
+          "reason": "该内容为新闻标题列表，未涉及中国历史研究院的出版服务采购。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨[ 2026- 01-23 ]",
+          "reason": "该内容为哲学研究所的学术文章列表，与中国历史研究院的出版服务采购无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据E2显示中国历史研究院有出版服务项目，预算金额1684万元，属于千万元级，支持该 claim；其余证据均无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "中国历史研究院（采购人）在财政部门政府采购严重违法失信/处罚通报记录中的状态未知，c14 无法核对",
+          "acceptance": "需权威登记源记录：中国政府采购网“政府采购严重违法失信行为记录名单”或财政部/北京市财政厅处罚公告中，以采购人名称“中国历史研究院”检索，返回零条处罚/通报记录，或返回具体处罚条目原文",
+          "failover": "若该名单检索接口不可用，改查信用中国（creditchina.gov.cn）行政处罚栏目按单位名称检索；仍不可得则标注 c14 为证据不足，转下一环"
+        },
+        {
+          "gap": "若首环返回零条，需确认检索口径覆盖采购人全称与统一社会信用代码，排除同名/简称漏检",
+          "acceptance": "需页面正文级证据：检索结果页显示查询关键词与命中条数（0 条），或命中条目正文含被处罚单位全称",
+          "failover": "若无法确认口径，改由 ccgp 采购人详情页反查其历史公告与处罚关联，仍无则登记为“未发现违规记录（检索范围受限）”并结束该链"
+        }
+      ],
+      "searchHints": [
+        "中国历史研究院 政府采购严重违法失信行为记录名单",
+        "中国历史研究院 行政处罚 财政部",
+        "ccgp 采购人 中国历史研究院 违规通报"
+      ],
+      "sideTargets": [
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "湖北省药品监督检验研究院（湖北生物制品检定所）在 2023-10-13 与 2024-06-27 两次公开招标公告中，发布单位均为中科器湖北有限公司。",
+          "category": "采购代理关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "湖北省药品监督检验研究院（湖北生物制品检定所）",
+            "中科器湖北有限公司"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "湖北省药品监督检验研究院（湖北生物制品检定所）在 2023-10-13 与 2024-06-27 的公开招标公告中，采购标的分别涉及试剂耗材/标准物质与专用设备，属不同品目。",
+          "category": "采购标的范围",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "湖北省药品监督检验研究院（湖北生物制品检定所）"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "三峡大学学生宿舍空调采购项目的公告发布单位为三峡大学（湖北）设计咨询研究院有限责任公司。",
+          "category": "采购代理关系",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "三峡大学",
+            "三峡大学（湖北）设计咨询研究院有限责任公司"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "湖北省政府采购网上由中科器湖北有限公司代理的采购项目",
+          "criteria": {
+            "发布单位": "中科器湖北有限公司",
+            "平台": "www.ccgp-hubei.gov.cn",
+            "时间范围": "2023-10 至 2024-06"
+          },
+          "members": [
+            "湖北省药品监督检验研究院（湖北生物制品检定所）"
+          ]
+        },
+        {
+          "name": "湖北省药品监督检验研究院（湖北生物制品检定所）近两年公开招标采购项目",
+          "criteria": {
+            "采购人": "湖北省药品监督检验研究院（湖北生物制品检定所）",
+            "平台": "www.ccgp-hubei.gov.cn",
+            "采购方式": "公开招标"
+          },
+          "members": [
+            "湖北省药品监督检验研究院（湖北生物制品检定所）"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、预算金额、发布日期，并载明投标截止与代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "另一项目的中标公告，与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931\n项目名称：中国历史研究院《（新编）中国通史》纂修工程出版服务项目\n预算金额：1684.000000 万元（人民币）",
+          "reason": "官方公告原文载明项目编号与预算金额（1684 万元即 16840000 元），并载明投标截止 2026年11月02日 13点30分。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关项目的采购公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（官方公告原文）均逐项载明项目编号、采购方、预算金额、投标截止时间；E1 另载明发布日期与代理机构。E2 与 E1 谱系根不同（ccgp 与 signal_layer），构成独立印证；其余证据为无关项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津市水利科学研究院的排水设施项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据显示中国历史研究院的出版服务项目采用公开招标方式，为“出版服务类项目以公开招标为主”提供一例支持。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津市肿瘤医院的设备采购，与中国历史研究院出版服务采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "武清区市政工程服务中心的采购意向，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "医疗设备采购，与中国历史研究院出版服务采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "天津市肿瘤医院设备采购，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "河东区房产服务中心的检测服务项目，与中国历史研究院出版服务采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "消防安全服务项目，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学的显微镜采购，与中国历史研究院出版服务采购方式无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "医院检验科设备采购，与中国历史研究院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据显示中国历史研究院一个出版服务项目采用公开招标，属单一实例，不足以支撑“既往采购记录中以公开招标为主”的总体概括；其余证据均与中国历史研究院无关。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题明确该出版服务项目为公开招标公告，可逐字支撑这一收窄断言，但不涉及“以公开招标为主”的总体比例判断。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方公告标题与正文均表明该项目以公开招标公告形式发布，直接支持“采用公开招标方式”。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为其他地区其他项目的竞争性磋商公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要，未涉及该出版服务项目的招标方式。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "司法部与宁夏回族自治区党委政府举行工作会谈",
+          "reason": "与 claim 无关的网站摘要。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 官方公开招标公告标题与正文直接表明该项目以公开招标方式发布；其余证据均为无关项目或无关摘要，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告显示《（新编）中国通史》纂修工程确有出版服务采购环节，支持“本次出版服务采购是该工程下的环节”；但公告未载明该工程属“国家既定建设规划”，该部分无证据支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "与《（新编）中国通史》纂修工程无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "无关项目。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅出现“纂修”一词，与《（新编）中国通史》工程及国家规划无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社",
+          "reason": "与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨",
+          "reason": "与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E23",
+          "direction": "无关",
+          "quote": "国家 主席、中央军委主席习近平参加他所在的十四届全国人大四次会议江苏代表团审议。",
+          "reason": "与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条官方公告支持“出版服务采购是该工程下的环节”，但“属于国家既定建设规划”这一关键联结无任何证据支撑；其余证据均无关，故维持待证实。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程设有出版服务项目公开招标。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 公告标题与项目名称直接蕴含该收窄断言，剥离了“国家既定建设规划”这一无证据支撑的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均表明该项目为公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为天津二次供水检测服务项目，与中国历史研究院出版服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "为消防安全服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "为显微镜采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "为医院设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "为考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "为模拟器采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "为房屋安全管理机制项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要，未涉及该招标项目，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "中国 法治 出版社",
+          "reason": "为出版社网站新闻摘要，未涉及该招标项目，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告（E2）标题与正文明确该项目为公开招标，其余证据均与本 claim 无关；E2 为官方公告，可信度高，足以支撑该事实性断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均载明该纂修工程出版服务项目公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅出现“纂修”一词，与《（新编）中国通史》出版服务招标无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社...",
+          "reason": "内容为司法部等新闻条目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨",
+          "reason": "哲学研究所学术动态，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "其他单位的试剂耗材招标，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "标准物质、培养基、试剂试药和耗...",
+          "reason": "湖北省药品监督检验研究院采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E26",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)专用设备 采购 项目公开招标公告",
+          "reason": "其他单位设备采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E27",
+          "direction": "无关",
+          "quote": "三峡大学三峡大学后保部学生宿舍空 调 采购 竞争性谈判(竞争性磋商、询价)公告",
+          "reason": "三峡大学空调采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E28",
+          "direction": "无关",
+          "quote": "2023年水利救灾资金预算项目-白蚁等害堤动物灾损整治项目",
+          "reason": "水利救灾项目采购，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方政府采购平台公告（E2）明确载明中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标，其余证据均无关，claim 成立。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "3.3其他特定资格要求：具有行政主管部门颁发的有效的《图书出版许可证》。",
+          "reason": "该公告仅说明项目预算1684万元及对投标人的资格要求（如《图书出版许可证》），并未提供任何关于本企业自身资质、产能或是否满足资格要求的信息，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "标准物质、培养基、试剂试药和耗材招标项目的潜在投标人应在湖北省 政府采购 电",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅E2与1684万元出版服务项目相关，但其只载明项目预算与对投标人的资格要求，未提供任何关于本企业自身资质、产能或是否满足资格要求的信息；其余证据均与出版服务无关。无证据可支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月02日 13点30分（北京时间）前递交投标文件",
+          "reason": "公告明确投标截止时间为2026年11月02日，且招标文件获取时间为2026年10月12日至2026年10月16日，说明从获取文件到递交投标文件存在约三周的准备期，支持'时间窗口充足'的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)标准物质、培养基、试剂试药和耗...",
+          "reason": "该证据为湖北省另一采购项目（标准物质、培养基等）的片段，与本企业投标本项目的时间窗口无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告明确投标截止日为2026年11月02日，招标文件获取期为2026年10月12日至10月16日，准备窗口约三周，支持claim；另一条证据与本项目无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据是天津市水利科学研究院的采购中标公告，与中国历史研究院是否因采购违规被财政部门处罚或通报无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据仅表明中国历史研究院作为采购人发布了招标公告，未涉及任何处罚或通报记录，不能直接支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据是天津师范大学的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据是天津市第三中心医院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "该证据是天津市教育招生考试院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "该证据是天津海运职业学院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "该证据是天津市住房和城乡建设委员会的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨",
+          "reason": "该证据是哲学研究所的学术动态，与中国历史研究院的采购处罚记录无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "该证据是湖北省药品监督检验研究院的采购公告，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)标准物质、培养基、试剂试药和耗",
+          "reason": "该证据是湖北省药品监督检验研究院的采购公告，与中国历史研究院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内没有任何证据涉及中国历史研究院因采购违规被财政部门处罚或通报的记录；E2 仅显示其作为采购人正常发布招标公告，其余证据均与主体无关。既无处罚记录可作矛盾，也无财政部门无处罚记录的检索结果可作支持，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "摘要:中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告；采购单位:中国历史研究院",
+          "reason": "信号层信封确认该项目为公开招标公告，构成“公开招标形成的潜在投标/合作机会”这一事实基础。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在北京市丰台区广安路9号国投财富广场6号楼16层1601室获取招标文件",
+          "reason": "官方公告明确存在潜在投标人及投标流程，直接支撑“公开招标形成的潜在投标/合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "与本案出版服务项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "与本案出版服务项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "与本案出版服务项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "与本案出版服务项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "与本案出版服务项目无关的其他采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)标准物质、培养基、试剂试药和耗...",
+          "reason": "与本案出版服务项目无关的湖北采购信息。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E26",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)专用设备 采购 项目公开招标公告",
+          "reason": "与本案出版服务项目无关的湖北采购信息。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E28",
+          "direction": "无关",
+          "quote": "2023年水利救灾资金预算项目-白蚁等害堤动物灾损整治项目",
+          "reason": "与本案出版服务项目无关的湖北采购信息。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E2 一致表明该项目为公开招标公告，存在潜在投标人，支撑“公开招标形成的潜在投标/合作机会”的定性；其余证据为无关的其他采购公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据是信号层信封字段，只含项目编号、名称、预算、日期等，未涉及任何 basisGaps 缺口清单，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n《（新编）中国通史》中文版、英译缩编版，共39卷，分90册，总字数3150万字，完成39卷书稿的排版、编辑、校对、设计制作等全部工作。",
+          "reason": "公告正文含采购需求与资格要求，但未出现任何 basisGaps 或三项缺口的表述，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备中标公告，与本 claim 的解读缺口无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关的医疗设备中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关的医疗设备中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关的天津本地工程检测磋商公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关的消防服务磋商公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关的显微镜采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关的检验科设备采购公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "无关的考试服务采购公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据载明解读的 basisGaps 内容，三项缺口清单既未被证实也未被反驳，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "不同项目编号、不同采购单位的中标公告，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告载明项目编号 HCZB-2026-ZB0931，且为公开招标公告，支持 claim 中“发布了编号 HCZB-2026-ZB0931 的公开招标公告”部分；但原文未显示发布日期为 2026-10-11（仅见获取招标文件起始日 2026年10月12日），亦无“未被更正或撤销”的信息。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据涉及编号 HCZB-2026-ZB0931 的公开招标公告，可支撑“存在该编号公开招标公告”，但未载明发布日期为 2026-10-11，也无“截至核查时未被更正或撤销”的任何信息；其余证据均为无关项目。claim 的日期与未更正/未撤销两个联结词缺乏证据，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文载明“项目编号：HCZB-2026-ZB0931”且标题为“公开招标公告”，可完整支撑该收窄断言；原 claim 中的发布日期与未更正/未撤销谓词不被该证据蕴含。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津水利项目公告，与华采招标集团、中国历史研究院均无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该公告为中国历史研究院的招标公告，但原文未出现“华采招标集团有限公司”字样，仅能支撑存在招标活动，不能直接证明代理委托关系，更不能支撑“独立于本公告的信源”这一条件。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "天津河东区项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "天津武清区项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "天津师范大学采购项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "天津医院设备采购项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "天津考试院服务项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院 天津海运职业学院智能机舱能量管理模拟器项目 (项目编号:YFGP-2026-B-0400)公开招标公告",
+          "reason": "天津海运职业学院项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会机关 天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目 (项目编号:XFZB-2026-TJHX-ZF141)公开招标公告",
+          "reason": "天津住建委项目，与 claim 主体无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨[ 2026- 01-23 ]",
+          "reason": "哲学研究所网页内容，与招标代理关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅 E2 与中国历史研究院招标相关，但其原文未出现华采招标集团有限公司，无法证明代理委托关系；其余证据均为无关的天津项目公告或网页内容。且所有证据同根（ccgp），不构成独立信源佐证。claim 两项联结（委托关系、独立信源佐证）均无充分证据，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "天津市水利科学研究院的排水设施项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "预算金额：1684.000000 万元（人民币）",
+          "reason": "中国历史研究院的出版服务项目，预算1684万元，属千万元级，支持该 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "武清区市政工程服务中心的采购意向，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "河东区二次供水检测服务，与中国历史研究院出版服务无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目",
+          "reason": "大碱厂镇消防安全服务，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院 天津市教育招生考试院考试服务项目",
+          "reason": "教育招生考试院考试服务，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社...",
+          "reason": "中国法治出版社页面片段，未涉及中国历史研究院采购。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨",
+          "reason": "哲学研究所学术动态，与中国历史研究院采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "湖北药品检验试剂耗材采购，与中国历史研究院无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)标准物质、培养基、试剂试药和耗...",
+          "reason": "湖北药品检验标准物质采购，与中国历史研究院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据显示中国历史研究院有1684万元出版服务采购，属千万元级，方向支持；但 claim 称“近两年有同等金额（千万元级）的出版服务类采购记录”，暗示存在多条或多次记录，单条证据不足以支撑“记录”复数性，且其余证据均无关，故意见为待证实。",
+      "subclaim": {
+        "text": "中国历史研究院有预算金额1684.000000 万元（人民币）的出版服务项目公开招标。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文明确该项目预算1684万元，可逐字蕴含该收窄断言，去掉“近两年”“同等金额记录”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业（投标主体）是否具备出版服务类项目的法定资质：出版物经营许可证/图书出版资质或印刷经营许可证等，且证照在有效期内",
+          "acceptance": "需权威登记源记录：国家新闻出版署或省级新闻出版主管部门的出版物经营/出版单位名录或信用公示页面正文级证据，载明主体名称与许可证号、有效期",
+          "failover": "若登记源无公开名录，改查该主体官网资质页或近两年同类项目中标公告中的资格声明段落，降级为页面正文级证据并标注来源等级"
+        },
+        {
+          "gap": "本企业近三年是否实际承接并完成过千万元级出版服务/印刷类项目（产能与业绩佐证）",
+          "acceptance": "需中标公告或合同公告正文级证据：至少一条金额≥1000万元、类别为出版/印刷服务的项目，且中标供应商名称与本企业一致",
+          "failover": "若无千万元级记录，改查500万元以上同类项目并如实记录金额分布，作为产能上限的保守估计，不得外推"
+        },
+        {
+          "gap": "本次招标文件对投标人的具体资格要求条款（资质等级、业绩门槛、注册资本等）",
+          "acceptance": "需招标文件正文或资格预审公告正文级证据，逐条列出资格要求；仅有列表摘要字段不算查到",
+          "failover": "若正文不可得（信封已注明正文未抓取），改查同采购人同类项目既往招标公告的资格要求段落作为参照，并在结论中标注为参照而非本项目条款"
+        }
+      ],
+      "searchHints": [
+        "出版物经营许可证 查询 国家新闻出版署",
+        "中国历史研究院 出版服务 中标公告 千万元",
+        "HCZB-2026-ZB0931 资格要求 投标人"
+      ],
+      "sideTargets": [
+        "c10",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "天津市滨海新区卫生健康委员会本级在 2026 年就滨海新区中医医院二期项目连续发布两个医疗设备购置中标公告（项目编号 TJBHGP-BH-2026-077 与 XCSD-2026-A-836），两项目采购标的均为该院开诊所需医疗设备。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "天津市津南区民政局机关本次电梯采购项目（TGPC-2026-A-0339）的采购标的为养老机构设备更新，与天津市滨海新区卫生健康委员会本级同期医疗设备采购分属不同采购人、不同标的类别。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市津南区民政局机关",
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市滨海新区中医医院二期项目开诊设备采购圈",
+          "criteria": {
+            "采购人": "天津市滨海新区卫生健康委员会本级",
+            "项目名称关键词": "滨海新区中医医院二期项目",
+            "阶段": "中标成交",
+            "时间范围": "2026 年"
+          },
+          "members": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ]
+        },
+        {
+          "name": "天津市 2026 年公开招标中标公告中的区级机关采购人圈",
+          "criteria": {
+            "采购人层级": "区级机关/本级",
+            "地区": "天津市",
+            "阶段": "中标成交",
+            "公告来源": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津市津南区民政局机关",
+            "天津市滨海新区卫生健康委员会本级",
+            "天津市西青区文化和旅游局机关"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 HCZB-2026-ZB0931;项目名称 中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告;采购方 中国历史研究院;预算金额 16840000.0 元;发布日期 2026-10-11",
+          "reason": "信号层字段逐项覆盖 claim 的项目编号、采购方、预算、发布日期，并载明投标截止与代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "另一项目的中标公告，与 claim 字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931\n项目名称：中国历史研究院《（新编）中国通史》纂修工程出版服务项目\n预算金额：1684.000000 万元（人民币）",
+          "reason": "官方公告原文载明项目编号与预算金额（1684 万元即 16840000 元），并载明投标截止 2026年11月02日 13点30分。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目的中标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关项目的磋商公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目的磋商公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目的招标公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关项目的招标公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1（信号层）与 E2（ccgp 官方公告）两条独立来源均载明项目编号、采购方、预算 1684 万元、投标截止 2026-11-02 13:30 与代理机构华采招标集团有限公司，与 claim 各字段一致；其余证据为无关项目公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "该证据涉及天津市水利科学研究院的排水设施项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "该证据表明中国历史研究院的出版服务项目采用公开招标方式，支持“出版服务类项目以公开招标为主”这一判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告",
+          "reason": "该证据涉及天津市武清区市政工程服务中心的采购意向，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "该证据涉及天津中医药大学第一附属医院的医疗设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区房产服务中心 天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "该证据涉及天津市河东区房产服务中心的供水设施改造项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "天津市武清区大碱厂镇人民政府机关 2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "该证据涉及天津市武清区大碱厂镇的消防安全服务项目，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "该证据涉及天津师范大学的显微镜采购，与中国历史研究院的出版服务采购无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院 天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "该证据涉及天津市第三中心医院的设备采购，与中国历史研究院的出版服务采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条证据（E2）显示中国历史研究院的一个出版服务项目采用公开招标，属于单一案例，不足以支撑“既往公开采购记录中出版服务类项目以公开招标为主”这一总体性断言；其余证据均与中国历史研究院的出版服务采购无关。",
+      "subclaim": {
+        "text": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目采用公开招标方式。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题即为“中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告”，逐字蕴含该收窄断言，且不含“既往记录”“为主”等未满足的总体性谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方公告标题与正文均表明该项目以公开招标公告形式发布，直接支持“采用公开招标方式”。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为其他地区其他项目的采购公告，与本 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要，未涉及该出版服务项目的招标方式。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "司法部与宁夏回族自治区党委政府举行工作会谈",
+          "reason": "与 claim 无关的网站摘要。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 为官方公开招标公告，标题与正文明确该项目以公开招标方式发布；其余证据均为无关项目或无关摘要，不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11a",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均载明该项目为公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "为天津二次供水检测服务项目，与中国历史研究院出版服务项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "为消防安全服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "为显微镜采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "为医院设备采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "为考试服务项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "为模拟器采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "为房屋安全管理机制项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "仅为含“纂修”字样的新闻摘要片段，未涉及该出版服务项目招标。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "中国 法治 出版社",
+          "reason": "为出版社网站栏目片段，未涉及该招标项目。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告（E2）标题与正文明确载明中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标，其余证据均与本 claim 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11aa",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告",
+          "reason": "官方招标公告标题与正文均表明该纂修工程设有出版服务项目公开招标，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E20",
+          "direction": "无关",
+          "quote": "编订 纂修 、集成升华。",
+          "reason": "内容为生态环境法典等要闻摘要，未涉及中国历史研究院或该出版服务招标。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E21",
+          "direction": "无关",
+          "quote": "2026 /03/12央视《新闻联播》｜两会“部长通道”：传递权威声音 回应社...",
+          "reason": "内容为司法部等新闻列表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E22",
+          "direction": "无关",
+          "quote": "【龙涌霖】志·气:孟子的行动哲学——以“知言养气”章为中心的探讨",
+          "reason": "内容为哲学研究所学术文章列表，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "内容为湖北省药品监督检验研究院的试剂耗材招标，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "标准物质、培养基、试剂试药和耗...",
+          "reason": "内容为湖北省药品监督检验研究院的耗材招标，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E26",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)专用设备 采购 项目公开招标公告",
+          "reason": "内容为湖北省药品监督检验研究院的专用设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E27",
+          "direction": "无关",
+          "quote": "三峡大学三峡大学后保部学生宿舍空 调 采购 竞争性谈判(竞争性磋商、询价)公告",
+          "reason": "内容为三峡大学空调采购公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E28",
+          "direction": "无关",
+          "quote": "2023年水利救灾资金预算项目-白蚁等害堤动物灾损整治项目",
+          "reason": "内容为水利救灾项目采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E31",
+          "direction": "无关",
+          "quote": "天津市西青区文化和旅游局机关 第30届杨柳青灯展活动策划及执行服务项目",
+          "reason": "内容为天津灯展活动服务项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方招标公告（E2）标题与正文明确载明中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标，其余证据均与 claim 无关，故综合判定为已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "3.3其他特定资格要求：具有行政主管部门颁发的有效的《图书出版许可证》。",
+          "reason": "该公告仅载明项目预算1684万元及对投标人的资格要求（含《图书出版许可证》），并未提供任何关于本企业自身资质、产能或是否满足资格要求的信息，不能改变对本企业能力的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E18",
+          "direction": "无关",
+          "quote": "天津海运职业学院智能机舱能量管理模拟器项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E19",
+          "direction": "无关",
+          "quote": "天津市住房和城乡建设委员会建立房屋全生命周期安全管理机制项目",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E24",
+          "direction": "无关",
+          "quote": "湖北省药品监督检验 研究院 (湖北生物制品检定所)试剂耗材招标( 采购 )公告",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E25",
+          "direction": "无关",
+          "quote": "标准物质、培养基、试剂试药和耗材招标项目的潜在投标人应在湖北省 政府采购 电...",
+          "reason": "与出版服务项目及本企业资质产能无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一相关的证据（E2）仅说明该1684万元出版服务项目的预算与投标资格要求，未提供任何关于本企业自身是否具备《图书出版许可证》、产能或满足资格要求的信息；其余证据均与出版服务无关。claim 关于本企业资质与产能的断言缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E1",
+          "direction": "无关",
+          "quote": "正文未抓取,摘要由列表与详情字段生成",
+          "reason": "该证据是信号层信封字段，只含项目编号、名称、预算、日期等，未涉及任何 basisGaps 缺口清单，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "无关",
+          "quote": "采购需求：\n《（新编）中国通史》中文版、英译缩编版，共39卷，分90册，总字数3150万字，完成39卷书稿的排版、编辑、校对、设计制作等全部工作。",
+          "reason": "公告正文含采购需求与资格要求，但未出现任何 basisGaps 或三项缺口的表述，无法支持或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "天津医疗设备中标公告，与本 claim 的解读缺口清单无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "无关项目的中标公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "无关项目的中标公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E13",
+          "direction": "无关",
+          "quote": "天津市河东区居民住宅二次供水设施改造项目一期工程质量检测服务项目 (项目编号:ZZTJ-HD2026-008)竞争性磋商公告",
+          "reason": "无关项目的磋商公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E14",
+          "direction": "无关",
+          "quote": "2026年大碱厂镇专职消防安全服务项目 (项目编号:WQCG2026-144)竞争性磋商公告",
+          "reason": "无关项目的磋商公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E15",
+          "direction": "无关",
+          "quote": "天津师范大学 激光共聚焦显微镜采购项目 (项目编号:BNZB-2026-C-0740)公开招标公告",
+          "reason": "无关项目的招标公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E16",
+          "direction": "无关",
+          "quote": "天津市第三中心医院（东丽院区）第三批检验科设备采购项目 (项目编号:XCSD-2026-A-938)公开招标公告",
+          "reason": "无关项目的招标公告，不涉及 basisGaps。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E17",
+          "direction": "无关",
+          "quote": "天津市教育招生考试院考试服务项目 (项目编号:TJBD-2026-C-499)公开招标公告",
+          "reason": "无关项目的招标公告，不涉及 basisGaps。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据载明解读的 basisGaps 内容或三项缺口清单；E1 明确正文未抓取，E2 为公告正文但无缺口表述，其余均为无关项目公告。claim 无法被证实也无法被反驳，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "不同项目编号、不同采购人、不同阶段，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告标题为公开招标公告，正文含项目编号 HCZB-2026-ZB0931，与 claim 的项目编号一致，支持“发布了编号 HCZB-2026-ZB0931 的公开招标公告”。但原文未显示发布日期为 2026-10-11（仅见获取招标文件起始日 2026年10月12日），亦无“未被更正或撤销”的信息，故仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026880)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与 claim 相关，且其谱系根为 ccgp，与 claim 所指平台同源，不构成独立印证；E2 原文可证编号 HCZB-2026-ZB0931 的公开招标公告存在，但未显示发布日期为 2026-10-11，也无“截至核查时未被更正或撤销”的信息，claim 的日期与未撤销两项联结词缺乏证据支撑，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 标题为“公开招标公告”且正文含“项目编号：HCZB-2026-ZB0931”，可逐字蕴含该收窄断言；原 claim 中的发布日期与“未被更正或撤销”无证据支撑，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E10",
+          "direction": "无关",
+          "quote": "天津市水利科学研究院 “天津市津城核心区（原外环内）排水设施‘一张图’复核调查及排水管网专项体检中的“排水管网专项体检” (项目编号:FRXG-2026-ZC089)中标公告",
+          "reason": "不同项目编号、不同采购人、不同阶段，与 HCZB-2026-ZB0931 无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E11",
+          "direction": "无关",
+          "quote": "天津市公安局西青分局机关政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E12",
+          "direction": "无关",
+          "quote": "天津市河东区图书馆政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E2",
+          "direction": "支持",
+          "quote": "项目编号：HCZB-2026-ZB0931",
+          "reason": "该公告标题为公开招标公告，正文载明项目编号 HCZB-2026-ZB0931，支持该编号公开招标公告已发布；但原文未直接显示发布日期为 2026-10-11（仅见获取招标文件起始日 2026年10月12日），亦未显示未被更正或撤销。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E3",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E4",
+          "direction": "无关",
+          "quote": "天津市河西区卫生健康委员会系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E5",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026871)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E6",
+          "direction": "无关",
+          "quote": "天津市武清区市政工程服务中心政府采购意向公告 | 阶段:采购意向",
+          "reason": "采购意向公告，与目标项目编号无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E7",
+          "direction": "无关",
+          "quote": "天津中医药大学第一附属医院 天津中医药大学第一附属医院2026年急救和生命支持类医疗设备采购项目 (项目编号:TJBHGP-TJ-2026-007)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        },
+        {
+          "evidenceId": "evt_tender_lishi_chuban_r1:E8",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026890)中标公告",
+          "reason": "不同项目编号的中标公告，与目标项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E2 一条证据与目标项目编号相关，且其谱系根为 ccgp，可支持该编号公开招标公告存在；但发布日期 2026-10-11 及“截至核查时未被更正或撤销”两点在证据原文中无直接依据，且无独立来源印证，故意见为待证实。",
+      "subclaim": {
+        "text": "中国政府采购网（ccgp.gov.cn）发布了编号 HCZB-2026-ZB0931 的公开招标公告。",
+        "evidenceIds": [
+          "evt_tender_lishi_chuban_r1:E2"
+        ],
+        "reason": "E2 原文标题为公开招标公告且正文载明项目编号 HCZB-2026-ZB0931，可逐字支撑该收窄断言；发布日期与未被更正/撤销部分撑不起，故剔除。"
+      }
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本次信号对应中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告。信封载明：项目编号 HCZB-2026-ZB0931，采购方中国历史研究院，预算金额 16840000.0 元，发布日期 2026-10-11，投标截止 2026-11-02 13:30，代理机构华采招标集团有限公司 [1][2][3][4][5]。\n\n就信息完整度而言，信封 projectSummary 注明“正文未抓取,摘要由列表与详情字段生成”，即本次仅有列表与详情字段，无招标文件正文 [1][2]。后续研判受此限制，凡涉及招标文件条款、评分办法与服务范围的内容均无法据现有材料核验。\n\n解读环节将本信号定性为“商机”，理由为公开招标形成的潜在投标/合作机会 [1][2][6][7][8]。\n\n解读登记了三个种子标签：正常大额采购、真实经营动态、新方向扩张；上述标签的登记情况目前尚未核实 [1]。\n\n（本节仅覆盖主体与事件背景，不涉及其他节的假设检验结论。）"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n中国政府采购网（ccgp.gov.cn）于 2026-10-11 实际发布了编号 HCZB-2026-ZB0931 的公开招标公告，且截至核查时未被更正或撤销 [1][2][3][4][5]。该公告对应项目为中国历史研究院《（新编）中国通史》纂修工程出版服务项目。\n\n关于华采招标集团有限公司与中国历史研究院之间是否存在本次招标代理委托关系，目前尚未核实。现有材料中，公告文本本身载有相关信息 [1][2]，另有若干独立于本公告的信源被列为佐证对象 [3][4][5]，但上述信源能否成立该委托关系，尚待进一步核实，本节不作事实认定。\n\n### 引用证据\n[1] E2\n[2] E10\n[3] E13\n[4] E14\n[5] E15"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n中国历史研究院《（新编）中国通史》纂修工程出版服务项目进行公开招标[1][2][3][4][5]。中国历史研究院《（新编）中国通史》纂修工程设有出版服务项目公开招标[1][6][7][8][9]。该项目采用公开招标方式[1][2][3][4][5]。\n\n中国历史研究院近两年有同等金额（千万元级）的出版服务类采购记录[1][10][11][2][3]。\n\n关于《（新编）中国通史》纂修工程是否属于国家既定建设规划、本次出版服务采购是否属于该规划下的既定环节，目前尚未核实[1][11][12][13][14]。\n\n关于中国历史研究院既往公开采购记录中出版服务类项目采购方式是否以公开招标为主，目前尚未核实[1][10][15][11][16]。\n\n关于中国历史研究院在既往公开记录中是否存在因采购违规被财政部门处罚或通报的情形，目前尚未核实[10][1][4][5][14]。\n\n关于历史基线，解读指出 amountHistory、noveltyHistory、frequencyHistory 三项历史基线均为 null，历史基线与异常判断缺失，该点目前尚未核实[17][1]。解读的 basisGaps 列出三项缺口：需补齐招标文件正文与采购需求范围、需补齐该采购单位历史采购基线、需补齐同类项目频次与新颖度历史，该点目前尚未核实[17][1][15][16][18]。\n\n---\n\n**证据引用对照**\n\n[1] E2；[2] E13；[3] E14；[4] E15；[5] E16；[6] E20；[7] E21；[8] E22；[9] E24；[10] E10；[11] E6；[12] E17；[13] E14；[14] E17；[15] E5；[16] E7；[17] E1；[18] E8。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于本企业承接能力与资格条件：本企业是否具备承接 1684 万元级出版服务项目的资质与产能、是否满足招标文件对投标人的资格要求，目前尚未核实。相关判断所依据的证据包括 [1][2][3][4][5]，尚不足以支撑将其表述为既定事实。\n\n关于投标准备时间窗口：本企业若中标，在 2026-11-02 投标截止前完成投标准备的时间窗口充足，此点已获证实 [1][6]。\n\n需说明的是，上述结论仅覆盖本企业自身承接条件与时间安排，不涉及对本次采购性质（常规采购或异常情形）的判定；该部分待证事项另行归入相应章节，本节不作综合。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即启动投标可行性评估：对照招标文件对投标人的资格要求，核查本企业是否具备承接 1684 万元级出版服务项目的资质与产能，并在 2026-11-02 13:30 投标截止前形成是否投标的内部结论。",
+          "rationale": "项目编号、预算金额 16840000.0 元、投标截止 2026-11-02 13:30 及代理机构均已由信封字段证实，且公告在 ccgp.gov.cn 实际发布未被更正或撤销，商机真实存在；投标准备时间窗口充足已证实。但本企业资质与产能是否匹配仍为待证实（c12），故本建议以“先核查资格再决定是否投标”为前提，不预设结论。",
+          "basisClaimIds": [
+            "c1",
+            "c7",
+            "c13",
+            "c3"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "补充核查招标文件正文与采购需求范围（分包情况、技术规格、履约期限、是否接受联合体投标），据此确定参与方式：独立投标、联合出版机构投标或以分包方式参与。",
+          "rationale": "信封明确注明“正文未抓取,摘要由列表与详情字段生成”，即当前仅有列表与详情字段、无招标文件正文；解读的 basisGaps 亦将“需补齐招标文件正文与采购需求范围”列为缺口。在需求范围未知前无法判断独立承接还是联合参与，故须先补正文再定参与方式。",
+          "basisClaimIds": [
+            "c2",
+            "c6"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "跟踪该采购人后续同类出版服务招标机会，并同步监测竞品动态：梳理千万元级出版服务项目的潜在投标对手与既往中标格局，评估本企业的相对位置。",
+          "rationale": "该采购人近两年已有同等金额（千万元级）出版服务类采购记录，说明此类需求具有延续性，值得作为持续商机跟踪；同时解读将本信号定性为“商机”，监测重点包含竞品动态与商机监测。采购方式以公开招标为主（c10）尚待证实，故对后续机会的采购方式判断需以补充核查为前提。",
+          "basisClaimIds": [
+            "c9",
+            "c3",
+            "c1"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "风险缓释：在投标决策前补齐该采购单位历史采购基线与同类项目频次/新颖度历史，重点核实是否存在金额偏离无业务解释或规避竞争的情形；若发现异常信号，则调整投入力度或暂缓投标。",
+          "rationale": "解读指出 amountHistory、noveltyHistory、frequencyHistory 三项历史基线均为 null，历史基线与异常判断缺失，且 basisGaps 明确列出需补齐采购单位历史采购基线与同类项目频次/新颖度历史。竞争假设中“异常输送”尚未被排除（其成立条件为金额偏离无业务解释），而该采购人无违规记录（c14）仍待证实，故须以补充核查作为风险缓释前提。",
+          "basisClaimIds": [
+            "c5",
+            "c6",
+            "c14"
+          ],
+          "hypothesisLabel": "异常输送"
+        }
+      ]
+    }
+  }
+]

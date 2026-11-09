@@ -1,68 +1,274 @@
-# CLAUDE.md · Sense2act 开发约定(新会话/新成员必读)
+# CLAUDE.md · Sense2act 开发约定（新会话/新成员必读）
 
-> 本目录:Sense2Act monorepo 的调查 Agent(S1-S7 调查循环 + claim 三态台账 + 本地爬虫框架)。
-> 全栈架构见根目录 `../README.md`,跨组件字段映射见 `../docs/integration.md`;权威边界说明见本目录 README 第九节。
-> 采集服务 `../collector` 复用本目录的 `sense2act/crawler` 适配器:改适配器时两边的测试都要跑。
+> 仓库：面向企业直接使用的企业情报调查 Agent（S1–S7 调查循环、claim 三态台账、
+> 本地采集框架）。架构全貌、开关和操作手册见 `README.md`；本文件只保留**当前状态、
+> 稳定开发契约、门禁、陷阱和高频命令**。历次施工细节查对应实施方案、
+> README 更新日志和 Git 历史，不在这里重复。
 
-## 目录速览
+## 1. 当前状态（2026-11-09）
 
-- `sense2act/models/` pydantic 模型与枚举(中文域值:待证实/已证实/矛盾;五类目;四方向)
-- `sense2act/store/` schema.sql + ledger.py(台账仓库=全系统唯一写入口)
-- `sense2act/stages/` s1_signal/clarify/s2_planner/s3_executor/s4_observer/s5_ledger/
-  s6_verdict/d_hooks/s7_report(每文件=一环,Protocol 依赖倒置)
-- `sense2act/collect/` rules(平台路由)/fake/expansion(词族)/crawler_gate(服务边界闸门)
-- `sense2act/crawler/` 本地爬虫:egress(唯一出网点+录制)/base/registry/service/adapters
-- `sense2act/browser_auto/` 浏览器捕获隔离通道(默认 dry-run,硬限协议强制)
-- `data/config/` 域配置(可信度规则/谱系表/词表/假设种子/平台规则/watchlist/别名/官网档案)
-- `examples/` 回放与演示样例(worker replay 用 tender_medical_ai 与 ai_model_release);`tests/` 475 项(_inspect.py 为台账诊断工具)
+### 1.1 已完成并验收
 
-## 开发门禁
+- **第八波「行式链与缺口退场」**已完成（照
+  `实施方案/证据链卷面改造-行式链与缺口退场-施工单-20261109.md`）：①缺口退出
+  人看主图——撤待查证小区、四型徽章、补证通道和翻回行；总览计数、OQ、
+  `md-chain` 待查证清单与 JSON `gap` 全量保留，证据形态行保留（=论证语义）；
+  ②自研**行式贴身链**升为 HTML/SVG/report 人看主引擎——每行一条推理线，证据堆
+  贴身本行左侧，论点/事实组以圆角框包命题行（框名条在框顶，框右缘收束结论），
+  `group` 独立列撤销，Graphviz dot 只保留 PNG 直出，「降级布局」注记退役；
+  ③「裁定明细」改名「支撑明细」——人看层只列支持/矛盾/时效刷新，未裁/无关
+  不逐条（总览计数与 JSON `rulings` 全量不动）。**数据层 `chain_graph.py` 零改动**
+  （JSON 全量口径不动）；列头（证据/命题/结论）退役=组名条+自标注卡承载。
+- **证据链呈现完整化 B 线**已完成：机器层 `graph.rulings` 全量记录挂账对；
+  `s6_verdict` 归档 `quote/reason`，旧台账无键时回落为只列方向（B-2 待查证小区
+  已随后被第八波撤出主图，见上条）。详见本地
+  `实施方案/证据链呈现完整化-施工单-20261109.md`。
+- **I2 研判说明**已完成：代码生成 `verdict_brief` 素材，LLM 只负责“判据×本案”
+  措辞，机器执行锚点、数值、升格、实体、形态五闸；句级失败撤句、段级失败整段
+  回落。定标探针忻州 r2 + Dalian 双轮 `4/4 PASS`；新录制件 live 仍归 P6。
+  详见 `实施方案/报告结论研判说明-I2施工单-20261109.md`。
+- **D4 维持偏置闸 + D2 复验收口**已完成：`--flip-guard` 默认 off，进入
+  `META_KEYS`（实数 25 键）；off 对旧链零行为。规则来自
+  `data/config/flip_rules.json`：7 天冷却（权威反证豁免）、降级需硬反证、
+  降级后升回已证实需 2 个独立根、30 天内翻转 `>2` 报警。当事方自述和转述级
+  材料只观察、不直接翻转。详见
+  `实施方案/动态信念修正-D4+D2收口施工单-20261108.md`。
+- **I1 结论启发式、报告文风线一至三批及 P 波、证据链三阶段/批1/批1.5/批2及
+  二改**均已施工；稳定行为见下文模块地图和开发纪律，过程记录不再在本文件展开。
+- **最新门禁基线**（第八波施工后复验）：全量 **1090 绿**；双回放 **18/18**
+  （claims + sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
+  **76 卡 / 628 链接 / 390 证据**；忻州 r1–r3、demo 已重出目检（行式组框/
+  支撑明细/待查证清单到位，退休特征零残留）。这里是“最近一次已知基线”，
+  改代码后必须重跑，不可把数字当免测证明。
 
-1. 全量测试绿才提交:`python -m unittest discover -s tests -p "test_*.py"`(只增不减);
-2. 改循环机制(S1-S7/钩子/判决规则)前先读 README 第二、九节与相关代码里的决策注记——20 条架构决策
-   勿轻易推翻(原《舆情调查Agent架构》与 2026-09-23 交接文档不在本仓库,需要时向原作者索取);
-3. 改 prompt(prompts.py)后:跑真实样例→`--record` 录制固化→回归;
-4. live 结果异常:先 `python tests/_inspect.py <db>` 查账(claims/transitions/sections/
-   判决/降级计数),不要凭感觉猜;
-5. 新采集源三步:adapters/ 加类(只依赖注入 http_get,8 态,失败不伪装)→
-   `crawler/__init__.py` 注册一行 → fixture 单测。
+### 1.2 第八波已施工、挂账项（行式链与缺口退场）
 
-## 陷阱清单(踩过的坑,勿再踩)
+第八波主体已施工完成（见 §1.1 首条）。**本波未做、仍挂账**：
 
-- **回放错位**(`ReplayLLM` 报"期望 stage=X 下一条是 Y")= fixture 与流程不一致:
-  流程变了(如关联策略/证据编号/复验轮)fixture 必须同步;意见必须覆盖该 claim
-  **当时全部**证据(含复验轮、含信封基础字段 E1);
-- 证据编号 = 入账顺序(`{event}:E{n}`);信封种子插最前(招标信封先基础字段后检测器);
-  改信封字段会平移全部编号,fixture 引用需脚本化平移;
-- `SourceReport` 必须带 `message` 字段(远程回执含它,extra=forbid);
-- S6 意见 provider 的 retry 必须=0(验票重试只在引擎外层,两层相乘会放大消耗);
-- 关联有两档:`--assoc entity`(回放基线)/`entity_text`(live 用,词面重合宽进);
-- toutiao 时间解析所有分支必须返回 isoformat 字符串(漏一个 datetime 会炸 pydantic);
-- 工具路由的 history 关键词要窄("历史中标"而非"历史"),否则误路由;
-- Windows 控制台 GBK:读中文先 `sys.stdout.reconfigure(encoding='utf-8')`;
-  CLI 已内置,临时脚本要手加;
-- PowerShell 续行符是反引号 ` 不是 ^;用户常被截断命令坑,长命令给单行版;
-- 双权威冲突判矛盾(双口径),不得压成已证实;
-- 关联/挂账面向**全部** claim(已证实也可被新证据触及复验——矛盾翻转的语义通道);
-- egress 有运行内 URL 记忆缓存(探索器换词会反复打同一列表 URL,勿删);
-- 同题异文不合并(独立稿件),报告标〔同题 N 稿〕;近重复(simhash)是 P1 待办。
+1. **支撑明细人话化**：全文+来源+谱系等（去 `_clip_ev` 30 字/引文 40 字裁断），
+   涉及行式与清单两处行宽版面，另立小批。
+2. **PDF 输出**：计划自动产 `report.pdf + brief.pdf`，Edge headless + print CSS、
+   `brief.html` 和开关/meta 形态在施工时细化；与 P6 live 批同批验收。
+3. 聚合卡 A 档升级、resume 未裁先过堂、few-shot 多样性未触发、种子表扩充净化
+   等遗留，见对应施工单挂账。
 
-## 运行速查
+### 1.3 待办与协作边界
+
+- **P6/live 合批**：K2 `--kb on` 热路径与集成死锁验收；gist/P 波/I2 新录制件；
+  D4 `--flip-guard on` 配对验收；F4、I3；如仍同批则含 PDF。live 前先复跑
+  `_s7_probe.py --llm`、`_insight_probe.py --llm` 等对应定标探针。
+- Bench v1.0 自包含打包、归一仲裁/别名扩充、Phase 3 专项读数仍挂账，按上级
+  项目规划另排，不与当前第八波混做。
+- 当前开发分支为 `fix`，工作区有多波累计成果；**必须从当前工作副本继续，禁止用
+  HEAD 重建、清理或覆盖**。第八波已 push 至 `origin/fix`（`0376fa6`），PR
+  `fix→main` 由用户操作；任何后续会话都要先重新 fetch/status 核验，不照抄旧数字。
+- **未经用户明确指示不 commit；commit 授权不蕴含 push 授权；未经明确指示永不
+  push。** `fix → main` PR 由用户亲自操作。不可因“已验收”自行 add/commit/push。
+
+## 2. 稳定目录与模块地图
+
+- `sense2act/models/`：Pydantic 模型与枚举；claim 状态只有
+  `待证实 / 已证实 / 矛盾`。
+- `sense2act/store/`：schema 与 `ledger.py`，**台账唯一写入口**；负责事件、证据、
+  claim、状态迁移、判决审计、信封读回、复查和报告历史。`investigate --event`
+  从台账恢复信封；纯时钟只可把到期且本轮未触及的 claim 降回待证实，终态翻转
+  必须挂证据。
+- `sense2act/stages/`：S1–S7 和 clarify/adjudicate/askgate/calibrate/sim_user；
+  每文件一环，Protocol 依赖倒置。`s6_verdict.py` 是判决口，`d_hooks.py` 是轮间
+  上下文，`s7_report.py` 负责报告，`s7_assets.py` 的图片/截图旁路与 S4–S6
+  物理隔离。
+- `sense2act/collect/`：平台路由、词族扩展、服务边界闸门；
+  `sense2act/crawler/`：本地爬虫，`egress` 是唯一出网和录制点；
+  `sense2act/browser_auto/`：浏览器捕获隔离通道，默认 dry-run、有硬限额。
+- `sense2act/assemble.py`：上游 v1 批量/v2 统一提交信号转调查信封。
+- `sense2act/evaluate.py`、`ask_metrics.py`、`run_meta.py`：评测、澄清指标、运行参数
+  配对。Bench 主读数保持 KB-off，避免检索泄漏。
+- `credibility.py`、`predicate_form.py`、`predicate_check.py`、
+  `corpus_bound.py`、`t1_independence.py`：可信度、谓词形态/充分性、语料边界和
+  同源折算；`--predicate-check` 等行为开关默认 off，开启后必须与录制 meta 配对。
+- `ess_present.py` 与 ESS 规则：判决后只读派生，S6 不反向 import；规则条件在代码、
+  数值在 `ess_rules.json`，分数永不直接决定 claim 状态。
+- `delta_report.py` / `delta_present.py`：按秒级结算锚做跨 run 修正呈现；首跑无锚
+  零痕迹，锚粒度须与 ledger `_now` 一致。
+- `kb_store.py` / `kb_derive.py`：独立 `kb.db` 对主库只读派生，卡只存引用不复制
+  状态，派生幂等、时间戳取源数据；对象卡只收世界断言。
+- `kb_retrieve.py`（K2）：S3 第四通道，默认 off；只服务正卡区且 public，internal
+  永不进 prompt；复曝继承 lineage，不虚增独立根；`--kb-path` 版本纳入回放配对。
+- `kb_import.py`（K3）与 `kb_check.py`（K5）：内部上传及规则卡比对。规则卡是尺子
+  不是证据；每格仍走三态，文本沉默不等于否认，数值谓词只信结构化属性。
+- `kb_chain.py`（C1）：查询时现算结论/时序/话题/履历/假设五投影，不在 kb.db
+  固化链；敏感信息只出存在性和定位符。
+- `chain_graph.py`：证据链**机器层第一公民**，确定性装配 nodes/rows/supports/
+  rulings/gaps/fusions/meta；人看层折叠不得改写这里的全量口径。
+- `chain_gen.py`：可选 LLM 旁车（极性、通道、材料概括、分组、章首、解读锚、
+  命题级融合）；人工 seeds 优先，所有结果必须经过成员、覆盖、数字、形态、白名单、
+  指纹等机器闸；invalid 不落库，insights 永不回流判决。
+- `chain_svg.py`：人看链投影。第八波已把**行式贴身链**扶正为 HTML/SVG/report
+  主引擎（每行一条推理线，证据堆贴身本行，论点/事实组圆角框包命题行，框右缘
+  收束结论）；Graphviz dot 只保留 `render_chain_png` PNG 直出（`_dot_source`
+  仍供 PNG）；`render_chain_svg` 恒走行式（`engine` 参数保留签名）。「裁定明细」
+  已改名「支撑明细」（`ruling_list_lines` 只列 `DRAW_RULINGS` 三类）。
+- `data/config/`：可信度、ESS、KB、平台、别名、官网、呈现和翻转规则的唯一版本化
+  来源。`claim_present_rules.json` 管壳词、分流、报告短语、桥/汇流/融合阈值；
+  `flip_rules.json` 独立管 D4。缺文件/缺键的关闭语义按各模块测试，不得硬编码兜底。
+- `examples/`：端到端 fixture 与上游示例；`eval/`：cases/invariants/bench/sweep；
+  `tests/`：单元、回放、验收和诊断工具。
+
+## 3. 不可变架构纪律
+
+1. **分权**：触发、钩子、验票、状态转换和最终判决一律由确定性代码负责；LLM
+   只出意见、措辞、摘要或旁车。LLM 输出不能直接成为 claim 终态。
+2. **失败不伪装**：采集失败走 8 态回执，不装 empty；查不到保持待证实并进入 OQ；
+   无效 LLM 旁车/文案整项拒收、回落或零痕迹，不伪造成功。
+3. **三态只属于 claim**：解读、假设、规则卡、ESS 和证据本身不冒用三态。双权威
+   口径冲突判矛盾，不压成已证实；终态 claim 仍可被新证据触及并复验。
+4. **独立根纪律**：同源转载十家仍是一根；近重复查重/同文归并与 lineage_root
+   独立性是两件事，不得混用。一般需独立根 ≥2，权威登记源单源例外按判决规则。
+5. **机器层完整、人看层克制**：台账、附录 B、result/graph JSON 留全量核对口径；
+   报告可确定性过滤、折叠、转写，但不能改状态或吞掉计数。最高呈现纪律是
+   **读者不知情**：报告读者不了解 agent loop，判决梯、轮次、台账动词、内部机制名
+   不进入人看正文；零信息过程行整行省略。
+6. **回放配对**：录制件必须与管道版本、`event_id`、行为参数、writer/provider、
+   人答和 claim 集配对。`event_id` 参与 `{event}:E{n}`；回放对照必须同时比较
+   claims 与 sections。参数不一致应由 `run_meta` 以 rc=2 拒绝，不能勉强跑。
+7. **规则表是真源**：凡版本化数值必须从配置读取，不准代码常量兜底；回归测试必须
+   含“改表即生效”。当前 D4 锚值是 7 天、2 根、30 天内 >2 次，`META_KEYS=25`。
+8. **live 不可被离线替代**：跨层路由、采集、KB、录制/回放或外部模型改动，即使
+   全量离线绿也可能合谋死锁；必须做 live 热路径验收。
+9. **fixture 语义冻结**：fixture 是回归基线；流程或 claim 集改变时要显式说明并
+   同步录制，不能静默修到测试绿。新源、新环节必须带 fixture 测试。
+10. **敏感与外发**：internal 内容不进外部 prompt；图片附件旁路不参与 S4–S6
+    判决；任何新增出境/外发点先过现有泄漏墙和授权边界。
+
+## 4. 开发与验收门禁
+
+### 4.1 改动纪律
+
+- 改 S1–S7、钩子或判决前，先读对应架构/施工单，勿轻易推翻 S1a/S1b 分工、
+  S6 判决梯、三态和分权边界。
+- 改 prompt 后必须：真实样例定标 → `--record` 固化 → replay 回归；探针通过不能
+  代替新录制件。
+- live 异常第一步是 `python tests/_inspect.py <db>` 查 claims/transitions/sections/
+  判决/降级，不凭感觉猜。
+- 新采集源三步：adapter（只依赖注入 `http_get`，8 态失败不伪装）→ registry 注册
+  → fixture 单测。
+- 测试只增不减；旧断言因语义演进修改时须写明原因。文档压缩、注释清理不借机改
+  行为。
+
+### 4.2 五门禁
+
+1. **全量**：`PYTHONUTF8=1 python -m unittest discover -s tests -p "test_*.py"`。
+   `PYTHONUTF8=1` 不可省：Windows GBK 下父进程可能错误解码子进程 UTF-8。
+2. **双回放**：`PYTHONUTF8=1 python tests/_planb_replay.py --all`，比较 18 案
+   claims + sections，录制产物零扰动。
+3. **三套评测**：`eval/cases`、`eval/invariants`、`eval/bench` 均 `rc=0`。
+4. **KB 幂等**：`tests/_kb_verify.py --suite eval/bench`，核对派生、门槛、哈希、
+   主库零写入。
+5. **专项验收**：按改动选择真模型探针、旧台账重渲染、demo 四格式目检和 live
+   集成；热路径改动必须 live。
+
+## 5. 高频陷阱（症状 → 根因 → 必须动作）
+
+- `ReplayLLM` 报期望 stage 与下一条不符：fixture 与流程错位；同步管道对应录制，
+  意见必须覆盖该 claim 当时全部证据（含复验轮和信封 E1）。
+- 判决静默掉回待证实：常见于 replay `event_id` 不一致，证据前缀全部验票失败；
+  回放必须使用录制时 event id。
+- claims 一致但报告失真：writer/provider 没按 `live or replay` 同侧装配，或只比了
+  claims；必须比较 sections，可 hook `ReplayLLM.generate_json` 打印 want/next。
+- 改信封字段后大量引用失效：证据编号按入账顺序，信封种子在前；fixture 引用应
+  脚本化平移，不手改漏项。
+- interactive/mixed 回放错位：`meta.ask_answers` 必须按问题文本逐项配对；缺键是
+  半配对 rc=2，空列表是合法零问询。
+- 远程回执校验炸：`SourceReport` 必须含 `message`（`extra=forbid`）。
+- S6 调用倍增：provider retry 必须为 0，重试只放验票引擎外层。
+- 关联结果异常：回放基线常用 `--assoc entity`，live 用 `entity_text`；不要混跑。
+- 时间字段触发 Pydantic 错：toutiao 等解析所有分支必须返回 ISO 字符串，不留
+  `datetime` 对象。
+- 工具误路由：history 关键词必须窄（如“历史中标”而非“历史”）。
+- Windows 中文脚本乱码：临时脚本用 `sys.stdout.reconfigure(encoding='utf-8')`
+  或 `PYTHONUTF8=1`；PowerShell 续行符是反引号，不是 `^`，长命令优先单行。
+- 已证实条目无法翻转：关联/挂账必须面向**全部 claim**，终态也可被新证据触及。
+- 探索器反复命中同 URL：egress 有运行内 URL 记忆缓存；不要删掉缓存来掩盖路由问题。
+- 同题 N 稿被误当 N 根：simhash 查重归并 ≠ lineage 独立根折算；同题异文不合并，
+  报告标〔同题 N 稿〕。
+- 人答审计破 schema：复用 `kind='澄清'` payload，勿新增 decision_log kind；
+  假设覆写只钉 standings，不动 claims/transitions；人答根为 `human`。
+- 合成 fixture 后续 stage 平移：空种子零采集时 S5 派生短路，不消费 `s5_derive`；
+  不要多塞该条目。
+- 金标并发覆盖：同一文件只允许单会话写，改 `evaluate.py`/golden 前查 git log；
+  权威源为 `eval/sweep2/ai2_middle/golden.json`。跨 run 的 A_w 受冻结撞号影响，
+  不可直接横比。
+- 离线全绿但 live 51 次空转：深搜措辞、tools 路由和 service 早退可合谋死锁；
+  跨层改动必须 live 验收，不能拿单层测试替代。
+- 版本化参数改表无效：代码里出现了常量兜底；参数只从规则表取，并保留敏感性/
+  “改表即生效”测试。
+- Delta 漏同秒修正：结算锚必须与 ledger 一样为秒级；微秒锚与秒级 transition
+  字符串比较会错分锚前后。
+- Mermaid 机器对账图语法/截字：标签先过 `_mq()`；查实分组只收已证实 claim。
+  Mermaid 已不是人看主载体，勿为修旧图破坏 chain JSON/SVG 主链。
+
+## 6. 运行速查
 
 ```powershell
-# 离线(供应商B 认识论核心:三成因翻转+H0→H1+REDRAFTED)
+# 全量与核心门禁
+PYTHONUTF8=1 python -m unittest discover -s tests -p "test_*.py"
+PYTHONUTF8=1 python tests/_planb_replay.py --all
+python -m sense2act evaluate --suite eval/cases
+python -m sense2act evaluate --suite eval/invariants
+python -m sense2act evaluate --suite eval/bench
+
+# 离线回放（供应商 B）
 python -m sense2act investigate --envelope examples/supplier_b/envelope.json --replay examples/supplier_b/responses.json --seed examples/supplier_b/evidence_seed.json --refresh-plan examples/supplier_b/refresh_plan.json --event-id evt_supplier_b --db data/t.db
 
-# 真模型(需 .env 填 DEEPSEEK_API_KEY;证据仍可用种子)
+# 真模型 / 真采集（需 .env；采集 live 必配 --crawler）
 python -m sense2act investigate --envelope examples/xhs_opensource/envelope.json --live --record runs/recorded/l.json --seed examples/xhs_opensource/evidence_seed.json --event-id evt_x --db data/t.db
+python -m sense2act investigate --envelope examples/news_ev/envelope.json --live --crawler local --assoc entity_text --record-collection runs/recorded/eg.json --event-id evt_n --db data/t.db
 
-# 门禁:--replay 只配 --seed;--crawler 必配 --live;--record-collection 必配 --crawler
+# 异常先查账
+python tests/_inspect.py <db>
+
+# 上游批信号装配
+python -m sense2act assemble --batch examples/upstream_topk/agent_top_k_samples.json
+
+# KB 派生、验收、规则比对与 live K2
+python -m sense2act kb-derive --suite eval/bench --kb data/kb.db
+PYTHONUTF8=1 python tests/_kb_verify.py --suite eval/bench
+python -m sense2act kb-check --kb data/kb.db --db <主库...> --rule <规则卡名> --subject ent_self
+python -m sense2act investigate --envelope <信封> --live --crawler local --kb on --kb-path data/kb.db ...
+
+# 证据链：出图零 LLM；旁车生成需 DEEPSEEK_API_KEY
+python -m sense2act chain-graph --event <id> --db <主库...> --kb data/kb.db [--claim <条目>] [--format json|md|svg|html|png|md-chain] [--out <路径>] [--seeds <seeds.json>]
+python -m sense2act chain-gen --event <id> --db <主库...> --kb data/kb.db [--seeds <seeds.json>]
+
+# 旁车/报告定标与旧账重渲染
+PYTHONUTF8=1 python tests/_fusion_probe.py --db <主库> --event <id> [--llm --rounds 2]
+PYTHONUTF8=1 python tests/_s7_probe.py --db <主库> --event <id> [--llm --rounds 2] [--sections 背景,结论]
+PYTHONUTF8=1 python tests/_insight_probe.py [--db <主库...>] [--event <id>] [--llm --rounds 2]
+python tests/_render_report.py <db> <event_id> <envelope.json> <run_dir>
+PYTHONUTF8=1 python tests/_chain_demo_v3.py [--put-sidecars|--register-reborn]
 ```
 
-产物在 `runs/<event_id>/`:report.md / report.html(浏览器看) / result.json / audit.json。
+配对硬约束：`--replay` 必须配 `--seed` 或 `--collect-replay`；`--crawler` 只配
+live 或双回放；`--record-collection` 必须配 crawler；任何进入 `META_KEYS` 的行为开关
+在录制和回放两侧一致。完整开关表、K3 导入、K5、图片附件、主动澄清和复查命令见
+`README.md`。产物默认在 `runs/<event_id>/`：`report.md`、`brief.md`、
+`report.html`、`result.json`、`audit.json`。
 
-## 红线(不可协商)
+## 7. Git、隐私、归档与红线
 
-验证码对抗/签名逆向/代理池不做;页面改版如实报 parser_changed;坚硬平台
-(微博/小红书/抖音/微信正文)不走 S3;browser_auto 只走隔离通道且默认关;
-`.env` 与 `runs/`、`data/*.db` 永不入库。
+- 开工先看 `git status`，必要时 fetch 后核对 `origin/fix`；工作区有既有改动时按
+  文件辨认写权，不覆盖、不清理、不擅自 stash。提交和推送遵守 1.3 的授权纪律。
+- 上级 `D:\大创参考\CLAUDE.md` 含论文、答辩和协作策略，**永不上传任何远程**，
+  不得合并进本仓库 CLAUDE.md；
+  `D:\大创参考\主文档与规划\CLAUDE状态史归档-20261022.md` 也是本地历史来源，
+  不是当前代码状态真源。
+- `D:\大创参考\Sense2act_agent\` 是旧开发档案，只读；当前开发仓库只有
+  `_agent_export/`。`F:\monitor\new\Crawler-Agent` 亦只读参考。
+- 验证码对抗、签名逆向、代理池不做；页面改版如实报 `parser_changed`；微博、
+  小红书、抖音、微信正文等坚硬平台不走 S3；`browser_auto` 只走隔离通道且默认关。
+- `.env`、`runs/`、`data/*.db` 永不入库；敏感附件、录制件和内部上传件按现有
+  ignore/泄漏墙处理，不因演示方便外发。
+
+历史查阅顺序：当前代码/配置 → 本文件当前状态 → README →
+对应实施方案施工实录 → Git 历史 → 上级本地状态归档。旧记录只能解释来路，不能覆盖
+当前代码和最新施工单。

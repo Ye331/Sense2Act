@@ -1,0 +1,356 @@
+{
+  "baseline_id": "e4_e5_baseline",
+  "generated_at": "2026-10-21T13:13:29+00:00",
+  "git_head": "78d76d0",
+  "rule_version": "ess-0.2",
+  "scope": "bench 九件 + invariants/ai3_middle(E4/E5 预注册基线,清单 20261019)",
+  "cases": [
+    {
+      "case_id": "supplier_b",
+      "run_status": "ok",
+      "event_id": "evt_supplier_b",
+      "recorded_at": "2026-10-01 冻结入库",
+      "pipeline_note": "离线两套=建套件 fixture;真实两套=三轮 live 迭代后录制(去重上线前)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "world": 6
+        },
+        "world_ratio": 1.0,
+        "anchor_dist": {
+          "冲突": 3,
+          "弱(孤证)": 1,
+          "强(权威单源)": 1,
+          "中(双根普通)": 1
+        },
+        "roots": {
+          "evidence_total": 13,
+          "distinct_lineage_roots": 8,
+          "distinct_support_roots": 5
+        }
+      },
+      "e5": {
+        "claims_total": 6,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 0,
+        "corpus_bound_rate": 0.0,
+        "category_dist": {
+          "事实": 1,
+          "关系": 2,
+          "实体": 1,
+          "时效": 2
+        }
+      }
+    },
+    {
+      "case_id": "tender_medical_ai",
+      "run_status": "ok",
+      "event_id": "evt_tender_medai",
+      "recorded_at": "2026-10-01 冻结入库",
+      "pipeline_note": "离线两套=建套件 fixture;真实两套=三轮 live 迭代后录制(去重上线前)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "world": 4
+        },
+        "world_ratio": 1.0,
+        "anchor_dist": {
+          "强(双根权威)": 3,
+          "中(双根普通)": 1
+        },
+        "roots": {
+          "evidence_total": 11,
+          "distinct_lineage_roots": 6,
+          "distinct_support_roots": 6
+        }
+      },
+      "e5": {
+        "claims_total": 4,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 0,
+        "corpus_bound_rate": 0.0,
+        "category_dist": {
+          "事实": 4
+        }
+      }
+    },
+    {
+      "case_id": "ai_model_release",
+      "run_status": "ok",
+      "event_id": "evt_ai_model",
+      "recorded_at": "2026-10-01 冻结入库",
+      "pipeline_note": "离线两套=建套件 fixture;真实两套=三轮 live 迭代后录制(去重上线前)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 17,
+          "world": 1
+        },
+        "world_ratio": 0.0556,
+        "anchor_dist": {
+          "未触及": 10,
+          "弱(孤证)": 7,
+          "弱(查过没有)": 3
+        },
+        "roots": {
+          "evidence_total": 6,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 20,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 0,
+        "corpus_bound_rate": 0.0,
+        "category_dist": {
+          "事实": 14,
+          "关系": 3,
+          "实体": 1,
+          "时效": 2
+        }
+      }
+    },
+    {
+      "case_id": "xhs_opensource",
+      "run_status": "ok",
+      "event_id": "evt_xhs_llm",
+      "recorded_at": "2026-10-01 冻结入库",
+      "pipeline_note": "离线两套=建套件 fixture;真实两套=三轮 live 迭代后录制(去重上线前)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 16,
+          "world": 4
+        },
+        "world_ratio": 0.2,
+        "anchor_dist": {
+          "未触及": 4,
+          "弱(孤证)": 13,
+          "弱(查过没有)": 2
+        },
+        "roots": {
+          "evidence_total": 4,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 19,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 0,
+        "corpus_bound_rate": 0.0,
+        "category_dist": {
+          "事实": 11,
+          "关系": 3,
+          "实体": 2,
+          "时效": 2,
+          "矛盾": 1
+        }
+      }
+    },
+    {
+      "case_id": "topkg_0",
+      "run_status": "ok",
+      "event_id": "evt_topkg2_0",
+      "recorded_at": "2026-10-06 TopK live",
+      "pipeline_note": "tender 无种子+信封证据挂账修复后(轮0裁定 corpus_bound)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 37
+        },
+        "world_ratio": 0.0,
+        "anchor_dist": {
+          "中(自证)": 29,
+          "弱(查过没有)": 8
+        },
+        "roots": {
+          "evidence_total": 5,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 37,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 37,
+        "corpus_bound_rate": 1.0,
+        "category_dist": {
+          "事实": 29,
+          "关系": 3,
+          "实体": 1,
+          "时效": 3,
+          "矛盾": 1
+        }
+      }
+    },
+    {
+      "case_id": "topkg_1",
+      "run_status": "ok",
+      "event_id": "evt_topkg2_1",
+      "recorded_at": "2026-10-06 TopK live",
+      "pipeline_note": "tender 无种子+信封证据挂账修复后(轮0裁定 corpus_bound)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 17,
+          "world": 1
+        },
+        "world_ratio": 0.0556,
+        "anchor_dist": {
+          "中(自证)": 13,
+          "弱(查过没有)": 4,
+          "未触及": 1
+        },
+        "roots": {
+          "evidence_total": 5,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 18,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 17,
+        "corpus_bound_rate": 0.9444,
+        "category_dist": {
+          "事实": 14,
+          "关系": 1,
+          "实体": 1,
+          "时效": 1,
+          "矛盾": 1
+        }
+      }
+    },
+    {
+      "case_id": "topkg_2",
+      "run_status": "ok",
+      "event_id": "evt_topkg2_2",
+      "recorded_at": "2026-10-06 TopK live",
+      "pipeline_note": "tender 无种子+信封证据挂账修复后(轮0裁定 corpus_bound)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 21
+        },
+        "world_ratio": 0.0,
+        "anchor_dist": {
+          "中(自证)": 15,
+          "弱(查过没有)": 6
+        },
+        "roots": {
+          "evidence_total": 5,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 21,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 21,
+        "corpus_bound_rate": 1.0,
+        "category_dist": {
+          "事实": 19,
+          "实体": 1,
+          "时效": 1
+        }
+      }
+    },
+    {
+      "case_id": "topkg_3",
+      "run_status": "ok",
+      "event_id": "evt_topkg2_3",
+      "recorded_at": "2026-10-06 TopK live",
+      "pipeline_note": "tender 无种子+信封证据挂账修复后(轮0裁定 corpus_bound)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 16,
+          "world": 2
+        },
+        "world_ratio": 0.1111,
+        "anchor_dist": {
+          "中(自证)": 12,
+          "弱(查过没有)": 4,
+          "未触及": 2
+        },
+        "roots": {
+          "evidence_total": 5,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 18,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 16,
+        "corpus_bound_rate": 0.8889,
+        "category_dist": {
+          "事实": 14,
+          "关系": 1,
+          "实体": 1,
+          "时效": 1,
+          "矛盾": 1
+        }
+      }
+    },
+    {
+      "case_id": "topkg_4",
+      "run_status": "ok",
+      "event_id": "evt_topkg2_4",
+      "recorded_at": "2026-10-06 TopK live",
+      "pipeline_note": "tender 无种子+信封证据挂账修复后(轮0裁定 corpus_bound)",
+      "e4": {
+        "golden_claim_kind_dist": {
+          "corpus": 24
+        },
+        "world_ratio": 0.0,
+        "anchor_dist": {
+          "中(自证)": 17,
+          "弱(查过没有)": 7
+        },
+        "roots": {
+          "evidence_total": 5,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 1
+        }
+      },
+      "e5": {
+        "claims_total": 24,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 24,
+        "corpus_bound_rate": 1.0,
+        "category_dist": {
+          "事实": 21,
+          "关系": 1,
+          "实体": 1,
+          "时效": 1
+        }
+      }
+    },
+    {
+      "case_id": "ai3_middle",
+      "run_status": "ok",
+      "event_id": "evt_sweep3_ai_middle",
+      "recorded_at": "2026-10-04 sweep3 live 录制",
+      "pipeline_note": "改造①②+代码去重+corpus_bound 后;金标 16 条(c14 并入)",
+      "e4": {
+        "golden_claim_kind_dist": {},
+        "world_ratio": 0.0,
+        "anchor_dist": {
+          "未触及": 16
+        },
+        "roots": {
+          "evidence_total": 6,
+          "distinct_lineage_roots": 1,
+          "distinct_support_roots": 0
+        }
+      },
+      "e5": {
+        "claims_total": 16,
+        "predicate_gate_hit_claims": 0,
+        "corpus_bound_claims": 11,
+        "corpus_bound_rate": 0.6875,
+        "category_dist": {
+          "事实": 12,
+          "关系": 1,
+          "实体": 1,
+          "时效": 2
+        }
+      }
+    }
+  ]
+}

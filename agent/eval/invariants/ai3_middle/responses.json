@@ -1,0 +1,1984 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor,rumor.watchFocus 为\"竞品动态\",summary 载明\"竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布\",主体为科大讯飞,属竞争对手动态,故定性为竞情。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "信封未提供 subjectCreditCode,且无该主体历史采购/合作基线记录,需先补齐主体统一社会信用代码与历史经营基线",
+        "线索均为媒体转载报道(clues 中 authorType 均为\"媒体\"),缺少官方发布原文或企业公告等一手信源,需补充一手信源核验"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封 rumor 载明主体为科大讯飞，watchFocus 为\"竞品动态\"，summary 为\"竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布\"。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "信封第一方基础字段，是全部后续推理的地基，且为竞情定性的直接依据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞",
+            "中国科学院大连化学物理研究所",
+            "阿里云"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c2",
+          "text": "信封 rumor 未提供 subjectCreditCode（字段为空字符串），亦未提供 tender 字段（值为 null）。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "主体统一社会信用代码缺失直接制约实体锚定与历史基线比对，是解读 basisGaps 已点明的缺口。",
+          "hypothesisIds": [],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为\"竞情\"，理由为信封 kind 为 rumor、watchFocus 为\"竞品动态\"、主体为科大讯飞，属竞争对手动态。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性结论本身是可核对的记载，决定后续 claim 的归属与优先级取向。",
+          "hypothesisIds": [],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c4",
+          "text": "解读选定的假设种子标签为\"真实经营动态\"与\"新方向扩张\"。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 2,
+          "priorityReason": "种子标签是假设登记的来源，但本身不构成对外部世界的断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c5",
+          "text": "线索 k3 与 k4 均载明\"8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布\"，发布时间标注为 2026-08-31。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布事件是否真实发生是全部假设的共同前提，且为最早时间锚点，时效衰减敏感。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c6",
+          "text": "线索 k1 与 k2 均载明\"9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作\"，发布时间标注为 2026-09-03。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "中试装置使用是发布后落地应用的直接证据，可区分\"仅发布\"与\"已进入试验应用\"。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "entityNames": [
+            "中国科学院大连化学物理研究所"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c7",
+          "text": "线索 k1、k2、k3、k4 标题均为\"我国化工行业首个大模型发布新版本\"，正文内容为同一底稿的转载，仅发布平台与发布时间不同（k4 2026-08-31 16:00 新华社、k3 2026-08-31 16:16 金台资讯、k1 2026-09-03 09:13 环球网、k2 2026-09-03 09:34 光明网）。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "同稿合并后仅需一条记载型 claim，各卡时间差异单独成条，避免按卡重复拆条。",
+          "hypothesisIds": [],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c8",
+          "text": "线索 k1、k2、k3、k4 的 authorType 字段均为\"媒体\"，来源分别为环球网、光明网、金台资讯、新华社，均非企业或研究机构的一手发布渠道。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "信源层级决定发布事实的可核实强度，是解读 basisGaps 点明的\"缺少一手信源\"的直接依据。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c9",
+          "text": "线索 k3 与 k4 载明智能化工大模型3.0Pro 由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发。",
+          "category": "关系",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "科大讯飞与中科院大连化物所、阿里云之间的研发协同关系是本次竞情的核心断言，直接决定竞争影响判断。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "relationType": "协同",
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c10",
+          "text": "线索 k3 与 k4 载明智能化工大模型3.0Pro 是\"国内化工行业首个大模型的迭代升级版本\"，即存在一个被迭代的前代版本。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "前代版本的存在与迭代关系是判断\"新方向扩张\"还是\"既有业务延续\"的关键分叉点。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c11",
+          "text": "线索 k3 与 k4 载明智能化工大模型3.0Pro 于 2026-08-31 正式对外发布，该发布状态在 2026-08-31 至 2026-09-03 期间持续被媒体报道。",
+          "category": "时效",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "发布状态带明确时间窗口，窗口内为有效竞情信号，超窗后需重新核验。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c12",
+          "text": "线索 k1 与 k2 载明中试装置正在使用应用智能化工大模型3.0Pro 开展试验工作，该试验状态在 2026-09-02 时点成立。",
+          "category": "时效",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "试验应用状态是判断模型是否真正落地而非仅发布的关键时效断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "entityNames": [
+            "中国科学院大连化学物理研究所"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c13",
+          "text": "线索 k3 与 k4 载明发布主体为中国科学院大连化学物理研究所，科大讯飞与阿里云为联合研发方而非发布主体。",
+          "category": "实体",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "发布主体与研发参与方的身份区分决定科大讯飞在事件中的角色定位与竞争影响权重。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": false
+        },
+        {
+          "id": "c14",
+          "text": "线索 k3 与 k4 的发布时间（2026-08-31 16:00 与 16:16）早于线索 k1 与 k2 的发布时间（2026-09-03 09:13 与 09:34），且 k3/k4 正文含\"新华社沈阳8月31日电\"电头，k1/k2 正文无电头。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "时间先后与电头差异可区分原始发布稿与后续转载稿，支撑同稿合并判断。",
+          "hypothesisIds": [],
+          "entityNames": [],
+          "corpusBound": true
+        },
+        {
+          "id": "c15",
+          "text": "解读 basisGaps 载明\"信封未提供 subjectCreditCode,且无该主体历史采购/合作基线记录\"，与\"线索均为媒体转载报道(clues 中 authorType 均为\\\"媒体\\\"),缺少官方发布原文或企业公告等一手信源\"。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "两条基础缺口直接制约结论节能否成立，是结论节被卡住的直接原因。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "entityNames": [
+            "科大讯飞"
+          ],
+          "corpusBound": true
+        },
+        {
+          "id": "c16",
+          "text": "线索 k1 与 k2 正文在\"由中国科学院大连化学物理研究所联\"与\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"处截断，未完整载明联合研发方全称。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 2,
+          "priorityReason": "文本截断影响联合研发方名单的完整核实，但不改变已载明的科大讯飞、阿里云参与事实。",
+          "hypothesisIds": [],
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "corpusBound": true
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态：科大讯飞实际参与研发并发布",
+          "description": "科大讯飞确为中国科学院大连化学物理研究所智能化工大模型3.0Pro 的联合研发方，发布与中试应用均为真实发生的经营动态。可区分 claim：c9（研发协同关系）——若科大讯飞仅为挂名或媒体误植，则 c9 证据方向相反；c12（中试装置实际使用）——若仅为发布会宣传而无实际试验应用，则 c12 方向相反。",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c9",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "新方向扩张：科大讯飞借化工垂直大模型切入新赛道",
+          "description": "本次发布代表科大讯飞在化工垂直领域的新方向扩张，而非既有业务的常规延续。可区分 claim：c10（是否存在被迭代的前代版本）——若前代版本已由科大讯飞深度参与，则属既有业务延续而非新方向扩张，证据方向相反；c13（发布主体与研发参与方身份）——若科大讯飞仅为技术供应方而非共同研发方，扩张性质需重新界定。需要补充的证据类型：科大讯飞在化工领域的既有产品线与历史合作记录，以判定本次是否为首度进入。",
+          "claimIds": [
+            "c4",
+            "c9",
+            "c10",
+            "c13"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "科大讯飞的统一社会信用代码是什么？信封 subjectCreditCode 字段为空，无法完成主体唯一锚定。",
+          "relatedClaimId": "c2"
+        },
+        {
+          "text": "科大讯飞在化工垂直领域此前是否有产品线、合作项目或研发投入记录？用于判定本次发布属新方向扩张还是既有业务延续。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "中国科学院大连化学物理研究所或科大讯飞是否发布了官方公告、新闻稿或企业公告等一手信源？现有线索 authorType 均为\"媒体\"。",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "智能化工大模型3.0Pro 的前代版本（被迭代版本）由哪些单位研发、发布时间为何时？",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "科大讯飞、阿里云与中科院大连化物所在该模型上的具体分工与投入形式是什么（技术供应、资金投入还是联合研发）？",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "中试装置使用该模型开展试验的具体结果或进展如何？是否已产生可验证的应用成效？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "线索 k1、k2 正文截断处未载明的联合研发方完整名单包含哪些单位？",
+          "relatedClaimId": "c16"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c9 载明智能化工大模型3.0Pro 由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，但现有线索均为媒体转载（c8：authorType 均为\"媒体\"），缺少一手信源确认科大讯飞的联合研发方身份。",
+          "acceptance": "需权威登记源记录或发布方官方页面正文级证据（如中国科学院大连化学物理研究所官网/官方公众号发布原文、科大讯飞官方公告或新闻稿），正文中明确出现科大讯飞作为联合研发方的表述。",
+          "failover": "若官方发布原文不可得，则退而查科大讯飞官方渠道（官网新闻、投资者关系公告）是否自述参与该大模型研发；若仍无，则记录为\"仅媒体转载可证\"并降级 c9 的证据强度。"
+        },
+        {
+          "gap": "在锚定科大讯飞联合研发方身份后，需确认该身份是\"共同研发\"还是仅为\"技术供应/挂名\"，以区分假设\"真实经营动态\"与\"新方向扩张\"对 c9 的方向判定。",
+          "acceptance": "需页面正文级证据，明确描述科大讯飞在项目中的角色分工（如提供星火大模型底座、算法支持等具体研发贡献），而非仅列名于\"等单位\"之中。",
+          "failover": "若仅能查到列名而无角色分工描述，则 c9 维持\"联合研发方\"字面认定，并在报告中标注角色粒度不足。"
+        }
+      ],
+      "searchHints": [
+        "中国科学院大连化学物理研究所 智能化工大模型3.0Pro 发布",
+        "科大讯飞 智能化工大模型 联合研发",
+        "智能化工大模型3.0Pro 官方发布"
+      ],
+      "sideTargets": [
+        "c13",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "本轮新证据 evt_sweep3_middle:E5 载明\"9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作\"，与线索 k1、k2 载明的同一表述一致，可核实该表述在 2026-09-03 09:13 的环球网转载中同样出现。",
+          "category": "证据一致性",
+          "parent": "c6",
+          "priority": 3,
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "智能化工大模型3.0Pro"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "本轮新证据 evt_sweep3_middle:E5 的标题为\"我国化工行业首个大模型发布新版本\"，与线索 k1、k2、k3、k4 标题一致，可核实该标题在 toutiao.com 转载渠道同样出现。",
+          "category": "传播范围",
+          "parent": "c7",
+          "priority": 2,
+          "entityNames": [
+            "toutiao.com"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "本轮新证据 evt_sweep3_middle:E5 载明来源为\"新华网\"、发布方为\"环球网\"，可核实该转载链条（新华网→环球网→toutiao.com）是否成立。",
+          "category": "信源链条",
+          "parent": "c8",
+          "priority": 3,
+          "entityNames": [
+            "新华网",
+            "环球网",
+            "toutiao.com"
+          ]
+        },
+        {
+          "id": "c20",
+          "text": "本轮新证据 evt_sweep3_middle:E5 正文在\"由中国科学院大连化学物理研究所联合科\"处截断，未完整载明联合研发方全称，与线索 k1、k2 的截断位置不同，可核实各转载版本正文截断位置是否一致。",
+          "category": "文本完整性",
+          "parent": "c16",
+          "priority": 2,
+          "entityNames": [
+            "中国科学院大连化学物理研究所"
+          ]
+        },
+        {
+          "id": "c21",
+          "text": "可核实智能化工大模型3.0Pro 是否存在被迭代的前代版本（如 3.0 或更早版本）的公开发布记录，以及该前代版本的发布时间与发布主体。",
+          "category": "版本沿革",
+          "parent": "c10",
+          "priority": 4,
+          "entityNames": [
+            "智能化工大模型3.0Pro",
+            "中国科学院大连化学物理研究所"
+          ]
+        },
+        {
+          "id": "c22",
+          "text": "可核实中国科学院大连化学物理研究所与科大讯飞、阿里云之间是否存在公开可查的联合研发协议、合作公告或知识产权共有登记。",
+          "category": "合作关系",
+          "parent": "c9",
+          "priority": 4,
+          "relationType": "协同",
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ]
+        },
+        {
+          "id": "c23",
+          "text": "可核实科大讯飞或阿里云是否就智能化工大模型3.0Pro 发布过企业侧公告、新闻稿或投资者关系披露，以补足当前仅有媒体转载的信源缺口。",
+          "category": "一手信源",
+          "parent": "c15",
+          "priority": 4,
+          "entityNames": [
+            "科大讯飞",
+            "阿里云"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "智能化工大模型3.0Pro 相关报道的转载渠道圈",
+          "criteria": {
+            "条件": "标题为\"我国化工行业首个大模型发布新版本\"且正文为同一底稿转载的媒体渠道",
+            "已知渠道": [
+              "新华社",
+              "金台资讯",
+              "环球网",
+              "光明网",
+              "toutiao.com"
+            ]
+          },
+          "members": [
+            "新华社",
+            "金台资讯",
+            "环球网",
+            "光明网",
+            "toutiao.com"
+          ]
+        },
+        {
+          "name": "智能化工大模型3.0Pro 联合研发方圈",
+          "criteria": {
+            "条件": "被报道载明为智能化工大模型3.0Pro 联合研发方或发布主体的机构",
+            "证据状态": "仅来自媒体转载，缺一手公告"
+          },
+          "members": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该报道标题与正文指向同一发布事件，与 claim 所述主体与发布内容方向一致，但正文被截断，未完整呈现联合单位与'首个大模型迭代升级版本'表述。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "正文出现'中国科学院大连化学物理研究所联合科大讯飞'，与 claim 所述联合主体一致，支持 claim 为真；但文本截断，未含'阿里云'及'首个大模型迭代升级版本'。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作",
+          "reason": "明确载明联合科大讯飞、阿里云等单位共同研发并正式发布智能化工大模型3.0Pro，与 claim 主体及发布事实一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为",
+          "reason": "新华社稿明确联合科大讯飞、阿里云等单位共同研发并正式发布，与 claim 所述主体与发布事实一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越",
+          "reason": "该证据同时含联合科大讯飞、阿里云等单位共同研发发布及'国内化工行业首个大模型的迭代升级版本'表述，与 claim 的 summary 内容高度吻合。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均载明中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发并正式发布智能化工大模型3.0Pro，且明确其为国内化工行业首个大模型的迭代升级版本，与 claim 所述主体、watchFocus 归类及 summary 内容一致；但各证据 lineage_root 均为 toutiao.com，属同一上游谱系，独立性有限，最终以代码按独立来源规则判定为准。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该片段仅提及智能化工大模型3.0Pro的使用场景，未出现\"迭代升级版本\"或前代版本的表述，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作",
+          "reason": "该片段仅说明3.0Pro的发布主体与时间，未涉及\"迭代升级版本\"或前代版本存在与否。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为",
+          "reason": "该片段同样只交代发布信息，未出现关于迭代升级或前代版本的表述。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越",
+          "reason": "该证据原文明确称3.0Pro为\"国内化工行业首个大模型的迭代升级版本\"，直接支持claim所述线索k3与k4的载明内容及存在被迭代前代版本的推断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据E5原文逐字载明\"作为国内化工行业首个大模型的迭代升级版本\"，与claim所述线索k3、k4的表述一致，可支持存在被迭代的前代版本；E2、E3、E4未涉及该表述，不构成独立印证亦不构成矛盾。需注意E2至E5谱系根同为toutiao.com，独立性存疑，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该报道日期为2026-09-03，处于claim所述2026-08-31至2026-09-03的持续报道窗口内，且提及智能化工大模型3.0Pro，支持发布状态在该期间被媒体报道。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "报道日期2026-09-03，处于claim所述报道窗口内，提及智能化工大模型3.0Pro，支持持续被媒体报道。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "直接载明2026-08-31正式对外发布，支持claim中发布时点与发布事实。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "直接载明2026-08-31正式对外发布，支持claim中发布时点与发布事实。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "报道日期2026-09-03，处于claim所述报道窗口内，且载明智能化工大模型3.0Pro正式对外发布，支持持续被媒体报道。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "五条证据均处于2026-08-31至2026-09-03窗口内，E3/E4直接载明8月31日正式对外发布，E1/E2/E5为9月3日报道，支持发布状态在该期间持续被媒体报道；但各证据谱系根均为toutiao.com，属同一上游转载，不构成独立来源印证，故仅为意见。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据直接载明9月2日中试装置正在使用应用智能化工大模型3.0Pro开展试验工作，与claim所述试验状态在2026-09-02时点成立一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "与E1同根（lineage_root均为toutiao.com），内容一致，同样载明9月2日中试装置使用该大模型开展试验工作。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据仅载明8月31日大模型正式发布，未涉及中试装置在9月2日的试验状态。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "与E3同根，仅载明发布信息，未涉及中试装置试验状态。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "9月2日，在中国科学院大连化学物理研究所长兴岛园区千吨级智能中试平台，智能化工大模型3.0Pro赋能的具身智能设备在进行测试工作。",
+          "reason": "该证据载明9月2日中试平台上有该大模型赋能的设备在进行测试工作，支持claim所述试验状态在2026-09-02时点成立。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据（E1、E2、E5）均载明9月2日中试装置/中试平台正在使用应用智能化工大模型3.0Pro开展试验工作，与claim所述2026-09-02时点的试验状态一致；但E1、E2、E5谱系根同为toutiao.com，属同一上游转载，不构成独立来源印证，故最终判决由代码按独立来源规则作出。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该片段显示发布主体为中国科学院大连化学物理研究所，与 claim 中'发布主体为中国科学院大连化学物理研究所'一致；但未完整呈现联合研发方，仅部分支持。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该片段显示中国科学院大连化学物理研究所为发布主体，科大讯飞为联合研发方，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合研发方，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合研发方，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合研发方，与 claim 一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均载明中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合研发方，与 claim 一致；但证据谱系根均为 toutiao.com，独立性存疑，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据仅显示一条 2026-09-03 09:13 发布的稿件及其来源，未涉及线索 k1/k2/k3/k4 的编号对应关系，也未显示 k3/k4 的发布时间或电头，无法对 claim 中关于 k3/k4 早于 k1/k2 及电头差异的断言提供支持或反驳。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有一条证据，且其内容不涉及 k3/k4 的发布时间与电头信息，claim 的核心断言（k3/k4 早于 k1/k2、k3/k4 含新华社电头而 k1/k2 无电头）缺乏任何可核对的证据支撑，故只能维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网",
+          "reason": "该证据为媒体(光明网)转载报道,authorType 为媒体,无官方发布原文或企业公告等一手信源,与 claim 所述\"线索均为媒体转载报道\"一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯",
+          "reason": "该证据为媒体(金台资讯)转载报道,authorType 为媒体,无一手信源,与 claim 所述线索均为媒体转载报道一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社",
+          "reason": "该证据标注为媒体(新华社)报道,authorType 为媒体,与 claim 所述线索均为媒体转载报道一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据为媒体(环球网)转载新华网报道,authorType 为媒体,无官方发布原文或企业公告等一手信源,与 claim 所述线索均为媒体转载报道一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为媒体转载报道(authorType 均为媒体),与 claim 关于\"线索均为媒体转载报道、缺少一手信源\"的描述一致;但 claim 中\"basisGaps 载明信封未提供 subjectCreditCode,且无该主体历史采购/合作基线记录\"部分在给定证据中无任何对应内容,无法据此证实,故综合意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据正文在\"由中国科学院大连化学物理研究所联\"处截断，与 claim 所述 k1 截断位置一致，支持 claim 关于正文截断、未载明联合研发方全称的断言。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据正文在\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"处截断，与 claim 所述 k2 截断位置一致，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称（科大讯飞、阿里云等单位），但 claim 断言的是 k1、k2 两条线索正文的截断状态，而非联合研发方本身，故不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "同 E3，该证据完整载明联合研发方，与 claim 所断言的 k1、k2 正文截断状态无直接关系。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称，未呈现 claim 所指的截断状态，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E2 两条证据的正文分别止于\"由中国科学院大连化学物理研究所联\"与\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"，逐字印证了 claim 所述 k1、k2 的截断位置及未完整载明联合研发方全称；E3、E4、E5 虽完整载明联合研发方，但针对的是另一文本，不构成对 claim 的反驳。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为化工大模型发布相关新闻，与 claim 所述信封 rumor 的 subjectCreditCode 与 tender 字段取值无关，无任何证据支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据仅报道化工大模型发布及科大讯飞参与，未涉及信封 kind、watchFocus 或竞情定性，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据仅报道化工大模型发布及科大讯飞参与，未涉及信封 kind、watchFocus 或竞情定性，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据仅报道化工大模型发布及科大讯飞参与，未涉及信封 kind、watchFocus 或竞情定性，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据仅报道化工大模型发布及科大讯飞参与，未涉及信封 kind、watchFocus 或竞情定性，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为同一化工大模型发布新闻的转载（lineage_root 均为 toutiao.com），内容只提及科大讯飞参与研发，未提供任何关于信封 kind 为 rumor、watchFocus 为\"竞品动态\"或解读定性为\"竞情\"的信息，无法印证或推翻 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据仅报道化工大模型发布与试验使用，未涉及任何关于假设种子标签解读的内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯 新华社沈阳8月31日电(记者胡喆、王莹)8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据仅报道大模型正式发布，未提及假设种子标签或标签解读，与 claim 无关联。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社 新华社沈阳8月31日电（记者胡喆、王莹）8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据内容为新华社发布消息，未涉及假设种子标签的解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越，为化工研发、工程设计、生产运行提供智能化技术底座。",
+          "reason": "该证据详细描述大模型技术体系与能力，但通篇未出现关于假设种子标签\"真实经营动态\"与\"新方向扩张\"的解读内容，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均为同一化工大模型发布新闻的转载（谱系根同为 toutiao.com），内容与 claim 所述\"解读选定的假设种子标签\"无任何交集，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据为同一发布事件的报道，提及大连化物所联合科大讯飞等研发的智能化工大模型3.0Pro，与 claim 所述发布主体一致，但未直接给出8月31日发布的时间表述。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "与 E1 同源转载，内容同样指向该大模型的发布，主体信息与 claim 一致，未直接载明8月31日发布时间。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "逐字包含 claim 所引述的发布主体与发布时间表述，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "新华社电稿原文同样逐字载明该发布主体与8月31日发布时间，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据为同一事件的详细报道，载明发布主体与联合研发单位，与 claim 内容一致，支持其真实性。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均载明中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位研发的智能化工大模型3.0Pro正式对外发布，其中 E3、E4 逐字包含8月31日发布时间表述，与 claim 完全吻合；虽证据谱系根同为 toutiao.com，但内容层面一致支持该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据同时载明所述文字与2026-09-03的发布时间标注，与claim所述k1/k2内容一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据同样载明所述文字与2026-09-03的发布时间标注，与claim一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "2026-08-31 16:16·金台资讯 新华社沈阳8月31日电(记者胡喆、王莹)8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据只涉及8月31日发布消息，未载明9月2日试验工作及2026-09-03发布时间标注，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "2026-08-31 16:00·新华社 新华社沈阳8月31日电（记者胡喆、王莹）8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据只涉及8月31日发布消息，未载明9月2日试验工作及2026-09-03发布时间标注，不改变claim判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据载明所述文字与2026-09-03的发布时间标注，与claim一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均逐字载明claim所述文字及2026-09-03发布时间标注；但各证据谱系根同为toutiao.com，属同一上游转载，不构成独立来源印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据标题与 claim 所述标题一致，发布时间与平台与 claim 中 k1（2026-09-03 09:13 环球网）吻合，且标注来源为新华网，与 claim 所称同一底稿转载、仅平台与时间不同的说法一致，支持该 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有一条证据（evt_sweep3_middle:E5），其标题、平台、时间与 claim 中 k1 相符，并显示来源为新华网，可支持 claim 关于 k1 的部分；但 claim 还涉及 k2、k3、k4 三条线索的标题、平台、时间及同一底稿转载关系，卷宗内无对应证据可核验，故综合意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据仅显示环球网转载新华网的一篇化工大模型报道，其 author_type 为媒体，但 claim 涉及的是线索 k1、k2、k3、k4 的 authorType 字段及来源（环球网、光明网、金台资讯、新华社），本条证据既未提及 k1-k4 这些线索标识，也未覆盖光明网、金台资讯、新华社等来源，无法对 claim 的真假提供任何指向。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中仅有一条证据，且与 claim 所断言的 k1-k4 线索 authorType 及来源清单无对应关系，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据片段显示智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合相关单位研发，与claim方向一致，但原文被截断，未完整显示联合单位。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据片段显示由中国科学院大连化学物理研究所联合科大讯飞等单位研发，与claim方向一致，但原文被截断，未完整显示阿里云。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均载明智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，与claim一致；但所有证据谱系根均为toutiao.com，属同一上游转载，不构成独立来源印证，最终判决由代码按独立来源规则作出。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本次事件在证据层面呈现\"事实基础薄弱、方向判断未定\"的特征。\n\n就证据基础而言，已证实：解读 basisGaps 载明\"信封未提供 subjectCreditCode，且无该主体历史采购/合作基线记录\"，与\"线索均为媒体转载报道(clues 中 authorType 均为\\\"媒体\\\"),缺少官方发布原文或企业公告等一手信源\"[1][2][3][4]。即当前可核查材料既缺少主体标识与历史基线，也缺少一手信源支撑。\n\n就方向判断而言，两条待证实路径均未获证实。其一，\"真实经营动态：科大讯飞实际参与研发并发布\"方向下，可区分 claim 为 c9（研发协同关系）与 c12（中试装置实际使用），该方向 verified 为 2、contradicted 为 0、pending 为 4；其二，\"新方向扩张：科大讯飞借化工垂直大模型切入新赛道\"方向下，可区分 claim 为 c10（是否存在被迭代的前代版本）与 c13（发布主体与研发参与方身份），该方向 verified 为 0、contradicted 为 0、pending 为 4，且需补充科大讯飞在化工领域的既有产品线与历史合作记录，以判定本次是否为首度进入。上述两项判断目前尚未核实，本报告不将其升格为事实。\n\n综上，在缺少一手信源与主体基线记录的条件下，本次事件的性质与方向均待进一步取证后方可定论。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c9 载明\"智能化工大模型3.0Pro 由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发\"，但现有证据全部来自媒体转载（c8 已证实 authorType 均为\"媒体\"），缺一手信源；需锚定\"中国科学院大连化学物理研究所\"这一发布主体的官方身份与官方发布渠道。",
+          "acceptance": "需权威登记源记录或该机构官方网站/官方公众号页面正文级证据，能确认该机构全称与官方发布渠道存在；仅媒体转载不算查到。",
+          "failover": "若无法定位该机构官方渠道，则退而锚定科大讯飞官方渠道（官网/公告/公众号），改从科大讯飞侧验证其是否自述参与该模型研发。"
+        },
+        {
+          "gap": "在锚定官方渠道后，需查该渠道是否有一手发布原文，且原文是否逐字载明科大讯飞为联合研发方（而非仅被媒体转述）。",
+          "acceptance": "需官方发布原文页面正文级证据，正文中须出现\"科大讯飞\"与\"联合研发\"（或等义表述）的连续原文片段；若原文仅列中国科学院大连化学物理研究所为发布方而未提科大讯飞，则视为 c9 被证伪方向。",
+          "failover": "若官方渠道无发布原文，则改查科大讯飞侧官方渠道（官网新闻/公告/公众号）是否有对应自述，验收标准同上。"
+        },
+        {
+          "gap": "若两侧官方渠道均无一手原文，需判定 c9 是否仅系媒体误植或挂名，从而区分\"真实经营动态\"与\"新方向扩张\"两假设。",
+          "acceptance": "需至少一个权威登记源记录或官方渠道页面正文级证据，能明确科大讯飞在该模型中的角色（联合研发方/技术供应方/未参与）；仅重复媒体转载不构成验收。",
+          "failover": "若仍无法取得一手信源，则将该缺口标注为\"一手信源不可得\"，转由问人裁决口径（是否接受媒体转载作为 c9 的充分证据）。"
+        }
+      ],
+      "searchHints": [
+        "中国科学院大连化学物理研究所 智能化工大模型3.0Pro 发布",
+        "科大讯飞 智能化工大模型 联合研发",
+        "智能化工大模型3.0Pro 官方发布"
+      ],
+      "sideTargets": [
+        "c10",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "本轮证据 evt_sweep3_middle:E6 载明智能化工大模型3.0Pro 的使用方为中国科学院大连化学物理研究所工作人员，使用场景为\"中试装置开展试验工作\"，该使用状态在 2026-09-02 时点成立。",
+          "category": "事实性",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c12",
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "智能化工大模型3.0Pro"
+          ],
+          "hypothesisLinks": [
+            "真实经营动态"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "本轮证据 evt_sweep3_middle:E6 的发布时间为 2026-09-03 09:13，来源标注为\"环球网\"，正文标注\"来源：新华网\"，与线索 k1 的发布时间 2026-09-03 09:13 相同。",
+          "category": "来源与时间",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c14",
+          "entityNames": [
+            "环球网",
+            "新华网"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "本轮证据 evt_sweep3_middle:E6 载明智能化工大模型3.0Pro 由中国科学院大连化学物理研究所\"联合科\"（原文截断）等单位研发，与 c9 载明的联合研发方名单（科大讯飞、阿里云等）是否一致尚待核实。",
+          "category": "待核实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": "协同",
+          "parent": "c9",
+          "entityNames": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ],
+          "hypothesisLinks": [
+            "真实经营动态",
+            "新方向扩张"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "化工行业大模型研发与发布主体",
+          "criteria": {
+            "行业": "化工",
+            "对象类型": "大模型研发或发布主体",
+            "时间窗": "2026-08-31 至 2026-09-03 期间有相关媒体报道"
+          },
+          "members": [
+            "中国科学院大连化学物理研究所",
+            "科大讯飞",
+            "阿里云"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该报道标题与内容指向同一发布事件，与 claim 所述主体与发布事实一致，但片段未完整呈现联合方与 summary 全文。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该报道提及中国科学院大连化学物理研究所联合科大讯飞等，与 claim 主体一致，支持发布事实。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作",
+          "reason": "该报道明确载明联合科大讯飞、阿里云发布智能化工大模型3.0Pro，与 claim 的 summary 内容一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为",
+          "reason": "该报道明确载明联合科大讯飞、阿里云发布智能化工大模型3.0Pro，与 claim 的 summary 内容一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为国内化工行业首个大模型的迭代升级版本",
+          "reason": "该报道完整呈现联合方、模型名称及“国内化工行业首个大模型的迭代升级版本”表述，与 claim 的 summary 高度一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为国内化工行业首个大模型的迭代升级版本",
+          "reason": "该报道完整呈现联合方、模型名称及“国内化工行业首个大模型的迭代升级版本”表述，与 claim 的 summary 高度一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "六条证据均指向同一发布事件，内容与 claim 所述主体（科大讯飞）、发布方（中国科学院大连化学物理研究所联合科大讯飞、阿里云）及 summary 表述一致；但各证据 lineage_root 均为 toutiao.com，属同一上游谱系，不构成独立来源印证，最终独立性判定由代码按规则作出。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该片段仅提及发布时间与使用场景，未出现\"迭代升级版本\"或前代版本的表述，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作",
+          "reason": "仅陈述发布事实，未涉及是否为迭代升级版本，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。作为",
+          "reason": "仅陈述发布事实，未涉及迭代升级表述，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越",
+          "reason": "原文明确称3.0Pro为\"国内化工行业首个大模型的迭代升级版本\"，直接支持存在被迭代的前代版本。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越",
+          "reason": "与E5同文，同样载明\"迭代升级版本\"，支持该断言。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据原文均载明3.0Pro为\"国内化工行业首个大模型的迭代升级版本\"，字面即蕴含存在被迭代的前代版本；但各证据谱系根同为toutiao.com，属同一上游转载，不构成独立来源印证，故仅为意见。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据发布于2026-09-03，处于claim所述2026-08-31至2026-09-03报道窗口内，且提及智能化工大模型3.0Pro，支持'该发布状态在2026-08-31至2026-09-03期间持续被媒体报道'。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据发布于2026-09-03，处于claim所述报道窗口内，且提及智能化工大模型3.0Pro，支持持续被媒体报道的断言。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "2026-08-31 16:16·金台资讯 新华社沈阳8月31日电(记者胡喆、王莹)8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据发布于2026-08-31，明确载明智能化工大模型3.0Pro于8月31日正式对外发布，直接支持claim中'于2026-08-31正式对外发布'及报道窗口起点。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "2026-08-31 16:00·新华社 新华社沈阳8月31日电（记者胡喆、王莹）8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据发布于2026-08-31，明确载明智能化工大模型3.0Pro于8月31日正式对外发布，直接支持claim的发布日期断言。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据发布于2026-09-03，处于claim所述报道窗口内，且提及智能化工大模型3.0Pro正式对外发布，支持持续被媒体报道的断言。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据发布于2026-09-03，处于claim所述报道窗口内，且提及智能化工大模型3.0Pro正式对外发布，支持持续被媒体报道的断言。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "全部六条证据均支持claim：E3、E4载明2026-08-31正式对外发布，E1、E2、E5、E6发布于2026-09-03，覆盖claim所述报道窗口。但需注意所有证据lineage_root均为toutiao.com，属同一上游转载谱系，不构成独立来源印证，最终判决由代码按独立来源规则作出。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "直接载明9月2日中试装置正在使用该大模型开展试验，与claim所述试验状态一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "与E1同源转载，内容同样载明9月2日中试装置使用该大模型开展试验。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "仅述8月31日模型发布，未涉及中试装置试验状态。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "仅述模型发布时间，未涉及中试装置试验状态。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "9月2日，在中国科学院大连化学物理研究所长兴岛园区千吨级智能中试平台，智能化工大模型3.0Pro赋能的具身智能设备在进行测试工作。",
+          "reason": "载明9月2日中试平台上有该大模型赋能的设备进行测试工作，支持试验状态成立。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "与E1/E5同源转载，内容同样载明9月2日中试装置使用该大模型开展试验。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据（E1、E2、E5、E6）均逐字载明9月2日中试装置/中试平台正在使用应用智能化工大模型3.0Pro开展试验工作，与claim所述2026-09-02时点状态一致；但各证据谱系根均为toutiao.com，属同一上游转载，不构成独立来源印证，故仅为意见。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该片段显示发布主体为中国科学院大连化学物理研究所，与 claim 中'发布主体为中国科学院大连化学物理研究所'一致；但未涉及科大讯飞与阿里云是否为联合研发方。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该片段显示中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合方，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为共同研发单位，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为共同研发单位，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为共同研发单位，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该片段明确中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为共同研发单位，与 claim 一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "所有证据均显示中国科学院大连化学物理研究所为发布主体，科大讯飞、阿里云为联合研发方而非发布主体，与 claim 一致；但证据谱系根均为 toutiao.com，可能为同一上游转载，独立性存疑，最终由代码按独立来源规则判定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据仅显示一条 2026-09-03 09:13 发布的稿件及其正文内容，未涉及线索 k3/k4 的发布时间（2026-08-31 16:00 与 16:16），也未出现\"新华社沈阳8月31日电\"电头，无法对 claim 中关于 k3/k4 时间与电头的断言提供支持或反驳。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "与 E5 内容相同（同根转载），同样只呈现 2026-09-03 09:13 的稿件，未提及 k3/k4 的发布时间或\"新华社沈阳8月31日电\"电头，对 claim 不构成支持或矛盾。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根（lineage_root 均为 toutiao.com），且内容仅涉及 2026-09-03 09:13 的一条化工大模型稿件，未覆盖 claim 所断言的 k3/k4 发布时间与电头信息，也无 k1/k2 无电头的对照材料，故无法证实或推翻该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网",
+          "reason": "该证据为化工大模型发布的媒体报道，未涉及 basisGaps 中 subjectCreditCode 缺失或线索 authorType 的记载，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯",
+          "reason": "内容为化工大模型发布报道，与 claim 所述 basisGaps 与线索信源类型无关联。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社",
+          "reason": "内容为化工大模型发布报道，未触及 claim 所指的字段缺失与信源类型问题。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据为化工大模型发布报道，与 claim 所述 basisGaps 及线索 authorType 无直接关系。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "内容与 E5 同源转载，仍为化工大模型发布报道，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为同一化工大模型发布事件的媒体转载报道，未包含任何关于 basisGaps 中 subjectCreditCode 缺失或线索 authorType 的记载，无法对 claim 所述事实形成支持或矛盾，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据正文在\"由中国科学院大连化学物理研究所联\"处截断，与 claim 所述 k1 截断位置一致，支持 claim 关于正文截断、未完整载明联合研发方全称的断言。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据正文在\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"处截断，与 claim 所述 k2 截断位置一致，支持 claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称，未出现截断，不改变 claim 关于 k1、k2 两条线索正文截断的判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称，未出现截断，不改变 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称，未出现截断，不改变 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据正文完整载明联合研发方全称，未出现截断，不改变 claim 的判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1、E2 两条证据的正文分别止于\"由中国科学院大连化学物理研究所联\"与\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"，与 claim 所述 k1、k2 的截断位置逐字吻合，直接印证 claim；E3-E6 虽完整载明联合研发方，但仅说明其他版本无截断，不构成对 claim 的反驳。需注意 E1-E6 谱系根同为 toutiao.com，独立性有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据内容为化工大模型发布新闻，未涉及信封 rumor 的 subjectCreditCode 或 tender 字段，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为化工大模型发布相关新闻，与 claim 所述信封 rumor 的 subjectCreditCode 与 tender 字段取值无任何关联，无证据支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据仅报道化工大模型发布，未涉及信封 kind、watchFocus 或竞情定性，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "仅提及科大讯飞参与研发，未涉及信号定性依据（kind/watchFocus），与 claim 无直接关联。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "同上，未涉及竞情定性要素，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "内容为化工大模型发布报道，未涉及信封 kind、watchFocus 或竞情定性，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "与 E5 同源转载，内容同样不涉及竞情定性依据，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为化工大模型发布的媒体报道，仅能佐证科大讯飞作为参与方出现，未提供任何关于信封 kind 为 rumor、watchFocus 为\"竞品动态\"或竞情定性过程的证据，claim 所述定性依据无法从卷宗中得到印证，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据仅报道化工大模型发布与试验，未涉及任何假设种子标签的解读，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:16·金台资讯 新华社沈阳8月31日电(记者胡喆、王莹)8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "内容为化工大模型发布消息，与\"真实经营动态\"\"新方向扩张\"标签解读无关联。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-08-31 16:00·新华社 新华社沈阳8月31日电（记者胡喆、王莹）8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "同为化工大模型发布报道，未提及假设种子标签的解读行为。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "作为国内化工行业首个大模型的迭代升级版本，它实现从知识问答向化工任务智能执行的跨越，为化工研发、工程设计、生产运行提供智能化技术底座。",
+          "reason": "描述大模型技术能力，与 claim 所述标签解读无关。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "此次发布的3.0Pro搭建起四层技术体系，把大模型认知能力和智能体执行能力结合起来，集成400余个化工智能体与工具，依托海量化工专业数据完成训练，形成理解、规划、执行、校验的完整工作闭环",
+          "reason": "内容为技术体系介绍，未涉及假设种子标签解读，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为化工大模型发布的媒体报道，与 claim 所述\"解读选定的假设种子标签为'真实经营动态'与'新方向扩张'\"无任何关联，无证据支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据为新华网转载稿，提及大连化物所联合单位研发的智能化工大模型3.0Pro发布，与claim所述发布主体一致，但未直接给出8月31日发布的时间表述，仅以'近日'指代。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "与E1同源转载，提及联合科大讯飞等单位研发的3.0Pro发布，支持发布主体与联合单位表述，但同样未直接标注8月31日。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据逐字包含claim所引述的发布主体、联合单位与8月31日发布时间，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "新华社原稿，逐字包含claim所引述内容，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据为环球网转载新华网稿，含联合科大讯飞、阿里云等单位研发3.0Pro发布的表述，支持claim主体内容，但发布时间以'近日'表述，未直接标注8月31日。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "与E5内容重复的同源转载，支持claim主体内容，发布时间同样以'近日'表述。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3、E4两条证据逐字包含claim所引述的'8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布'，与claim文本完全吻合；其余证据虽以'近日'表述，但发布主体与联合单位一致，无矛盾证据。需注意所有证据谱系根均为toutiao.com，独立性有限，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据同时载明所述文字与 2026-09-03 的发布时间标注，与 claim 描述一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "2026-09-03 09:34·光明网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据同样载明所述文字与 2026-09-03 的发布时间标注，与 claim 描述一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "无关",
+          "quote": "2026-08-31 16:16·金台资讯 新华社沈阳8月31日电(记者胡喆、王莹)8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据内容为 8 月 31 日发布消息，未载明 claim 所述 9 月 2 日试验文字，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "无关",
+          "quote": "2026-08-31 16:00·新华社 新华社沈阳8月31日电（记者胡喆、王莹）8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布。",
+          "reason": "该证据内容为 8 月 31 日发布消息，未载明 claim 所述 9 月 2 日试验文字，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据载明所述文字与 2026-09-03 的发布时间标注，与 claim 描述一致。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "2026-09-03 09:13·环球网 来源：新华网 9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作。",
+          "reason": "该证据载明所述文字与 2026-09-03 的发布时间标注，与 claim 描述一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "多条证据均逐字载明 claim 所述文字及 2026-09-03 发布时间标注；但各证据 lineage_root 均为 toutiao.com，属同一上游谱系，不构成独立来源印证，最终独立性判定由代码作出。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据标题为\"我国化工行业首个大模型发布新版本\"，发布时间与平台为\"2026-09-03 09:13·环球网\"，与 claim 中 k1 的标题、平台、发布时间一致，且标注来源为新华网，支持\"同一底稿转载、仅发布平台与时间不同\"的判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据与 E5 标题、时间、平台、来源标注完全相同，正文亦为同一底稿内容，进一步印证多条线索为同一底稿的转载。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "现有两条证据（E5、E6）谱系根同为 toutiao.com，属同一上游转载，不构成独立来源；它们仅能印证 k1（环球网 2026-09-03 09:13）这一条线索的标题与时间，无法独立覆盖 claim 中 k2（光明网 2026-09-03 09:34）、k3（金台资讯 2026-08-31 16:16）、k4（新华社 2026-08-31 16:00）的标题、平台与发布时间，也无法独立证明四者正文确为同一底稿。故综合意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "该证据仅显示环球网转载新华网报道化工大模型，未涉及线索 k1、k2、k3、k4 的 authorType 字段或来源渠道归属，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "无关",
+          "quote": "我国化工行业首个大模型发布新版本 2026-09-03 09:13·环球网 来源：新华网",
+          "reason": "与 E5 同根（lineage_root 均为 toutiao.com），内容相同，同样不涉及 k1-k4 的 authorType 字段与来源渠道，不改变 claim 判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据同根且内容与 claim 所述线索字段无关，卷宗中无任何证据直接涉及 k1、k2、k3、k4 的 authorType 字段及来源渠道，claim 无法据此证实或推翻。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_sweep3_middle:E1",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联",
+          "reason": "该证据片段显示智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合其他单位研发，与claim所述关系方向一致，但文本被截断，未完整显示联合单位。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E2",
+          "direction": "支持",
+          "quote": "近日，由中国科学院大连化学物理研究所联合科大讯飞、阿",
+          "reason": "该证据片段显示由中国科学院大连化学物理研究所联合科大讯飞等单位研发，与claim所述关系方向一致，但文本被截断。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E3",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E4",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E5",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        },
+        {
+          "evidenceId": "evt_sweep3_middle:E6",
+          "direction": "支持",
+          "quote": "由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布",
+          "reason": "该证据完整载明智能化工大模型3.0Pro由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，直接支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "全部六条证据均指向同一关系表述，其中E3、E4、E5、E6完整载明由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发智能化工大模型3.0Pro，与claim一致。但所有证据的lineage_root均为toutiao.com，属同一上游谱系，不构成独立来源印证，最终判决由代码按独立来源规则作出。"
+    }
+  },
+  {
+    "stage": "s7_check",
+    "response": {
+      "issues": [
+        {
+          "claimId": "c15",
+          "issue": "状态升格：台账中 c15 状态为\"待证实\"，节文本却以\"已证实：解读 basisGaps 载明……\"将其表述为已确认事实。"
+        },
+        {
+          "claimId": "c15",
+          "issue": "引用缺失：节文本对 basisGaps 与 clues 的断言仅标注 [1][2][3][4]，未引用台账 c15 所列的 E2、E3、E4、E5、E6。"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s7_edit",
+    "response": {
+      "markdown": "## 结论\n\n本次事件在证据层面呈现\"事实基础薄弱、方向判断未定\"的特征。\n\n就证据基础而言，待证实：解读 basisGaps 载明\"信封未提供 subjectCreditCode,且无该主体历史采购/合作基线记录\"，与\"线索均为媒体转载报道(clues 中 authorType 均为\\\"媒体\\\"),缺少官方发布原文或企业公告等一手信源\"[E2][E3][E4][E5][E6]。即当前可核查材料既缺少主体标识与历史基线，也缺少一手信源支撑。\n\n就方向判断而言，两条待证实路径均未获证实。其一，\"真实经营动态：科大讯飞实际参与研发并发布\"方向下，可区分 claim 为 c9（研发协同关系）与 c12（中试装置实际使用），该方向 verified 为 2、contradicted 为 0、pending 为 4；其二，\"新方向扩张：科大讯飞借化工垂直大模型切入新赛道\"方向下，可区分 claim 为 c10（是否存在被迭代的前代版本）与 c13（发布主体与研发参与方身份），该方向 verified 为 0、contradicted 为 0、pending 为 4，且需补充科大讯飞在化工领域的既有产品线与历史合作记录，以判定本次是否为首度进入。上述两项判断目前尚未核实，本报告不将其升格为事实。\n\n综上，在缺少一手信源与主体基线记录的条件下，本次事件的性质与方向均待进一步取证后方可定论。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c9 载明\"智能化工大模型3.0Pro 由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发\"，但现有证据全部来自媒体转载（c8 载明 authorType 均为\"媒体\"），缺一手发布原文或企业公告，无法确认科大讯飞是否为真实联合研发方而非媒体误植或挂名。",
+          "acceptance": "需权威登记源记录或一手发布原文级证据：中国科学院大连化学物理研究所官网/官方公众号发布稿，或科大讯飞官方公告/官网新闻稿，正文中逐字出现科大讯飞作为联合研发方的表述。",
+          "failover": "若两方官方渠道均无对应发布稿，则转向权威媒体原创稿（非转载）或发布会实录，仍无则标注 c9 为\"仅媒体转载支撑、无一手信源\"并降级处理。"
+        },
+        {
+          "gap": "若锚定到官方发布稿，需确认科大讯飞在其中的角色表述（联合研发方 / 技术供应方 / 仅被提及），以区分\"真实经营动态\"与\"新方向扩张\"两个假设。",
+          "acceptance": "需页面正文级证据：官方发布稿中关于科大讯飞角色的完整连续表述片段，能明确其是共同研发方还是其他身份。",
+          "failover": "若官方稿仅列名而无角色描述，则转向科大讯飞侧公告或投资者关系披露，仍无则记录为角色表述缺失。"
+        }
+      ],
+      "searchHints": [
+        "中国科学院大连化学物理研究所 智能化工大模型3.0Pro 发布",
+        "科大讯飞 智能化工大模型 联合研发",
+        "大连化物所 官网 智能化工大模型 3.0Pro"
+      ],
+      "sideTargets": [
+        "c13",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "智能化工大模型3.0Pro 是否存在被迭代的前代版本（即\"国内化工行业首个大模型的迭代升级版本\"所指的前代版本），其名称、发布时间与研发主体为何。",
+          "acceptance": "需页面正文级证据：至少一条可打开正文的页面，明确载明前代版本名称（如\"智能化工大模型1.0/2.0\"或同类命名）及其发布信息；或权威登记源/官方发布渠道记录。仅标题或摘要提及不算查到。",
+          "failover": "若公开渠道查不到前代版本名称，则退一步查\"化工行业首个大模型\"的首次发布报道，以确认前代版本是否客观存在及其研发方。"
+        },
+        {
+          "gap": "前代版本（若存在）的研发参与方中是否包含科大讯飞，即科大讯飞在化工垂直大模型领域是否已有在先参与记录。",
+          "acceptance": "需页面正文级证据：前代版本发布报道或官方公告正文中逐字出现科大讯飞（或明确排除科大讯飞）作为研发/合作方；需可核验的发布主体与时间。",
+          "failover": "若前代版本报道未提及科大讯飞，则改查科大讯飞在化工领域的既有产品线或历史合作记录，以判定本次是否为首度进入。"
+        }
+      ],
+      "searchHints": [
+        "智能化工大模型 前代版本 发布",
+        "化工行业首个大模型 首次发布 研发方",
+        "智能化工大模型 1.0 2.0 迭代"
+      ],
+      "sideTargets": [
+        "c9",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c13",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c13 未决：线索 k3 与 k4 载明发布主体为中国科学院大连化学物理研究所，科大讯飞与阿里云为联合研发方而非发布主体——缺一手发布源（官方发布原文或企业公告）来锚定发布主体与联合研发方身份。",
+          "acceptance": "需权威登记源记录或官方发布原文级证据：能逐字给出发布主体署名与联合研发方名单（如中国科学院大连化学物理研究所官网/官方公众号发布原文，或科大讯飞、阿里云官方公告），且署名结构可区分\"发布主体\"与\"联合研发方\"。",
+          "failover": "若官方发布原文不可得，退而查权威媒体署名电头与记者署名（如\"新华社沈阳8月31日电\"原文页），以电头署名结构作为次级锚定；仍不可得则标注为口径缺口，转问人。"
+        },
+        {
+          "gap": "在锚定发布主体身份后，需确认科大讯飞在本次发布中的角色定位（共同研发方 / 技术供应方 / 挂名），以判定 c9 与 c13 的证据方向。",
+          "acceptance": "需页面正文级证据：官方或企业侧文本中逐字出现科大讯飞与\"联合研发\"或\"技术供应\"等角色表述，且该表述出自非媒体转载渠道。",
+          "failover": "若仅能获得媒体转载级表述，则记录为\"仅媒体转载\"并保留 c9/c13 未决，不升级为已证实。"
+        }
+      ],
+      "searchHints": [
+        "中国科学院大连化学物理研究所 智能化工大模型3.0Pro 发布",
+        "智能化工大模型3.0Pro 联合研发 科大讯飞 阿里云 官方",
+        "大连化物所 智能化工大模型 3.0Pro 公告"
+      ],
+      "sideTargets": [
+        "c9",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c12",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c12 载明中试装置正在使用应用智能化工大模型3.0Pro 开展试验工作，该试验状态在 2026-09-02 时点成立——缺一手证据证明该中试试验实际发生，而非仅发布会宣传口径。",
+          "acceptance": "需页面正文级证据：找到中国科学院大连化学物理研究所或科大讯飞官方渠道（官网/公众号/公告）载明中试装置使用智能化工大模型3.0Pro 开展试验的原文，或权威登记源记录（如中试项目备案、试验装置运行记录）。",
+          "failover": "若官方渠道无对应记录，则降级为媒体转载底稿溯源，确认该表述是否仅出自同一底稿的发布会通稿，并在报告中标注为未获一手证实。"
+        },
+        {
+          "gap": "若中试试验确已发生，需锚定试验主体单位身份（中国科学院大连化学物理研究所）与科大讯飞在该试验中的角色（技术提供方/联合研发方/仅挂名）。",
+          "acceptance": "需权威登记源记录：该研究所的机构登记信息，以及科大讯飞在该中试项目中角色的一手表述（合作协议、项目公示或官方新闻稿原文）。",
+          "failover": "若无法锚定角色，则退回 c9 已有证据，仅记录媒体转载口径，不升级为已证实。"
+        }
+      ],
+      "searchHints": [
+        "中国科学院大连化学物理研究所 智能化工大模型3.0Pro 中试装置 试验",
+        "科大讯飞 智能化工大模型 中试 应用",
+        "智能化工大模型3.0Pro 中试装置 2026年9月"
+      ],
+      "sideTargets": [
+        "c11",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封 rumor 载明主体为科大讯飞，watchFocus 为\"竞品动态\"，summary 为\"竞品动态:中国科学院大连化学物理研究所联合科大讯飞、阿里云发布智能化工大模型3.0Pro,作为国内化工行业首个大模型的迭代升级版本正式对外发布\"[1][2][3][4][5]。\n\n关于主体标识与招投标字段，目前尚未核实：信封 rumor 未提供 subjectCreditCode（字段为空字符串），亦未提供 tender 字段（值为 null）[2][3][4][5][6]。\n\n关于信号定性，目前尚未核实：解读将本信号定性为\"竞情\"，理由为信封 kind 为 rumor、watchFocus 为\"竞品动态\"、主体为科大讯飞，属竞争对手动态[2][3][4][5][6]。\n\n关于假设种子标签，目前尚未核实：解读选定的假设种子标签为\"真实经营动态\"与\"新方向扩张\"[2][3][4][5][6]。\n\n本节所涉两条假设方向中，\"真实经营动态：科大讯飞实际参与研发并发布\"已浮现且为主导方向（verified 2、contradicted 0、pending 4、score 2）；\"新方向扩张：科大讯飞借化工垂直大模型切入新赛道\"已浮现但非主导（verified 0、contradicted 0、pending 4、score 0）。两条方向的待核实项均多于已证实项，相关判定有待后续证据补充。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**发布时间与主体。** 线索 k3 与 k4 均载明\"8月31日，由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布\"，发布时间标注为 2026-08-31 [1][2][3][4][5]。\n\n**中试应用。** 线索 k1 与 k2 均载明\"9月2日，中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作\"，发布时间标注为 2026-09-03 [1][2][5][6][3]。\n\n**稿件同源与平台分布。** 线索 k1、k2、k3、k4 标题均为\"我国化工行业首个大模型发布新版本\"，正文内容为同一底稿的转载，仅发布平台与发布时间不同（k4 2026-08-31 16:00 新华社、k3 2026-08-31 16:16 金台资讯、k1 2026-09-03 09:13 环球网、k2 2026-09-03 09:34 光明网）[5][6]。\n\n**来源渠道属性。** 关于线索 k1、k2、k3、k4 的 authorType 字段均为\"媒体\"、来源分别为环球网、光明网、金台资讯、新华社、均非企业或研究机构的一手发布渠道一节，目前尚未核实 [5][6]。\n\n**时间先后与电头差异。** 关于线索 k3 与 k4 的发布时间（2026-08-31 16:00 与 16:16）早于线索 k1 与 k2 的发布时间（2026-09-03 09:13 与 09:34），且 k3/k4 正文含\"新华社沈阳8月31日电\"电头、k1/k2 正文无电头一节，目前尚未核实 [5][6]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n关于智能化工大模型3.0Pro 的研发主体，线索 k3 与 k4 载明该模型由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发，该说法目前尚未核实 [1][2][3][4][5]。就发布主体与研发参与方的身份区分，线索 k3 与 k4 载明发布主体为中国科学院大连化学物理研究所，科大讯飞与阿里云为联合研发方而非发布主体，该说法目前尚未核实 [1][2][3][4][5]。\n\n关于版本沿革，线索 k3 与 k4 载明智能化工大模型3.0Pro 是“国内化工行业首个大模型的迭代升级版本”，即存在一个被迭代的前代版本，该说法目前尚未核实 [5][6][2][3][4]。\n\n关于发布时点，线索 k3 与 k4 载明智能化工大模型3.0Pro 于 2026-08-31 正式对外发布，该发布状态在 2026-08-31 至 2026-09-03 期间持续被媒体报道，该说法目前尚未核实 [1][2][3][4][5]。\n\n关于应用状态，线索 k1 与 k2 载明中试装置正在使用应用智能化工大模型3.0Pro 开展试验工作，该试验状态在 2026-09-02 时点成立，该说法目前尚未核实 [1][2][5][6][3]。\n\n已可核实的一项事实为文本载明状态：线索 k1 与 k2 正文在“由中国科学院大连化学物理研究所联”与“由中国科学院大连化学物理研究所联合科大讯飞、阿”处截断，未完整载明联合研发方全称 [1][2][3][4][5]。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "补充核查一手信源:向科大讯飞/阿里云/大连化物所官方渠道(企业公告、官网新闻、公众号)核实智能化工大模型3.0Pro 的联合研发方身份与发布主体,确认科大讯飞是共同研发方还是仅技术供应方,并核实是否存在被迭代的前代版本及其参与方。",
+          "rationale": "现有全部线索均为媒体转载同一底稿,缺少官方发布原文或企业公告等一手信源;c9(联合研发关系)与c13(发布主体与研发参与方身份)均处待证实状态,而这两条正是主导假设\"真实经营动态\"与次假设\"新方向扩张\"的可区分 claim。在核实前,不宜将科大讯飞参与研发视为既定事实。",
+          "basisClaimIds": [
+            "c8",
+            "c9",
+            "c13",
+            "c15"
+          ],
+          "hypothesisLabel": "真实经营动态:科大讯飞实际参与研发并发布"
+        },
+        {
+          "action": "跟踪中试应用与后续机会:持续监测该中试装置的试验进展、是否形成可复制落地案例,以及化工行业其他主体(园区、化工企业)的采购/合作动向,评估本企业在该赛道的参与方式与联合伙伴选择。",
+          "rationale": "c6 已证实\"9月2日,中国科学院大连化学物理研究所工作人员在使用应用智能化工大模型3.0Pro的中试装置开展试验工作\",但 c12(中试装置实际使用状态)仍待证实,应用深度与商业化路径不明。建议以中试落地进展为观察窗口,判断是否出现可对接的商机,前提是 c12 后续得到证实。",
+          "basisClaimIds": [
+            "c6",
+            "c12"
+          ],
+          "hypothesisLabel": "真实经营动态:科大讯飞实际参与研发并发布"
+        },
+        {
+          "action": "风险缓释与竞争定位:将科大讯飞在化工垂直大模型方向的动向纳入竞品跟踪清单,评估其若形成行业标杆案例对本企业客户关系与投标资格的潜在挤压,并预先梳理本企业可差异化的能力点。",
+          "rationale": "c1 已证实信封将本信号定性为\"竞品动态\"、主体为科大讯飞;c5 已证实\"8月31日,由中国科学院大连化学物理研究所联合科大讯飞、阿里云等单位共同研发的智能化工大模型3.0Pro正式对外发布\"。但\"新方向扩张\"假设当前 verified=0、pending=4,是否属新赛道切入尚未证实,故仅作跟踪与预案,不据此调整既定策略。",
+          "basisClaimIds": [
+            "c1",
+            "c5"
+          ],
+          "hypothesisLabel": "新方向扩张:科大讯飞借化工垂直大模型切入新赛道"
+        },
+        {
+          "action": "补充核查信息完整性:针对线索正文截断问题,回溯新华社/金台资讯/环球网/光明网原文,补全\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"之后的联合研发方全称,并核实发布时间线(8月31日发布 vs 9月3日报道)以确认事件时序。",
+          "rationale": "c16 已证实线索正文在\"由中国科学院大连化学物理研究所联合科大讯飞、阿\"处截断,联合研发方全称不完整;c14(发布时间先后与电头差异)待证实。信息不完整会直接影响对参与方范围与事件性质的判断,属低成本高价值的核查动作。",
+          "basisClaimIds": [
+            "c16",
+            "c14",
+            "c7"
+          ],
+          "hypothesisLabel": "真实经营动态:科大讯飞实际参与研发并发布"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1007 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "竞情",
+      "reason": "信封 kind 为 rumor，subjectName 为「苹果公司」，watchFocus 为「核实苹果公司该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响」，线索内容为苹果 iPhone 15 Pro 及后续机型国行版备案新增大模型编号（Shanghai-AppleZhiNeng-202506160057、Shanghai-TongYiWanXiang-202410090024、ZheJiang-TongYiQianWen-20230901），并提及「阿里千问将作为 AI 能力集成至 Apple 智能」，属于对竞争对手（苹果公司）产品与生态动态的监测，而非招标机会或主体负面异动，故定性为竞情。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "信源讹传"
+      ],
+      "basisGaps": [
+        "该传闻仅由 IT之家转述「小伙伴反馈」及备案编号，缺少网信中国等官方备案公告原文与发布时间，需先补齐官方信源核实备案真实性",
+        "信封未提供 subjectCreditCode，需先补齐苹果公司（或苹果技术开发（上海）有限公司）统一社会信用代码以锁定主体",
+        "线索未说明监测企业与苹果公司/阿里的既有业务关系，需先补齐双方历史合作与竞争基线"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：信号类型为 rumor，主体为苹果公司，信号时间为 2026-10-14T05:51:51+00:00，摘要为苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号 Apple 智能、通义万相、通义千问，且未附招标信息。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "信封基础字段聚合复述，是全部推理的地基，但本身不含调查增量。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "解读将本信号定性为「竞情」，理由为线索内容属对竞争对手苹果公司产品与生态动态的监测，而非招标机会或主体负面异动。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性复述，决定后续调查方向（竞情而非商机），但可由解读文本直接核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "线索 cnt_7ea07b4f4cadf535f964ce40 记载：苹果 iPhone 15 Pro / Pro Max 及后续机型（含 iPhone Air、iPhone Duo）于 9 月 29 日国行备案换证，增加大模型备案编号 Shanghai-AppleZhiNeng-202506160057、Shanghai-TongYiWanXiang-202410090024、ZheJiang-TongYiQianWen-20230901，而 iPhone 15 与 iPhone 15 Plus 未更新备案。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "核心事实断言，是全部假设的锚点，若为假则整条信号崩塌。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "线索 cnt_6343ef0d767a269ba01a56dc 记载：iPhone Duo 折叠屏手机国行版（型号 A3721）于 9 月 2 日获得试用批文许可证，并于 9 月 29 日换证增加搭载的大模型备案编号。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "与 c3 同稿不同机型，补充 Duo 的备案时间线，支撑核心事实。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "线索记载：网信中国公众号今年 7 月发布 7 款提供手机端侧生成式人工智能服务已备案信息公告，其中苹果技术开发（上海）有限公司的「Apple 智能」大模型于 2026 年 7 月 8 日备案，适用场景为苹果手机。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "官方备案公告的转述，是核实备案真实性的关键中间信源，但仍是二手转述。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果技术开发（上海）有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "线索记载：据证券时报报道，阿里巴巴称阿里千问将作为 AI 能力集成至 Apple 智能，为 iOS、iPadOS、macOS 和 visionOS 的中国用户带来智能体验。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "涉及苹果与阿里的合作声明，是关系类假设的文本依据，但仅为媒体转述。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司",
+            "阿里巴巴"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "线索记载：iPhone Duo 是苹果首款折叠屏手机，国行 10 月 16 日晚 8 点开启预购，10 月 23 日正式发售，定价 15999 元起。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "带明确时间窗口的产品上市状态，时效衰减快，但属线索自述。",
+          "hypothesisIds": [],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "线索 cnt_7ea07b4f4cadf535f964ce40 与 cnt_6343ef0d767a269ba01a56dc 同题同文转载，发布时间分别为 2026-10-14T05:51:51Z 与 2026-10-14T05:33:40Z，相差约 18 分钟。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 2,
+          "priorityReason": "同稿合并后的时间线记载，信息量低但可核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "苹果 iPhone 15 Pro 及后续机型国行版于 2026 年 9 月 29 日完成的备案换证，可在网信中国等官方备案公告中查到对应记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "真实性方向的世界断言，直接裁定核心事实真伪，卡住全部假设。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "网信中国 2026 年 7 月公告中「Apple 智能」大模型备案主体为苹果技术开发（上海）有限公司，且备案日期为 2026 年 7 月 8 日。",
+          "category": "实体",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "锁定备案主体身份，是核实备案真实性与主体归属的前提。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果技术开发（上海）有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "阿里巴巴与苹果公司之间存在经双方官方确认的 AI 能力集成合作关系（千问集成至 Apple 智能）。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "当事方关系方向的世界断言，是区分「真实合作」与「信源讹传」的关键。",
+          "hypothesisIds": [
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "苹果公司",
+            "阿里巴巴"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "苹果公司近两年在中国大陆有端侧生成式 AI 服务备案及本地化合规的既往公开记录。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "当事方历史方向的世界断言，用于判断本次备案是否符合其一贯行为 pattern。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "若备案属实且千问集成落地，国行版 iPhone 的 AI 功能上线将改变中国手机端侧 AI 服务竞争格局，对本企业构成可量化的竞争影响。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响与后果方向的世界断言，结论节依赖，需外部市场数据裁定。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司",
+            "阿里巴巴"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "苹果公司或苹果技术开发（上海）有限公司就本次备案换证或千问集成发布过官方声明或更正、撤销公告。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "真实性方向的补充断言，官方声明/更正的有无可直接区分真实动态与讹传。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司",
+            "苹果技术开发（上海）有限公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "苹果公司此前在中国市场有过产品备案信息先于官方发布被媒体披露、随后被官方确认或修正的先例。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "当事方历史 pattern 的世界断言，用于评估「小伙伴反馈」类信源的可靠性。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "苹果公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "真实经营动态",
+          "description": "苹果国行版 iPhone 确于 2026-09-29 完成大模型备案换证，备案编号真实有效，属正常合规推进。成立条件：官方备案公告可查、备案主体与编号一致。可区分 claim：c9（官方备案记录是否存在）、c10（备案主体身份）。",
+          "claimIds": [
+            "c3",
+            "c4",
+            "c5",
+            "c9",
+            "c10",
+            "c12"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "新方向扩张",
+          "description": "苹果通过与阿里千问集成，在中国市场扩张端侧 AI 能力，形成新的竞争方向。成立条件：双方官方确认合作、集成落地可验证。可区分 claim：c11（合作是否经官方确认）、c13（竞争影响是否可量化）。",
+          "claimIds": [
+            "c3",
+            "c4",
+            "c6",
+            "c11",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "信源讹传",
+          "description": "备案编号或换证信息系「小伙伴反馈」误传、拼接或旧闻重发，官方并无对应记录或已更正。成立条件：官方备案公告查无此记录，或苹果/网信部门发布更正。可区分 claim：c9（官方记录是否存在）、c14（有无官方声明或更正）、c15（既往披露先例）。若上述 claim 均无法取得，需补网信中国备案公告原文与苹果官方声明才能区分。",
+          "claimIds": [
+            "c3",
+            "c5",
+            "c9",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "网信中国 2026 年 7 月及 9 月备案公告原文及发布时间为何？是否包含 Shanghai-AppleZhiNeng-202506160057 等三个编号？",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "苹果技术开发（上海）有限公司的统一社会信用代码及备案主体资质为何？",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "阿里巴巴或苹果是否就千问集成至 Apple 智能发布过官方新闻稿或财报披露？",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "监测企业与苹果公司/阿里巴巴的既有业务关系与竞争基线为何？",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "iPhone Duo 国行预购与发售是否按期发生，有无延期或取消公告？",
+          "relatedClaimId": "c7"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 苹果公司;统一信用代码 (未提供);事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问;主要来源 other;信号识别时间 2026-10-14T05:51:51+00:00",
+          "reason": "该证据为信号层信封元数据，逐项载明信号类型 rumor、主体苹果公司、信号识别时间 2026-10-14T05:51:51+00:00 及摘要内容，与 claim 所述信封要素一致；但该证据未提及招标信息，claim 中“未附招标信息”部分无直接锚点，仅整体上支持信封要素的陈述。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据，与 claim 所述信封要素吻合，但属单一来源（谱系根 signal_layer），无独立来源印证，且“未附招标信息”无直接证据支撑，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "支持",
+          "quote": "监测主体 苹果公司",
+          "reason": "信封元数据明确监测主体为苹果公司，事件摘要为苹果 iPhone 国行版备案大模型编号，监测重点为核实苹果公司该传闻是否属实、评估对监测企业苹果公司的影响，与 claim 所述「线索内容属对竞争对手苹果公司产品与生态动态的监测」一致；但该证据未直接出现「竞情」定性字样，仅支撑监测对象与内容属性。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据，可支撑监测对象为苹果公司及其产品动态，但未直接载明「竞情」定性及「非招标机会或主体负面异动」的排除理由，且为单一来源，故意见为待证实。",
+      "subclaim": {
+        "text": "线索内容属对苹果公司产品与生态动态的监测。",
+        "evidenceIds": [
+          "evt_rumor_apple_llm_filing_r3:E3"
+        ],
+        "reason": "证据原文载明监测主体为苹果公司、事件摘要涉及其产品大模型备案、监测重点为核实该传闻并评估影响，可逐字蕴含该收窄断言；「竞情」定性与排除性理由不在证据内，故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "支持",
+          "quote": "苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该信封元数据摘要与 claim 的核心内容（iPhone 15 Pro 及后续机型国行备案大模型编号 Apple 智能、通义万相、通义千问）一致，但未提及 9 月 29 日换证日期、具体备案编号字符串，也未提及 iPhone 15 / 15 Plus 未更新，仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封元数据（内部检测、可信度中、来源 other），仅概括性提及备案大模型编号，未覆盖 claim 中的具体日期、备案编号全串及 iPhone 15/15 Plus 未更新的细节，且无独立来源印证，不足以证实。",
+      "subclaim": {
+        "text": "苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+        "evidenceIds": [
+          "evt_rumor_apple_llm_filing_r3:E3"
+        ],
+        "reason": "该证据原文逐字蕴含此收窄断言，剥离了日期、具体编号串与 iPhone 15/15 Plus 未更新等证据未覆盖的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "无关",
+          "quote": "事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该证据仅为信号层信封元数据，摘要涉及 iPhone 15 Pro 及后续机型的大模型备案编号，未提及 iPhone Duo 折叠屏、型号 A3721、9 月 2 日试用批文许可证或 9 月 29 日换证，无法支持或反驳 claim 的任何具体联结。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层元数据，内容与 claim 所述机型、型号、批文与换证日期均无对应，不构成印证也不构成矛盾，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "无关",
+          "quote": "事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该证据仅为信号层信封元数据，只记录监测主体、事件摘要与待核实事项，未包含网信中国公众号公告、7 款备案名单、备案日期 2026 年 7 月 8 日或适用场景为苹果手机等任何具体事实，无法支持或反驳 claim 的任何联结。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层元数据证据，其自身即标注为待核实的传闻线索，未提供公告原文或备案细节，claim 所载的发布主体、发布时间、款数、备案日期与适用场景均无证据支撑，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "无关",
+          "quote": "事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该证据仅为信号层信封元数据，记录的是国行版备案大模型编号的传闻摘要，并未提及证券时报报道、阿里巴巴的声明，也未提及阿里千问集成至 Apple 智能并覆盖 iOS、iPadOS、macOS、visionOS 中国用户，因此不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层元数据证据，未包含 claim 所述证券时报报道及阿里巴巴声明的原文内容，无法印证或反驳，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "无关",
+          "quote": "事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该证据是信号层信封元数据，内容涉及苹果国行版大模型备案编号与监测任务说明，未提及 iPhone Duo 折叠屏手机、预购/发售时间或定价，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条信号层元数据证据，与 claim 所述折叠屏机型、预购发售时间及定价均无实质关联，无任何证据支撑或反驳，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "网信中国官方备案公告中是否存在苹果 iPhone 15 Pro 及后续机型国行版于 2026-09-29 换证、增加大模型备案编号的对应记录",
+          "acceptance": "需权威登记源（网信中国/网信办备案公告页面）正文级记录，能读到备案主体、备案编号与日期字段，且与线索所述编号 Shanghai-AppleZhiNeng-202506160057 等可对应",
+          "failover": "若官方公告页检索不到，改查网信中国公众号历史公告原文或省级网信办备案公示，仍无则转 c14 查苹果官方声明/更正"
+        },
+        {
+          "gap": "备案主体身份：Apple 智能大模型备案主体是否为苹果技术开发（上海）有限公司、备案日期是否为 2026-07-08",
+          "acceptance": "需权威登记源记录级证据（公告正文含主体全称与日期），可与 c10 逐字比对",
+          "failover": "若公告仅列编号不列主体，改查企业登记信息或苹果官方渠道交叉印证，仍缺则标注 c10 无法证实"
+        }
+      ],
+      "searchHints": [
+        "网信中国 生成式人工智能服务 已备案 公告 2026年7月",
+        "Apple 智能 大模型 备案 苹果技术开发（上海）有限公司",
+        "Shanghai-AppleZhiNeng-202506160057 备案"
+      ],
+      "sideTargets": [
+        "c10",
+        "c5"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c16",
+          "text": "浙江省网信办官网（www.zjwx.gov.cn）发布的《浙江省生成式人工智能服务已备案信息公告（2026年2月28日）》中，可查到与苹果公司或苹果技术开发（上海）有限公司相关的生成式人工智能服务备案条目。",
+          "category": "备案核查",
+          "parent": "c10",
+          "priority": 4,
+          "entityNames": [
+            "浙江省网信办",
+            "苹果技术开发（上海）有限公司"
+          ],
+          "hypothesisLinks": [
+            "c10",
+            "c12"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "浙江省网信办官网公告页所列生成式人工智能服务备案公告的发布日期序列中，包含 2026-02-28 这一日期。",
+          "category": "公开记录",
+          "parent": "c9",
+          "priority": 2,
+          "entityNames": [
+            "浙江省网信办"
+          ],
+          "hypothesisLinks": [
+            "c9"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "江苏网信网（www.jswx.gov.cn）公开页面中可查到涉及生成式人工智能服务备案或大模型备案的公告条目。",
+          "category": "备案核查",
+          "parent": "c9",
+          "priority": 3,
+          "entityNames": [
+            "江苏网信网"
+          ],
+          "hypothesisLinks": [
+            "c9",
+            "c12"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "西藏自治区党委网信办官网（wxb.xzdw.gov.cn）信息化栏目在 2026-03-13 发布过标题含「AI算力规模战」「国产集群」「高速互联」的页面。",
+          "category": "公开记录",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "中共西藏自治区委员会网络安全和信息化委员会办公室"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "地纬智能科技股份有限公司官网（www.dareway.com.cn）新闻中心栏目在 2026-02 至 2026-03 期间发布过公司会议类新闻，标题含「安全生产“开工第一课”专题会议」与「五届二次职工代表大会第二次全体会议」。",
+          "category": "公开记录",
+          "parent": null,
+          "priority": 1,
+          "entityNames": [
+            "地纬智能科技股份有限公司"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "省级网信办生成式人工智能服务备案公告发布主体",
+          "criteria": {
+            "description": "以省级（含自治区）党委网信办官方网站为发布渠道，公开发布生成式人工智能服务已备案信息公告的机构",
+            "observedRoots": [
+              "www.zjwx.gov.cn",
+              "www.jswx.gov.cn",
+              "wxb.xzdw.gov.cn"
+            ],
+            "verification": "逐站核查是否存在标题含「生成式人工智能服务已备案信息公告」的页面及其发布日期"
+          },
+          "members": [
+            "浙江省网信办",
+            "江苏网信网",
+            "中共西藏自治区委员会网络安全和信息化委员会办公室"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "支持",
+          "quote": "rumor 信封元数据:监测主体 苹果公司;统一信用代码 (未提供);事件摘要:苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问;主要来源 other;信号识别时间 2026-10-14T05:51:51+00:00",
+          "reason": "该证据逐项载明信号类型 rumor、主体苹果公司、信号时间 2026-10-14T05:51:51+00:00 与摘要内容，与 claim 所述信封要素一致；但未提及招标信息的有无，仅部分覆盖。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E4",
+          "direction": "无关",
+          "quote": "地纬 智能 科技股份 有限公司 召开安全生产“开工第一课”专题会议",
+          "reason": "内容为地纬智能科技的公司会议新闻，与苹果公司信封元数据无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "为浙江省生成式人工智能备案公告列表页，未涉及苹果公司或本 claim 的信封要素。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一相关证据 E3 为信号层信封元数据，属单一来源（lineage_root signal_layer），且未覆盖“未附招标信息”这一要素；E4、E5 无关，无独立来源印证，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E4",
+          "direction": "无关",
+          "quote": "地纬 智能 科技股份 有限公司 召开安全生产“开工第一课”专题会议",
+          "reason": "该证据内容为地纬智能科技股份有限公司的会议新闻，与网信中国2026年7月公告中「Apple 智能」大模型备案主体及备案日期无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "该证据为浙江省2026年2月28日生成式人工智能服务已备案信息公告，既非网信中国2026年7月公告，也未涉及「Apple 智能」备案主体或2026年7月8日备案日期。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与 claim 所述备案主体及备案日期无关，未提供任何支持或反驳信息，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E4",
+          "direction": "无关",
+          "quote": "新闻中心NEWS CENTER032026-03地纬 智能 科技股份 有限公司 召开安全生产“开工第一课”专题会议",
+          "reason": "该证据内容为地纬智能科技股份有限公司的会议新闻，与阿里巴巴和苹果的 AI 集成合作无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E7",
+          "direction": "无关",
+          "quote": "打赢AI算力规模战,推动国产集群“高速互联” 技术 发展",
+          "reason": "该证据内容为 AI 算力与网络安全提示类新闻，未涉及阿里巴巴与苹果的合作关系。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均与 claim 无关，未提供任何关于阿里巴巴与苹果 AI 集成合作及其官方确认的信息，claim 仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "该证据仅为浙江省生成式AI服务备案公告的标题与日期片段，正文未提及苹果公司，也未涉及中国大陆端侧生成式AI服务备案或本地化合规记录，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为浙江省备案公告的标题片段，未出现苹果公司相关内容，既不能印证也不能否定 claim，信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "该证据仅为浙江省生成式人工智能服务备案公告的标题与日期片段，未提及苹果、千问、iPhone 或端侧 AI 竞争格局，无法支持或反驳 claim 的任何联结。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据是备案公告标题片段，既未证实备案内容涉及苹果/千问集成，也未提供任何关于竞争格局或可量化竞争影响的信息，claim 整体仍待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E4",
+          "direction": "无关",
+          "quote": "新闻中心NEWS CENTER032026-03地纬 智能 科技股份 有限公司 召开安全生产“开工第一课”专题会议",
+          "reason": "该证据为地纬智能科技股份有限公司的会议新闻，与苹果公司或苹果技术开发（上海）有限公司是否就备案换证或千问集成发布官方声明、更正或撤销公告无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "该证据为浙江省生成式人工智能服务已备案信息公告的标题页，未提及苹果公司或苹果技术开发（上海）有限公司的任何官方声明、更正或撤销公告，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内两条证据均与 claim 主题无关：一条为企业会议新闻，一条为浙江省备案信息公告标题页，均未涉及苹果公司或苹果技术开发（上海）有限公司就本次备案换证或千问集成发布官方声明、更正或撤销公告。无支持亦无矛盾证据，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "该证据仅为浙江省生成式人工智能服务备案信息公告的标题与日期片段，未提及苹果公司，也未涉及任何产品备案信息先于官方发布被媒体披露、随后被官方确认或修正的先例，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条低可信度证据，内容为浙江省生成式人工智能服务备案公告的标题片段，与苹果公司在中国市场的产品备案先例无实质关联，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E3",
+          "direction": "支持",
+          "quote": "苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号：Apple 智能、通义万相、通义千问",
+          "reason": "该信封元数据提到 Apple 智能已备案，与 claim 中「Apple 智能」大模型备案的核心断言方向一致；但未提及网信中国公众号、7 款、2026 年 7 月 8 日等细节，且属信号层内部检测，仅部分支撑。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E4",
+          "direction": "无关",
+          "quote": "地纬 智能 科技股份 有限公司 召开安全生产“开工第一课”专题会议",
+          "reason": "内容为企业安全生产会议新闻，与苹果大模型备案无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日)",
+          "reason": "为浙江省 2026 年 2 月的备案公告页面，未涉及网信中国 7 月公告或 Apple 智能备案。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E6",
+          "direction": "无关",
+          "quote": "全省 网信 办主任会议: 2026年 江苏网信工作这样干",
+          "reason": "为江苏网信工作会议新闻，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E7",
+          "direction": "无关",
+          "quote": "打赢AI算力规模战,推动国产集群“高速互联” 技术 发展",
+          "reason": "为 AI 算力技术新闻，与苹果大模型备案无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E3 一条信号层内部检测提及 Apple 智能备案，未提供网信中国公众号原文、7 款清单及 2026 年 7 月 8 日备案日期等关键细节，其余证据均无关，不足以证实 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_rumor_apple_llm_filing_r3:E5",
+          "direction": "无关",
+          "quote": "浙江省 生成式人工智能服务 已备案信息公告(2026年2月28日) 2026-02-28",
+          "reason": "该证据是浙江省2026年2月28日发布的生成式人工智能服务已备案信息公告，与苹果 iPhone 15 Pro 及后续机型国行版于2026年9月29日完成的备案换证无关，既不支持也不矛盾。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据是浙江省2026年2月28日的生成式人工智能服务备案公告，与 claim 所指的 iPhone 15 Pro 及后续机型国行版备案换证及网信中国官方公告记录无关，无法印证或推翻 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c9 需要官方备案公告原文佐证：苹果 iPhone 15 Pro 及后续机型国行版 2026-09-29 换证记录是否存在于网信中国/省级网信办公告中",
+          "acceptance": "需权威登记源记录：网信中国或省级网信办官网公告页面正文级证据，含备案主体、备案编号（Shanghai-AppleZhiNeng-202506160057 等）与日期字段",
+          "failover": "若网信中国主站检索不到，改查省级网信办（浙江/江苏/西藏）备案公告栏目逐站核查；仍无则记录为查无并转 c10 主体身份核查"
+        },
+        {
+          "gap": "若公告存在，需核对公告中备案主体与编号是否与线索记载一致（c10 主体身份）",
+          "acceptance": "需页面正文级证据：公告中「Apple 智能」备案主体为苹果技术开发（上海）有限公司、备案日期 2026-07-08 的原文片段",
+          "failover": "若公告主体名称不一致或缺失，登记为口径差异并触发 c10 重述"
+        }
+      ],
+      "searchHints": [
+        "网信中国 生成式人工智能服务已备案信息公告 2026年7月",
+        "Apple 智能 备案 苹果技术开发（上海）有限公司",
+        "iPhone 15 Pro 大模型备案编号 Shanghai-AppleZhiNeng"
+      ],
+      "sideTargets": [
+        "c10",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c10",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c9 已连续两轮（第 1 轮查工具、第 2 轮 explore）作为主目标且名下证据数无增长，按停与换纪律本轮禁止再选 c9；需转向同节 S2 中卡住 h1/h3 区分的备案主体身份缺口 c10。",
+          "acceptance": "确认 c9 名下证据数在台账中仍为 1 且无新增，c10 为未决且未被近两轮选为主目标。",
+          "failover": "若 c9 证据数已增长则回选 c9；若 c10 已被裁定则改选 c14。"
+        },
+        {
+          "gap": "网信中国 2026 年 7 月公告中「Apple 智能」大模型备案主体是否为苹果技术开发（上海）有限公司、备案日期是否为 2026 年 7 月 8 日，需点进公告详情页核对原文。",
+          "acceptance": "需页面正文级证据：网信中国（或省级网信办）公告页面正文中同时出现「Apple 智能」「苹果技术开发（上海）有限公司」「2026 年 7 月 8 日」的连续原文片段。",
+          "failover": "若网信中国站点不可达或公告已下线，改查省级网信办同题公告页或权威转载全文，仍无则登记为查无并转 c14。"
+        },
+        {
+          "gap": "在锚定备案主体身份后，核对备案编号 Shanghai-AppleZhiNeng-202506160057 是否与公告所列编号一致，以支撑 h1「备案编号真实有效」的成立条件。",
+          "acceptance": "需权威登记源记录：公告正文或备案系统页面中出现与线索完全一致的编号字符串。",
+          "failover": "若编号不一致或查无，则作为 h3「信源讹传」的正面证据登记，并转 c14 查官方更正声明。"
+        }
+      ],
+      "searchHints": [
+        "网信中国 生成式人工智能服务已备案信息公告 2026年7月 Apple 智能",
+        "苹果技术开发（上海）有限公司 大模型备案 Shanghai-AppleZhiNeng-202506160057",
+        "生成式人工智能服务备案 苹果手机 适用场景 公告"
+      ],
+      "sideTargets": [
+        "c14",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c9",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "网信中国或省级网信办官方备案公告中是否存在 2026-09-29 苹果 iPhone 15 Pro 及后续机型国行版大模型备案换证记录（对应备案编号 Shanghai-AppleZhiNeng-202506160057 等）",
+          "acceptance": "需权威登记源（网信中国/省级网信办官网）页面正文级证据，页面须载明备案主体、备案编号与换证日期，且编号与线索记载一致",
+          "failover": "若网信中国主站无对应公告，转查省级网信办（浙江/上海/江苏）备案公告栏目；若仍无，记录为查无并转 c14 查官方更正/撤销声明"
+        },
+        {
+          "gap": "若官方公告可查，核对公告中备案主体是否为苹果技术开发（上海）有限公司、备案日期是否为 2026-07-08（与 c10 交叉验证）",
+          "acceptance": "需公告正文中主体名称与日期字段的逐字记录，与 c10 文本一致或明确不一致",
+          "failover": "若公告仅列编号不列主体，则 c10 维持待证实，转查苹果官方声明或企业登记信息"
+        }
+      ],
+      "searchHints": [
+        "网信中国 生成式人工智能服务已备案信息公告 2026年9月",
+        "Apple 智能 备案编号 Shanghai-AppleZhiNeng-202506160057",
+        "苹果 iPhone 15 Pro 国行 大模型备案 换证 2026-09-29"
+      ],
+      "sideTargets": [
+        "c10",
+        "c14"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号的信封信息载明：信号类型为 rumor，主体为苹果公司，信号时间为 2026-10-14T05:51:51+00:00，摘要为苹果 iPhone 15 Pro 及后续机型国行版备案大模型编号 Apple 智能、通义万相、通义千问，且未附招标信息 [1][2][3]。\n\n解读环节将本信号定性为「竞情」，理由为线索内容属对竞争对手苹果公司产品与生态动态的监测，而非招标机会或主体负面异动 [1]。\n\n关于苹果公司近两年在中国大陆的端侧生成式 AI 服务备案及本地化合规既往公开记录，目前尚未核实 [3]。关于苹果公司此前在中国市场是否存在产品备案信息先于官方发布被媒体披露、随后被官方确认或修正的先例，目前亦尚未核实 [3]。上述两项背景事实的缺口，构成本节对主体既往行为模式判断的主要不确定性。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**备案事实。** 线索记载：网信中国公众号今年 7 月发布 7 款提供手机端侧生成式人工智能服务已备案信息公告，其中苹果技术开发（上海）有限公司的「Apple 智能」大模型于 2026 年 7 月 8 日备案，适用场景为苹果手机 [1][2][3][4][5]。该条在台账中列为已证实。\n\n**关联方关系。** 关于阿里巴巴与苹果公司之间是否存在经双方官方确认的 AI 能力集成合作关系（千问集成至 Apple 智能），目前尚未核实 [2][5]。线索记载：据证券时报报道，阿里巴巴称阿里千问将作为 AI 能力集成至 Apple 智能，为 iOS、iPadOS、macOS 和 visionOS 的中国用户带来智能体验；该条目前尚未核实，且其证据来源为单一媒体转述 [1]。\n\n**产品时效信息。** 线索记载：iPhone Duo 是苹果首款折叠屏手机，国行 10 月 16 日晚 8 点开启预购，10 月 23 日正式发售，定价 15999 元起；该条目前尚未核实 [1]。\n\n**转载时序。** 线索 cnt_7ea07b4f4cadf535f964ce40 与 cnt_6343ef0d767a269ba01a56dc 同题同文转载，发布时间分别为 2026-10-14T05:51:51Z 与 2026-10-14T05:33:40Z，相差约 18 分钟；该条目前尚未核实，本节未附对应证据条目。\n\n**研判提示。** 上述待证实事项涉及合作确认与产品发布两类可区分 claim，在取得双方官方声明或可验证的集成落地信息前，不宜作为事实引用。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n线索 cnt_7ea07b4f4cadf535f964ce40 记载：苹果 iPhone 15 Pro / Pro Max 及后续机型（含 iPhone Air、iPhone Duo）于 9 月 29 日国行备案换证，增加大模型备案编号 Shanghai-AppleZhiNeng-202506160057、Shanghai-TongYiWanXiang-202410090024、ZheJiang-TongYiQianWen-20230901，而 iPhone 15 与 iPhone 15 Plus 未更新备案 [1]。\n\n关于上述换证是否可在官方渠道核验，目前尚未核实。有材料称，苹果 iPhone 15 Pro 及后续机型国行版于 2026 年 9 月 29 日完成的备案换证，可在网信中国等官方备案公告中查到对应记录 [2]；该说法尚未取得公告原文佐证。\n\n关于备案主体与日期，目前尚未核实。有材料称，网信中国 2026 年 7 月公告中「Apple 智能」大模型备案主体为苹果技术开发（上海）有限公司，且备案日期为 2026 年 7 月 8 日 [3][2]。\n\n关于官方表态，目前尚未核实。现有材料未显示苹果公司或苹果技术开发（上海）有限公司就本次备案换证或千问集成发布过官方声明或更正、撤销公告 [3][2]。\n\n关于 iPhone Duo 的备案情况，目前尚未核实。线索 cnt_6343ef0d767a269ba01a56dc 记载：iPhone Duo 折叠屏手机国行版（型号 A3721）于 9 月 2 日获得试用批文许可证，并于 9 月 29 日换证增加搭载的大模型备案编号 [1]。\n\n综上，本节所列换证与备案编号信息目前主要来自线索记载，官方备案公告原文与相关方声明均待补充核验，尚不足以据此确认或排除相关判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于国行版 iPhone 的 AI 功能上线对中国手机端侧 AI 服务竞争格局的影响，目前尚未核实。现有材料仅提出一项待证实判断：若备案属实且千问集成落地，国行版 iPhone 的 AI 功能上线将改变中国手机端侧 AI 服务竞争格局，并对本企业构成可量化的竞争影响 [1]。该判断以「备案属实」与「千问集成落地」两项前置条件同时成立为基础，而这两项前置条件在给定证据中均未获得证实，故本节不对竞争影响的方向、幅度或可量化程度作出结论。\n\n需说明的是，该判断所依赖的备案与集成事实，在本次台账中分别对应待核实事项；在相关官方记录与合作确认取得之前，上述竞争影响表述应维持待证实状态，不得作为事实引用。\n\n证据引用：\n[1] 若备案属实且千问集成落地，国行版 iPhone 的 AI 功能上线将改变中国手机端侧 AI 服务竞争格局，对本企业构成可量化的竞争影响。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即补充核查官方备案记录：检索网信中国 2026 年 7 月公告及 9 月 29 日换证记录原文，核对备案编号 Shanghai-AppleZhiNeng-202506160057、Shanghai-TongYiWanXiang-202410090024、ZheJiang-TongYiQianWen-20230901 与备案主体是否一致，并确认 iPhone 15 Pro 及后续机型（含 iPhone Air、iPhone Duo）的换证范围。",
+          "rationale": "当前主导假设为「真实经营动态」与「信源讹传」并列（各 2 条已证实、0 条矛盾），区分二者的关键 claim c9（官方备案记录是否存在）、c10（备案主体身份）均处待证实；c3 已证实线索载明换证与三个备案编号，c5 已证实 7 月公告中「Apple 智能」于 2026-07-08 备案，但官方原文尚未取得。本建议为后续所有动作的前提，未核实前不宜据此调整竞争判断。",
+          "basisClaimIds": [
+            "c3",
+            "c5",
+            "c9",
+            "c10"
+          ],
+          "hypothesisLabel": "真实经营动态"
+        },
+        {
+          "action": "跟踪竞品动态：将国行版 iPhone 端侧 AI 功能上线（Apple 智能 + 通义万相 + 通义千问）纳入竞品监测清单，重点跟踪 iPhone Duo 折叠屏 10 月 16 日预购、10 月 23 日发售节点及 AI 功能实际可用性，评估对本企业端侧 AI 产品定位与定价的竞争影响。",
+          "rationale": "c2 已证实本信号属竞情监测；c3 已证实换证涉及三个大模型编号，c5 已证实「Apple 智能」适用场景为苹果手机。但 c13（竞争影响是否可量化）待证实，c7（iPhone Duo 预购发售与定价）亦待证实，故竞争影响评估须以官方备案核实与产品实际落地为前提，暂不作量化结论。",
+          "basisClaimIds": [
+            "c2",
+            "c3",
+            "c5",
+            "c13",
+            "c7"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "补充核查阿里与苹果合作关系的官方口径：检索阿里巴巴与苹果公司就千问集成至 Apple 智能的官方确认或联合声明，区分「证券时报报道」与「双方官方确认」，并同步核查苹果或苹果技术开发（上海）有限公司有无就本次换证发布声明或更正。",
+          "rationale": "c6 仅为线索记载的媒体转述（待证实），c11（合作是否经官方确认）、c14（有无官方声明或更正）均待证实；c11 是「新方向扩张」假设的成立条件之一。在取得官方口径前，不宜将千问集成视为既定合作事实，也不宜据此调整联合伙伴策略。",
+          "basisClaimIds": [
+            "c6",
+            "c11",
+            "c14"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "风险缓释与信源管理：对本次信号标注「待官方核实」状态，暂不对外引用；同时核查两条同题转载（cnt_7ea07b4f4cadf535f964ce40 与 cnt_6343ef0d767a269ba01a56dc）的原始出处，避免以转载互证形成误判。",
+          "rationale": "c8 显示两条线索同题同文、发布时间相差约 18 分钟，属转载而非独立信源；c1 已证实信号类型为 rumor 且未附招标信息。在 c9、c14、c15 均待证实的情况下，「信源讹传」假设无法排除，需防止内部情报被单一转载源污染。",
+          "basisClaimIds": [
+            "c1",
+            "c8",
+            "c9",
+            "c14",
+            "c15"
+          ],
+          "hypothesisLabel": "信源讹传"
+        }
+      ]
+    }
+  }
+]

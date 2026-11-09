@@ -1,0 +1,25 @@
+{
+  "kind": "rumor",
+  "eventId": "evt_news_e6b0586431959dc8e455239b",
+  "tender": null,
+  "rumor": {
+    "subjectName": "OPPO",
+    "subjectCreditCode": "",
+    "summary": "OnePlus 15 vs OnePlus 16: What are the upgrades?",
+    "source": "other",
+    "signalTime": "2026-10-13T03:31:53+00:00",
+    "watchFocus": "核实OPPO该传闻是否属实;确认官方信源与发布时间;评估对监测企业苹果公司的影响。",
+    "clues": [
+      {
+        "clueId": "rss_b70d333935dbb5747137711e",
+        "source": "Gizmochina",
+        "platform": "gizmochina",
+        "title": "OnePlus 15 vs OnePlus 16: What are the upgrades?",
+        "content": "Add GIZMOCHINA as Preferred Source on Google\nAs an Amazon Associate, Gizmochina earns from qualifying purchases. Links on this page may earn us a commission at no extra cost to you.\nThe OnePlus 16 brings several major hardware changes over the OnePlus 15, including a new 2nm Snapdragon chipset, a 9,000mAh battery, a 200MP main camera, and a display that supports a 165Hz refresh rate across the system. OnePlus has also updated the phone’s gaming hardware, cooling system, and software, although some features remain unchanged from the previous generation.\nThe two phones share a similar design, with a 6.78-inch flat display, narrow bezels, and a flat-sided frame. However, the OnePlus 16 makes a few trade-offs alongside its upgrades. Wired charging drops from 120W to 100W, while the periscope telephoto camera moves from 3.5x to 3x optical zoom.\nFor OnePlus 15 owners, the question is whether the larger battery, newer processor, and camera changes justify an upgrade. Here’s a detailed look at how the OnePlus 16 compares with the OnePlus 15 and what has changed between the two generations.\nThe processor is one of the biggest differences between the two phones. The OnePlus 15 uses Qualcomm’s Snapdragon 8 Elite Gen 5, a 3nm chipset with two prime cores clocked at up to 4.6GHz. The OnePlus 16 moves to the Snapdragon 8 Elite Extreme Gen 6, built on a 2nm process, with two prime cores reaching 5.0GHz and six performance cores running at up to 4.0GHz.\nThe new chip also uses an all-big-core CPU design and introduces Adreno Matrix Cores for graphics features such as upscaling and frame generation. Moving to a smaller manufacturing process can improve power efficiency, although the actual gains depend on how the chip performs under different workloads.\nOnePlus has also updated its Wind Chaser Game Core. The first-generation system on the OnePlus 15 supports up to 165fps in compatible titles, while the newer version on the OnePlus 16 is rated for 185fps. OnePlus says the phone averaged 185fps in Delta Force during a three-hour test at high graphics settings. Actual results will depend on the game, settings, and operating temperature.\nHigher frame rates and sustained performance put more pressure on a phone’s cooling system, so OnePlus has revised the thermal hardware alongside the new processor.\nThe OnePlus 15 uses the Glacier cooling system, which combines a vapor chamber with an aerogel insulation layer. The OnePlus 16 gets an updated setup with a zoned vapor chamber, revised thermal gel, and a graphite layer rated at 2,100 W/m·K.\nOnePlus claims the new vapor chamber is 40% more effective and the thermal gel is 50% better than before. The updated layout also directs heat away from areas where users typically hold the phone during landscape gaming. The company has retained the general approach of insulating the frame while improving heat dissipation around the processor.\nThe OnePlus 15 already has a high-refresh-rate display, but its 165Hz mode is primarily avail",
+        "url": "https://www.gizmochina.com/2026/10/13/oneplus-15-vs-oneplus-16-what-are-the-upgrades/",
+        "publishedAt": "2026-10-13T03:31:53Z",
+        "authorType": "媒体"
+      }
+    ]
+  }
+}

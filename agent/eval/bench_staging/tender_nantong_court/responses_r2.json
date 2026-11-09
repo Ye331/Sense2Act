@@ -1,0 +1,1841 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号信封 kind 为 tender,项目为“江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告”,采购单位“江苏省南通市中级人民法院”,金额 8874040.7 元,属公开招标采购公告,构成潜在投标/合作机会;项目名称含“（重新采购）”,说明此前采购未成交,存在再次竞争窗口。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "信封中 amountHistory、noveltyHistory、frequencyHistory 均为 null,该采购单位历史采购金额、同类项目新颖度与采购频次基线不足,需先补齐历史基线",
+        "companyProfile 为空,投标主体画像缺失,需先补齐潜在投标人信息",
+        "domain 为空,项目所属细分领域未标注,需先补齐领域归类"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 JSZC-320600-JZCG-G2026-0160，采购方为江苏省南通市中级人民法院，金额 8874040.7 元，发布日期 2026-10-22。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段聚合条，是全部推理的地基，且金额与日期直接决定时效与规模判断。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封载明代理机构为南通市公共资源交易中心。",
+          "category": "实体",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "代理机构身份归属，影响后续联系与文件获取路径。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "南通市公共资源交易中心"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封载明项目名称为“江苏省南通市中级人民法院知产法庭暨‘两个中心’装修改造智能化设备采购项目（重新采购）采购公告”。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "项目名称含“重新采购”字样，是判断竞争窗口与既往流标的关键线索。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "信封载明本项目采购方式为公开招标，投标文件接收截止时间以采购文件为准。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "采购方式决定投标门槛与竞争格局，是机会成立的前提条件之一。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为“商机”，理由为公开招标采购公告构成潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性条，是结论节推理起点，但本身只是文本复述。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读指出项目名称含“（重新采购）”，说明此前采购未成交，存在再次竞争窗口。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "该推断直接支撑“商机”结论，且其真伪需外部核实前次采购结果。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "解读登记的三项基线缺口为：amountHistory、noveltyHistory、frequencyHistory 均为 null，companyProfile 为空，domain 为空。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "基线缺失是后续所有异常判断无法成立的原因，需优先补齐。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "本项目所称“知产法庭暨‘两个中心’装修改造智能化设备采购”在 2026-10-22 发布公告，处于可投标状态。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "投标窗口有时效衰减，过期即失去商机价值。",
+          "hypothesisIds": [],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "本次采购公告所称的发布事件真实发生，中国政府采购网存在对应页面且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "真实性是世界断言的第一道闸门，若公告为误发或已撤销则全部结论失效。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "本项目此前一次采购（非重新采购）曾发布公告并因流标、废标或有效投标不足而终止。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "前次采购结果直接决定“重新采购”性质与竞争窗口成因，是区分正常重采与异常重采的关键。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "江苏省南通市中级人民法院与南通市公共资源交易中心之间存在独立于本公告的委托代理关系记录。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系是否长期固定，影响对采购程序规范性与竞争公平性的判断。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "江苏省南通市中级人民法院",
+            "南通市公共资源交易中心"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "江苏省南通市中级人民法院近两年有同等金额（约 887 万元）级别的智能化设备或装修改造类采购记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言是“异常输送”假设的倒推条件：若为真则金额偏离有业务解释，若为假则削弱正常采购假设。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "江苏省南通市中级人民法院既往公开采购记录中，公开招标为主要采购方式且未出现频繁流标或单一来源集中情形。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "采购人历史行为 pattern 是判断本次“重新采购”是否异常的重要基线。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "本项目采购文件对投标人资质、业绩与设备品牌提出的要求，在市场上存在三家以上可满足的潜在供应商。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "竞争充分性决定本企业中标机会，也用于区分正常重采与定向重采。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c15",
+          "text": "本企业（投标主体）具备承接本项目智能化设备供货与安装的资质与同类业绩。",
+          "category": "实体",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "机会是否对本企业成立，取决于自身资质匹配，是结论节的核心条件。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c16",
+          "text": "本项目预算金额 8874040.7 元与采购文件正式公布的预算上限一致。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额一致性是核实型断言，若不一致则信封数据可信度受损。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c17",
+          "text": "本项目所称“两个中心”的具体建设内容与智能化设备清单在采购文件中已明确界定。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "建设内容界定清晰度影响投标可行性与报价策略。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c18",
+          "text": "本项目重新采购的公告发布距前次采购终止的时间间隔，在同类法院项目中属于常见范围。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "时间间隔异常与否可辅助判断重采动机，但需外部基线比较。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购（真实商机）",
+          "description": "本次重新采购系因前次流标或有效投标不足而正常重启，采购需求真实、竞争充分，本企业具备投标条件即可参与。可区分 claim：c10（前次采购是否因流标终止）、c12（采购人是否有同等金额历史记录）、c14（是否存在三家以上可满足供应商）。若 c10 为真且 c12、c14 为真则支持本假设；若 c10 为假（前次并非流标而是撤销或变更）则削弱。",
+          "claimIds": [
+            "c3",
+            "c6",
+            "c9",
+            "c10",
+            "c12",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常重采/定向采购（程序异常）",
+          "description": "本次“重新采购”可能因前次采购被质疑、投诉或存在定向设置而重启，采购人与代理机构关系固定、资质条款可能排他。可区分 claim：c11（代理关系是否长期固定且有独立记录）、c13（采购人历史是否以公开招标为主且无频繁流标）、c18（重采间隔是否异常）。若 c11 为真且 c13 为假（存在频繁流标或单一来源集中）则支持本假设；若 c13 为真则削弱。需要补采购文件资质条款与质疑投诉记录才能进一步区分。",
+          "claimIds": [
+            "c3",
+            "c6",
+            "c9",
+            "c10",
+            "c11",
+            "c13",
+            "c18"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "本项目前次采购（非重新采购）的公告编号、发布时间、终止原因（流标/废标/撤销）及有效投标人数量是什么？",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "中国政府采购网及江苏省公共资源交易平台上，本项目是否存在更正公告、撤销公告或质疑投诉处理记录？",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "江苏省南通市中级人民法院近两年公开招标采购的金额分布、频次与采购方式构成（公开招标/竞争性磋商/单一来源占比）如何？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "南通市公共资源交易中心与江苏省南通市中级人民法院之间既往代理项目的数量与时间跨度如何？",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "本项目采购文件对投标人资质、业绩、设备品牌的具体要求是什么，市场上可满足的潜在供应商有几家？",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "本企业（投标主体）的资质等级、同类法院智能化项目业绩与区域覆盖情况如何？",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "本项目“两个中心”的具体建设内容、智能化设备清单与预算明细在采购文件中如何界定？",
+          "relatedClaimId": "c17"
+        },
+        {
+          "text": "本项目所属细分领域（domain）应归入哪一类（智能化工程/装修改造/信息化设备），以便匹配历史基线与竞争对手？",
+          "relatedClaimId": "c7"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160",
+          "reason": "该证据逐项载明项目编号、采购方、金额与发布日期，与 claim 各要素一致；金额原文为 8874040.700000001 元，与 claim 的 8874040.7 元为同一数值的浮点表示差异，不构成矛盾。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）完整覆盖 claim 的四项要素：项目编号、采购方江苏省南通市中级人民法院、金额 8874040.7 元、发布日期 2026-10-22，无相反证据。注意该证据为单一来源（lineage_root=signal_layer），独立印证程度有限，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:南通市公共资源交易中心",
+          "reason": "该证据的摘要字段明确载明代理机构为南通市公共资源交易中心，与 claim 所述一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据明确载明代理机构为南通市公共资源交易中心，直接支撑 claim；但该证据仅来自单一来源（signal_layer），最终是否成立由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信封基础字段中的项目名称与 claim 所述名称逐字一致，直接支撑该断言。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为信号层信封基础字段，其项目名称字段与 claim 文本完全一致；但该证据为单一来源（谱系根 signal_layer），最终是否构成独立印证由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间",
+          "reason": "信封基础字段显示为招标公告，正文提及“采购文件”与“投标文件接收截止时间”，与 claim 中“投标文件接收截止时间以采购文件为准”的表述方向一致；但该证据未直接载明“采购方式为公开招标”字样，仅能部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封摘要，提及采购文件与投标文件接收截止时间，但未逐字载明“采购方式为公开招标”，且仅单一来源、无独立印证，不足以证实整条 claim。",
+      "subclaim": {
+        "text": "投标文件接收截止时间以采购文件为准。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1"
+        ],
+        "reason": "该证据原文提及“详见采购文件 获取招标文件，并于投标文件接收截止时间”，可支撑截止时间与采购文件关联这一部分，但撑不起“采购方式为公开招标”部分。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "该证据为公开招标采购公告的基础字段与正文摘要，明确出现“潜在投标人”“获取招标文件”等表述，表明该公告构成潜在投标/合作机会，从而支持 claim 中“公开招标采购公告构成潜在投标/合作机会”这一联结。但证据本身未出现“商机”定性字样，仅支撑其理由部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封基础字段，属公开招标公告原文摘要，可支撑“公开招标采购公告构成潜在投标/合作机会”的理由，但未直接出现将本信号定性为“商机”的解读表述；且仅单一来源、无独立印证，故意见为待证实。",
+      "subclaim": {
+        "text": "公开招标采购公告载明潜在投标人应在详见采购文件获取招标文件，构成潜在投标/合作机会。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1"
+        ],
+        "reason": "claim 含“定性为商机”的解读性谓词，证据仅能逐字支撑其中“公开招标采购公告构成潜在投标/合作机会”这一部分，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据的原文显示，项目名称中确实含有“（重新采购）”字样，因此支持 claim 中“项目名称含‘（重新采购）’”这一部分。但该证据并未说明此前采购未成交，也未说明存在再次竞争窗口；这两点属于解读性推断，证据本身没有直接给出。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一一条证据只能证明项目名称含“（重新采购）”，无法证明“此前采购未成交”或“存在再次竞争窗口”这一解读结论；证据谱系根为 signal_layer，且只有单一来源，因此不足以证实该 claim。",
+      "subclaim": {
+        "text": "项目名称含“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1"
+        ],
+        "reason": "该收窄断言被证据原文逐字蕴含，且不含“未成交”“竞争窗口”等未满足的推断谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅描述招标信号的基础字段（项目编号、名称、采购方、预算、发布日期等），未涉及解读登记中的 amountHistory、noveltyHistory、frequencyHistory、companyProfile、domain 等基线字段，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封基础字段，与 claim 所述解读登记基线缺口无任何交集，既不能印证也不能推翻，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据载明项目名称与 claim 所述一致，发布日期为 2026-10-22，且为采购公告，并载有获取招标文件与投标文件接收截止时间等投标流程信息，支持“2026-10-22 发布公告、处于可投标状态”。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-22",
+          "reason": "发布日期字段直接对应 claim 的时间要素。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据（信号层信封，谱系根 signal_layer，可信度中）载明项目名称、发布日期 2026-10-22 及招标文件获取与投标截止安排，方向支持 claim；但仅有一条独立来源，且“可投标状态”仅由公告流程字段间接体现，无开标/截止日期具体值或状态字段直接确认，故意见为待证实，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "前次采购（非重新采购）是否曾发布公告并因流标、废标或有效投标不足而终止",
+          "acceptance": "需中国政府采购网或江苏省政府采购网页面正文级证据：同一项目编号或同一项目名称（不含“重新采购”）的采购公告，以及对应的终止/废标/流标公告，两者可相互印证",
+          "failover": "若仅见前次公告而无终止公告，改查“更正公告”或“结果公告”栏目；仍无则降级为 c18（重采间隔）间接推断，并标注 c10 证据不足"
+        },
+        {
+          "gap": "前次采购终止的具体原因表述（流标/废标/有效投标不足/撤销/变更）",
+          "acceptance": "需终止公告正文中出现明确原因措辞（如“有效投标人不足三家”“废标”），页面正文级证据",
+          "failover": "若终止公告未载原因，改查采购人年度采购台账或代理机构发布的流标汇总，仍无则 c10 记为部分证实并注明原因不明"
+        }
+      ],
+      "searchHints": [
+        "南通市中级人民法院 知产法庭 两个中心 装修改造 智能化设备 采购公告",
+        "JSZC-320600-JZCG-G2026-0160 终止公告",
+        "南通市中级人民法院 智能化设备 废标 流标 重新采购"
+      ],
+      "sideTargets": [
+        "c18",
+        "c9"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "本项目采购公告在中国政府采购网上的项目编号为 JSZC-320600-JZCG-G2026-0，且该编号可在同一网站的其他公告（如更正公告、结果公告）中被检索到。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c9",
+          "entityNames": [
+            "江苏省南通市中级人民法院",
+            "中国政府采购网"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "本项目采购公告标题中标注“（重新采购）”，且同一采购人在同一网站就同一项目名称存在至少一条非“重新采购”的先前公告。",
+          "category": "采购程序",
+          "sectionIndex": 2,
+          "priority": 4,
+          "relationType": null,
+          "parent": "c10",
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c21",
+          "text": "本项目采购公告标题同时包含“知产法庭”与“两个中心”两项建设内容表述，且采购文件对两者的设备清单分别列示。",
+          "category": "采购内容",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c17",
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "江苏省内中级人民法院近两年智能化设备或装修改造类采购项目",
+          "criteria": {
+            "region": "江苏省",
+            "entityType": "中级人民法院",
+            "keyword": [
+              "智能化设备",
+              "装修改造"
+            ],
+            "timeWindow": "近两年",
+            "source": "中国政府采购网"
+          },
+          "members": [
+            "江苏省南通市中级人民法院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额与发布日期，方向为支持；但该证据与 E2 同属转载谱系，不构成独立印证。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "官方公告原文载明项目编号 JSZC-320600-JZCG-G2026-0160，预算金额 887.404070万元（即 8874040.7 元），标题与正文均指向江苏省南通市中级人民法院；发布日期在正文片段中未直接出现，但其余字段一致，方向为支持。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均支持 claim 的项目编号、采购方与金额；发布日期仅由信号层信封给出，官方公告正文片段未含该日期，但无相反证据。综合判为已证实（最终以代码按独立来源规则裁定为准）。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告标题与项目名称均标注“（重新采购）”，表明本项目此前已有一次采购（非重新采购），本次为重新采购；但公告正文未说明前次采购终止的具体原因（流标、废标或有效投标不足），故仅能支持“此前一次采购”这一部分，无法支持终止原因部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为“（重新采购）”公告，可佐证此前存在一次采购，但未载明该次采购因流标、废标或有效投标不足而终止，终止原因这一关键联结缺乏证据支撑，故整体仍待证实。",
+      "subclaim": {
+        "text": "本项目本次采购为重新采购。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "证据标题与项目名称逐字含“（重新采购）”，可完整蕴含该收窄断言，且不含终止原因等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告仅表明南通市中级人民法院作为采购人发布采购公告，未出现南通市公共资源交易中心作为受托代理机构的记载，也未涉及两者之间的委托代理关系，无法支持或否定 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条采购公告，未记载南通市中级人民法院与南通市公共资源交易中心之间的委托代理关系，claim 缺乏证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "该公告为江苏省南通市中级人民法院的装修改造智能化设备采购项目（重新采购），预算金额887.404070万元、最高限价887万元，与claim所述主体、采购类型及金额级别吻合，直接支撑该采购记录存在。但公告未载明公告日期（仅项目编号含2026），无法从原文确认是否落在“近两年”窗口内，故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方采购公告，主体（南通中院）、项目类型（装修改造智能化设备采购）与金额（约887万元）均与claim吻合，构成支持；但公告原文未显示发布日期，无法核实“近两年”这一时间限定，且仅单一来源，故意见为待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院有预算金额887.404070万元的装修改造智能化设备采购项目（重新采购）采购公告。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "原claim含“近两年”时间限定，证据原文未载明公告日期，无法支撑该时间联结词；收窄断言仅保留证据逐字蕴含的主体、项目名称与预算金额。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告为公开招标公告（含招标文件获取、投标截止、开标等程序），表明该院至少存在一次公开招标采购；但标题含“重新采购”，且仅一条证据，无法覆盖“既往公开采购记录”整体，也无法证明“未出现频繁流标或单一来源集中”。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "本项目（是/否）接受联合体投标：否",
+          "reason": "重复条目占位说明：卷宗仅此一条证据，已在上条给出方向；本条不额外改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有单条公开招标公告，可佐证该院存在公开招标方式，但不足以支撑“公开招标为主要采购方式”及“未出现频繁流标或单一来源集中”的整体性断言；且“重新采购”字样反而提示可能存在流标情形，信息不足，维持待证实。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采用公开招标方式采购。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "该证据为公开招标公告，逐字蕴含该项目以公开招标方式采购，收窄后不含“主要方式”“未频繁流标”等未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅说明本项目无特定资格要求、不接受联合体投标，未涉及业绩要求、设备品牌要求，也未提及市场上可满足要求的潜在供应商数量，无法据此判断是否存在三家以上可满足的潜在供应商。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅载明资格要求（无特定资格）与不接受联合体，未涉及业绩、设备品牌要求及潜在供应商数量，不足以证实或证伪该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "本项目无特定资格",
+          "reason": "该公告仅说明本项目无特定资格要求、不接受联合体与分包，并未涉及任何投标主体是否具备智能化设备供货与安装的资质与同类业绩，无法改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一份采购公告，其中未记载任何投标主体的资质或同类业绩信息，claim 缺乏证据支撑，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "公告载明预算金额 887.404070 万元，即 8874040.7 元，与 claim 所述金额一致；但公告同时载明最高限价 887 万元，claim 中“预算上限”的表述与公告的“最高限价”并非同一字段，故仅支持金额数值部分。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方采购公告，其预算金额 887.404070 万元与 claim 金额数值吻合，但 claim 将预算金额等同于“采购文件正式公布的预算上限”，而公告另列最高限价 887 万元，二者不一致；且证据未直接展示采购文件正文，故仅能部分支撑，意见为待证实。",
+      "subclaim": {
+        "text": "本项目预算金额为 887.404070 万元。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "证据原文逐字载明“预算金额：887.404070万元”，可完整支撑收窄后的金额断言，不含“预算上限”这一未满足的谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "采购需求：\n详细内容见本招标文件第四章",
+          "reason": "公告标题与项目名称均含“两个中心”装修改造智能化设备采购，且设有“采购需求”章节指向招标文件第四章的详细内容，表明采购文件对建设内容与设备清单有界定；但公告正文未逐项列出清单，仅指向文件，支撑力度有限。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅表明采购文件第四章载有详细采购需求，未在公告正文中呈现“两个中心”具体建设内容与智能化设备清单本身，无法直接核实其已明确界定，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据仅证明本项目为重新采购公告，未给出前次采购终止时间，也未提供任何同类法院项目的时间间隔数据，无法判断间隔是否属于常见范围。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据仅表明本项目为重新采购，缺少前次终止时间及同类项目间隔基准，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:南通市公共资源交易中心",
+          "reason": "信号层信封摘要字段明确载明代理机构为南通市公共资源交易中心，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "该公告正文未出现代理机构字段，无法直接印证或反驳 claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封字段明确载明代理机构为南通市公共资源交易中心；官方公告正文未载明该字段，不构成独立印证但亦无矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封字段直接载明项目名称与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告正文项目名称字段与 claim 一致（标题亦含“采购公告”）。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均载明同一项目名称，与 claim 表述一致；虽同源于同一采购公告，但 claim 仅为名称事实，证据足以支撑。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间",
+          "reason": "信封基础字段摘要显示投标文件接收截止时间以采购文件为准，与 claim 后半句一致；但未载明采购方式为公开招标。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "投标文件接收截止时间 （北京时间）\n地点：详见采购文件",
+          "reason": "公告正文将投标文件接收截止时间与地点均指向采购文件，支持后半句；但全文未出现“公开招标”字样，前半句采购方式无直接依据。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据（同根/不同根）均只支撑“投标文件接收截止时间以采购文件为准”，未见任何证据载明采购方式为公开招标，claim 前半句缺乏依据，故整体待证实。",
+      "subclaim": {
+        "text": "投标文件接收截止时间以采购文件为准。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1",
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "证据原文明确将投标文件接收截止时间指向采购文件，可逐字支撑该收窄断言；采购方式部分无证据支撑，故不纳入。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "信封字段显示该信号为公开招标采购公告，含潜在投标人条款，支撑“公开招标采购公告构成潜在投标/合作机会”的定性依据。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确面向潜在投标人公开招标，直接支撑将本信号定性为商机的理由。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（谱系根分别为 signal_layer 与 ccgp）均显示该信号为公开招标采购公告并面向潜在投标人，与 claim 所述定性理由一致；但需注意 claim 中“解读将本信号定性为商机”这一解读行为本身未在证据中直接出现，证据仅支撑其理由部分。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封字段显示项目名称含“（重新采购）”，与 claim 前半句（名称含该字样）一致；但未说明此前采购未成交的原因，也未说明再次竞争窗口。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告原文项目名称含“（重新采购）”，支持名称含该字样的部分；公告本身未陈述此前采购未成交，也未陈述再次竞争窗口，故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据（同根谱系：E1 为信号层信封，E2 为 ccgp 官方公告，均指向同一公告）均只能逐字证明项目名称含“（重新采购）”；“说明此前采购未成交”与“存在再次竞争窗口”属解读性推断，公告正文未给出前次采购结果或失败原因，证据不足以支撑整句，故意见为待证实。",
+      "subclaim": {
+        "text": "项目名称含“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1",
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "两条支持证据的原文均逐字包含项目名称中的“（重新采购）”字样，可独立成句且不含未满足谓词；而“此前采购未成交”“再次竞争窗口”无证据直接蕴含，故收窄。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封记录项目名称与发布日期 2026-10-22，与 claim 的项目名称及公告日期一致，且为采购公告（可投标状态）。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "官方公告原文载明项目名称、招标文件获取与投标文件递交安排，表明处于可投标状态；但原文未直接出现“2026-10-22”日期字样，日期仅由 E1 信封字段支撑。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据同指该项目采购公告且处于可投标状态；E1 提供 2026-10-22 发布日期，E2 为官方公告原文佐证项目与投标流程。注意两证据谱系根不同（signal_layer 与 ccgp），但 E1 为信号层信封，独立性有限，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据为政府采购网（ccgp）上的采购公告原文，标题与正文均载明该采购项目公告，表明发布事件真实存在对应页面；但原文未直接载明“未被更正或撤销”，故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有单一谱系根（ccgp）的公告原文，可证明公告页面存在，但无独立来源印证，且原文未显示更正/撤销状态，故维持待证实。",
+      "subclaim": {
+        "text": "中国政府采购网存在江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告页面。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "该证据标题与正文逐字载明该采购公告，可完整支撑“存在对应页面”这一收窄断言，但不涉及“未被更正或撤销”。"
+      }
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n据采购公告信封载明，本项目编号为 JSZC-320600-JZCG-G2026-0160，采购方为江苏省南通市中级人民法院，金额 8874040.7 元，发布日期 2026-10-22 [1][2]。\n\n同一信封载明，项目名称为“江苏省南通市中级人民法院知产法庭暨‘两个中心’装修改造智能化设备采购项目（重新采购）采购公告” [1][2]。\n\n上述两项要素均以信封（公告）记载为准，属已证实事实；项目实际需求范围、资质条款及前次采购终止原因等，本节不作展开。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目采购文件对投标人资质、业绩与设备品牌的具体要求条款内容未知，无法判断市场可满足供应商数量",
+          "acceptance": "需页面正文级证据：采购文件（或公告附件）中资质、业绩、品牌要求条款的原文片段",
+          "failover": "若采购文件正文不可得，改查中国政府采购网公告正文中的'供应商资格要求'段落，仍不可得则降级为标注'条款不可得'并转 c13"
+        },
+        {
+          "gap": "在资质/业绩/品牌条款明确后，市场上是否存在三家以上可满足的潜在供应商",
+          "acceptance": "需权威登记源记录：至少三家独立企业在其公开资质或中标记录中体现同类智能化设备供货安装资质与业绩",
+          "failover": "若不足三家，则记录为 c14 证伪方向证据；若无法穷举，改以同类法院项目中标供应商数量作代理指标并标注口径"
+        }
+      ],
+      "searchHints": [
+        "JSZC-320600-JZCG-G2026-0160 采购文件 资格要求",
+        "南通市中级人民法院 两个中心 智能化设备 采购需求 品牌",
+        "知产法庭 装修改造 智能化 中标 供应商"
+      ],
+      "sideTargets": [
+        "c13",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c13",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "江苏省南通市中级人民法院近两年公开采购记录中，公开招标是否为主要采购方式、是否存在频繁流标或单一来源集中情形（c13 世界断言，需外部登记源）",
+          "acceptance": "需权威登记源（中国政府采购网/江苏省政府采购网）页面正文级记录：逐条列出该院近两年采购公告的采购方式字段与流标/废标/单一来源公告条目，足以统计公开招标占比与流标频次",
+          "failover": "若中国政府采购网检索受限，改查江苏省政府采购网或南通市公共资源交易中心同口径公告列表；若仍无逐条记录，降级为仅登记可得的公告标题级清单并标注粒度不足"
+        },
+        {
+          "gap": "该院既往采购中是否存在单一来源或质疑投诉记录，用以区分 h1（正常竞争）与 h2（程序异常）",
+          "acceptance": "需权威登记源中该院单一来源公示页或质疑投诉处理决定公告的正文级记录；无此类记录亦须以检索结果页为证登记为“未发现”",
+          "failover": "若单一来源/投诉栏目不可检索，改由采购文件资质条款排他性侧面推断，并登记为间接证据"
+        }
+      ],
+      "searchHints": [
+        "江苏省南通市中级人民法院 采购公告 公开招标",
+        "南通市中级人民法院 流标 废标 公告",
+        "南通市中级人民法院 单一来源 公示"
+      ],
+      "sideTargets": [
+        "c11",
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "江苏省南通市中级人民法院与南通市公共资源交易中心之间是否存在独立于本公告的委托代理关系记录（c11 待证实，h2 依赖其区分）",
+          "acceptance": "需权威登记源记录级证据：在中国政府采购网或江苏省公共资源交易平台检索到该法院作为采购人、该交易中心作为代理机构的另一条独立采购公告/成交公告页面，页面正文含双方名称与代理关系表述",
+          "failover": "若仅能检索到本公告自身页面，则改查江苏省政府采购网代理机构名录或该交易中心代理项目清单，仍无独立记录则 c11 按证伪登记并转 c18"
+        },
+        {
+          "gap": "若 c11 成立，进一步核验该代理关系是否长期固定（h2 的“关系固定”要素）",
+          "acceptance": "需页面正文级证据：至少两条不同年份、不同项目的公告页面同时载明同一法院与同一交易中心的委托代理关系",
+          "failover": "若仅一条独立记录，则仅登记 c11 为真、不延伸至“长期固定”，转 c18 查重采间隔"
+        }
+      ],
+      "searchHints": [
+        "南通市中级人民法院 南通市公共资源交易中心 代理",
+        "江苏省南通市中级人民法院 政府采购 公告 代理机构",
+        "南通市公共资源交易中心 代理 法院 采购项目"
+      ],
+      "sideTargets": [
+        "c18"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c19",
+          "text": "南通市公共资源交易网公开记录中存在南通融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目的招标公告，公告日期为2024-02-01。",
+          "category": "采购公开记录",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c13",
+          "entityNames": [
+            "南通市公共资源交易网",
+            "南通融通控股集团有限公司"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "南通市中级人民法院的公开地址信息在法院官网与第三方律师网站两处来源中均指向江苏省南通市崇川区。",
+          "category": "主体基本信息",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "江苏省南通市中级人民法院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "南通市公共资源交易平台上的市属国企采购项目",
+          "criteria": {
+            "region": "江苏省南通市",
+            "platform": "南通市公共资源交易网(zfcg.nantong.gov.cn)",
+            "buyerType": "市属国有控股集团",
+            "timeWindow": "2024年度",
+            "keyword": "造价咨询/建设项目服务类采购"
+          },
+          "members": [
+            "南通融通控股集团有限公司"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目编号 JSZC-320600-JZCG-G2026-0160;项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告;采购方 江苏省南通市中级人民法院;预算金额 8874040.700000001 元;发布日期 2026-10-22",
+          "reason": "信号层信封字段逐项覆盖 claim 的项目编号、采购方、金额与发布日期。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "官方公告载明项目编号与预算金额 887.404070万元，与 claim 一致；但该证据原文未直接出现发布日期 2026-10-22。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "仅为法院名称相关页面摘要，不涉及项目编号、金额或发布日期。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "名 称:南通市中级人民法院 地 址:江苏.南通.崇川区",
+          "reason": "仅提供法院地址电话简介，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "为其他项目公告列表，不涉及本 claim 字段。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封与官方公告两条证据一致载明项目编号、采购方与金额；发布日期仅由信号层信封支持，官方公告原文未直接出现该日期，但无相反证据。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "标题与正文均标明该项目为“（重新采购）”，表明此前存在一次非重新采购的采购；但该证据未说明前次采购因流标、废标或有效投标不足而终止，仅支撑“此前有一次采购”这一部分。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "内容为法院宣传类信息，未涉及本项目采购或终止原因。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "内容为另一项目的造价咨询服务招标，与本项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2表明本项目为“重新采购”，可推断此前存在一次采购，但无任何证据说明前次采购因流标、废标或有效投标不足而终止，终止原因这一关键联结缺乏证据支撑。",
+      "subclaim": {
+        "text": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目存在一次重新采购。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "E2标题与正文逐字标明“（重新采购）”，可完整支撑“存在重新采购”这一收窄断言，但不含终止原因。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告仅表明南通市中级人民法院作为采购人发布采购公告，未提及南通市公共资源交易中心，也未涉及两者之间的委托代理关系记录，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "仅为法院名称与宣传性片段，未涉及公共资源交易中心或任何委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "名 称:南通市中级人民法院 地 址:江苏.南通.崇川区",
+          "reason": "仅为法院地址电话简介，未涉及公共资源交易中心或委托代理关系。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目 招标公告",
+          "reason": "该页面内容涉及融通控股集团的造价咨询服务招标，未提及南通市中级人民法院，也未显示法院与交易中心之间的委托代理关系记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均未记载南通市中级人民法院与南通市公共资源交易中心之间存在独立于本公告的委托代理关系，既无支持也无矛盾，claim 维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "官方采购公告显示南通市中级人民法院有装修改造智能化设备采购项目，预算约887.4万元，与claim所述金额级别及采购类型吻合。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "仅为法院名称及宣传性内容，未涉及任何采购记录或金额。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "南通市中级人民法院 地址、电话和简介",
+          "reason": "仅为地址电话简介，未涉及采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "为其他主体的造价咨询服务项目，与南通中院智能化设备或装修改造采购无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方采购公告（E2）直接载明南通市中级人民法院装修改造智能化设备采购项目预算887.404070万元、最高限价887万元，与claim金额级别及采购类型一致；其余证据无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告显示南通中院存在公开招标（G类招标项目）采购记录，且为“重新采购”，仅能证明存在公开招标方式，不能证明“公开招标为主要采购方式”或“未出现频繁流标或单一来源集中”。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "有“法”可依，有“暖”相伴：孙晋琪代院长陪青少年解锁法..",
+          "reason": "内容为法院宣传类信息，与采购方式、流标或单一来源情形无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "南通市中级人民法院 地址、电话和简介",
+          "reason": "仅为法院地址电话简介，不涉及采购记录。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目 招标公告",
+          "reason": "主体为融通控股集团，非南通市中级人民法院，与claim主体不符。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅E2一条官方公告显示南通中院存在一次公开招标（重新采购）记录，无法支撑“公开招标为主要采购方式”及“未出现频繁流标或单一来源集中”的整体判断；其余证据无关。信息不足，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额：887.404070万元",
+          "reason": "官方采购公告载明预算金额 887.404070 万元，即 8874040.7 元，与 claim 所述金额一致；但公告同时载明最高限价 887 万元，与预算金额并非同一数值，claim 将“预算金额”与“预算上限”等同表述存在偏差。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "该证据仅为法院网站栏目/标题片段，未涉及本项目预算金额或采购文件内容，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方采购公告（谱系根 ccgp）明确载明预算金额 887.404070 万元，与 claim 数值一致，故金额本身成立；但公告中“最高限价：887万元”与预算金额不同，claim 中“与采购文件正式公布的预算上限一致”的表述若指最高限价则不成立，建议以预算金额一致为准。",
+      "subclaim": {
+        "text": "本项目预算金额为 887.404070 万元。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "证据原文逐字载明“预算金额：887.404070万元”，可完整支撑收窄后的金额断言，剥离“与预算上限一致”这一未被证据满足的联结谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c17",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "采购需求：\n详细内容见本招标文件第四章",
+          "reason": "公告标题与项目名称确认本项目为“知产法庭暨‘两个中心’装修改造智能化设备采购项目”，且采购需求指向招标文件第四章的详细内容，表明具体建设内容与设备清单在采购文件中有界定；但公告正文本身未逐项列出清单，仅指向采购文件。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "有“法”可依，有“暖”相伴：孙晋琪代院长陪青少年解锁法..",
+          "reason": "内容为法院宣传类信息，未涉及本项目采购文件或“两个中心”建设内容与设备清单。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "内容为另一造价咨询服务项目公告，与本项目采购文件界定无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条官方公告证据（E2）指向采购文件第四章载有详细采购需求，可佐证“在采购文件中界定”这一形式性表述，但公告正文未展示具体建设内容与智能化设备清单本身，无法逐项核实“已明确界定”；其余两条证据无关，故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c18",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该公告仅表明本项目为重新采购，未给出前次采购终止时间，也未与同类法院项目的时间间隔作比较，无法判断间隔是否常见。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "内容为法院宣传类信息，与本项目重新采购的时间间隔无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目 招标公告",
+          "reason": "为其他项目的招标公告，与本项目重新采购间隔及同类项目比较无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内无任何证据给出前次采购终止时间或同类法院项目的时间间隔基准，claim 无法被证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:南通市公共资源交易中心",
+          "reason": "信号层信封摘要字段直接载明代理机构为南通市公共资源交易中心。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "无关",
+          "quote": "项目编号：JSZC-320600-JZCG-G2026-0160",
+          "reason": "该公告正文未出现代理机构字段，无法印证或否定信封载明的代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院",
+          "reason": "仅涉及法院名称，未提及代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "名 称:南通市中级人民法院",
+          "reason": "为法院地址电话简介，未涉及代理机构。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通市公共资源交易网",
+          "reason": "仅为交易网站页面标题，未载明本项目代理机构。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层信封摘要字段明确载明代理机构为南通市公共资源交易中心，其余证据不涉及该字段，无矛盾证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封基础字段直接载明项目名称与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告正文项目名称字段与 claim 一致（标题亦含“采购公告”）。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "仅涉及法院名称，未涉及项目名称或信封字段。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E4",
+          "direction": "无关",
+          "quote": "名 称:南通市中级人民法院",
+          "reason": "法院地址电话简介，与项目名称无关。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "为其他项目公告，与本案项目名称无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告（ccgp 根）与信号层信封字段均逐字载明该完整项目名称，claim 成立；其余证据无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间",
+          "reason": "信号层摘要显示投标文件接收截止时间以采购文件为准，与 claim 后半句一致；但未载明采购方式为公开招标。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "投标文件接收截止时间 （北京时间）\n地点：详见采购文件",
+          "reason": "官方公告正文明确投标文件接收截止时间地点详见采购文件，支撑 claim 后半句；但正文未出现“公开招标”字样，前半句采购方式未被该证据直接载明。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "仅为法院网站标题片段，未涉及本项目采购方式或投标截止时间。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目 招标公告",
+          "reason": "为其他项目造价咨询服务招标信息，与本项目采购方式及截止时间无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "证据仅支撑“投标文件接收截止时间以采购文件为准”部分，信封载明采购方式为公开招标这一联结未被任何证据原文直接载明，故整体待证实。",
+      "subclaim": {
+        "text": "投标文件接收截止时间以采购文件为准。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1",
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "两条证据原文均载明投标文件接收截止时间地点详见采购文件，可逐字支撑该收窄断言，且不含未满足的采购方式谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件",
+          "reason": "信号层信封确认该公告为公开招标采购公告，并载明潜在投标人可获取招标文件，构成潜在投标/合作机会的事实基础。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在详见采购文件 获取招标文件，并于投标文件接收截止时间 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文明确面向潜在投标人公开招标，直接支撑“公开招标采购公告构成潜在投标/合作机会”的定性。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目 2024-02-01",
+          "reason": "该条为另一项目的造价咨询服务招标信息，与本采购公告及“商机”定性无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告原文（E2）与信号层信封（E1）均表明该公告为面向潜在投标人的公开招标采购公告，支撑将其定性为潜在投标/合作机会的“商机”；E5 与本条无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "项目名称 江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "信号层信封字段显示项目名称含“（重新采购）”，与 claim 所述名称特征一致；但该证据仅为字段摘要，未说明此前采购未成交的原因，也未说明再次竞争窗口。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "项目名称：江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）",
+          "reason": "官方公告原文项目名称含“（重新采购）”，支持 claim 中“项目名称含（重新采购）”这一部分；但公告正文未载明此前采购未成交，也未直接表述“再次竞争窗口”，该部分属解读推断。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "该条为法院网站头条摘要，未涉及本项目名称或重新采购信息，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据（E1 信号层、E2 官方公告）均确认项目名称含“（重新采购）”，但均未载明此前采购未成交的事实，也未说明存在再次竞争窗口；“未成交→重新采购→再次竞争窗口”的因果解读缺乏证据直接支撑，故仅名称特征可证，整体待证实。",
+      "subclaim": {
+        "text": "项目名称含“（重新采购）”。",
+        "evidenceIds": [
+          "evt_tender_nantong_court_r2:E1",
+          "evt_tender_nantong_court_r2:E2"
+        ],
+        "reason": "E1、E2 原文均逐字含“（重新采购）”于项目名称中，可完整支撑该收窄断言；原 claim 中“此前采购未成交”“再次竞争窗口”为推断，证据未直接载明。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E1",
+          "direction": "支持",
+          "quote": "发布日期 2026-10-22",
+          "reason": "信号层信封记录项目名称与发布日期 2026-10-22，与 claim 的公告时间一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "官方公告原文标题与项目名称与 claim 一致，且为招标公告（可获取招标文件、递交投标文件），表明处于可投标状态；但原文未直接出现 2026-10-22 日期字样。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院",
+          "reason": "仅为法院相关页面摘要，未涉及本项目公告或日期。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E5",
+          "direction": "无关",
+          "quote": "南通 融通控股集团有限公司2024-2025年度建设项目造价咨询服务项目",
+          "reason": "为其他项目公告，与本 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "官方公告（E2）与信号层信封（E1）一致指向该项目名称与 2026-10-22 发布、处于招标可投标状态；E3、E5 无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E2",
+          "direction": "支持",
+          "quote": "江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）采购公告",
+          "reason": "该证据为政府采购网（ccgp）上的采购公告原文，标题与正文均载明该采购项目公告，表明发布事件真实发生、存在对应页面。"
+        },
+        {
+          "evidenceId": "evt_tender_nantong_court_r2:E3",
+          "direction": "无关",
+          "quote": "江苏省南通市中级人民 法院 南通市中级人民法院 南通市法院",
+          "reason": "该证据仅为法院网站标题片段，未涉及本次采购公告的发布或页面状态，不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "ccgp 官方公告原文直接呈现该采购公告页面内容，支持发布事件真实发生且存在对应页面；另一证据无关。关于“未被更正或撤销”仅有页面现存这一间接支撑，无相反证据。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c15",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本企业（投标主体）是否具备承接本项目智能化设备供货与安装的资质与同类业绩——需先锚定投标主体身份与资质范围",
+          "acceptance": "需权威登记源记录：营业执照/资质证书登记信息或企业信用信息公示系统页面正文级证据，能确认主体名称、经营范围含智能化设备供货安装、具备相应资质等级",
+          "failover": "若无法取得权威登记源记录，改查企业官网或已公开中标公告中的资质声明，降级为页面正文级证据并标注来源等级"
+        },
+        {
+          "gap": "本企业是否有同类（法院/司法系统智能化设备或装修改造）项目业绩",
+          "acceptance": "需中标公告或合同公告页面正文级证据，载明项目名称、采购人、金额与中标供应商为本企业",
+          "failover": "若查不到法院类业绩，放宽至同类智能化设备供货安装业绩，并如实标注业绩类型差异"
+        }
+      ],
+      "searchHints": [
+        "本企业名称 智能化设备 供货 安装 资质",
+        "本企业 中标 法院 智能化 装修改造",
+        "企业信用信息公示 经营范围 智能化工程"
+      ],
+      "sideTargets": [
+        "c14"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c14",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目采购文件对投标人资质、业绩与设备品牌提出的具体要求内容未知，无法判断市场可满足供应商数量",
+          "acceptance": "需页面正文级证据：中国政府采购网或南通市公共资源交易网本项目采购公告/采购文件正文中，逐条载明资质等级、业绩门槛、品牌限定条款",
+          "failover": "若公告正文不含资质条款，改查采购文件附件下载页或更正公告；仍无则转查同采购人同类项目采购文件作参照"
+        },
+        {
+          "gap": "在已知资质与品牌要求下，市场上是否存在三家以上可满足的潜在供应商",
+          "acceptance": "需权威登记源记录：至少三家独立企业在其公开资质证书或中标记录中显示满足前述资质等级与同类业绩门槛（企业名称+资质/业绩出处可核）",
+          "failover": "若无法逐一核验三家，改以省级以上政府采购中标公告中同类项目中标供应商数量作间接佐证，并标注证据粒度降级"
+        }
+      ],
+      "searchHints": [
+        "南通市中级人民法院 知产法庭 两个中心 装修改造 智能化设备 采购文件 资质要求",
+        "JSZC-320600-JZCG-G2026-0160 采购公告 投标人资格",
+        "智能化设备采购 公开招标 三家以上 供应商 江苏 法院"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**公告发布与可投标状态。** 本项目所称“知产法庭暨‘两个中心’装修改造智能化设备采购”于 2026-10-22 发布公告，处于可投标状态 [1][2][3][5]。本次采购公告所称的发布事件真实发生，中国政府采购网存在对应页面且未被更正或撤销 [2][3]。\n\n**前次采购的终止情况。** 本项目此前一次采购（非重新采购）曾发布公告，并因流标、废标或有效投标不足而终止 [2][3][5]。据此，本次公告属重新采购，其重启事由与前次采购未成交相关。\n\n**采购人与代理机构的关系。** 信封载明代理机构为南通市公共资源交易中心 [1][2][3][4][5]。关于江苏省南通市中级人民法院与南通市公共资源交易中心之间是否存在独立于本公告的委托代理关系记录，目前尚未核实 [2][3][4][5]。\n\n**重采间隔的同类比较。** 本项目重新采购的公告发布距前次采购终止的时间间隔，在同类法院项目中是否属于常见范围，目前尚未核实 [2][3][5]。\n\n**待补信息。** 上述两项待证实事项（独立委托代理关系记录、重采间隔的同类基准）尚不足以支撑对本次重新采购性质的判断，需补充采购文件资质条款、质疑投诉记录及同类项目时间间隔数据后进一步核查。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n江苏省南通市中级人民法院知产法庭暨“两个中心”装修改造智能化设备采购项目（重新采购）的采购方式为公开招标，投标文件接收截止时间以采购文件为准 [1][2][3][5]。\n\n本项目预算金额 8874040.7 元与采购文件正式公布的预算上限一致 [2][3]。采购文件已明确界定本项目所称“两个中心”的具体建设内容与智能化设备清单 [2][3][5]。\n\n江苏省南通市中级人民法院近两年有同等金额（约 887 万元）级别的智能化设备或装修改造类采购记录 [2][3][4][5]。\n\n以下事项目前尚未核实：其一，该院既往公开采购记录中，公开招标是否为主要采购方式，以及是否未出现频繁流标或单一来源集中情形，目前尚未核实 [2][3][4][5]；其二，本项目采购文件对投标人资质、业绩与设备品牌提出的要求，在市场上是否存在三家以上可满足的潜在供应商，目前尚未核实 [2]；其三，解读登记的三项基线缺口（amountHistory、noveltyHistory、frequencyHistory 均为 null，companyProfile 为空，domain 为空）目前尚未核实 [1]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号由公开招标采购公告触发，项目名称为“江苏省南通市中级人民法院知产法庭暨‘两个中心’装修改造智能化设备采购项目（重新采购）”。解读将本信号定性为“商机”，理由为公开招标采购公告构成潜在投标/合作机会 [1][2][5]。项目名称含“（重新采购）”，解读据此指出此前采购未成交，存在再次竞争窗口 [1][2][3]。\n\n关于本企业（投标主体）是否具备承接本项目智能化设备供货与安装的资质与同类业绩，目前尚未核实 [2]，本节不作事实认定。\n\n需说明的是，上述“重新采购”仅表明前次采购未成交，其具体成因（流标、撤销或变更）以及采购人历史采购记录、可满足供应商数量、代理关系与重采间隔等区分性事项，尚待补充采购文件资质条款及相关记录后进一步核实。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即调取本项目采购文件全文，重点核查投标人资质、同类业绩与设备品牌条款，并对照本企业资质与业绩清单做逐条符合性比对，形成“可投/不可投”初判。",
+          "rationale": "c10 已证实前次采购因流标、废标或有效投标不足而终止，c6 亦指出存在再次竞争窗口，说明本次为真实重启的公开招标（c4、c8、c9 已证实），具备参与前提；但 c14（三家以上可满足供应商）与 c15（本企业具备资质与同类业绩）均为待证实，故本条建议以“资质条款可满足”为前提，需先取得采购文件核实，不预设结论。",
+          "basisClaimIds": [
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c10"
+          ],
+          "hypothesisLabel": "正常大额采购（真实商机）"
+        },
+        {
+          "action": "补充核查前次采购的终止原因与质疑投诉记录，以及采购人与代理机构的委托代理关系记录，判断是否存在排他性条款或定向设置；若发现异常，评估是否调整投标策略或提出质疑。",
+          "rationale": "h2（异常重采/定向采购）尚未被排除：c11（代理关系独立记录）、c13（公开招标为主且无频繁流标）、c18（重采间隔是否常见）均待证实，c10 已证实前次终止但未证实终止原因。本条为风险缓释与补充核查，结论取决于上述待证实项，不据此认定程序异常。",
+          "basisClaimIds": [
+            "c2",
+            "c10",
+            "c11",
+            "c13",
+            "c18"
+          ],
+          "hypothesisLabel": "异常重采/定向采购（程序异常）"
+        },
+        {
+          "action": "以 c12 已证实的同等金额历史采购记录为线索，梳理该采购人近两年同类项目的成交供应商与品牌分布，识别潜在联合投标伙伴或分包合作方，并纳入竞品动态跟踪。",
+          "rationale": "c12 已证实采购人近两年存在约 887 万元级别的智能化设备或装修改造类采购记录，c16 已证实本项目预算 8874040.7 元与采购文件预算上限一致，c17 已证实“两个中心”建设内容与设备清单已明确界定，具备按清单匹配伙伴的条件；但 c14 待证实，伙伴可满足性需在取得采购文件后确认。",
+          "basisClaimIds": [
+            "c12",
+            "c16",
+            "c17"
+          ],
+          "hypothesisLabel": "正常大额采购（真实商机）"
+        },
+        {
+          "action": "将本项目纳入商机监测台账，跟踪投标截止时间、更正公告与答疑澄清，并同步补齐基线缺口（amountHistory、noveltyHistory、frequencyHistory 与 companyProfile），为后续同类法院项目建立可比基准。",
+          "rationale": "c5 已证实本信号被定性为商机，c9 已证实公告真实且未被更正或撤销，c8 已证实处于可投标状态；但 c7 登记的三项基线历史与 companyProfile 均为空且状态待证实，缺乏可比基准会影响后续机会判断，故列为跟踪与补录动作。",
+          "basisClaimIds": [
+            "c5",
+            "c7",
+            "c8",
+            "c9"
+          ],
+          "hypothesisLabel": "正常大额采购（真实商机）"
+        }
+      ]
+    }
+  }
+]

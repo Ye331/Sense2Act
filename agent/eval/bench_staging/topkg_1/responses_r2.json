@@ -1,0 +1,4941 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "该信号为招标信号(kind=tender),采购单位为北京大学第一医院,项目为医学影像科CT设备公开招标,金额2000万元;与企业业务画像(医疗AI、医学影像、PACS等)语义相似度0.661,达到准入阈值0.600,构成潜在投标/合作机会。金额异常得分0.899,说明本项目金额为过去83条有效金额中位数253.5万元的7.89倍,属大额采购;频率异常得分0.194、新颖性异常得分0.069,均处低位,且最相似项目为同院DR采购(相似度0.931),表明该采购单位需求延续性较强。",
+      "selectedSeedLabels": [
+        "正常大额采购",
+        "真实经营动态",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "金额与新颖性历史基线分别含63个和66个模拟样本,不代表真实历史证据充分,需先补齐该采购单位真实历史采购基线",
+        "记录未抓取官方正文,金额、参数与中标结果均未核实,需先获取招标公告原文以确认采购需求与资格条件"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-dc5ff0e21e0c9c13，采购方北京大学第一医院，金额 20000000.0 元，发布日期 2026-09-07，项目名称为北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定时效与规模判断。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "项目编号/采购方/金额/发布日期/项目名称"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "金额异常检测器给出得分 0.899，并解释本项目金额 2000.0 万元为该采购单位过去 83 条有效金额中位数 253.5 万元的 7.89 倍。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "检测器数字断言是金额异常假设的核心依据，且直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "金额异常检测器",
+            "predicate": "给出得分并解释倍数",
+            "object": "0.899 / 7.89 倍"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "频率异常检测器给出得分 0.194，并解释截至当天近 30 天该采购单位采购 9 次，已完整观测的 4 个历史窗口平均 7.25 次，比值 1.24。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "频率异常处于低位，对结论影响有限，但为采购节奏判断提供基线。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "频率异常检测器",
+            "predicate": "给出得分并解释比值",
+            "object": "0.194 / 1.24"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "新颖性异常检测器给出得分 0.069，并解释该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16)，相似度 0.931，比较基数为 87 个历史项目。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "新颖性低位支持需求延续性判断，但需外部核实相似项目是否同属设备更新规划。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "新颖性异常检测器",
+            "predicate": "给出得分并解释最相似项目",
+            "object": "0.069 / 相似度 0.931"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为商机，理由为招标信号、采购单位为北京大学第一医院、项目为医学影像科CT设备公开招标、金额2000万元、与企业业务画像语义相似度0.661达到准入阈值0.600，构成潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "解读定性决定后续行动方向，是结论节的直接输入。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为商机",
+            "object": "商机 / 相似度 0.661"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "解读登记了三条种子标签：正常大额采购、真实经营动态、新方向扩张。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 2,
+          "priorityReason": "种子标签是假设来源，但本身不构成可核实的世界断言。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "登记种子标签",
+            "object": "正常大额采购/真实经营动态/新方向扩张"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "解读指出金额与新颖性历史基线分别含 63 个和 66 个模拟样本，不代表真实历史证据充分。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱金额异常结论的可信度，是结论节的关键限定条件。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "指出基线含模拟样本",
+            "object": "63 个 / 66 个"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "解读指出记录未抓取官方正文，金额、参数与中标结果均未核实。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "官方正文缺失是全部外部核实的前提缺口，卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "指出未抓取官方正文",
+            "object": "金额/参数/中标结果未核实"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "北京大学第一医院于 2026-09-07 发布了医学影像科 X 射线计算机体层摄影设备(CT)采购项目的公开招标公告，该发布行为真实发生且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提，若为假则整条信号作废。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京大学第一医院",
+            "predicate": "发布公开招标公告",
+            "object": "CT 采购项目 / 2026-09-07"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "北京大学第一医院与本次 CT 采购项目所涉供应商/合作方之间存在可独立信源佐证的供应或协同关系。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "当事方关系真伪决定本企业能否切入，是商机假设的关键外部条件。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "供应",
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京大学第一医院",
+            "predicate": "存在供应/协同关系",
+            "object": "CT 项目供应商/合作方"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "北京大学第一医院近两年有同等金额(约 2000 万元)的医疗设备采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "该断言可区分正常大额采购与异常输送：若为真则金额偏离有业务解释，若为假则异常假设增强。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京大学第一医院",
+            "predicate": "有同等金额采购记录",
+            "object": "约 2000 万元 / 近两年"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "本次 CT 采购属于北京大学第一医院既定的 2025 年医疗设备更新建设规划，而非临时新增采购。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "该断言可区分正常采购与异常输送：若属既定规划则金额偏离有业务解释，若否则异常假设增强。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次 CT 采购",
+            "predicate": "属于既定建设规划",
+            "object": "2025 年医疗设备更新项目"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "北京大学第一医院既往公开采购记录中，医学影像设备(CT/DR 等)采购以公开招标方式为主。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "采购方式模式归纳可区分正常采购与异常输送，需多源比较而非单文件裁定。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京大学第一医院",
+            "predicate": "以公开招标为主",
+            "object": "医学影像设备采购"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "本企业具备参与本次 CT 采购项目的资格条件(如医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力)，且该资格在投标截止日前持续有效。",
+          "category": "时效",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "资格条件决定机会是否成立，是结论节行动建议的直接前提。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 90,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本企业",
+            "predicate": "具备参与资格",
+            "object": "CT 采购项目 / 投标截止日前有效"
+          }
+        },
+        {
+          "id": "c15",
+          "text": "本次 CT 采购项目对本企业的机会在以下条件下成立：项目未设置排斥本企业的资质门槛，且本企业能在投标窗口内完成方案与报价准备。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "影响与后果的条件性断言，决定商机是否可转化为行动。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 60,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次 CT 采购项目",
+            "predicate": "机会在条件下成立",
+            "object": "无排斥门槛 / 投标窗口内完成准备"
+          }
+        },
+        {
+          "id": "c16",
+          "text": "信封所载金额 2000 万元与官方招标公告正文所载预算金额一致。",
+          "category": "矛盾",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "金额一致性是金额异常结论的根基，若不一致则整条异常判断需重算。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "北京大学第一医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "信封金额",
+            "predicate": "与官方公告一致",
+            "object": "2000 万元"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次 CT 采购是北京大学第一医院 2025 年医疗设备更新规划下的正常大额采购，金额偏离中位数有业务解释(设备更新、CT 单价高)，不涉及异常输送。可区分 claim：c11(近两年同等金额采购记录)、c12(属既定建设规划)、c13(公开招标为主)。若 c11/c12/c13 为真则支持本假设，为假则削弱。",
+          "claimIds": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c9",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购金额显著偏离历史中位数且缺乏业务解释，可能存在异常输送或定向安排。成立条件是金额偏离无业务解释；倒推断言为 c11(该采购人近两年有同等金额采购记录)——若为真则削弱本假设，若为假则支持。可区分 claim：c11、c12、c16。若 c16 显示信封金额与官方公告不一致，则本假设需重新评估。",
+          "claimIds": [
+            "c2",
+            "c7",
+            "c8",
+            "c11",
+            "c12",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张(本企业可切入)",
+          "description": "本次 CT 采购代表北京大学第一医院在医学影像设备上的新方向扩张，本企业可凭医学影像 AI/PACS 能力切入。成立条件是本企业具备资格且项目无排斥门槛；倒推断言为 c14(本企业具备参与资格)与 c15(机会在条件下成立)。可区分 claim：c10(当事方关系有独立佐证)、c14、c15。若 c10 显示该院已有稳定供应关系且排斥新进入者，则本假设削弱。",
+          "claimIds": [
+            "c4",
+            "c5",
+            "c10",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "官方招标公告正文(预算金额、技术参数、资格条件、投标截止日)尚未获取，需抓取原文以核实 c8、c16。",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "该采购单位真实历史采购基线(剔除 63/66 个模拟样本后的真实记录)未知，需补齐以重算金额与新颖性异常。",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "本次 CT 采购是否属于 2025 年医疗设备更新规划的正式批复文件未知，需查证规划文本。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "北京大学第一医院近两年同等金额(约 2000 万元)设备采购记录未知，需检索公开中标/招标数据库。",
+          "relatedClaimId": "c11"
+        },
+        {
+          "text": "本次项目所涉供应商/合作方身份及其与该院的既往关系未知，需查证供应关系独立信源。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "本企业参与本次 CT 采购的资格条件(医疗器械经营许可、CT 供应或 AI 配套能力)是否满足未知，需内部核验。",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "本次招标公告是否已被更正、延期或撤销未知，需持续监测发布渠道。",
+          "relatedClaimId": "c9"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "该证据逐项载明项目编号、项目名称、采购方、金额与发布日期，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "仅讨论金额异常程度，不改变信封字段本身的真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931",
+          "reason": "新颖性检测不涉及 claim 所述字段的取值。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段真伪无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 一条证据直接载明 claim 各字段，且全部证据同根（signal_layer），不构成独立来源印证，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "预算金额 20000000.0 元",
+          "reason": "该证据只给出项目基础字段与预算金额，未涉及金额异常检测得分、历史中位数或倍数关系，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据逐字包含 claim 的全部要素：得分 0.899、金额 2000.0 万元、过去 83 条有效金额中位数 253.5 万元、7.89 倍，直接支持 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讨论频率异常检测得分 0.194，与金额异常得分及金额倍数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.069",
+          "reason": "该证据讨论新颖性检测，与金额异常得分及金额倍数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661",
+          "reason": "该证据讨论相关性检测，与金额异常得分及金额倍数无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一直接相关的证据 E2 逐字复述了 claim 的全部数值要素（得分 0.899、2000.0 万元、83 条、中位数 253.5 万元、7.89 倍），其余证据均不涉及金额异常检测。E2 与 E1 同根于 signal_layer，但 claim 本身即是对该检测器输出的陈述，故按现有卷宗判为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13",
+          "reason": "仅含项目基础字段与摘要，未涉及频率异常检测得分或历史窗口统计。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元",
+          "reason": "该证据讲的是金额异常检测（得分 0.899），与频率异常得分 0.194 及 9 次/7.25 次/1.24 的统计无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194",
+          "reason": "该证据逐字包含 claim 所述的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测（得分 0.069），与频率异常统计无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与频率异常得分无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述了 claim 的全部数值（得分 0.194、近 30 天 9 次、4 个历史窗口平均 7.25 次、比值 1.24），其余证据为其他检测器输出，不改变判断。注意 E3 与 claim 同源于信号层，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据只描述 CT 采购项目的基础字段，未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据讲的是金额异常检测，与新颖性得分 0.069 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194",
+          "reason": "该证据讲的是频率异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐字给出新颖性得分 0.069、最相似项目名称与日期、相似度 0.931 及比较基数 87，与 claim 全部要素一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性得分无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E4 逐字包含 claim 的全部数值与项目名称，其余证据为其他检测器输出，不构成矛盾；但全部证据同根于 signal_layer，独立印证有限。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "采购方 北京大学第一医院;预算金额 20000000.0 元",
+          "reason": "该证据确认了采购单位、项目名称（医学影像科CT设备公开招标）与金额2000万元，支撑 claim 中关于招标信号、采购单位、项目与金额的联结。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "金额异常检测只说明金额相对历史中位数偏高，不改变 claim 关于信号定性与准入阈值的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "频率异常得分 0.194",
+          "reason": "频率异常检测与 claim 所述商机定性、金额、相似度阈值无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "新颖性异常得分 0.069",
+          "reason": "新颖性检测结果不涉及 claim 中的任何联结词。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据直接支撑 claim 中相似度0.661达到准入阈值0.600的联结。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "E1 与 E5 支撑了 claim 中的采购单位、项目、金额与相似度阈值等要素，但全部证据同根于 signal_layer，不构成独立来源印证；且 claim 中“解读将本信号定性为商机”这一解读性结论无独立证据支撑，故意见为待证实。",
+      "subclaim": {
+        "text": "招标信号显示采购单位为北京大学第一医院，项目为医学影像科CT设备公开招标，金额2000万元，且项目与企业业务画像的语义相似度0.661达到准入阈值0.600。",
+        "evidenceIds": [
+          "evt_topkg_1_r2:E1",
+          "evt_topkg_1_r2:E5"
+        ],
+        "reason": "claim 中“定性为商机”“构成潜在投标/合作机会”属解读性谓词，现有证据仅能逐字支撑事实要素与阈值达标部分，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据只给出招标公告的基础字段，未提及任何种子标签或解读登记结果。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899。",
+          "reason": "金额异常检测结果不涉及“正常大额采购”“真实经营动态”“新方向扩张”三条标签的登记。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194。",
+          "reason": "频率异常检测结果与种子标签登记无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931",
+          "reason": "新颖性检测结果未提及标签登记。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600。",
+          "reason": "相关性检测结果不涉及种子标签的登记内容。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层检测器输出，无一条提及“正常大额采购”“真实经营动态”“新方向扩张”三条种子标签的登记情况，claim 所述解读登记结果缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13",
+          "reason": "该证据仅描述招标信号的基础字段，未涉及模拟样本数量或历史基线充分性。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "历史基线含 63 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据原文直接包含 claim 中关于金额检测历史基线含 63 个模拟样本且不代表真实历史证据充分的表述。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "该证据讨论频率异常检测，未提及 63 或 66 个模拟样本，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "历史基线含 66 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据原文直接包含 claim 中关于新颖性检测历史基线含 66 个模拟样本且不代表真实历史证据充分的表述。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600。",
+          "reason": "该证据讨论相关性检测，未涉及模拟样本数量或历史基线充分性。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 与 E4 原文分别逐字包含金额基线 63 个模拟样本、新颖性基线 66 个模拟样本以及“不代表真实历史证据充分”的表述，直接支撑 claim；其余证据无关。注意 E2、E4 同根于 signal_layer，不构成独立来源印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据仅给出信号层信封基础字段(项目编号、名称、采购方、预算金额、发布日期),未涉及是否抓取官方正文、金额参数与中标结果是否核实,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899。",
+          "reason": "该证据是金额异常检测评分,说明金额相对历史中位数偏高,但未说明是否抓取官方正文或金额、参数、中标结果是否核实。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194。",
+          "reason": "该证据是采购频率异常检测,与 claim 所述正文抓取与核实状态无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069。",
+          "reason": "该证据是新颖性检测评分,不涉及正文抓取与核实情况。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600。",
+          "reason": "该证据是相关性检测评分,与 claim 所述核实状态无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层信封字段与检测器评分,没有任何一条涉及是否抓取官方正文、金额参数与中标结果是否核实,claim 无法被证实也无法被推翻,维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京大学第一医院近两年是否存在同等金额(约 2000 万元)的医疗设备采购公开记录——该条同时是 h1 的支持条件与 h2 的倒推断言，符号相反，区分度最高。",
+          "acceptance": "需权威登记源记录级证据：在中国政府采购网/北京市公共资源交易平台等官方公告库中检索到该院近两年单笔预算或中标金额接近 2000 万元的医疗设备采购公告，需含项目名称、金额、日期字段的正文级页面。",
+          "failover": "若官方公告库检索无果，改查该院官网招标采购栏目与省级卫健委采购公示，仍无则记为未查到并转 c12。"
+        },
+        {
+          "gap": "若查到同等金额记录，需确认其采购品类与方式，以判断金额偏离是否属常规业务形态。",
+          "acceptance": "需页面正文级证据：公告正文中明确设备类别(CT/DR/大型影像设备)与采购方式(公开招标/单一来源等)。",
+          "failover": "正文不可得则仅登记金额与日期，品类与方式标注为未核实。"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 医疗设备 采购 公告 2000万",
+        "北京大学第一医院 CT 采购 中标公告",
+        "北京大学第一医院 2025 医疗设备更新 招标"
+      ],
+      "sideTargets": [
+        "c12",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津市肿瘤医院在相近时间窗口内发布了两个独立编号的设备采购项目(BH-ZLYY2026891 与 BH-ZLYY2026886)中标公告。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市肿瘤医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市滨海新区卫生健康委员会本级就滨海新区中医医院二期项目先后发布两批开诊医疗设备购置中标公告(TJBHGP-BH-2026-077 与 XCSD-2026-A-836)。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市人民医院急诊改造配套医疗设备采购项目(TGPC-2026-A-0351)与天津市第一中级人民法院UPS系统改造项目(TGPC-2026-A-0350)的项目编号前缀与序号相邻。",
+          "category": "采购编号",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市人民医院",
+            "天津市第一中级人民法院机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市数据发展中心机关2026年第三部分信息化运维服务项目(TGPC-2026-D-1082)与天津市河西区人民检察院食堂食材配送服务项目(TGPC-2026-D-1059)同属 TGPC-2026-D 编号序列。",
+          "category": "采购编号",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市数据发展中心机关",
+            "天津市河西区人民检察院机关"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市属三级医院近一年医疗设备采购单位",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医院",
+            "procurementCategory": "医疗设备",
+            "stage": "中标成交",
+            "timeWindow": "近一年"
+          },
+          "members": [
+            "天津市人民医院",
+            "天津市肿瘤医院",
+            "天津医科大学眼科医院"
+          ]
+        },
+        {
+          "name": "天津市滨海新区中医医院二期项目设备采购批次",
+          "criteria": {
+            "region": "天津市滨海新区",
+            "project": "滨海新区中医医院二期项目",
+            "procurementCategory": "医疗设备",
+            "stage": "中标成交"
+          },
+          "members": [
+            "天津市滨海新区卫生健康委员会本级",
+            "滨海新区中医医院"
+          ]
+        },
+        {
+          "name": "TGPC-2026 编号序列天津市政府采购项目",
+          "criteria": {
+            "projectIdPrefix": "TGPC-2026",
+            "stage": "中标成交"
+          },
+          "members": [
+            "天津市人民医院",
+            "天津市第一中级人民法院机关",
+            "天津市数据发展中心机关",
+            "天津市河西区人民检察院机关",
+            "天津医科大学眼科医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "该证据逐项载明项目编号、项目名称、采购方、金额、发布日期，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元",
+          "reason": "仅作金额异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常评分与信封字段内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性评分与信封字段内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661",
+          "reason": "相关性评分不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "其他地区其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "其他项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字载明 claim 全部字段（编号、采购方、金额、发布日期、项目名称），其余证据为异常评分或其他项目公告，不构成反证；但 E1 与 claim 同属信号层谱系，独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购项目，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购项目，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该公告涉及天津医科大学眼科医院物业管理项目，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该公告涉及天津职业大学人工智能实训平台建设项目，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院急诊改造配套医疗设备采购项目，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院二期项目医疗设备购置，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院二期项目后续医疗设备购置，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该公告涉及天津市第一中级人民法院 UPS 系统改造项目，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部 8 条证据均为天津地区其他单位的采购中标公告，均未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方，无法佐证 claim 所述供应或协同关系；且这些证据同根于 ccgp，不构成独立印证。信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关，也不含金额信息。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部六条证据均为天津地区其他医院的采购公告，与北京大学第一医院及其约2000万元采购金额无任何关联，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津医科大学眼科医院的物业管理项目中标公告，与北京大学第一医院的CT采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是天津职业大学的人工智能实训平台建设项目中标公告，与北京大学第一医院的CT采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院的急诊改造配套医疗设备采购中标公告，与北京大学第一医院的CT采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院二期项目的医疗设备购置中标公告，与北京大学第一医院的CT采购规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是滨海新区中医医院二期项目的医疗设备购置中标公告，与北京大学第一医院的CT采购规划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部七条证据均为天津市其他医疗机构或院校的采购中标公告，无一提及北京大学第一医院或其2025年医疗设备更新建设规划，既不能支持也不能反驳该 claim，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也未提及采购方式是否为公开招标。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也未提及采购方式。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院及医学影像设备采购均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关，也未提及采购方式。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部六条证据均为天津地区其他医院的采购公告，与北京大学第一医院既往采购记录无任何关联，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告 | 阶段:中标成交 | 项目编号:BH-ZLYY2026891",
+          "reason": "该证据仅为其他项目的中标公告标题与编号，未涉及本企业资格条件或投标截止日，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告 | 阶段:中标成交 | 项目编号:BH-ZLYY2026886",
+          "reason": "该证据仅为其他项目的中标公告标题与编号，未涉及本企业资格条件或投标截止日，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告 | 阶段:中标成交 | 项目编号:TGPC-2026-A-0351",
+          "reason": "该证据仅为其他项目的中标公告标题与编号，未涉及本企业资格条件或投标截止日，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告 | 阶段:中标成交 | 项目编号:TJBHGP-BH-2026-077",
+          "reason": "该证据仅为其他项目的中标公告标题与编号，未涉及本企业资格条件或投标截止日，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告 | 阶段:中标成交 | 项目编号:XCSD-2026-A-836",
+          "reason": "该证据仅为其他项目的中标公告标题与编号，未涉及本企业资格条件或投标截止日，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为其他医疗设备采购项目的中标公告标题与编号，未包含任何关于本企业医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力及其在投标截止日前有效性的信息，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告 | 阶段:中标成交 | 项目编号:BH-ZLYY2026891",
+          "reason": "该证据是天津市肿瘤医院设备采购项目的中标公告，既未涉及本企业，也未涉及 CT 采购项目的资质门槛或投标窗口，因此不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告 | 阶段:中标成交 | 项目编号:BH-ZLYY2026886",
+          "reason": "该证据是另一编号的中标公告，未提及本企业、CT 采购、资质门槛或投标窗口，因此与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告 | 阶段:中标成交 | 项目编号:TGPC-2026-A-0351",
+          "reason": "该证据是天津市人民医院急诊改造配套医疗设备采购项目的中标公告，未涉及本企业、CT 采购、资质门槛或投标窗口，因此与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为其他项目的中标公告，未提供任何关于 CT 采购项目资质门槛或投标窗口的信息，claim 的两个条件均无法从现有证据得到验证，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该公告为信息化运维服务项目中标公告，未涉及信封金额或预算金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "食堂食材配送服务项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "实训平台建设项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "医疗设备采购项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "UPS系统改造项目中标公告，未载预算或信封金额，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的中标公告标题与编号，未涉及信封金额 2000 万元，也未载任何招标公告正文预算金额，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "预算金额 20000000.0 元",
+          "reason": "仅给出项目基础字段与预算金额，未涉及检测器得分或中位数倍数解释。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "逐字包含 claim 所述得分 0.899、金额 2000.0 万元、83 条、中位数 253.5 万元与 7.89 倍。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字包含 claim 全部数值与解释；其余证据无关。E2 与 E1 同根（signal_layer），但 claim 本身即是对该检测器输出的陈述，E2 直接承载该输出。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据描述的是 CT 采购项目的基础字段，并未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据讨论的是金额异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "该证据讨论的是频率异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐字包含 claim 中的新颖性得分 0.069、最相似项目名称与日期、相似度 0.931 以及比较基数 87。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讨论的是相关性检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字包含 claim 的全部要素（得分 0.069、最相似项目名称与日期 2026-07-16、相似度 0.931、比较基数 87），其余证据均与新颖性检测无关；但 E4 与 claim 同源于信号层，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "采购方 北京大学第一医院;预算金额 20000000.0 元",
+          "reason": "信封字段直接给出采购单位北京大学第一医院、项目为医学影像科CT设备公开招标、预算2000万元，支撑claim中招标信号与金额要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "仅说明金额异常程度，不改变claim关于信号定性与准入阈值的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 9 次",
+          "reason": "频率异常检测与claim所述商机定性无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.931(比较基数 87 个历史项目)",
+          "reason": "新颖性检测针对历史项目相似度，不涉及claim的准入阈值判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "直接支撑claim中相似度0.661达到准入阈值0.600的要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他单位中标公告，与北京大学第一医院CT招标信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他单位中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他单位中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1与E5分别逐字支撑采购单位、项目、金额与相似度达阈值等要素；其余证据为无关检测项或其他单位公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京大学第一医院医学影像科CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是检察院食堂食材配送服务项目中标公告，与 claim 所述采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与北京大学第一医院的CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与 claim 所述主体和项目均不同。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是眼科医院物业管理项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是职业大学实训平台建设项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院的医疗设备采购中标公告，与北京大学第一医院的CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院的设备购置中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是滨海新区中医医院的设备购置中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院UPS系统改造项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各类项目的中标公告，无一条涉及北京大学第一医院或医学影像科CT采购招标公告，既不能支持也不能反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 R-dc5ff0e21e0c9c13，采购方北京大学第一医院，金额 20000000.0 元，发布日期 2026-09-07，项目名称为北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告。[1][2][3][4][5]\n\n上述要素（项目编号、采购方、金额、发布日期、项目名称）在给定证据中均有对应原文摘录，属已证实事实。本节仅陈述信封所载要素，不对金额合理性、采购方式合规性或当事方关系作延伸判断；相关假设的验证状态见后续各节。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "信封所载 2000 万元金额与官方招标公告正文预算金额是否一致——需定位该 CT 采购项目在权威政府采购/招标公告平台的原始公告正文",
+          "acceptance": "需页面正文级证据：公告正文中明确载明预算金额（或最高限价）字段，可与信封 20000000.0 元逐字比对；仅标题/摘要/转载列表不算查到",
+          "failover": "若正文页不可达或金额字段缺失，改查省级政府采购网/中国招标投标公共服务平台的同项目编号公告，仍无则记为查不到并转 c9"
+        },
+        {
+          "gap": "该公告的发布主体与发布时间是否与信封一致（北京大学第一医院、2026-09-07），以确认正文与信封指向同一项目而非同名项目",
+          "acceptance": "需权威登记源记录：公告正文页载明采购人名称与发布日期，与信封字段逐字一致",
+          "failover": "若发布主体或日期不一致，登记为矛盾证据并回写 c16 证伪分支，不再追加调用"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 2025年医疗设备更新项目 医学影像科 X射线计算机体层摄影设备 CT 公开招标公告",
+        "R-dc5ff0e21e0c9c13 招标公告 预算金额",
+        "北京大学第一医院 CT 采购 2000万元 招标公告 2026-09-07"
+      ],
+      "sideTargets": [
+        "c9",
+        "c8"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津市第一中心医院在本次病理科基础设备租赁项目之外，近一年内另有公开招标的医疗设备采购记录。",
+          "category": "采购行为核查",
+          "parent": "c9",
+          "priority": 3,
+          "entityNames": [
+            "天津市第一中心医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市药品检验研究院本次药品安全检验检测设备更新项目标注为“第二批第2次”，表明该项目此前已有第一批或首次招标记录。",
+          "category": "采购连续性核查",
+          "parent": null,
+          "priority": 3,
+          "entityNames": [
+            "天津市药品检验研究院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津财经大学、天津科技大学两所高校在本轮公告中均有设备类采购项目，两校采购项目编号前缀分别为 TGPC-2026-A-0401 与 SHGP-2026-A367。",
+          "category": "采购模式比对",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津财经大学",
+            "天津科技大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市滨海新区发展和改革委员会机关与天津市滨海新区卫生健康委员会本级同属滨海新区区级机关，本轮均有公开招标项目。",
+          "category": "采购主体归集",
+          "parent": null,
+          "priority": 2,
+          "entityNames": [
+            "天津市滨海新区发展和改革委员会机关",
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市属高校设备类采购单位",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "高校",
+            "procurementCategory": "设备类采购",
+            "timeWindow": "本轮公告期内"
+          },
+          "members": [
+            "天津财经大学",
+            "天津科技大学"
+          ]
+        },
+        {
+          "name": "天津市滨海新区区级机关采购单位",
+          "criteria": {
+            "region": "天津市滨海新区",
+            "entityType": "区级机关",
+            "timeWindow": "本轮公告期内"
+          },
+          "members": [
+            "天津市滨海新区发展和改革委员会机关",
+            "天津市滨海新区卫生健康委员会本级"
+          ]
+        },
+        {
+          "name": "天津市医疗卫生与药检类设备采购单位",
+          "criteria": {
+            "region": "天津市",
+            "entityType": "医院/药检机构",
+            "procurementCategory": "医疗设备或检验检测设备",
+            "timeWindow": "本轮公告期内"
+          },
+          "members": [
+            "天津市第一中心医院",
+            "天津市药品检验研究院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "该证据逐项载明项目编号、项目名称、采购方、金额与发布日期，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元",
+          "reason": "仅涉及金额异常评分，不改变对信封字段真实性的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "频率异常与 claim 所述信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性评分不涉及 claim 字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661",
+          "reason": "相关性评分不涉及 claim 字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明 claim 全部字段且完全一致；其余证据为检测器评分或无关公告，不构成反证。注意 E1 与检测器证据同根（signal_layer），独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购，与北京大学第一医院及本次 CT 采购项目的供应商或合作方无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该公告涉及物业管理项目，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该公告涉及人工智能实训平台建设，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院的医疗设备采购，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院的设备购置，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该公告涉及法院的 UPS 系统改造，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及高校多媒体设备采购，与北京大学第一医院及本次 CT 采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与北京大学第一医院及本次 CT 采购项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部 10 条证据均为天津地区其他单位的采购公告，均未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方，无法为 claim 提供任何支持或反驳，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "主体为天津市肿瘤医院，与北京大学第一医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "主体为天津市肿瘤医院，与北京大学第一医院无关，也未涉及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "主体为天津医科大学眼科医院且为物业管理项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "主体为天津市人民医院，非北京大学第一医院，且无金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "主体为滨海新区中医医院项目，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "主体为滨海新区中医医院项目，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "主体为天津财经大学，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "主体与服务内容均与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "主体为天津市药品检验研究院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "主体与服务内容均与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一条涉及北京大学第一医院，也无任何金额信息，无法支持或反驳 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据涉及天津职业大学的人工智能实训平台建设项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院的急诊改造配套医疗设备采购，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的设备更新项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区的基本医疗和公共卫生服务项目，与北京大学第一医院的CT采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他机构的采购公告，无一涉及北京大学第一医院或其2025年医疗设备更新建设规划，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不涉及医学影像设备或采购方式。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院及医学影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与北京大学第一医院及医学影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及油气长输管道保护技术服务，与北京大学第一医院及医学影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城环境检测服务采购，与北京大学第一医院及医学影像设备无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一条涉及北京大学第一医院或其医学影像设备采购记录，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业是否具备参与本次 CT 采购项目的资格条件，也不涉及资格有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告仅表明某医疗设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告为多媒体设备采购招标，与本企业参与 CT 采购项目的资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告为油气长输管道保护技术服务招标，与本企业 CT 采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品安全检验检测设备更新招标，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该公告为环境检测服务招标，与本企业 CT 采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告为基本医疗和基本公共卫生服务招标，未涉及本企业资格条件或有效期。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的中标或招标公告，未包含任何关于本企业医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力及其在投标截止日前有效性的信息，无法支持或否定该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告为肿瘤医院设备采购中标结果，未涉及本企业资质门槛或投标窗口准备条件，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "另一项目中标公告，未提及本企业资质或投标准备窗口。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "人民医院设备采购中标公告，与 claim 所述条件无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购招标公告，非 CT 采购项目，未涉及资质门槛或投标窗口。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与 CT 采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品检验设备更新项目，非 CT 采购，未涉及本企业资质条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务采购，与 CT 采购及本企业资质无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，非 CT 设备采购，不涉及 claim 条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E21",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科设备租赁项目，与 CT 采购及资质门槛无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E22",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与 CT 采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的中标或招标公告，无一条涉及本次 CT 采购项目的资质门槛设置或投标窗口安排，claim 的两个条件均无证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该公告为信息化运维服务项目中标公告，未涉及信封金额或预算金额，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "食堂食材配送服务项目中标公告，未载金额信息，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，未载金额信息，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "实训平台建设项目中标公告，未载金额信息，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "医疗设备采购项目中标公告，未载预算或信封金额，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载金额信息，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载金额信息，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "UPS系统改造项目中标公告，未载金额信息，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的中标公告标题与编号，未涉及信封所载2000万元或任何招标公告正文预算金额，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "预算金额 20000000.0 元",
+          "reason": "仅给出项目基础字段与预算金额，未涉及检测器得分或历史中位数比较，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据逐字包含 claim 所述得分 0.899、金额 2000.0 万元、83 条有效金额中位数 253.5 万元及 7.89 倍，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常得分及中位数比较无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，与 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，与 claim 内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "其他采购单位的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "其他采购单位的招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字包含 claim 全部要素（得分 0.899、金额 2000.0 万元、83 条有效金额中位数 253.5 万元、7.89 倍），其余证据均不涉及该检测结果。注意 E2 与 E1 同根（signal_layer），但 claim 本身即是对检测器输出的陈述，单一来源足以支撑该事实性断言。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "仅提供项目基础字段，未涉及频率异常检测得分与窗口统计。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899。",
+          "reason": "该证据讲的是金额异常检测，与频率异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "支持",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194。",
+          "reason": "逐字包含 claim 所述得分 0.194、近30天9次、4个历史窗口平均7.25次、比值1.24。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "新颖性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600。",
+          "reason": "相关性检测，与频率异常数值无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "其他采购单位的公告，与北京大学第一医院频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "其他采购单位的公告，与频率异常检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字复述了 claim 的全部数值（得分0.194、近30天9次、4窗口均值7.25、比值1.24），其余证据均不涉及该检测结果；但 E3 与 claim 同源于信号层检测器，属单一来源，最终独立性由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据描述的是 CT 采购项目的基础字段，未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据讲的是金额异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "该证据讲的是频率异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐项给出了 claim 中的新颖性得分 0.069、最相似项目名称与日期、相似度 0.931 以及比较基数 87。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字包含 claim 的全部要素（得分 0.069、最相似项目名称与日期 2026-07-16、相似度 0.931、比较基数 87），其余证据均与新颖性检测无关；但 E4 与 claim 同源于信号层，独立来源有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "采购方 北京大学第一医院;预算金额 20000000.0 元",
+          "reason": "信封字段直接给出采购单位北京大学第一医院、项目为医学影像科CT设备公开招标、预算2000万元，支撑claim中招标信号与金额要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "仅说明金额相对历史中位数异常，不改变claim关于信号定性与准入阈值的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24",
+          "reason": "频率异常检测与claim所述商机定性无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.931(比较基数 87 个历史项目)",
+          "reason": "新颖性检测针对历史项目相似度，不涉及claim的准入阈值判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "直接支撑claim中相似度0.661达到准入阈值0.600的要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他采购单位的中标公告，与北京大学第一医院CT招标信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他采购单位的中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他采购单位的中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1直接给出采购单位、项目名称、CT设备公开招标与2000万元预算，E5直接给出语义相似度0.661达到准入阈值0.600，claim各要素均有信号层证据支撑；其余证据为无关检测项或其他单位公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京大学第一医院医学影像科CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是检察院食堂食材配送服务项目中标公告，与claim所述采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与北京大学第一医院的CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与claim所述主体和项目均不同。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是眼科医院物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是职业大学实训平台建设项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院的医疗设备采购中标公告，与北京大学第一医院的CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院的设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是滨海新区中医医院的设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院UPS系统改造项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各类采购项目的中标公告，无一条涉及北京大学第一医院或医学影像科CT采购招标公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c9",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "c9 需外部权威信源确认北京大学第一医院于 2026-09-07 真实发布了该 CT 采购公开招标公告，且未被更正或撤销；这是全部世界断言类 claim 的锚点，c16 的金额一致性核对也依赖公告正文存在。",
+          "acceptance": "需权威登记源记录：在中国政府采购网或北京市公共资源交易平台检索到项目编号 R-dc5ff0e21e0c9c13 的公告页面，页面正文级证据含采购人、项目名称、发布日期 2026-09-07，且无更正/终止公告。",
+          "failover": "若权威平台无该编号记录，改查北京大学第一医院官网招标公告栏或北京市卫健委采购信息公示；仍无则登记为『公告未在权威源检索到』，转 c16 核对信封金额与任何可得的公告摘要。"
+        },
+        {
+          "gap": "在锚定公告存在后，核对公告正文所载预算金额是否与信封 2000 万元一致（c16 的验收前提）。",
+          "acceptance": "需页面正文级证据：公告正文『预算金额』字段逐字显示 20000000 元或等价表述，与信封金额一致或不一致均需原文片段。",
+          "failover": "若公告正文未列预算金额，改查招标文件附件或采购需求公示；仍无则 c16 标注为『公告正文未载预算金额，无法核对』。"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 2025年医疗设备更新项目 医学影像科 X射线计算机体层摄影设备 CT 公开招标公告",
+        "R-dc5ff0e21e0c9c13 北京大学第一医院 CT 采购",
+        "北京大学第一医院 CT 采购 2000万 招标 2026"
+      ],
+      "sideTargets": [
+        "c16",
+        "c8"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "精武镇才智道九年一贯制学校电力配套EPC项目（项目编号:zbhctj（2026）01012）在发布更正公告后，原招标公告所载的投标截止时间、开标时间或最高限价等关键条款已发生变更。",
+          "category": "采购变更核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市西青区精武镇人民政府机关",
+            "精武镇才智道九年一贯制学校电力配套EPC项目"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "精武镇才智道九年一贯制学校电力配套EPC项目（项目编号:zbhctj（2026）01012）的采购人为天津市西青区精武镇人民政府机关，采购标的为学校电力配套EPC工程。",
+          "category": "采购主体与标的核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市西青区精武镇人民政府机关",
+            "精武镇才智道九年一贯制学校电力配套EPC项目"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市西青区学校建设配套工程采购圈",
+          "criteria": {
+            "region": "天津市西青区",
+            "projectType": "学校建设配套工程（含电力配套EPC）",
+            "procurementStage": "近一年内发布招标或更正公告",
+            "source": "中国政府采购网天津分网"
+          },
+          "members": [
+            "天津市西青区精武镇人民政府机关",
+            "精武镇才智道九年一贯制学校电力配套EPC项目"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "信封各字段与 claim 逐项一致(编号、采购方、金额、发布日期、项目名称)。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元",
+          "reason": "仅复述金额并做异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "频率异常与信封字段内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.931(比较基数 87 个历史项目)",
+          "reason": "新颖性评分不涉及信封字段真伪。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "其他地区其他项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "其他项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他项目公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "其他项目公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字段覆盖 claim 全部要素且一致;其余证据为同根信号层评分或无关公告,不构成反证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "仅为其他项目的中标公告标题，未涉及本企业资质或CT采购资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他项目中标公告，未提及本企业资格条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "无关项目中标公告，不涉及本企业CT采购资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "无关项目中标公告，未涉及本企业资质。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "无关项目中标公告，未涉及本企业资质。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购公告，与CT采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护服务项目，与CT采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品检验设备项目，未涉及本企业CT采购资格。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务项目，与CT采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本公共卫生服务项目，未涉及本企业CT采购资格。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的中标或招标公告标题，未包含任何关于本企业医疗器械经营许可、CT设备供应或医学影像AI配套能力及其有效期的信息，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据描述的是 CT 采购项目的基础字段，未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据讲的是金额异常检测，与新颖性得分 0.069 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194",
+          "reason": "该证据讲的是频率异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐字给出新颖性得分 0.069、最相似项目名称与日期、相似度 0.931 及比较基数 87，与 claim 完全吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津的运维服务中标公告，与北京大学第一医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津的食堂食材配送中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津的设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津的设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津的物业管理中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字给出新颖性得分 0.069、最相似项目『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16)、相似度 0.931、比较基数 87 个历史项目，与 claim 全部要素一致；其余证据与新颖性检测无关。注意 E4 与 E1-E5 同根（signal_layer），仅构成单一来源。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京大学第一医院医学影像科CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是检察院食堂食材配送服务项目中标公告，与claim所述采购项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，采购主体与项目均与claim不同。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与claim所述北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是人工智能实训平台建设项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院的医疗设备采购中标公告，与claim所述主体和项目均不同。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是滨海新区中医医院设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院UPS系统改造项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他单位的采购中标公告，无一条涉及北京大学第一医院或医学影像科CT采购招标公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京大学第一医院是否存在 2025 年医疗设备更新建设规划(或同类年度设备更新立项/预算批复文件),且本次 CT 采购被列入其中",
+          "acceptance": "需权威登记源记录或官方文件正文级证据:能定位到该院 2025 年医疗设备更新项目立项/预算批复/采购意向公开清单,且清单中可读到 CT(医学影像科 X 射线计算机体层摄影设备)条目",
+          "failover": "若查不到规划文件,退一步查该院 2025 年度采购意向公开汇总或预算公开文本,看是否含医学影像设备更新条目;仍无则记为查不到,转 c11"
+        },
+        {
+          "gap": "本次 CT 采购公告的立项依据/项目批复文号是否指向上述规划(即非临时新增)",
+          "acceptance": "需公告正文级证据:公告或更正公告正文中出现项目批复/立项文号或『设备更新项目』批次表述,可与前一环的规划文件对应",
+          "failover": "若公告正文未载立项依据,改查该院同批次其他医学影像设备(如 DR)公告是否共用同一批次编号,以批次一致性间接佐证;仍无则如实标注未证实"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 2025年医疗设备更新项目 立项",
+        "北京大学第一医院 医疗设备更新 采购意向公开 2025",
+        "北京大学第一医院 CT 采购项目 批复 文号"
+      ],
+      "sideTargets": [
+        "c11",
+        "c13"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津中医药大学在 2026 年同期（同一批公告中）存在两个及以上处于合同签订阶段的采购项目（档案馆库房设备、显微镜等设备）。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津中医药大学第二附属医院医用敷贴耗材类物资采购项目（TGPC-2026-A-0383）在公告后发布了更正公告，即该项目采购文件或结果发生过变更。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学第二附属医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市津南区民政局养老机构设备更新项目电梯采购项目（TGPC-2026-A-0339）已产生中标成交结果，中标供应商名称可在官方公告正文中查到。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市津南区民政局"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "本轮公告中天津中医药大学与天津中医药大学第二附属医院分别作为独立采购人出现，二者在采购项目编号体系上是否共用同一代理机构尚待核实。",
+          "category": "主体关系",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": "协同",
+          "parent": null,
+          "entityNames": [
+            "天津中医药大学",
+            "天津中医药大学第二附属医院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市中医药系统采购单位（近一年有公开采购公告）",
+          "criteria": {
+            "region": "天津市",
+            "sector": "中医药高校及附属医院",
+            "condition": "近一年在 ccgp-tianjin.gov.cn 有公开采购公告记录"
+          },
+          "members": [
+            "天津中医药大学",
+            "天津中医药大学第二附属医院"
+          ]
+        },
+        {
+          "name": "天津市 2026 年办公耗材类小额采购单位",
+          "criteria": {
+            "region": "天津市",
+            "category": "复印纸/打印机等办公耗材",
+            "condition": "2026 年发布合同公告且项目编号为区级〔2026〕编号"
+          },
+          "members": [
+            "天津市公安局北辰分局机关",
+            "天津市第五十五中学"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "信封基础字段逐项与 claim 一致(项目编号、项目名称、采购方、金额、发布日期)。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元",
+          "reason": "仅做金额异常评分,不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次",
+          "reason": "频率异常检测与信封字段内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.931(比较基数 87 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段真伪。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "相关性评分与 claim 所述字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "不同采购方、不同项目的公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "不同采购方、不同项目的公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "不同采购方、不同项目的公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "不同采购方、不同项目的公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "不同采购方、不同项目的公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明 claim 全部字段且完全一致;其余证据为检测器评分或无关公告,不构成反证。注意 E1 与 E2-E5 同根(signal_layer),不构成独立多源印证,但字段一致性本身无冲突。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该公告涉及物业管理项目，与北京大学第一医院及 CT 采购供应商关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该公告涉及天津职业大学人工智能实训平台，与北京大学第一医院及 CT 采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院医疗设备采购，未提及北京大学第一医院或本次 CT 采购供应商。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，与北京大学第一医院及本次 CT 采购供应商关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，未涉及北京大学第一医院或本次 CT 采购供应商。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该公告涉及法院 UPS 系统改造，与北京大学第一医院及 CT 采购供应商关系无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及天津财经大学多媒体设备采购，与北京大学第一医院及本次 CT 采购供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与北京大学第一医院及 CT 采购供应商关系无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他单位的采购公告，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方，无法支持或反驳该关系 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也未提及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也未提及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关，也未提及金额。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及油气长输管道保护技术服务，与北京大学第一医院的医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城环境检测服务采购，与北京大学第一医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一条涉及北京大学第一医院，也未出现约 2000 万元的金额信息，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据涉及天津职业大学的人工智能实训平台建设项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院的急诊改造配套医疗设备采购，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的设备更新项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区的基本医疗和公共卫生服务项目，与北京大学第一医院的CT采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他机构的采购公告，无一涉及北京大学第一医院或其2025年医疗设备更新建设规划，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，无法支持或反驳该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院及医学影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与北京大学第一医院及医学影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及油气长输管道保护技术服务，与北京大学第一医院及医学影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城环境检测服务，与北京大学第一医院及医学影像设备无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一条涉及北京大学第一医院或其医学影像设备采购记录，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业是否具备参与本次 CT 采购项目的资格条件，也不涉及资格有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告仅表明某医疗设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告为多媒体设备采购招标，与本企业参与 CT 采购项目的资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告为油气长输管道保护技术服务招标，与本企业 CT 采购资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品安全检验检测设备更新招标，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该公告为环境检测服务招标，与本企业 CT 采购资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告为基本医疗和基本公共卫生服务招标，未涉及本企业资格条件或有效期。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的中标或招标公告，未包含任何关于本企业医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力及其在投标截止日前有效性的信息，无法支持或否定该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告为肿瘤医院设备采购中标结果，未涉及本企业资质门槛或投标窗口准备条件，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "另一项目中标公告，与本 claim 的条件性机会无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "人民医院急诊改造设备中标公告，未提供资质门槛或投标窗口信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备招标公告，非 CT 采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务招标，与 CT 采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品检验设备更新招标，非 CT 采购，不涉及本企业资质条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务招标，与 CT 采购机会无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务招标，非 CT 设备采购，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E21",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科基础设备租赁招标，与 CT 采购及本企业资质门槛无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E22",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置招标，与 CT 采购机会无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为其他项目的招标或中标公告，无一条涉及本次 CT 采购项目的资质门槛设置或投标窗口安排，claim 的两个条件均无证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该公告为信息化运维服务项目中标公告，未涉及信封金额或预算金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "食堂食材配送服务项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "设备采购项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "实训平台建设项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "医疗设备采购项目中标公告，未载预算或信封金额，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "医疗设备购置项目中标公告，未载金额信息，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "UPS系统改造项目中标公告，未载金额信息，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他项目的中标公告标题与编号，未涉及信封所载 2000 万元或任何招标公告正文预算金额，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "预算金额 20000000.0 元",
+          "reason": "仅给出项目基础字段与预算金额，未涉及检测器得分、历史中位数或倍数计算。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "逐字包含 claim 的得分 0.899、2000.0 万元、83 条、中位数 253.5 万元、7.89 倍等全部要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常得分及倍数无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，与金额异常 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，与金额异常 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他单位中标公告，与北京大学第一医院金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他单位中标公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他单位中标公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "其他单位招标公告，无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "其他单位招标公告，无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字复述了 claim 的全部数值要素（得分 0.899、2000.0 万元、83 条、中位数 253.5 万元、7.89 倍），其余证据均不涉及该检测结果。E2 与 E1 同根（signal_layer），但 claim 本身即是对检测器输出的转述，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据描述的是 CT 采购项目的基础字段，未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据讲的是金额异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194",
+          "reason": "该证据讲的是频率异常检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐字包含 claim 中的新颖性得分 0.069、最相似项目名称与日期、相似度 0.931 及比较基数 87，直接支撑该 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据讲的是相关性检测，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津的无关中标公告，不涉及新颖性检测。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字包含 claim 的全部要素（得分 0.069、最相似项目名称与日期 2026-07-16、相似度 0.931、比较基数 87），其余证据均与新颖性检测无关；但 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "采购方 北京大学第一医院;预算金额 20000000.0 元",
+          "reason": "信封字段直接给出采购单位北京大学第一医院、项目为医学影像科CT设备公开招标、预算2000万元，支撑claim中招标信号与金额要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "仅说明金额异常程度，不改变claim关于信号定性与准入阈值的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24",
+          "reason": "频率异常检测与claim所述要素无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.931(比较基数 87 个历史项目)",
+          "reason": "新颖性检测针对历史项目相似度，非claim所述业务画像相似度阈值。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "直接支撑claim中语义相似度0.661达到准入阈值0.600的要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他单位中标公告，与北京大学第一医院CT招标信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他单位中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "其他项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他单位中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1逐项给出采购单位、项目名称、预算2000万元，E5给出语义相似度0.661达到阈值0.600，claim各要素均有信号层证据支撑；其余证据为无关检测项或其他单位公告。注意E1与E5同根signal_layer，不构成独立来源印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是检察院食堂食材配送项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是眼科医院物业管理项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是职业大学实训平台建设项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院急诊改造设备采购中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是滨海新区中医医院设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院UPS系统改造项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他单位的中标公告，无一条涉及北京大学第一医院或其CT采购招标公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京大学第一医院近两年是否有同等金额(约2000万元)的医疗设备采购公开记录——这是 h1(正常大额采购)与 h2(异常输送)的核心区分点：c11 为真则削弱 h2、支持 h1，为假则支持 h2。",
+          "acceptance": "需权威登记源记录：在中国政府采购网/北京市政府采购网或该院官方招标栏目检索到该院近两年(2024-09 至 2026-09)单笔预算或中标金额≥1500万元的医疗设备采购公告/中标公告，需页面正文级证据含项目名称、金额、日期、采购人。",
+          "failover": "若权威源无检索结果，改查北京市公共资源交易平台或该院官网招标公告栏；仍无则记为『未检索到同等金额记录』，作为 c11 证伪方向的弱证据登记，并转 c12 的规划文件线索。"
+        },
+        {
+          "gap": "若 c11 命中同等金额记录，需确认该记录是否属医学影像类设备(CT/DR/大型影像)，以判断金额偏离是否有设备类别解释。",
+          "acceptance": "需命中记录的正文级证据中明确设备类别为医学影像类(CT、DR、MRI、DSA 等)，含设备名称与金额字段。",
+          "failover": "若命中记录为非影像类设备(如手术室、检验类)，则仅作为『该院有大额采购先例』登记，不用于解释本次 CT 金额偏离，转由 c12 规划文件补证。"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 医疗设备 采购 中标公告 2000万",
+        "北京大学第一医院 CT 采购 2025 2026 招标",
+        "北京市政府采购网 北京大学第一医院 医疗设备"
+      ],
+      "sideTargets": [
+        "c13",
+        "c12"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "信封所载金额 2000 万元与官方招标公告正文所载预算金额是否一致——需取得官方公告正文中的预算金额字段",
+          "acceptance": "需页面正文级证据：官方招标公告正文（中国政府采购网或北京大学第一医院官方渠道）中明确载明预算金额/采购预算字段，可与信封 20000000.0 元逐字比对",
+          "failover": "若官方正文不可得，退而查中标/成交公告或更正公告中的金额字段；若仍无正文级金额，则改查 c9（公告发布行为真实性）以间接锚定"
+        },
+        {
+          "gap": "若正文金额与信封不一致，需确认哪一版为最终有效版本（是否经更正公告修订）",
+          "acceptance": "需权威登记源记录：更正公告或变更公告原文，载明金额修订前后数值及发布日期",
+          "failover": "若无更正记录，则以首次公告正文金额为准并在报告中标注信封与正文差异"
+        }
+      ],
+      "searchHints": [
+        "北京大学第一医院 2025年医疗设备更新项目 医学影像科 CT 采购项目 公开招标公告 预算金额",
+        "R-dc5ff0e21e0c9c13 北京大学第一医院 CT 2000万",
+        "北京大学第一医院 CT 采购 更正公告 预算"
+      ],
+      "sideTargets": [
+        "c9",
+        "c8"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津医科大学总医院新建门急诊楼检验设备采购项目（项目编号:TJYL-ZFCG-20260018）在发布后出现了更正变更公告。",
+          "category": "采购动态",
+          "parent": "c9",
+          "priority": 3,
+          "entityNames": [
+            "天津医科大学总医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津市第五中心医院心脏大血管外科人工心肺机采购项目（项目编号:XCSD-2026-A-639）在发布后出现了更正变更公告。",
+          "category": "采购动态",
+          "parent": "c9",
+          "priority": 3,
+          "entityNames": [
+            "天津市第五中心医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市公安医院全高清电子肠镜系统采购项目第1包（项目编号:SHGP-2026-A541）在发布后出现了更正变更公告。",
+          "category": "采购动态",
+          "parent": "c9",
+          "priority": 3,
+          "entityNames": [
+            "天津市公安医院"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市农业科学院2026年种业创新研究项目材料采购项目（项目编号:ZYGP20261023）在发布后出现了更正变更公告。",
+          "category": "采购动态",
+          "parent": "c9",
+          "priority": 2,
+          "entityNames": [
+            "天津市农业科学院"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津地区近期发布更正变更公告的医疗设备采购项目采购人",
+          "criteria": {
+            "region": "天津",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "更正变更",
+            "domain": "医疗设备/检验设备采购"
+          },
+          "members": [
+            "天津医科大学总医院",
+            "天津市公安医院",
+            "天津市第五中心医院"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-dc5ff0e21e0c9c13;项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告;采购方 北京大学第一医院;预算金额 20000000.0 元;发布日期 2026-09-07",
+          "reason": "该证据逐项载明项目编号、项目名称、采购方、金额与发布日期，与 claim 各字段一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元",
+          "reason": "仅涉及金额异常评分，不改变对信封字段本身的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测与信封字段真伪无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.661",
+          "reason": "相关性评分不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "不同采购方、不同项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明 claim 全部字段且一致；其余证据为异常检测评分或无关公告，不构成反证。注意 E1 与 E2–E5 同根（signal_layer），非独立来源。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购项目，未提及北京大学第一医院，也未提及本次 CT 采购项目的供应商或合作方。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告涉及天津市肿瘤医院设备采购项目，与北京大学第一医院及本次 CT 采购项目供应商无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该公告涉及天津医科大学眼科医院物业管理项目，与 claim 主体及 CT 采购供应商无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该公告涉及天津职业大学人工智能实训平台项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告涉及天津市人民医院医疗设备采购，未涉及北京大学第一医院或本次 CT 采购供应商。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告涉及滨海新区中医医院设备购置，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该公告涉及法院 UPS 系统改造项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告涉及天津财经大学多媒体设备采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告涉及油气长输管道保护技术服务，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部十条证据均为天津地区其他单位的采购公告，均未提及北京大学第一医院，也未涉及本次 CT 采购项目的供应商或合作方，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及油气长输管道保护技术服务，与北京大学第一医院的医疗设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院，与北京大学第一医院无关，也不含金额信息。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城生态环境局的环境检测服务采购，与北京大学第一医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一涉及北京大学第一医院，也无任何金额信息，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院的设备采购项目，与北京大学第一医院2025年医疗设备更新建设规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据涉及天津职业大学的人工智能实训平台建设项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院的急诊改造配套医疗设备采购项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院的设备购置项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院的检验检测设备更新项目，与北京大学第一医院的CT采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该证据涉及滨海新区的基本医疗和公共卫生服务项目，与北京大学第一医院的CT采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市其他机构的采购公告，无一条涉及北京大学第一医院或其2025年医疗设备更新建设规划，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关，也不涉及医学影像设备或采购方式。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据涉及天津市肿瘤医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据涉及天津医科大学眼科医院的物业管理项目，与北京大学第一医院及医学影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据涉及天津市人民医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据涉及滨海新区中医医院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该证据涉及天津财经大学的多媒体设备采购，与北京大学第一医院及医学影像设备无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该证据涉及油气长输管道保护技术服务，与北京大学第一医院及医学影像设备采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该证据涉及天津市药品检验研究院，与北京大学第一医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该证据涉及中新天津生态城生态环境局的环境检测服务采购，与北京大学第一医院及医学影像设备采购无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津地区其他机构的采购公告，无一条涉及北京大学第一医院，也无一条涉及医学影像设备(CT/DR)采购方式，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业是否具备参与本次 CT 采购项目的资格条件，也不涉及资格有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该公告仅表明某设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该公告仅表明某医疗设备采购项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该公告仅表明某医疗设备购置项目已中标成交，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "该公告为多媒体设备采购招标，与本企业参与 CT 采购项目的资格条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "该公告为油气长输管道保护技术服务招标，与本企业 CT 采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "该公告为药品安全检验检测设备更新招标，未涉及本企业资格条件或有效期。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "该公告为环境检测服务招标，与本企业 CT 采购资格无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "该公告为基本医疗和基本公共卫生服务招标，未涉及本企业资格条件或有效期。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为其他采购项目的中标或招标公告，未包含任何关于本企业医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力及其在投标截止日前有效性的信息，无法支持或否定该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该公告为中标成交公告，未涉及本企业资质门槛或投标窗口准备条件，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "中标公告，未提及资质门槛或投标窗口，与 claim 条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "中标公告，未涉及本企业资质或投标准备条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "多媒体设备采购招标公告，非 CT 采购项目，未涉及本企业资质门槛或投标窗口。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "油气管道保护技术服务项目，与 CT 采购无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E18",
+          "direction": "无关",
+          "quote": "天津市药品检验研究院 天津市药品检验研究院药品安全检验检测设备更新项目（第二批第2次） (项目编号:YHCG2026-S-042)公开招标公告",
+          "reason": "药品检验检测设备更新项目，非 CT 采购，未涉及本企业资质条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E19",
+          "direction": "无关",
+          "quote": "中新天津生态城生态环境局（中新生态城绿色低碳产业促进局） 中新天津生态城生态环境局采购中新天津生态城环境检测服务项目 (项目编号:ECOGP-TDZX-2026-005)公开招标公告",
+          "reason": "环境检测服务项目，与 CT 采购及本企业资质条件无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E20",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 新北街道及北塘街道欣嘉园辖区基本医疗和基本公共卫生服务项目 (项目编号:JTXG-2026-ZC-036)公开招标公告",
+          "reason": "基本医疗和公共卫生服务项目，非 CT 采购，未涉及资质门槛或投标窗口。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E21",
+          "direction": "无关",
+          "quote": "天津市第一中心医院 天津市第一中心医院病理科基础设备租赁项目 (项目编号:GLZB2026-F-170)公开招标公告",
+          "reason": "病理科基础设备租赁项目，非 CT 采购，未涉及本企业资质条件。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E22",
+          "direction": "无关",
+          "quote": "天津市河东区机关事务服务中心机关 天津市河东区机关事务服务中心车辆购置项目 (项目编号:TJHD-2026-A-0003)公开招标公告",
+          "reason": "车辆购置项目，与 CT 采购及本企业资质条件无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内证据均为其他项目的中标或招标公告，无一条涉及本次 CT 采购项目的资质门槛设置或投标窗口安排，claim 的两个条件均无证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "预算金额 20000000.0 元",
+          "reason": "仅给出预算金额与项目基础字段，未涉及检测器得分、历史中位数或倍数计算。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据逐字包含 claim 中的得分 0.899、2000.0 万元、83 条、中位数 253.5 万元与 7.89 倍等全部要素。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "讲的是频率异常检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "讲的是新颖性检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "讲的是相关性检测，与金额异常得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他采购单位的中标公告，与北京大学第一医院金额异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E16",
+          "direction": "无关",
+          "quote": "天津财经大学教育部高校思政课教学质量评价监测中心（运行中心）多媒体设备采购项目(项目编号:TGPC-2026-A-0401)公开招标公告",
+          "reason": "其他采购单位的招标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E17",
+          "direction": "无关",
+          "quote": "天津市滨海新区发展和改革委员会机关 2026年新区油气长输管道保护技术服务项目 (项目编号:TJBHGP-BH-2026-080)公开招标公告",
+          "reason": "其他采购单位的招标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字包含 claim 的全部数值要素（得分 0.899、2000.0 万元、83 条、中位数 253.5 万元、7.89 倍），其余证据均不涉及该检测结果；但 E2 与 E1 同根（signal_layer），属同一上游检测输出，不构成独立来源印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告",
+          "reason": "该证据描述的是 CT 采购项目的基础字段，未涉及新颖性得分、最相似项目或比较基数。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍,金额异常得分 0.899",
+          "reason": "该证据是金额异常检测结果，与新颖性得分 0.069 及相似项目信息无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24,频率异常得分 0.194",
+          "reason": "该证据是频率异常检测结果，不涉及新颖性检测的具体数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931(比较基数 87 个历史项目),新颖性异常得分 0.069",
+          "reason": "该证据逐项给出新颖性得分 0.069、最相似项目名称与日期、相似度 0.931、比较基数 87，与 claim 完全吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "该证据是相关性检测结果，与新颖性得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津信息化运维服务中标公告，与北京大学第一医院新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "食堂食材配送服务中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "天津市肿瘤医院设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "天津市肿瘤医院设备采购中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字给出新颖性得分 0.069、最相似项目『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16)、相似度 0.931、比较基数 87 个历史项目，与 claim 各要素一致；其余证据均为其他检测器结果或无关公告，不构成矛盾。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E1",
+          "direction": "支持",
+          "quote": "采购方 北京大学第一医院;预算金额 20000000.0 元",
+          "reason": "信封字段直接给出采购单位、项目名称(医学影像科CT公开招标)与金额2000万元,支撑 claim 中招标信号、采购单位、项目与金额四项联结。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 2000.0 万元,为该采购单位过去 83 条有效金额中位数(253.5 万元)的 7.89 倍",
+          "reason": "仅说明金额相对历史中位数异常,不改变 claim 关于信号定性与准入阈值的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 9 次,已完整观测的 4 个历史窗口平均 7.25 次,比值 1.24",
+          "reason": "频率异常检测与 claim 所述商机定性无直接关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16),相似度 0.931",
+          "reason": "新颖性检测结果不涉及 claim 的定性理由与阈值判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E5",
+          "direction": "支持",
+          "quote": "项目与企业业务画像的语义相似度为 0.661,达到准入阈值 0.600",
+          "reason": "逐字支撑 claim 中相似度0.661达到准入阈值0.600这一联结。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "其他采购单位的中标公告,与北京大学第一医院CT招标信号无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "其他采购单位的中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "物业管理项目中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "其他项目中标公告,与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "其他采购单位的中标公告,与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字给出采购单位北京大学第一医院、医学影像科CT公开招标项目与预算2000万元;E5 逐字给出语义相似度0.661达到准入阈值0.600。claim 各联结均有直接证据支撑,其余证据为无关检测项或其他单位公告。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_1_r2:E10",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E11",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津市河西区人民检察院的食堂食材配送服务项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E12",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026891)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E13",
+          "direction": "无关",
+          "quote": "天津市肿瘤医院 天津市肿瘤医院设备采购项目 (项目编号:BH-ZLYY2026886)中标公告",
+          "reason": "该证据是天津市肿瘤医院的设备采购项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E14",
+          "direction": "无关",
+          "quote": "天津医科大学眼科医院 天津医科大学眼科医院物业管理项目 (项目编号:TGPC-2026-D-1105)中标公告",
+          "reason": "该证据是天津医科大学眼科医院的物业管理项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E15",
+          "direction": "无关",
+          "quote": "天津职业大学 天津职业大学人工智能综合实训平台建设项目 (项目编号:PYGP-2026-A-0797)中标公告",
+          "reason": "该证据是天津职业大学的人工智能综合实训平台建设项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E6",
+          "direction": "无关",
+          "quote": "天津市人民医院 天津市人民医院急诊改造配套医疗设备采购项目 (项目编号:TGPC-2026-A-0351)中标公告",
+          "reason": "该证据是天津市人民医院的急诊改造配套医疗设备采购项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E7",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的医疗设备购置项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E8",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊后续医疗设备购置项目 (项目编号:XCSD-2026-A-836)中标公告",
+          "reason": "该证据是天津市滨海新区卫生健康委员会的医疗设备购置项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_1_r2:E9",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津市第一中级人民法院的UPS系统改造项目中标公告，与北京大学第一医院CT采购招标公告无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市各单位的采购中标公告，无一条涉及北京大学第一医院或其2026-09-07的CT采购招标公告，既不能支持也不能反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**采购公告发布情况。** 关于北京大学第一医院于 2026-09-07 发布医学影像科 X 射线计算机体层摄影设备(CT)采购项目公开招标公告一事，目前尚未核实。现有证据仅指向公告文本本身及其关联材料 [1][2][3][4][5]，尚不足以独立确认该发布行为真实发生且未被更正或撤销。\n\n**历史同等金额采购记录。** 关于该院近两年是否存在同等金额(约 2000 万元)的医疗设备采购公开记录，目前尚未核实。给定证据 [1][2][3][4][5] 未提供可直接比对的历史成交金额数据，该断言暂不作为事实采用。\n\n**与既定规划的关系。** 关于本次 CT 采购是否属于该院既定的 2025 年医疗设备更新建设规划、而非临时新增采购，目前尚未核实。证据 [1][2][3][4][5] 中未见规划文件或立项批复类材料，无法据此确认其规划归属。\n\n**既往采购方式。** 关于该院既往公开采购记录中医学影像设备(CT/DR 等)是否以公开招标方式为主，目前尚未核实。证据 [1][2][3][4][5] 未呈现可统计的历史采购方式分布。\n\n**关联方供应或协同关系。** 关于该院与本次 CT 采购项目所涉供应商/合作方之间是否存在可独立信源佐证的供应或协同关系，目前尚未核实。证据 [1][2][3][4][5] 未提供独立于公告本身的第三方信源，关联关系暂不成立为事实。\n\n**小结。** 本节所列五项断言均处于待证实状态，尚无已证实或相互矛盾的记录。后续需补充独立信源与历史采购数据，方可对时间线连续性与关联方关系作出判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n本项目为「北京大学第一医院2025年医疗设备更新项目医学影像科X射线计算机体层摄影设备(CT)采购项目公开招标公告」。\n\n**金额异常检测。** 金额异常检测器给出得分 0.899，并解释本项目金额 2000.0 万元为该采购单位过去 83 条有效金额中位数 253.5 万元的 7.89 倍 [1][2][3][4][5]。\n\n**频率异常检测。** 频率异常检测器给出得分 0.194，并解释截至当天近 30 天该采购单位采购 9 次，已完整观测的 4 个历史窗口平均 7.25 次，比值 1.24 [3][1][2][4][5]。\n\n**新颖性异常检测。** 新颖性异常检测器给出得分 0.069，并解释该采购单位历史最相似项目为『北京大学第一医院2025年医疗设备更新项目医学影像科数字X线机(DR)采购项目公开招标公告』(2026-07-16)，相似度 0.931，比较基数为 87 个历史项目 [4][1][2][3][5]。\n\n**基线构成说明。** 解读指出金额与新颖性历史基线分别含 63 个和 66 个模拟样本，不代表真实历史证据充分 [2][4][1][3][5]。\n\n**待核实事项。** 关于信封所载金额 2000 万元与官方招标公告正文所载预算金额是否一致，目前尚未核实 [1][2][3][4][5]。解读指出记录未抓取官方正文，金额、参数与中标结果均未核实，该说法目前尚未核实 [1][2][3][4][5]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n**一、商机定性（已证实）**\n\n解读将本信号定性为商机，理由为招标信号、采购单位为北京大学第一医院、项目为医学影像科CT设备公开招标、金额2000万元、与企业业务画像语义相似度0.661达到准入阈值0.600，构成潜在投标/合作机会[1][2][3][4][5]。\n\n**二、种子标签（待证实）**\n\n解读登记了三条种子标签：正常大额采购、真实经营动态、新方向扩张；该登记情况目前尚未核实[1][2][3][4][5]。\n\n**三、本企业参与资格（待证实）**\n\n关于本企业具备参与本次CT采购项目的资格条件（如医疗器械经营许可、CT设备供应或医学影像AI配套能力），且该资格在投标截止日前持续有效，目前尚未核实[6][7][8][9][10]。\n\n**四、机会成立条件（待证实）**\n\n关于本次CT采购项目对本企业的机会在以下条件下成立——项目未设置排斥本企业的资质门槛，且本企业能在投标窗口内完成方案与报价准备——目前尚未核实[6][7][8][11][12]。\n\n**五、待核实事项**\n\n上述第二至第四节所涉断言均处于待证实状态，尚不足以支撑确定性结论；后续需以投标截止日前的资质有效性核验、招标文件资质门槛条款比对及投标窗口内方案与报价准备进度为依据进一步确认。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即补充核查官方招标公告正文：核对预算金额是否与信封所载 2000 万元一致、投标截止时间、资质门槛与是否设置排斥性条款，并确认公告未被更正或撤销。",
+          "rationale": "c8 指出记录未抓取官方正文，金额、参数与中标结果均未核实；c16（信封金额与公告正文预算一致）与 c9（发布行为真实且未被更正撤销）均待证实。在正文核实前，任何参与决策都缺乏事实基础，故列为最高优先级。",
+          "basisClaimIds": [
+            "c8",
+            "c16",
+            "c9",
+            "c1"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "核查本企业参与资格与投标窗口：确认医疗器械经营许可、CT 设备供应或医学影像 AI 配套能力是否满足公告要求，并在投标截止日前评估能否完成方案与报价准备；若资格或时间不满足，转为寻找具备 CT 资质的联合伙伴。",
+          "rationale": "c14（本企业具备参与资格且持续有效）与 c15（机会在无排斥门槛且窗口内可完成准备时成立）均为待证实，本建议以二者成立为前提；c5 已证实本企业与项目语义相似度 0.661 达到准入阈值 0.600，构成潜在投标/合作机会。",
+          "basisClaimIds": [
+            "c14",
+            "c15",
+            "c5"
+          ],
+          "hypothesisLabel": "新方向扩张(本企业可切入)"
+        },
+        {
+          "action": "补充核查该院近两年同等金额设备采购记录与 2025 年设备更新规划文件，并核实既往医学影像设备采购是否以公开招标为主，以判断本次金额偏离是否具备业务解释。",
+          "rationale": "c2 已证实本项目金额为中位数 253.5 万元的 7.89 倍，金额偏离显著；c11、c12、c13 均待证实，其真伪直接决定主导假设（正常大额采购）与异常输送假设的取舍。c7 提示历史基线含模拟样本，真实历史证据不足，需以真实采购记录补强。",
+          "basisClaimIds": [
+            "c2",
+            "c11",
+            "c12",
+            "c13",
+            "c7"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "跟踪后续机会与竞品动态：以 2026-07-16 该院数字 X 线机(DR)采购项目为参照，监测同类医学影像设备招标的供应商参与与中标结果，并持续跟踪本次 CT 项目是否出现更正、延期或中标公示。",
+          "rationale": "c4 已证实该院历史最相似项目为 DR 采购项目（相似度 0.931），可作为同类机会的跟踪基准；c3 显示近 30 天采购 9 次、频率比值 1.24，采购活动较活跃，存在后续机会；c8 指出中标结果尚未核实，需持续跟踪。",
+          "basisClaimIds": [
+            "c4",
+            "c3",
+            "c8"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

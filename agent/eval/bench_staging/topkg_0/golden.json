@@ -1,0 +1,209 @@
+{
+  "case_id": "topkg_0",
+  "event_id": "evt_topkg_0_r1",
+  "verified": true,
+  "claims": [
+    {
+      "draft_id": "c1",
+      "text": "信封载明：项目编号 R-c67b890aeb583592，项目名称『天津市肿瘤医院空港医院数智化病理系统采购项目（项目编号SHGP-2026-A536）公开招标公告』，采购方天津市肿瘤医院空港医院，金额 6270000.0 元，发布日期 2026-09-09。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c10",
+      "text": "天津市肿瘤医院空港医院在 2024-2026 年间有单笔金额达到或超过 600 万元的公开采购记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c11",
+      "text": "天津市肿瘤医院空港医院近两年在数智化病理或医疗信息化方向有公开的立项、预算批复或建设规划文件。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c12",
+      "text": "天津市肿瘤医院空港医院近两年存在被监管部门处罚、投诉举报或采购程序争议的公开记录。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c13",
+      "text": "本企业（医疗AI/医学影像/辅助诊断方向）具备参与本项目投标的资质条件，且本项目中标后对本企业营收的贡献在可测算范围内成立。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c14",
+      "text": "本项目招标公告正文载明的采购需求、预算金额与投标资格条件，与信封字段（627 万元、数智化病理系统）一致。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:池内无公告正文(旧录制 contentSourceNote 自述未抓正文),一致性比较无从核起"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c15",
+      "text": "天津市肿瘤医院空港医院在 2026 年 8-9 月间的另一次采购（近 30 天 2 次中的另一次）与本项目在采购内容上不重复、不构成同一建设批次的分包。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c2",
+      "text": "信封金额异常检测器载明：本项目金额 627.0 万元为该采购单位过去 10 条有效金额中位数（21.9 万元）的 28.63 倍，金额异常得分 1.000。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c3",
+      "text": "信封频率异常检测器载明：截至当天近 30 天该采购单位采购 2 次，已完整观测的 4 个历史窗口平均 0.75 次，比值 2.67，频率异常得分 0.625。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c4",
+      "text": "信封新颖性检测器载明：该采购单位历史最相似项目为『天津市肿瘤医院空港医院大型设备物联网和医疗设备全生命周期管理软件采购项目（项目编号BH-ZLKGYY2026605）公开招标公告』（2026-06-29），相似度 0.885，新颖性异常得分 0.115。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c5",
+      "text": "解读将本信号定性为『商机』，理由为项目与企业业务画像语义相似度 0.647 达到准入阈值 0.600，属潜在投标/合作机会。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c6",
+      "text": "解读选定种子标签为『正常大额采购』『新方向扩张』『真实经营动态』。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": false,
+        "evidence": "改判待证实→已证实:解读选定种子标签,解读台账自身内容,语料内自证判据 A",
+        "proposed_status": "已证实"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c7",
+      "text": "解读自述其历史金额基线含 8 个模拟样本（共 10 条），不代表真实历史证据充分。",
+      "golden_status": "已证实",
+      "note": "建议终态(系统):已证实",
+      "claim_kind": "corpus",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "增量继承:与旧金标 v0.5 对齐条终态一致"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c8",
+      "text": "天津市肿瘤医院空港医院在 2026-09-09 发布了项目编号 SHGP-2026-A536 的数智化病理系统公开招标公告，且该公告截至核查时未被更正或撤销。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:证据池仅 signal_layer 种子+泛化 ccgp 扫查(38 条无一本体),发布事实语料内不可核,待证实保守正确"
+      },
+      "verified": true
+    },
+    {
+      "draft_id": "c9",
+      "text": "天津市肿瘤医院空港医院与 2026-06-29 发布的 BH-ZLKGYY2026605 项目（大型设备物联网和医疗设备全生命周期管理软件采购）的采购方为同一主体，且两项目在采购需求上存在供应或协同关系。",
+      "golden_status": "待证实",
+      "note": "建议终态(系统):待证实",
+      "claim_kind": "world",
+      "review": {
+        "reviewer": "LLM-辅助",
+        "agree_with_system": true,
+        "evidence": "与系统一致:同主体可由信封 noveltyHistory 部分核,但供应/协同关系为判断型,按最弱部分记待证实"
+      },
+      "verified": true
+    }
+  ],
+  "review_v2": {
+    "agree": 14,
+    "flipped": 1,
+    "added": 0,
+    "protocol": "LLM 辅助核对 + 人工终审"
+  }
+}

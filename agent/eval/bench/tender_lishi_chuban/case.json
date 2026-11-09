@@ -1,0 +1,40 @@
+{
+  "case_id": "tender_lishi_chuban",
+  "title": "中国历史研究院《(新编)中国通史》纂修工程出版服务项目",
+  "source": "real",
+  "envelope": "eval/bench/tender_lishi_chuban/envelope.json",
+  "responses": "eval/bench/tender_lishi_chuban/responses_r1.json",
+  "event_id": "evt_tender_lishi_chuban_r1",
+  "run_args": {
+    "max_rounds": 6,
+    "assoc": "entity_text"
+  },
+  "budget": {
+    "s6_opinion_max": 40,
+    "llm_calls_max": 60
+  },
+  "enabled": true,
+  "recorded_at": "2026-10-23 重录波 r1(统一 18 案全量重录)",
+  "pipeline_note": "统一重录波 AV=4c9751c,三开关 on;金标照新案流程基于 r1 重生成(旧稿归档 golden_v0_1011.json)",
+  "meta": {
+    "kind": "tender",
+    "domain": "出版与文化服务",
+    "difficulty": {
+      "n_clues": null,
+      "clue_sources": null,
+      "same_source_ratio": null,
+      "history_pollution": null,
+      "distractors": null
+    },
+    "claims_total": 15,
+    "claims_corpus": 14,
+    "claims_world": 1,
+    "qc": {
+      "verified": true,
+      "checked_by": "Jiu-26",
+      "checked_at": "2026-10-25",
+      "protocol": "LLM 辅助核对 + 人工终审(三旧案重生成稿终审通过,2026-10-25)",
+      "origin_suite": "bench 回灌首批(2026-10-11)"
+    }
+  }
+}

@@ -1,20 +1,28 @@
 {
  "dataset_id": "sense2act-bench",
- "version": "0.5",
- "created_at": "2026-10-11",
- "description": "企业情报调查基准:真实上游信号回灌案例集,金标=人工核对冻结的三态应然终态(非参考文本);评测零 LLM 评委,判决可机器复核",
+ "version": "1.0",
+ "created_at": "2026-10-25",
+ "description": "企业情报调查基准:真实上游信号回灌案例集,金标=人工核对冻结的三态应然终态(非参考文本);评测零 LLM 评委,判决可机器复核;v1.0=重录波全量 20 案终审入册(18 案 r1 全量重录金标,LLM 辅助核对+人工终审;三旧案照新案流程重生成)",
  "scale": {
-  "cases": 9,
-  "golden_claims": 166,
+  "cases": 20,
+  "golden_claims": 344,
+  "golden_claims_corpus": 176,
+  "golden_claims_world": 168,
   "domains": {
    "供应链风险": 1,
    "医疗信息化": 1,
    "竞品动态": 2,
-   "(未标注)": 5
+   "其他": 1,
+   "医学影像与PACS": 3,
+   "电子病历与临床系统": 1,
+   "农林绿化与生态工程": 1,
+   "出版与文化服务": 1,
+   "科研仪器设备": 1,
+   "(未标注)": 8
   },
   "kinds": {
-   "rumor": 3,
-   "tender": 6
+   "rumor": 6,
+   "tender": 14
   }
  },
  "strata": {
@@ -101,7 +109,7 @@
   {
    "case_id": "topkg_0",
    "origin": "eval/topk",
-   "kind": null,
+   "kind": "tender",
    "domain": null,
    "n_golden": 37,
    "n_corpus": 37,
@@ -111,7 +119,7 @@
   {
    "case_id": "topkg_1",
    "origin": "eval/topk",
-   "kind": null,
+   "kind": "tender",
    "domain": null,
    "n_golden": 18,
    "n_corpus": 17,
@@ -121,7 +129,7 @@
   {
    "case_id": "topkg_2",
    "origin": "eval/topk",
-   "kind": null,
+   "kind": "tender",
    "domain": null,
    "n_golden": 21,
    "n_corpus": 21,
@@ -131,7 +139,7 @@
   {
    "case_id": "topkg_3",
    "origin": "eval/topk",
-   "kind": null,
+   "kind": "tender",
    "domain": null,
    "n_golden": 18,
    "n_corpus": 16,
@@ -141,12 +149,122 @@
   {
    "case_id": "topkg_4",
    "origin": "eval/topk",
-   "kind": null,
+   "kind": "tender",
    "domain": null,
    "n_golden": 24,
    "n_corpus": 24,
    "n_world": 0,
    "responses": "本地自带"
+  },
+  {
+   "case_id": "rumor_apple_llm_filing",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "rumor",
+   "domain": "(未标注)",
+   "n_golden": 18,
+   "n_corpus": 11,
+   "n_world": 7,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "rumor_huawei_mate90",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "rumor",
+   "domain": "(未标注)",
+   "n_golden": 22,
+   "n_corpus": 13,
+   "n_world": 9,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "rumor_oppo_oneplus16",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "rumor",
+   "domain": "(未标注)",
+   "n_golden": 22,
+   "n_corpus": 14,
+   "n_world": 8,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_dalian_police",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "tender",
+   "domain": "(未标注)",
+   "n_golden": 19,
+   "n_corpus": 9,
+   "n_world": 10,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_nantong_court",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "tender",
+   "domain": "(未标注)",
+   "n_golden": 27,
+   "n_corpus": 12,
+   "n_world": 15,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_nayong_streetlamp",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "tender",
+   "domain": "(未标注)",
+   "n_golden": 15,
+   "n_corpus": 9,
+   "n_world": 6,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_xinzhou_college",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "tender",
+   "domain": "(未标注)",
+   "n_golden": 30,
+   "n_corpus": 14,
+   "n_world": 16,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_yichun_env",
+   "origin": "eval/bench_staging(重录波 r1)",
+   "kind": "tender",
+   "domain": "(未标注)",
+   "n_golden": 17,
+   "n_corpus": 7,
+   "n_world": 10,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_linlu_linye",
+   "origin": "eval/bench_staging(重录波 r1 重生成金标)",
+   "kind": "tender",
+   "domain": "农林绿化与生态工程",
+   "n_golden": 13,
+   "n_corpus": 4,
+   "n_world": 9,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_lishi_chuban",
+   "origin": "eval/bench_staging(重录波 r1 重生成金标)",
+   "kind": "tender",
+   "domain": "出版与文化服务",
+   "n_golden": 17,
+   "n_corpus": 6,
+   "n_world": 11,
+   "responses": "本地自带(responses_r1.json)"
+  },
+  {
+   "case_id": "tender_zhongshan_yiqi",
+   "origin": "eval/bench_staging(重录波 r1 重生成金标)",
+   "kind": "tender",
+   "domain": "科研仪器设备",
+   "n_golden": 16,
+   "n_corpus": 8,
+   "n_world": 8,
+   "responses": "本地自带(responses_r1.json)"
   }
  ],
  "layout": "eval/bench/<case_id>/{case.json, golden.json, responses.json[+meta]};derived/;qc/;MANIFEST.json"

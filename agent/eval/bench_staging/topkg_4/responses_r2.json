@@ -1,0 +1,4091 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号信封 kind 为 tender，tender 字段显示为询比采购公告：项目名『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，采购单位『北京通用航天医院』，金额 980000.0 元，领域『电子病历与临床系统』，属于潜在投标/合作机会；relevance 解释称『项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600』，与公司画像中的 HIS、电子病历、医院信息化方向吻合；amountAnomaly 解释『本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍』，frequencyAnomaly 解释『比值 1.00,频率异常得分 0.000』，均无异常，故定性为商机而非风险。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "正常大额采购",
+        "新方向扩张"
+      ],
+      "basisGaps": [
+        "amountAnomaly 与 noveltyAnomaly 的历史基线含模拟样本（分别为 9 个和 29 个），『不代表真实历史证据充分』，需先补齐该采购单位真实历史采购基线",
+        "contentSourceNote 说明『未抓取官方正文，未补造金额、参数或中标结果』，需先获取官方公告正文以核实采购范围与投标资格要求"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明：项目编号 R-bab072bbcb24e1c3，项目名『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，采购方北京通用航天医院，金额 980000.0 元，发布日期 2026-09-11。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基，且金额与日期直接决定时效与投标窗口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "信封",
+            "predicate": "载明",
+            "object": "项目编号/采购方/金额/日期"
+          }
+        },
+        {
+          "id": "c2",
+          "text": "信封 amountAnomaly 检测器解释称：本项目金额 98.0 万元，为该采购单位过去 11 条有效金额中位数（151.1 万元）的 0.65 倍，金额异常得分 0.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额偏离是判断正常采购与异常输送的关键量化依据，且该数字断言须固化。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "amountAnomaly 检测器",
+            "predicate": "报告金额比值",
+            "object": "0.65 倍 / 得分 0.000"
+          }
+        },
+        {
+          "id": "c3",
+          "text": "信封 frequencyAnomaly 检测器解释称：截至当天近 30 天该采购单位采购 3 次，已完整观测的 4 个历史窗口平均 3 次，比值 1.00，频率异常得分 0.000。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "频次正常是排除异常输送假设的支撑证据，但本身不直接解锁结论。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "frequencyAnomaly 检测器",
+            "predicate": "报告频次比值",
+            "object": "1.00 / 得分 0.000"
+          }
+        },
+        {
+          "id": "c4",
+          "text": "信封 noveltyAnomaly 检测器解释称：历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』（2026-07-21），相似度 0.891，比较基数 36 个历史项目，新颖性异常得分 0.109。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "高相似度指向同一采购人重复同类信创采购，是判断新方向扩张假设的量化依据。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "noveltyAnomaly 检测器",
+            "predicate": "报告最相似项目与相似度",
+            "object": "0.891 / 得分 0.109"
+          }
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为『商机』，并选定种子标签『真实经营动态』『正常大额采购』『新方向扩张』。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是结论节起点，但其成立依赖外部核实，故不高于外部断言。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读",
+            "predicate": "定性为",
+            "object": "商机 / 三标签"
+          }
+        },
+        {
+          "id": "c6",
+          "text": "解读的 basisGaps 指出 amountAnomaly 与 noveltyAnomaly 的历史基线分别含 9 个和 29 个模拟样本，『不代表真实历史证据充分』。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线含模拟样本直接削弱金额与新颖性判断的可信度，是结论节卡点。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "解读 basisGaps",
+            "predicate": "指出基线含模拟样本",
+            "object": "9 个 / 29 个"
+          }
+        },
+        {
+          "id": "c7",
+          "text": "信封 contentSourceNote 说明『未抓取官方正文，未补造金额、参数或中标结果』。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "未抓取官方正文意味着采购范围与资格要求均未核实，是全部外部调查的前提缺口。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": {
+            "subject": "contentSourceNote",
+            "predicate": "声明未抓取正文",
+            "object": "未补造金额/参数/中标结果"
+          }
+        },
+        {
+          "id": "c8",
+          "text": "北京通用航天医院于 2026-09-11 发布 LIS 系统信创改造项目的询比采购公告，该发布行为真实发生且未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "发布真实性是全部商机判断的前提，若为误发或撤销则结论整体崩塌。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京通用航天医院",
+            "predicate": "真实发布且未撤销",
+            "object": "LIS 信创改造询比采购公告"
+          }
+        },
+        {
+          "id": "c9",
+          "text": "北京通用航天医院与本次 LIS 系统信创改造项目之间存在独立于本公告的采购人主体信息与项目立项依据。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "独立信源佐证采购人主体与立项依据，可区分真实经营动态与孤立公告。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "关联交易",
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京通用航天医院",
+            "predicate": "存在独立立项依据",
+            "object": "LIS 信创改造项目"
+          }
+        },
+        {
+          "id": "c10",
+          "text": "北京通用航天医院近两年有同等金额（约 98 万元）量级的公开采购记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "由异常输送假设倒推：若为真则金额偏离有业务解释，若为假则削弱正常采购假设。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京通用航天医院",
+            "predicate": "有同等金额采购记录",
+            "object": "约 98 万元"
+          }
+        },
+        {
+          "id": "c11",
+          "text": "北京通用航天医院既往公开采购记录中，询比采购方式占主导地位。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 3,
+          "priorityReason": "采购方式模式归纳可区分常规采购习惯与本次特殊安排。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京通用航天医院",
+            "predicate": "以询比采购为主",
+            "object": "既往公开记录"
+          }
+        },
+        {
+          "id": "c12",
+          "text": "本次 LIS 系统信创改造项目属于北京通用航天医院既定信息化建设规划中的一环。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "可区分正常采购与异常输送：若属既定规划则支持正常采购，若不属则削弱。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本次 LIS 项目",
+            "predicate": "属于既定建设规划",
+            "object": "北京通用航天医院信息化规划"
+          }
+        },
+        {
+          "id": "c13",
+          "text": "北京通用航天医院在 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』与本次 LIS 项目在采购内容上属于同一信创改造序列。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "由新方向扩张假设倒推：若为真则支持连续信创投入，若为假则本次为孤立项目。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": "协同",
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "单机医疗设备数据采集信创交互系统项目",
+            "predicate": "与本次 LIS 项目同属",
+            "object": "同一信创改造序列"
+          }
+        },
+        {
+          "id": "c14",
+          "text": "本企业（医疗 AI/HIS/电子病历方向）具备参与北京通用航天医院 LIS 系统信创改造项目的投标资格与信创适配能力。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "机会是否成立取决于本企业资格与能力，直接卡住结论节。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 90,
+          "refreshCycleDays": 14,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "本企业",
+            "predicate": "具备投标资格与信创适配能力",
+            "object": "LIS 信创改造项目"
+          }
+        },
+        {
+          "id": "c15",
+          "text": "北京通用航天医院本次 LIS 系统信创改造项目的采购预算与投标截止时间在官方公告正文中有明确载明。",
+          "category": "时效",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "投标窗口与预算决定行动可行性，时效衰减最快，须优先核实。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 3,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "官方公告正文",
+            "predicate": "载明",
+            "object": "预算与投标截止时间"
+          }
+        },
+        {
+          "id": "c16",
+          "text": "北京通用航天医院既往公开采购记录中不存在围标、串标或供应商集中度过高的负面记录。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "当事方历史 pattern 是排除异常输送假设的关键外部证据。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "北京通用航天医院"
+          ],
+          "corpusBound": false,
+          "predicateForm": {
+            "subject": "北京通用航天医院",
+            "predicate": "无负面采购记录",
+            "object": "围标/串标/供应商集中"
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购（真实经营动态）",
+          "description": "本次询比采购为采购人真实、常规的信创改造投入，金额低于历史中位数属合理区间，无异常输送迹象。可区分 claim：c12（是否属既定建设规划）、c10（是否有同等金额历史记录）。",
+          "claimIds": [
+            "c2",
+            "c3",
+            "c5",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c15"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送（金额偏离无业务解释）",
+          "description": "金额为历史中位数 0.65 倍且基线含模拟样本，若采购人无同等金额历史记录、且本次不属既定规划，则存在定向安排可能。可区分 claim：c10、c12、c16。若上述外部断言均被证伪，则本假设削弱。",
+          "claimIds": [
+            "c2",
+            "c3",
+            "c6",
+            "c10",
+            "c11",
+            "c12",
+            "c16"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张（连续信创投入带来商机）",
+          "description": "采购人近期连续发布信创类项目（2026-07-21 单机设备数据采集、本次 LIS），构成新方向扩张序列，本企业具备切入机会。可区分 claim：c13（两项目是否同一序列）、c14（本企业资格与能力）、c15（投标窗口）。",
+          "claimIds": [
+            "c4",
+            "c5",
+            "c8",
+            "c13",
+            "c14",
+            "c15"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "官方公告正文（采购范围、技术参数、投标人资格要求、预算与截止时间）尚未抓取，具体内容为何？",
+          "relatedClaimId": "c15"
+        },
+        {
+          "text": "北京通用航天医院真实（非模拟）历史采购基线共多少条、金额分布如何？",
+          "relatedClaimId": "c6"
+        },
+        {
+          "text": "北京通用航天医院 2026-07-21 单机医疗设备数据采集信创交互系统项目的中标结果与中标方是谁？",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "本企业是否具备 LIS 信创适配资质与同类医院项目案例？",
+          "relatedClaimId": "c14"
+        },
+        {
+          "text": "北京通用航天医院信息化建设规划（含 LIS 改造）的公开文件是否存在、发布于何处？",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "该采购人是否存在更正公告、终止公告或撤销记录？",
+          "relatedClaimId": "c8"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号、项目名称、采购方、金额、发布日期均吻合。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "该证据讨论金额异常评分,不改变信封字段本身的真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "频率异常检测与信封载明字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测不涉及信封字段真伪。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性评分与信封载明内容无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 一条信号层证据直接载明信封字段,其余为检测器评分,不构成独立来源印证;按独立来源规则尚不足以证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "预算金额 980000.0 元",
+          "reason": "预算金额 980000.0 元即 98.0 万元，与 claim 中本项目金额一致，构成部分支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该证据原文逐字包含 claim 所述检测器解释的全部数值与表述，直接支持。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "该证据讲的是频率异常检测，与金额异常检测的解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "该证据讲的是新颖性检测，与 claim 的金额异常内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "该证据讲的是相关性检测，与 claim 的金额异常内容无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 逐字复述了 claim 的全部数值与表述，E1 独立佐证金额 98.0 万元；其余证据涉及其他检测器，不改变判断。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据仅提供项目基础字段，未涉及频率异常检测的数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据讲的是金额异常检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "支持",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据逐字包含 claim 所述的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为",
+          "reason": "该证据讲的是新颖性检测，与频率异常检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据讲的是相关性检测，与频率异常检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E3 逐字包含 claim 的全部数值与表述，其余证据为其他检测器或基础字段，不构成矛盾；但所有证据同根（signal_layer），独立来源规则可能影响最终判定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据是信号层信封基础字段，描述的是 LIS 系统信创改造项目本身，未涉及新颖性检测器的相似项目、相似度、比较基数或新颖性得分，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的新颖性检测器解释：最相似项目名称、日期 2026-07-21、相似度 0.891、比较基数 36、新颖性异常得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器的输出无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "证据 E4 逐字复现了 claim 中新颖性检测器的全部关键数值（最相似项目名称、2026-07-21、相似度 0.891、比较基数 36、得分 0.109），其余证据均为其他检测器或基础字段，不构成矛盾。注意 E4 与 claim 同源于信号层检测器输出，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据仅提供信号的基础字段，未涉及任何解读定性或种子标签的选定。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据只给出金额异常检测的得分，未提及『商机』定性或任何种子标签。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据只给出频率异常检测的得分，未涉及解读定性或标签。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "该证据只给出新颖性检测的得分，未提及『商机』定性或种子标签。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据只给出相关性检测的得分，未涉及解读定性或标签选定。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层检测器输出，没有任何一条记录解读层将本信号定性为『商机』或选定『真实经营动态』『正常大额采购』『新方向扩张』种子标签的内容，claim 所述解读结论缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3",
+          "reason": "该证据只给出项目基础字段，未涉及 basisGaps 或模拟样本数量。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "支持",
+          "quote": "历史基线含 9 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据逐字包含 claim 中关于 amountAnomaly 历史基线含 9 个模拟样本且不代表真实历史证据充分的表述。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "频率异常得分 0.000。(评分 0.0;历史依据充分)。",
+          "reason": "该证据讨论频率异常检测，未提及 amountAnomaly 或 noveltyAnomaly 的模拟样本数量。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "历史基线含 29 个模拟样本,不代表真实历史证据充分。",
+          "reason": "该证据逐字包含 claim 中关于 noveltyAnomaly 历史基线含 29 个模拟样本且不代表真实历史证据充分的表述。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600。",
+          "reason": "该证据讨论相关性检测，未涉及 basisGaps 或模拟样本数量。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 与 E4 分别逐字给出 amountAnomaly 基线 9 个模拟样本、noveltyAnomaly 基线 29 个模拟样本，并均注明不代表真实历史证据充分，与 claim 完全吻合；其余证据无关。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只列出信号层基础字段，未涉及信封 contentSourceNote 的内容，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000",
+          "reason": "该证据讨论金额异常检测，与 contentSourceNote 是否说明未抓取官方正文无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "该证据讨论频率异常检测，与 contentSourceNote 的说明内容无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测:该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "该证据讨论新颖性检测，不涉及信封 contentSourceNote。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "该证据讨论相关性检测，与 contentSourceNote 是否说明未抓取官方正文无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为信号层基础字段与检测器输出，没有任何一条引用或展示信封 contentSourceNote 的原文，无法证实或证伪该 claim。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院是否有公开的信息化建设规划/年度预算或立项文件，能把本次 LIS 信创改造纳入既定规划",
+          "acceptance": "需权威登记源记录或采购人官方页面正文级证据，明确出现 LIS/信创改造与规划或立项的对应表述",
+          "failover": "若查不到规划文件，改查该院近两年信息化类采购公告序列，以连续同类项目间接佐证规划性"
+        },
+        {
+          "gap": "该院 2026-07-21『单机医疗设备数据采集信创交互系统项目』与本次 LIS 项目是否属同一信创改造序列（采购内容、技术路线、时间衔接）",
+          "acceptance": "需两条公告正文级证据，可比对采购内容与技术要求的连续片段",
+          "failover": "若正文不可得，退为仅记录两公告标题与日期的并列事实，不推断序列关系"
+        },
+        {
+          "gap": "该院近两年是否有约 98 万元量级的公开采购记录，以检验金额偏离是否有业务解释",
+          "acceptance": "需权威采购公告列表页或登记源记录，含金额与日期字段",
+          "failover": "若金额字段缺失，改以项目数量与类型分布作弱证据，并标注缺口"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 信息化建设 规划 LIS 信创改造",
+        "北京通用航天医院 单机医疗设备数据采集信创交互系统项目 采购公告",
+        "北京通用航天医院 采购公告 98万 信创"
+      ],
+      "sideTargets": [
+        "c13",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封各字段与 claim 逐项一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "仅涉及金额异常评分，不改变信封字段本身的真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00,频率异常得分 0.000",
+          "reason": "频率检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测不涉及信封字段真伪。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "完全不同的项目与采购方，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字段覆盖 claim 全部要素且一致；其余证据为检测器评分或无关公告，不构成反证。注意 E1 与检测器证据同根（signal_layer），独立来源有限，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业有害生物监测项目的合同公告，与北京通用航天医院LIS系统信创改造项目及其信息化建设规划无关，不改变claim判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为天津林业项目合同公告，与claim所述北京通用航天医院LIS系统信创改造项目是否属于既定信息化建设规划无关，无任何证据支撑或反驳，维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津松材线虫病监测预防项目的合同公告，与北京通用航天医院 LIS 系统信创改造项目的采购预算和投标截止时间无关，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为天津另一项目的合同公告，未涉及北京通用航天医院 LIS 系统信创改造项目的预算或投标截止时间，claim 缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只给出 LIS 系统信创改造项目的基础字段，未涉及新颖性检测器的相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109",
+          "reason": "该证据逐项复述了 claim 所述的新颖性检测器输出：最相似项目名称、日期、相似度 0.891、比较基数 36、得分 0.109，与 claim 完全一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业项目的合同公告，与北京通用航天医院的新颖性检测无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E4 逐字复述了 claim 的全部数值与项目名称，与 claim 完全吻合；其余证据均属其他检测器或无关项目。注意 E4 与 claim 同源于信号层检测器输出，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业病虫害监测项目的合同公告，与北京通用航天医院发布 LIS 系统信创改造询比采购公告这一事项无任何关联，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为天津林业项目合同公告，与 claim 所述北京通用航天医院 LIS 系统信创改造询比采购公告的发布行为无关，无任何证据支撑或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业有害生物监测项目的合同公告，与北京通用航天医院及 LIS 系统信创改造项目无任何关联，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条与 claim 完全无关的天津林业项目合同公告，没有任何证据涉及北京通用航天医院的主体信息或 LIS 信创改造项目的立项依据，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院近两年是否有约 98 万元量级的公开采购记录（c10 世界断言，需外部采购公告/中标公告信源）",
+          "acceptance": "需权威采购公告平台（如政府采购网、招标投标公共服务平台、医院官网招标栏）页面正文级证据，载明采购人=北京通用航天医院、金额在约 90–110 万元区间、发布日期在近两年内；仅列表摘要不足以定案",
+          "failover": "若公开平台检索无结果，改查医院官网招标/采购公告栏与第三方招投标聚合站；仍无则记为『未检索到』而非证伪，并转 c11（采购方式分布）"
+        },
+        {
+          "gap": "该等金额记录与本次 LIS 项目是否属同一采购人主体（排除同名/分院混淆）",
+          "acceptance": "需公告正文或权威登记源中出现采购人全称『北京通用航天医院』及统一社会信用代码/地址等可锚定主体身份的字段",
+          "failover": "若主体无法锚定，降级为『同名主体待核』，不并入 c10 证据，转 c9（独立主体信息与立项依据）"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 采购公告 98万",
+        "北京通用航天医院 中标公告 信创",
+        "北京通用航天医院 招标 2025 2026"
+      ],
+      "sideTargets": [
+        "c11",
+        "c16"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津市数据发展中心机关在 2026 年同期发布了多个信息化运维服务项目（至少含项目编号 TGPC-2026-D-1078 与 TGPC-2026-D-1082），且两者均处于中标成交阶段。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市数据发展中心机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "天津医学高等专科学校在 2026 年同期发布了多个教学模拟人采购项目（至少含项目编号 TJBD-2026-A-202 与 TJBD-2026-A-203），且两者均处于中标成交阶段。",
+          "category": "采购行为",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津医学高等专科学校"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "本轮证据中，天津市数据发展中心机关、天津市第一中级人民法院机关、天津市河西区人民检察院机关、天津市津南区民政局机关等多个采购人的项目编号均以 TGPC-2026 开头。",
+          "category": "采购编号规律",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市数据发展中心机关",
+            "天津市第一中级人民法院机关",
+            "天津市河西区人民检察院机关",
+            "天津市津南区民政局机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c20",
+          "text": "天津市滨海新区卫生健康委员会本级发布的滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批）标注为『第二批』，表明同一采购人存在同系列的前序批次采购记录。",
+          "category": "采购序列",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区卫生健康委员会本级"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市数据发展中心机关 2026 年信息化运维服务项目群",
+          "criteria": {
+            "采购人": "天津市数据发展中心机关",
+            "项目名称关键词": "信息化运维服务",
+            "年份": "2026",
+            "阶段": "中标成交"
+          },
+          "members": [
+            "天津市数据发展中心机关"
+          ]
+        },
+        {
+          "name": "天津市政府采购平台 TGPC-2026 系列中标项目采购人圈",
+          "criteria": {
+            "项目编号前缀": "TGPC-2026",
+            "阶段": "中标成交",
+            "来源": "www.ccgp-tianjin.gov.cn"
+          },
+          "members": [
+            "天津国土资源和房屋职业学院（全国房地产行业培训中心）",
+            "天津市数据发展中心机关",
+            "天津市第一中级人民法院机关",
+            "天津市河西区人民检察院机关",
+            "天津市津南区民政局机关"
+          ]
+        },
+        {
+          "name": "天津市医学类院校教学模拟人采购单位圈",
+          "criteria": {
+            "单位类型": "医学类院校",
+            "采购内容关键词": "模拟人",
+            "年份": "2026",
+            "阶段": "中标成交"
+          },
+          "members": [
+            "天津医学高等专科学校"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元",
+          "reason": "金额异常检测仅复述金额并给出评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.891(比较基数 36 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "不同项目、不同采购方，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐项载明编号、名称、采购方、金额与发布日期，与 claim 完全吻合；其余证据为检测器评分或无关项目公告，不构成反证。注意 E1 与检测器证据同根（signal_layer），独立来源有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据为天津林业有害生物监测项目合同公告，与北京通用航天医院LIS系统信创改造及其信息化规划无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据为天津市数据发展中心信息化运维项目中标公告，主体与项目均与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据为法院UPS系统改造项目中标公告，与claim所述医院LIS信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据为天津市数据发展中心运维服务项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据为滨海新区中医医院医疗设备购置中标公告，虽涉医院但非北京通用航天医院、非LIS信创改造，不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为天津地区政府采购公告，无一涉及北京通用航天医院或其LIS系统信创改造项目，也无任何关于该院信息化建设规划的材料，claim无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津市数据发展中心的信息化运维服务项目中标公告，与北京通用航天医院的医疗设备数据采集信创交互系统项目及 LIS 项目均无关联，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院 UPS 系统改造项目中标公告，与 claim 所述医院信创改造序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是数据发展中心信息化运维服务项目中标公告，与 claim 所述医院项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是养老机构电梯采购项目中标公告，与 claim 所述医疗信创改造序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院医疗设备购置项目中标公告，虽涉及医疗设备，但未涉及北京通用航天医院、数据采集信创交互系统或 LIS 项目，无法支撑或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均为天津市政府采购中标公告，与 claim 所述北京通用航天医院 2026-07-21 发布的单机医疗设备数据采集信创交互系统项目及本次 LIS 项目均无直接关联，既不能印证两者属于同一信创改造序列，也不能证伪，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津法院UPS系统改造项目的中标公告，与北京通用航天医院LIS系统信创改造项目的投标资格及信创适配能力无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区中医医院医疗设备购置项目的中标公告，与北京通用航天医院LIS系统信创改造项目的投标资格及信创适配能力无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为天津地区其他项目的中标公告，未涉及本企业的投标资格或信创适配能力，也未涉及北京通用航天医院LIS系统信创改造项目，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业项目合同公告，与北京通用航天医院LIS系统信创改造项目的预算和投标截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津法院UPS改造项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津检察院食堂食材配送项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津津南区养老机构电梯采购项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区中医医院医疗设备购置项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所述项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他采购项目公告，无一条涉及北京通用航天医院LIS系统信创改造项目，无法证实或证伪该claim关于预算与投标截止时间在官方公告正文中载明的断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "预算金额 980000.0 元",
+          "reason": "基础字段显示预算 980000.0 元即 98.0 万元，与 claim 中金额一致，但未涉及中位数与得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该检测器原文逐字包含 claim 的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测",
+          "reason": "相关性检测，与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "另一地区另一项目的公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字包含 claim 全部数值与表述，E1 佐证金额 98.0 万元；其余证据无关。注意 E1、E2 同根 signal_layer，不构成独立印证，最终由代码裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，与 claim 所述新颖性检测器对另一项目给出的相似度、比较基数与得分无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据是金额异常检测结果，不涉及新颖性检测器的相似项目、相似度或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据是频率异常检测结果，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 与新颖性异常得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据是相关性检测结果，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业项目合同公告，与 claim 所述检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津一中院 UPS 改造项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一相关证据 E4 逐字包含 claim 的全部数值与项目名称，其余证据均为无关检测器输出或天津项目公告；E4 为内部检测器输出，属单一来源，但 claim 本身即是对该检测器解释的转述，故意见为已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院LIS信创改造询比公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津监狱摄像头项目中标公告，与claim主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津法院UPS改造中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "天津检察院食材配送中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津滨海新区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告，无一条涉及北京通用航天医院或LIS系统信创改造询比采购公告，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业部门的松材线虫病监测项目合同公告，与北京通用航天医院及 LIS 系统信创改造项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头更换项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心信息化运维项目，不涉及北京通用航天医院或 LIS 信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津一中院 UPS 改造项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津河西检察院食堂食材配送项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津津南区养老机构电梯采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区中医医院医疗设备购置项目，与北京通用航天医院及 LIS 信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医专模拟人采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医专模拟人采购项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他单位的采购公告，无一涉及北京通用航天医院或 LIS 系统信创改造项目，既不能支持也不能否定 claim 所述的主体信息与立项依据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c16",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院是否存在围标、串标或供应商集中度过高的负面记录（c16 待证实）",
+          "acceptance": "需权威登记源记录级证据：政府采购严重违法失信行为记录名单、信用中国/中国政府采购网行政处罚或失信记录中，以采购人名称『北京通用航天医院』检索，返回明确『无记录』或具体处罚条目正文",
+          "failover": "若权威登记源无检索入口或返回空，改查该采购人近两年中标公告的供应商分布，以中标人集中度作替代口径，并在台账标注口径降级"
+        },
+        {
+          "gap": "该采购人既往公开采购记录的供应商集中度（用于替代口径与 c10/c11 同源搭车）",
+          "acceptance": "需公告列表页正文级证据：同一采购人近两年中标/成交公告中中标供应商名称可逐条列出，能算出重复中标家数与次数",
+          "failover": "若公告列表不可翻页或供应商名称被脱敏，放弃集中度口径，仅保留第一环的失信记录结论"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 政府采购 严重违法失信 记录",
+        "北京通用航天医院 围标 串标 处罚",
+        "北京通用航天医院 中标公告 供应商"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津市财政局在 2026 年发布了编号为津财决〔2026〕38 号、50 号、51 号、52 号、53 号的政府采购行政处罚决定公告，且这些公告均处于『监督处罚』阶段。",
+          "category": "监管处罚",
+          "sectionIndex": 2,
+          "priority": 3,
+          "parent": "c16",
+          "entityNames": [
+            "天津市财政局"
+          ],
+          "hypothesisLinks": [
+            "c16"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "天津市和平区市场监督管理局机关在政府采购网发布了政府采购意向公告，公告阶段为『采购意向』。",
+          "category": "采购意向",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市和平区市场监督管理局机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市东丽区人民法院系统在政府采购网发布了政府采购意向公告，公告阶段为『采购意向』。",
+          "category": "采购意向",
+          "sectionIndex": 2,
+          "priority": 2,
+          "parent": null,
+          "entityNames": [
+            "天津市东丽区人民法院系统"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市政府采购监督处罚公告（2026 年津财决系列）",
+          "criteria": {
+            "region": "天津市",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "监督处罚",
+            "docNoPrefix": "津财决〔2026〕"
+          },
+          "members": [
+            "津财决〔2026〕38号",
+            "津财决〔2026〕50号",
+            "津财决〔2026〕51号",
+            "津财决〔2026〕52号",
+            "津财决〔2026〕53号"
+          ]
+        },
+        {
+          "name": "天津市 2026 年发布政府采购意向公告的机关单位",
+          "criteria": {
+            "region": "天津市",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "stage": "采购意向"
+          },
+          "members": [
+            "天津市和平区市场监督管理局机关",
+            "天津市东丽区人民法院系统"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封各字段与 claim 逐项一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元",
+          "reason": "金额异常检测仅复述金额并作统计比较，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.891(比较基数 36 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "另一地区另一项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "无关项目公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 一条信号层证据逐字覆盖信封全部字段，其余证据均无关；E1 与检测器证据同根（signal_layer），无独立来源印证，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该公告涉及天津市数据发展中心的信息化运维服务，与北京通用航天医院的医疗设备数据采集信创交互系统项目及 LIS 项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该公告涉及法院的 UPS 系统改造，与医疗信创改造序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该公告涉及数据发展中心的信息化运维服务，与 claim 所述项目无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该公告涉及养老机构电梯采购，与医疗信创改造序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该公告涉及中医医院医疗设备购置，但未提及北京通用航天医院或信创交互系统，无法支撑或反驳 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E23",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "该公告为法院采购意向，与 claim 所述医疗信创项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部六条证据均为天津市政府采购公告，涉及数据发展中心运维、法院 UPS 改造、养老机构电梯、中医医院设备购置及法院采购意向，均未提及北京通用航天医院 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』或本次 LIS 项目，无法证明两者属于同一信创改造序列，亦无相反证据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业项目合同公告，与北京通用航天医院LIS系统信创改造项目的预算和投标截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津法院UPS改造项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津检察院食堂食材配送项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津养老机构电梯采购项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区医疗设备购置项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所指项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他采购项目的中标/合同公告，无一条涉及北京通用航天医院LIS系统信创改造项目，也未载明该项目的采购预算或投标截止时间，故claim无法被证实或证伪，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，未涉及新颖性检测器的相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据只涉及金额异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据只涉及频率异常检测，与新颖性检测器的输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的新颖性检测器解释：最相似项目名称、日期、相似度 0.891、比较基数 36、得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据只涉及相关性检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院的新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津女子监狱项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津一中院 UPS 改造项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 所述新颖性检测器的全部要素（最相似项目名称与日期、相似度 0.891、比较基数 36、得分 0.109），其余证据均为其他检测器或其他项目公告，不改变判断。注意 E4 与 claim 同源于信号层检测器输出，属同一上游，不构成独立印证。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院LIS信创改造询比公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津监狱摄像头项目中标公告，与claim主体和项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津法院UPS改造中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "天津检察院食材配送中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津滨海新区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告，无一条涉及北京通用航天医院或LIS系统信创改造询比采购公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据涉及林业病虫害监测项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据涉及监狱摄像头更换项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据涉及数据发展中心信息化运维项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据涉及法院 UPS 改造项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据涉及数据发展中心信息化运维项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据涉及检察院食堂食材配送项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据涉及养老机构电梯采购项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院医疗设备购置项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据涉及医学高等专科学校模拟人采购项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据涉及医学高等专科学校模拟人采购项目，与 claim 主体和项目均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他采购主体的无关公告，无一条涉及北京通用航天医院或 LIS 系统信创改造项目，无法印证或反驳 claim 所述的主体信息与立项依据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院是否存在可公开检索的信息化建设规划/年度预算文件，将 LIS 系统信创改造列为既定建设内容",
+          "acceptance": "需页面正文级证据：规划或预算文件正文中出现该院名称且含 LIS/信创改造相关条目，或官方公告正文明确表述其属既定规划",
+          "failover": "若规划文件不可得，退而查该院近两年信息化类采购公告序列，以连续同类项目间接佐证规划存在"
+        },
+        {
+          "gap": "该院 2026-07-21『单机医疗设备数据采集信创交互系统项目』与本次 LIS 项目是否同属一个信创改造序列（支撑 c13）",
+          "acceptance": "需两份公告正文级证据：项目名称、采购内容描述可对照，且时间序列与建设内容呈递进关系",
+          "failover": "若正文不可得，仅登记两公告标题与日期作为弱证据，不升级 c13 状态"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 信息化建设 规划 LIS 信创",
+        "北京通用航天医院 信创改造 采购公告 2026",
+        "北京通用航天医院 单机医疗设备数据采集 信创交互系统"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [],
+      "cohorts": []
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "金额异常检测仅复述金额并作基线比较，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测不涉及信封字段的取值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性评分与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "另一地区另一项目，与 claim 字段无交集。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "无关项目公告。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 逐字载明 claim 全部字段；其余证据为检测器评分或无关项目公告，不构成反证。但 E1 与检测器同根（signal_layer），独立来源印证有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的招标公告，与北京通用航天医院的采购记录无关，不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是天津市东丽区人民法院的采购公告，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学的采购公告，与北京通用航天医院无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为天津地区其他单位的招标公告，未涉及北京通用航天医院，也未提及约 98 万元金额，无法支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的公开招标公告，与北京通用航天医院的采购记录无关，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是天津市东丽区人民法院的公开招标公告，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学的公开招标公告，与北京通用航天医院的采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为天津其他单位的公开招标公告，未涉及北京通用航天医院的任何采购记录，无法支持或反驳“询比采购方式占主导地位”的断言，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业有害生物监测项目合同公告，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是法院UPS改造项目中标公告，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院医疗设备购置中标公告，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学软件采购招标公告，与北京通用航天医院LIS系统信创改造无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内六条证据均为天津地区其他单位的采购公告，无一涉及北京通用航天医院或其LIS系统信创改造，也未提及该院信息化建设规划，无法支持或反驳该 claim。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津市级平台运维项目，与北京通用航天医院单机医疗设备数据采集信创交互系统项目及LIS项目均无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "法院UPS改造项目，与医疗信创/LIS采购序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津信息化运维项目，不涉及北京通用航天医院或LIS信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "养老机构电梯采购，与claim所述项目序列无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "虽为医疗设备购置，但属天津滨海新区中医医院，非北京通用航天医院，且未涉及信创交互系统或LIS序列。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E23",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "高校智能制造平台项目，与医疗信创/LIS无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "法院智慧法庭设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购项目，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他单位的采购公告，无一涉及北京通用航天医院2026-07-21发布的单机医疗设备数据采集信创交互系统项目，也无任何关于LIS项目采购内容或信创改造序列的信息，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津林业项目合同公告，与北京通用航天医院LIS系统信创改造项目的预算和投标截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津法院UPS改造项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津检察院食堂食材配送项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津养老机构电梯采购项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区中医医院设备购置项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所述项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医专模拟人项目中标公告，与claim所述项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他采购项目公告，无一条涉及北京通用航天医院LIS系统信创改造项目，无法证实或反驳claim所述预算与投标截止时间在官方公告正文中载明，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的招标公告，与北京通用航天医院的采购记录无关，不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是天津市东丽区人民法院的招标公告，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学的招标公告，与北京通用航天医院的采购记录无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "三条证据均为天津地区其他单位的招标公告，未涉及北京通用航天医院的任何采购记录，既不能支持也不能反驳 claim，信息不足，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "预算金额 980000.0 元",
+          "reason": "基础字段显示预算 980000.0 元，即 98.0 万元，与 claim 中金额一致。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "支持",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍,金额异常得分 0.000。",
+          "reason": "该检测器原文逐字包含 claim 的全部数值与表述，直接支撑。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测",
+          "reason": "频率异常检测与金额异常解释无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "触发新颖性检测",
+          "reason": "新颖性检测不涉及金额异常数值。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测与金额异常无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目",
+          "reason": "其他采购单位的中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学精密高速五轴智能制造一体化平台项目",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院派出法庭智慧法庭设备采购项目",
+          "reason": "其他项目公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学文科实验室建设项目软件采购项目",
+          "reason": "其他项目公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E2 检测器原文逐字包含 claim 所述金额、中位数、倍数与得分，E1 独立佐证预算 98.0 万元；其余证据无关。注意 E1 与 E2 同根 signal_layer，不构成独立印证，但 claim 本身即是对该检测器输出的转述，故判已证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据描述的是 LIS 系统信创改造项目的基础字段，未涉及新颖性检测器的相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据是金额异常检测结果，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据是频率异常检测结果，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 与新颖性异常得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据是相关性检测结果，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津女子监狱项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津一中院 UPS 改造项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维服务项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 的全部关键数值（最相似项目名称、2026-07-21、相似度 0.891、比较基数 36、新颖性异常得分 0.109），其余证据均为其他检测器或其他项目公告，不构成矛盾；但 E4 与 claim 同源于信号层检测器输出，属同一上游，独立印证有限。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津市政采平台的松材线虫病监测项目合同公告，与北京通用航天医院LIS系统信创改造询比公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津女子监狱摄像头更换中标公告，与claim主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津一中院UPS改造中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "天津河西检察院食材配送中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津津南区民政局电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津滨海新区卫健委医疗设备购置中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告，无一条涉及北京通用航天医院或其LIS系统信创改造询比采购公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据涉及天津林业部门的松材线虫病监测项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据涉及天津女子监狱的摄像头更换项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据涉及天津数据发展中心的信息化运维项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据涉及天津第一中级人民法院的 UPS 改造项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据涉及天津数据发展中心的信息化运维项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据涉及天津河西区检察院的食堂食材配送项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据涉及天津津南区养老机构的电梯采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及天津滨海新区中医医院的医疗设备购置项目，与北京通用航天医院及 LIS 信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据涉及天津医学高等专科学校的模拟人采购项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据涉及天津医学高等专科学校的模拟人采购项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他采购主体的公告，无一涉及北京通用航天医院或 LIS 系统信创改造项目，既不能支持也不能否定 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 5,
+      "mainTarget": "c13",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "c13 需要确认 2026-07-21『单机医疗设备数据采集信创交互系统项目』与本次 LIS 项目是否属同一信创改造序列，当前仅有信封 noveltyAnomaly 的相似度 0.891 与相似项目名称，无两项目正文级采购内容可比对。",
+          "acceptance": "需两项目公告正文级证据（采购内容/技术参数/建设范围段落），能逐项比对是否同属一个信创改造序列；仅凭标题相似度不算查到。",
+          "failover": "若正文不可得，退而取两项目的中标/成交结果公告或采购需求附件，以采购标的清单粒度比对；仍不可得则记 c13 为证据不足并转 c10。"
+        },
+        {
+          "gap": "若第一环锚定两项目同序列，需补该序列的连续性证据（同一采购人、相近时间窗、同一信创主题下的多项目立项或意向公告）。",
+          "acceptance": "需权威登记源（政府采购网公告列表/采购意向公开）记录，显示同一采购人在 2026 年内发布 ≥2 条信创类项目公告，且项目名称或标的含信创/国产化适配要素。",
+          "failover": "若权威源无列表页可查，改用单条公告正文中的『项目背景/建设依据』段落作为替代证据；再无则放弃该环，c13 维持待证实。"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 单机医疗设备数据采集信创交互系统项目 采购公告",
+        "北京通用航天医院 LIS系统信创改造 采购内容",
+        "北京通用航天医院 信创 采购意向 2026"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "航天信息股份有限公司（aisino.com）与航天联志（hxlz.aisino.com）在域名层级上存在从属关系，即 hxlz.aisino.com 为 aisino.com 的子域。",
+          "category": "主体关系",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "持股",
+          "parent": "c14",
+          "entityNames": [
+            "航天信息股份有限公司",
+            "航天联志"
+          ],
+          "hypothesisLinks": [
+            "c14"
+          ]
+        },
+        {
+          "id": "c18",
+          "text": "航天联志公开产品页所列服务器采用 Intel E3/E5 系列处理器架构，其产品描述中未出现国产 CPU 或信创适配表述。",
+          "category": "能力资质",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c14",
+          "entityNames": [
+            "航天联志"
+          ],
+          "hypothesisLinks": [
+            "c14"
+          ]
+        },
+        {
+          "id": "c19",
+          "text": "湖北省信息技术应用创新公共服务平台（xcpt.hbsea.org.cn）面向企业提供信创产品与产业应用服务，其服务范围表述中未出现医疗机构或医院类客户。",
+          "category": "渠道生态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": "c14",
+          "entityNames": [
+            "湖北省信息技术应用创新公共服务平台"
+          ],
+          "hypothesisLinks": [
+            "c14"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "航天科工体系下属信创/信息化相关企业",
+          "criteria": {
+            "description": "名称或域名归属中国航天科工集团体系，且业务描述涉及信创、服务器存储或智慧政务信息化的企业实体",
+            "signals": [
+              "名称含『航天』",
+              "域名归属 casic.cn 或 aisino.com",
+              "业务描述含『信创』『服务器』『智慧政务』"
+            ]
+          },
+          "members": [
+            "中国航天科工二院",
+            "航天信息股份有限公司",
+            "航天联志"
+          ]
+        },
+        {
+          "name": "省级信创公共服务平台",
+          "criteria": {
+            "description": "以省/市级信创公共服务平台名义运营、面向企业提供信创产品适配与应用服务的机构",
+            "signals": [
+              "名称含『信息技术应用创新公共(服务)平台』",
+              "站点内容含『信创产品』『产业应用与服务』"
+            ]
+          },
+          "members": [
+            "湖北省信息技术应用创新公共服务平台"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封各字段与 claim 逐项一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元,为该采购单位过去 11 条有效金额中位数(151.1 万元)的 0.65 倍",
+          "reason": "仅涉及金额异常评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次,已完整观测的 4 个历史窗口平均 3 次,比值 1.00",
+          "reason": "频率异常检测，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891",
+          "reason": "新颖性检测，不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601,达到准入阈值 0.600",
+          "reason": "相关性评分，与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "不同项目、不同采购方，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "不同项目，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E1 信号层信封字段与 claim 全部字段逐项吻合；其余证据为检测器评分或无关项目公告，不构成反证。注意 E1 与检测器证据同根（signal_layer），独立印证有限，最终由代码裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的招标公告，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是天津市东丽区人民法院的采购公告，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学的采购公告，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E32",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器 系统 ，包括E3系列、E5系列双路、四路服务器，满足入门级、 中小型企业...",
+          "reason": "该证据是服务器产品介绍，未涉及北京通用航天医院或其采购金额。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "四条证据均与北京通用航天医院近两年约98万元量级的公开采购记录无关，既无支持也无矛盾，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该证据是天津职业技术师范大学的公开招标公告，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该证据是天津市东丽区人民法院的采购公告，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该证据是天津财经大学的采购公告，与北京通用航天医院无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E32",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器 系统 ，包括E3系列、E5系列双路、四路服务器，满足入门级、 中小型企业...",
+          "reason": "该证据是服务器产品介绍，不涉及北京通用航天医院的采购方式。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中没有任何一条证据涉及北京通用航天医院的采购记录或询比采购方式，claim 无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业病虫害监测项目合同，与北京通用航天医院LIS系统信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目，与claim主体无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "法院UPS改造项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "滨海新区中医医院医疗设备采购，非北京通用航天医院，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E31",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "航天信息智慧政务产品宣传，未涉及北京通用航天医院或其信息化规划。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E32",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器",
+          "reason": "服务器产品介绍，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E33",
+          "direction": "无关",
+          "quote": "湖北省信息技术应用创新公共服务平台—致力于提升信息技术应用创新，全面服务 信创 产品",
+          "reason": "湖北信创平台介绍，与北京通用航天医院规划无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均未涉及北京通用航天医院或其信息化建设规划，无法支持或反驳claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目，与北京通用航天医院单机医疗设备数据采集信创交互系统项目及LIS项目无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "法院UPS改造项目，与claim所述医疗信创项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "养老机构电梯采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "滨海新区中医医院医疗设备购置，非北京通用航天医院、非信创交互系统，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E23",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告",
+          "reason": "法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "高校智能制造平台项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "法院智慧法庭设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E31",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行 2020/11/01智慧政务建设 全面助力政府“数字服务力”提升 2020/11/01AIsino World• 信创 开放论...",
+          "reason": "航天信息企业宣传材料，未提及北京通用航天医院或该单机医疗设备数据采集信创交互系统项目，无法支撑或反驳claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他单位采购公告或企业宣传，无一条涉及北京通用航天医院2026-07-21发布的单机医疗设备数据采集信创交互系统项目，也无与本次LIS项目采购内容关联的信息，claim无法得到印证，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津法院UPS系统改造项目的中标公告，与北京通用航天医院LIS系统信创改造项目以及本企业的投标资格、信创适配能力均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是天津滨海新区中医医院医疗设备购置项目的中标公告，与北京通用航天医院LIS系统信创改造项目以及本企业的投标资格、信创适配能力均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E31",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行",
+          "reason": "该证据讲的是航天信息公司的智慧政务产品，既未涉及本企业，也未涉及北京通用航天医院LIS系统信创改造项目，因此不改变判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E32",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器",
+          "reason": "该证据是航天联志的通用服务器产品介绍，与本企业的医疗AI/HIS/电子病历方向以及该LIS信创改造项目的投标资格均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E33",
+          "direction": "无关",
+          "quote": "湖北省信息技术应用创新公共服务平台—致力于提升信息技术应用创新，全面服务 信创 产品",
+          "reason": "该证据是湖北省信创公共服务平台的介绍，与本企业、北京通用航天医院项目以及投标资格均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内五条证据均未涉及本企业的医疗AI/HIS/电子病历业务资质，也未涉及北京通用航天医院LIS系统信创改造项目的投标资格或信创适配能力，因此无法支持或反驳该claim，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津松材线虫病监测预防项目的合同公告，与北京通用航天医院LIS系统信创改造项目的预算和投标截止时间无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头更换项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心运维服务项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津一中院UPS改造项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心运维服务项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津河西区检察院食堂食材配送项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津津南区养老机构电梯采购项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院医疗设备购置项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医专模拟人项目的中标公告，与claim所指项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医专模拟人项目的中标公告，与claim所指项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告，无一涉及北京通用航天医院LIS系统信创改造项目，无法证实或证伪该claim关于预算与投标截止时间在官方公告正文中明确载明的断言。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c16",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "该公告涉及天津职业技术师范大学的采购项目，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "该公告涉及天津市东丽区人民法院的采购项目，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "该公告涉及天津财经大学的采购项目，与北京通用航天医院的采购记录无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E32",
+          "direction": "无关",
+          "quote": "通用 服务器产品包含机架式和塔式2种机箱结构；采用Intel架构当前主流处理器 系统 ，包括E3系列、E5系列双路、四路服务器，满足入门级、 中小型企业...",
+          "reason": "该内容为服务器产品介绍，不涉及北京通用航天医院的采购记录或负面记录。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内四条证据均与北京通用航天医院的采购记录无关，无任何证据能支持或反驳该 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只给出信封基础字段，未涉及新颖性检测器的相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的新颖性检测器解释：最相似项目名称、日期、相似度 0.891、比较基数 36、得分 0.109。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津女子监狱项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津一中院 UPS 改造项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 所述新颖性检测器的全部数值与项目名称；其余证据为其他检测器或其他地区公告，不构成矛盾。E4 与 claim 同源于信号层，属同一上游，但 claim 本身即是对该检测器输出的转述，故判已证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院LIS信创改造询比公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津监狱摄像头项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津法院UPS改造中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "天津检察院食材配送项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津滨海新区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内10条证据均为天津市政府采购平台的其他项目公告，无一条涉及北京通用航天医院或LIS系统信创改造询比采购公告，无法支持或反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据涉及林业病虫害监测项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据涉及监狱摄像头更换项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据涉及数据发展中心运维项目，未提及北京通用航天医院或 LIS 信创改造。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据涉及法院 UPS 改造项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据涉及数据发展中心运维项目，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据涉及检察院食堂食材配送，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据涉及养老机构电梯采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院医疗设备购置，与北京通用航天医院及 LIS 信创改造无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据涉及医学专科学校模拟人采购，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据涉及医学专科学校模拟人采购，与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "全部证据均为天津市政府采购平台上其他单位的中标/合同公告，无一条提及北京通用航天医院或 LIS 系统信创改造项目，既不能支持也不能反驳 claim 所述的主体信息与立项依据，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 6,
+      "mainTarget": "c12",
+      "action": "explore",
+      "gapChain": [
+        {
+          "gap": "北京通用航天医院（含其上级航天科工体系）是否发布过信息化/信创建设规划或年度信息化项目清单，其中包含 LIS 系统信创改造。",
+          "acceptance": "需页面正文级证据：规划/清单原文中出现『LIS』或『实验室信息系统』与『信创』同段表述，且发布主体可识别为北京通用航天医院或其上级单位。",
+          "failover": "若仅见医院简介提及信息化方向而无项目级清单，降级为『方向性提及』并转查 c10（同等金额历史采购记录）以从金额侧区分 h1/h2。"
+        },
+        {
+          "gap": "该规划文件与本次 2026-09-11 询比公告在时间与内容上是否构成『既定规划的一环』（而非事后追认）。",
+          "acceptance": "需权威登记源记录或公告正文级证据：规划发布日期早于 2026-09-11，且项目名称/预算与本次公告可对应。",
+          "failover": "若规划日期晚于公告或无法对应，则 c12 记为证伪，h2（异常输送）得分上升，下一轮转查 c16 负面记录。"
+        }
+      ],
+      "searchHints": [
+        "北京通用航天医院 信息化建设规划 LIS 信创",
+        "北京通用航天医院 年度信息化项目 采购意向",
+        "航天科工 医院 信创 实验室信息系统 规划"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c17",
+          "text": "天津市东丽区人民法院系统、天津市东丽区档案馆（天津市东丽区地方志工作办公室）系统与天津市东丽区财政局机关在同一批次（本轮证据所覆盖的公告批次）内均发布了政府采购意向公告。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": "协同",
+          "parent": null,
+          "entityNames": [
+            "天津市东丽区人民法院系统",
+            "天津市东丽区档案馆（天津市东丽区地方志工作办公室）系统",
+            "天津市东丽区财政局机关"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c18",
+          "text": "本轮证据所列 10 条政府采购意向公告均发布于 www.ccgp-tianjin.gov.cn，且公告阶段均标注为『采购意向』。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": null,
+          "parent": null,
+          "entityNames": [
+            "天津市和平区市场监督管理局机关",
+            "天津市东丽区人民法院系统",
+            "天津市司法局机关",
+            "天津市红桥区应急管理局机关",
+            "天津市滨海新区融媒体中心",
+            "天津市东丽区档案馆（天津市东丽区地方志工作办公室）系统",
+            "天津市西青区中北镇人民政府机关",
+            "天津市津南区八里台镇人民政府机关",
+            "天津市东丽区财政局机关",
+            "天津市滨海新区排灌事务中心"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c19",
+          "text": "天津市滨海新区融媒体中心与天津市滨海新区排灌事务中心在同一批次内均发布了政府采购意向公告，二者名称同属『天津市滨海新区』行政区划前缀。",
+          "category": "采购动态",
+          "sectionIndex": 2,
+          "priority": 2,
+          "relationType": "协同",
+          "parent": null,
+          "entityNames": [
+            "天津市滨海新区融媒体中心",
+            "天津市滨海新区排灌事务中心"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "天津市东丽区同批次发布采购意向公告的机关单位",
+          "criteria": {
+            "region": "天津市东丽区",
+            "stage": "采购意向",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "batch": "本轮证据覆盖批次"
+          },
+          "members": [
+            "天津市东丽区人民法院系统",
+            "天津市东丽区档案馆（天津市东丽区地方志工作办公室）系统",
+            "天津市东丽区财政局机关"
+          ]
+        },
+        {
+          "name": "天津市滨海新区同批次发布采购意向公告的单位",
+          "criteria": {
+            "region": "天津市滨海新区",
+            "stage": "采购意向",
+            "source": "www.ccgp-tianjin.gov.cn",
+            "batch": "本轮证据覆盖批次"
+          },
+          "members": [
+            "天津市滨海新区融媒体中心",
+            "天津市滨海新区排灌事务中心"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告;采购方 北京通用航天医院;预算金额 980000.0 元;发布日期 2026-09-11",
+          "reason": "信封基础字段逐项与 claim 一致（编号、名称、采购方、金额、发布日期）。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "本项目金额 98.0 万元",
+          "reason": "金额异常检测仅复述金额并给出评分，不改变信封字段真伪判断。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "截至当天近 30 天该采购单位采购 3 次",
+          "reason": "频率异常检测与信封字段无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "无关",
+          "quote": "相似度 0.891(比较基数 36 个历史项目)",
+          "reason": "新颖性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "项目与企业业务画像的语义相似度为 0.601",
+          "reason": "相关性检测不涉及信封字段。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津另一项目公告，与北京通用航天医院信封无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "无关项目公告。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "无关项目公告。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅 E1 一条信号层证据逐项吻合 claim 字段，其余证据无关；E1 与检测器证据同根（signal_layer），无独立来源印证，故意见为待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目，与北京通用航天医院单机医疗设备数据采集信创交互系统项目及LIS项目无关联。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "法院UPS改造项目，与claim所述医疗信创项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "养老机构电梯采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "滨海新区中医医院医疗设备购置，非北京通用航天医院、非信创交互系统，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E23",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院系统政府采购意向公告 | 阶段:采购意向",
+          "reason": "法院采购意向，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E27",
+          "direction": "无关",
+          "quote": "天津职业技术师范大学 天津职业技术师范大学精密高速五轴智能制造一体化平台项目 (项目编号:XFZB-2026-TJHX-ZH048)公开招标公告",
+          "reason": "高校智能制造平台项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E28",
+          "direction": "无关",
+          "quote": "天津市东丽区人民法院机关 天津市东丽区人民法院派出法庭智慧法庭设备采购项目 (项目编号:YT-ZB-2026-ZC-061)公开招标公告",
+          "reason": "法院智慧法庭设备采购，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E29",
+          "direction": "无关",
+          "quote": "天津财经大学 天津财经大学文科实验室建设项目软件采购项目 (项目编号:ZB2026/02-0601-0203)公开招标公告",
+          "reason": "高校软件采购项目，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E31",
+          "direction": "无关",
+          "quote": "航天 信息打造五大智慧政务新产品 助推政务服务高质量高效能运行 2020/11/01",
+          "reason": "航天信息智慧政务产品宣传，未涉及北京通用航天医院或该信创交互系统项目，无法支撑或反驳claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津地区其他单位采购公告或航天信息产品宣传，无一条涉及北京通用航天医院2026-07-21发布的单机医疗设备数据采集信创交互系统项目，也无从判断其与LIS项目是否属同一信创改造序列，claim维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c15",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据是天津松材线虫病监测预防项目的合同公告，与北京通用航天医院 LIS 系统信创改造项目无关，不涉及该项目的采购预算或投标截止时间。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据是天津女子监狱摄像头更换项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据是天津数据发展中心信息化运维项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据是天津第一中级人民法院 UPS 改造项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据是天津数据发展中心信息化运维项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据是天津河西区人民检察院食堂食材配送项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据是天津津南区养老机构电梯采购项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据是滨海新区中医医院医疗设备购置项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据是天津医学高等专科学校模拟人项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据是天津医学高等专科学校模拟人项目的中标公告，与北京通用航天医院 LIS 项目无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告（合同、中标成交），无一涉及北京通用航天医院 LIS 系统信创改造项目，也未载明该项目的采购预算或投标截止时间，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 R-bab072bbcb24e1c3;项目名称 [询比采购]北京通用航天医院LIS系统信创改造项目采购公告",
+          "reason": "该证据只给出信封基础字段，未涉及新颖性检测器的相似项目、相似度、比较基数或得分。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E2",
+          "direction": "无关",
+          "quote": "触发金额异常检测:本项目金额 98.0 万元",
+          "reason": "该证据讲的是金额异常检测，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E3",
+          "direction": "无关",
+          "quote": "触发频率异常检测:截至当天近 30 天该采购单位采购 3 次",
+          "reason": "该证据讲的是频率异常检测，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E4",
+          "direction": "支持",
+          "quote": "该采购单位历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』(2026-07-21),相似度 0.891(比较基数 36 个历史项目),新颖性异常得分 0.109。",
+          "reason": "该证据逐字包含 claim 所述的最相似项目名称、日期、相似度 0.891、比较基数 36 与新颖性异常得分 0.109，直接支撑 claim。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E5",
+          "direction": "无关",
+          "quote": "触发相关性检测:项目与企业业务画像的语义相似度为 0.601",
+          "reason": "该证据讲的是相关性检测，与新颖性检测器输出无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院新颖性检测无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津女子监狱项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津一中院 UPS 改造项目中标公告，与 claim 无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与 claim 无关。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "E4 逐字复现了 claim 的全部数值与项目名称，其余证据均不涉及新颖性检测器输出；但 E4 与 claim 同源于信号层检测器，属同一上游，不构成独立印证，最终由代码按独立来源规则裁定。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "天津林业项目合同公告，与北京通用航天医院LIS信创改造询比公告无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "天津监狱摄像头项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "天津法院UPS改造项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "天津数据发展中心运维项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "天津检察院食材配送项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "天津养老机构电梯采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "天津滨海新区医疗设备采购中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "天津医专模拟人项目中标公告，与claim无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市政府采购平台的其他项目公告，无一条涉及北京通用航天医院或LIS系统信创改造询比采购公告，既不能支持也不能反驳claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_topkg_4_r2:E6",
+          "direction": "无关",
+          "quote": "天津市规划和自然资源局林业事务中心（天津市林业调查规划设计院）2026年蓟州区松材线虫病监测预防项目_第1包(项目编号:PYGP-2026-C-0656)合同公告",
+          "reason": "该证据涉及林业病虫害监测项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E10",
+          "direction": "无关",
+          "quote": "天津市女子监狱 天津市女子监狱视频摄像头更换升级项目 (项目编号:SLV2026-A-252)中标公告",
+          "reason": "该证据涉及监狱摄像头更换项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E11",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心市级支撑平台2026年信息化运维服务项目（一） (项目编号:TGPC-2026-D-1078)中标公告",
+          "reason": "该证据涉及数据发展中心运维项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E12",
+          "direction": "无关",
+          "quote": "天津市第一中级人民法院机关 天津市第一中级人民法院UPS系统改造项目 (项目编号:TGPC-2026-A-0350)中标公告",
+          "reason": "该证据涉及法院 UPS 改造项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E13",
+          "direction": "无关",
+          "quote": "天津市数据发展中心机关 天津市数据发展中心2026年第三部分信息化运维服务项目 (项目编号:TGPC-2026-D-1082)中标公告",
+          "reason": "该证据涉及数据发展中心运维项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E14",
+          "direction": "无关",
+          "quote": "天津市河西区人民检察院机关 天津市河西区人民检察院食堂食材配送服务项目 (项目编号:TGPC-2026-D-1059)中标公告",
+          "reason": "该证据涉及检察院食堂食材配送项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E15",
+          "direction": "无关",
+          "quote": "天津市津南区民政局机关 天津市津南区民政局天津市津南区养老机构设备更新项目电梯采购项目 (项目编号:TGPC-2026-A-0339)中标公告",
+          "reason": "该证据涉及养老机构电梯采购项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E16",
+          "direction": "无关",
+          "quote": "天津市滨海新区卫生健康委员会本级 滨海新区中医医院二期项目开诊急需医疗设备购置项目（第二批） (项目编号:TJBHGP-BH-2026-077)中标公告",
+          "reason": "该证据涉及滨海新区中医医院医疗设备购置项目，与北京通用航天医院及 LIS 系统信创改造项目无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E7",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校高级无线智能新生儿模拟人项目 (项目编号:TJBD-2026-A-202)中标公告",
+          "reason": "该证据涉及医学高等专科学校模拟人项目，与 claim 主体和项目均无关。"
+        },
+        {
+          "evidenceId": "evt_topkg_4_r2:E8",
+          "direction": "无关",
+          "quote": "天津医学高等专科学校 天津医学高等专科学校全身心肺复苏模拟人项目 (项目编号:TJBD-2026-A-203)中标公告",
+          "reason": "该证据涉及医学高等专科学校模拟人项目，与 claim 主体和项目均无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗内全部证据均为天津市其他采购主体的无关公告，无一条涉及北京通用航天医院或 LIS 系统信创改造项目，无法支持或反驳 claim，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n信封载明：项目编号 R-bab072bbcb24e1c3，项目名『[询比采购]北京通用航天医院LIS系统信创改造项目采购公告』，采购方北京通用航天医院，金额 980000.0 元，发布日期 2026-09-11 [1][2][3][4][5]。\n\n关于信息来源的完整性，信封 contentSourceNote 说明『未抓取官方正文，未补造金额、参数或中标结果』[1][2][3][4][5]；该说明本身目前尚未核实，本节不对官方正文内容作任何补充性陈述。\n\n本节仅陈述上述主体与事件背景信息，不涉及采购合理性、金额偏离或后续商机等判断，相关议题见其他各节。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**一、公告发布行为**\n\n关于北京通用航天医院于 2026-09-11 发布 LIS 系统信创改造项目询比采购公告一事，目前尚未核实。现有证据仅显示该公告文本的存在与内容，尚不足以确认其发布行为真实发生且未被更正或撤销 [1][2][3][4][5]。\n\n**二、项目与既定规划的关联**\n\n关于本次 LIS 系统信创改造项目是否属于北京通用航天医院既定信息化建设规划中的一环，目前尚未核实 [1][2][3][4][5]。\n\n**三、与既往信创项目的序列关系**\n\n关于北京通用航天医院 2026-07-21 发布的『单机医疗设备数据采集信创交互系统项目』与本次 LIS 项目在采购内容上是否属于同一信创改造序列，目前尚未核实 [2][3][4][6][5]。\n\n**四、采购人主体与立项依据**\n\n关于北京通用航天医院与本次 LIS 系统信创改造项目之间是否存在独立于本公告的采购人主体信息与项目立项依据，目前尚未核实 [1][2][3][4][5]。\n\n**五、历史采购记录特征**\n\n关于北京通用航天医院近两年是否有同等金额（约 98 万元）量级的公开采购记录，目前尚未核实 [7][8][9][10]。\n\n关于该院既往公开采购记录中询比采购方式是否占主导地位，目前尚未核实 [7][8][9][10]。\n\n关于该院既往公开采购记录中是否存在围标、串标或供应商集中度过高的负面记录，目前尚未核实 [7][8][9][10]。\n\n**六、小结**\n\n本节所列各项断言均处于待证实状态，尚无已证实或相互矛盾的证据支撑。上述时间线节点与关联方关系需在取得独立于本公告的采购人主体信息、立项文件及完整历史采购记录后进一步核实，在此之前不宜作为事实引用。\n\n---\n\n**证据索引**\n\n[1] E6\n[2] E10\n[3] E11\n[4] E12\n[5] E13\n[6] E15\n[7] E27\n[8] E28\n[9] E29\n[10] E32"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n**一、金额与频率基线（已证实）**\n\n信封 amountAnomaly 检测器解释称：本项目金额 98.0 万元，为该采购单位过去 11 条有效金额中位数（151.1 万元）的 0.65 倍，金额异常得分 0.000 [1][2][3][4][5]。\n\n信封 frequencyAnomaly 检测器解释称：截至当天近 30 天该采购单位采购 3 次，已完整观测的 4 个历史窗口平均 3 次，比值 1.00，频率异常得分 0.000 [3][1][2][4][5]。\n\n**二、相似项目与新颖性（已证实）**\n\n信封 noveltyAnomaly 检测器解释称：历史最相似项目为『[询比采购]北京通用航天医院单机医疗设备数据采集信创交互系统项目采购公告』（2026-07-21），相似度 0.891，比较基数 36 个历史项目，新颖性异常得分 0.109 [4][1][2][3][5]。\n\n**三、基线可靠性提示（已证实）**\n\n解读的 basisGaps 指出 amountAnomaly 与 noveltyAnomaly 的历史基线分别含 9 个和 29 个模拟样本，『不代表真实历史证据充分』[2][4][1][3][5]。\n\n**四、采购预算与投标截止时间（待证实）**\n\n关于北京通用航天医院本次 LIS 系统信创改造项目的采购预算与投标截止时间是否在官方公告正文中有明确载明，目前尚未核实 [6][7][8][9][10]。\n\n**五、研判口径说明**\n\n上述已证实项均为检测器解释与解读提示的原文投影，属对既有台账记录的复述，不构成对项目实质合规性的独立判断；金额偏离（0.65 倍）与基线含模拟样本两项并存，相关假设的区分性 claim 仍处待核实状态。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n关于本企业（医疗 AI/HIS/电子病历方向）是否具备参与北京通用航天医院 LIS 系统信创改造项目的投标资格与信创适配能力，目前尚未核实 [1][2][3][4][5]。现有证据仅能确认该信号被解读为“商机”，并选定种子标签“真实经营动态”“正常大额采购”“新方向扩张”，该定性本身亦属待证实事项，尚不足以支撑对本企业资格与能力的实质判断 [1][2][3][4][5]。\n\n在假设层面，本次询比采购的定性存在分歧：一方假设认为其属采购人真实、常规的信创改造投入，金额低于历史中位数属合理区间，无异常输送迹象（已验证 2 项、待证实 7 项）；另一方假设则认为金额为历史中位数 0.65 倍且基线含模拟样本，若采购人无同等金额历史记录、且本次不属既定规划，则存在定向安排可能（已验证 3 项、待证实 4 项，当前处于主导地位）。上述两项假设均未完成裁定，本报告不作倾向性认定。\n\n综上，本企业参与该项目的资格与适配能力、以及该信号的商机定性，均需在补充核实后另行结论。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即补充核查官方公告正文：调取项目编号 R-bab072bbcb24e1c3 的完整采购文件，核实预算金额、投标截止时间、资格条件与信创适配要求，并确认该公告未被更正或撤销。",
+          "rationale": "当前唯一已证实的是信封层面的项目编号、名称、采购方、金额 98 万元与发布日期（c1），而预算与投标截止时间是否在正文明确载明仍待证实（c15），公告发布行为本身亦待证实（c8），且信封明确说明未抓取官方正文（c7）。在正文核实前，任何参与决策都缺乏事实基础；本建议不依赖主导假设，属前置核查。",
+          "basisClaimIds": [
+            "c1",
+            "c15",
+            "c8",
+            "c7"
+          ],
+          "hypothesisLabel": "evt_topkg_4_r2:h1"
+        },
+        {
+          "action": "并行核查采购人历史采购画像：检索北京通用航天医院近两年公开采购记录，确认是否存在约 98 万元量级的同等金额项目、询比采购方式占比，以及是否存在围标串标或供应商集中度偏高的负面记录，形成书面核查结论后再判断本次金额偏离是否可解释。",
+          "rationale": "金额为历史中位数 151.1 万元的 0.65 倍（c2），但该历史基线含 9 个模拟样本，解读自身承认不代表真实历史证据充分（c6）；同等金额历史记录（c10）、询比采购主导性（c11）、无负面记录（c16）均待证实。主导假设 h2（异常输送）的可区分 claim 正是 c10、c16，核查结果将直接决定该假设被强化还是削弱，故列为高优先级。",
+          "basisClaimIds": [
+            "c2",
+            "c6",
+            "c10",
+            "c11",
+            "c16"
+          ],
+          "hypothesisLabel": "evt_topkg_4_r2:h2"
+        },
+        {
+          "action": "评估本企业参与方式与联合伙伴：对照拟获取的资格条件，内部评估 LIS 信创适配能力与投标资格缺口，若存在短板则同步接触具备信创适配资质的联合投标伙伴，形成『自投/联合/放弃』三选项的评估备忘，提交决策层而非直接决策。",
+          "rationale": "本企业是否具备投标资格与信创适配能力尚待证实（c14），投标窗口信息亦待证实（c15）。本建议依赖假设 h3（新方向扩张带来商机），其前提是本次项目与 2026-07-21 单机设备数据采集项目属同一信创序列（c13，待证实）且本企业能力匹配（c14，待证实）；若上述前提被证伪，则本建议降级为纯能力盘点。",
+          "basisClaimIds": [
+            "c14",
+            "c15",
+            "c13"
+          ],
+          "hypothesisLabel": "evt_topkg_4_r2:h3"
+        },
+        {
+          "action": "建立跟踪与风险缓释机制：将北京通用航天医院列入商机监测名单，跟踪其后续信创类采购公告与本次项目的中标结果公示；同时在内部合规口径上暂不接触采购人非公开渠道，待 c10、c12、c16 核查结论出具后再决定是否推进商务接触。",
+          "rationale": "历史最相似项目相似度 0.891、新颖性得分 0.109（c4），说明存在连续信创投入序列的可能，但该序列关系（c13）与是否属既定建设规划（c12）均待证实；主导假设 h2 尚未裁决，在负面记录核查（c16）完成前保持合规距离可缓释声誉与合规风险。监测重点为供应链风险、竞品动态与商机监测。",
+          "basisClaimIds": [
+            "c4",
+            "c13",
+            "c12",
+            "c16"
+          ],
+          "hypothesisLabel": "evt_topkg_4_r2:h2"
+        }
+      ]
+    }
+  }
+]

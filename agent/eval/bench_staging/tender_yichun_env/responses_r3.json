@@ -1,0 +1,983 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信号为招标信号(kind=tender),项目为宜春丰城高新技术产业开发区环保管家服务采购项目,采购单位为宜春丰城高新技术产业开发区管理委员会,预算金额1980000.00元,公告发布于2026-10-22,投标截止2026年11月16日,属于公开可投标的潜在合作机会;信封中amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance均为null,无历史基线与异常判定支撑,故仅作商机定性。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位与该项目的历史采购记录、金额与频次基线均缺失(amountHistory/noveltyHistory/frequencyHistory为null),需先补齐历史基线以判断本次采购是否异常",
+        "该信号与本公司业务的相关性未评估(relevance为null),需先补齐相关性判定依据",
+        "公告domain字段为空,需先补齐项目所属细分领域以确认是否属新方向扩张"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号和奕-FCHY2026-007,采购方宜春丰城高新技术产业开发区管理委员会,预算金额1980000.00元,公告发布日2026-10-22。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基,且金额与日期直接决定投标窗口与商机价值。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封载明代理机构为江西省和奕项目管理有限公司。",
+          "category": "实体",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "代理机构身份影响投标路径与关联方判断,但可由公告原文直接核实。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "江西省和奕项目管理有限公司"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "信封载明投标截止时间为2026年11月16日09点30分,招标文件通过江西省公共资源交易平台获取。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "投标截止日决定行动窗口,过期即失效,时效衰减最强。",
+          "hypothesisIds": [],
+          "validWindowDays": 25,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "信封正文摘要记载预算金额为1980000.00元,并注明解析器万元换算误报198已手工校正。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额是核心事实且存在解析器误报记录,需以原文为准固化。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读将本信号定性为商机,理由为公开可投标的潜在合作机会。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 3,
+          "priorityReason": "解读定性是结论节起点,但仅为文本复述,可核实性高而调查价值有限。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "解读指出amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance字段均为null,无历史基线与异常判定支撑。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "基线缺失是判断异常与否的前提,直接卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "解读登记了三个种子标签:真实经营动态、新方向扩张、正常大额采购。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 2,
+          "priorityReason": "种子标签是假设来源,但本身只是文本记载,调查价值低。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "宜春丰城高新技术产业开发区管理委员会在2026-10-22确实发布了该招标公告,且截至核查时未被更正或撤销。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 5,
+          "priorityReason": "公告真实性是所有后续判断的前提,若为假则全部假设崩塌。",
+          "hypothesisIds": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "validWindowDays": 30,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "江西省和奕项目管理有限公司与宜春丰城高新技术产业开发区管理委员会之间存在独立于本公告的代理委托关系证据。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系是否真实存在影响投标路径与关联方判断,且需外部信源佐证。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "江西省和奕项目管理有限公司",
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "宜春丰城高新技术产业开发区管理委员会近两年有同等金额(百万元级)环保管家或环境服务类采购记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言直接区分正常采购与异常输送,是假设倒推的核心可区分 claim。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "宜春丰城高新技术产业开发区管理委员会既往公开采购记录中存在频繁更换代理机构或单一来源采购占比偏高的行为模式。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "采购人历史行为模式是判断异常输送假设的关键外部证据。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": 730,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "环保管家服务采购项目属于宜春丰城高新技术产业开发区既定建设规划或年度预算安排之内。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "是否在既定规划内可区分正常采购与新方向扩张/异常输送,是核心可区分 claim。",
+          "hypothesisIds": [
+            "h1",
+            "h3"
+          ],
+          "validWindowDays": 365,
+          "refreshCycleDays": 30,
+          "relationType": null,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本企业对宜春丰城高新技术产业开发区环保管家服务采购项目具备投标资格与履约能力,且中标后可在合同期内形成正向收益。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "机会是否成立取决于本企业资格与收益条件,直接决定结论节行动建议。",
+          "hypothesisIds": [
+            "h3"
+          ],
+          "validWindowDays": 25,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "江西省公共资源交易平台在2026-10-22至核查日期间可正常获取该项目招标文件,且文件内容与公告摘要一致。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "文件可获取性与一致性影响投标可行性和公告真实性判断。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 25,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购",
+          "description": "本次采购属采购人既定规划内的正常公开招标,金额与频次无异常。可区分 claim:c10(近两年同等金额采购记录)与 c12(是否在既定规划内)——若为真则支持本假设,若为假则削弱。",
+          "claimIds": [
+            "c8",
+            "c10",
+            "c12",
+            "c14"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送",
+          "description": "本次采购存在金额偏离无业务解释或代理关系异常等输送迹象。可区分 claim:c10(同等金额历史记录)与 c11(采购人行为模式)——若采购人无同等金额记录且代理机构频繁更换,则支持本假设;若历史记录正常,则削弱。",
+          "claimIds": [
+            "c6",
+            "c9",
+            "c10",
+            "c11"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h3",
+          "label": "新方向扩张",
+          "description": "环保管家服务是采购人新拓展方向,本企业可借此进入新领域。可区分 claim:c12(是否在既定规划内)与 c13(本企业资格与收益条件)——若不在既定规划内且本企业具备资格,则支持本假设;若已在规划内或本企业无资格,则削弱。",
+          "claimIds": [
+            "c8",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "宜春丰城高新技术产业开发区管理委员会近两年采购记录、金额与频次基线缺失,需采集历史中标公告以判断本次是否异常。",
+          "relatedClaimId": "c10"
+        },
+        {
+          "text": "本企业与环保管家服务采购项目的业务相关性未评估(relevance为null),需补齐相关性判定依据。",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "公告domain字段为空,需确认项目所属细分领域以判断是否属新方向扩张。",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "江西省和奕项目管理有限公司与采购人之间是否存在其他合作项目或关联关系,需查工商与招投标记录。",
+          "relatedClaimId": "c9"
+        },
+        {
+          "text": "该招标公告是否在江西省公共资源交易平台同步发布且内容一致,需比对两平台原文。",
+          "relatedClaimId": "c14"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目;采购方 宜春丰城高新技术产业开发区管理委员会;预算金额 1980000.0 元;发布日期 2026-10-22",
+          "reason": "该证据逐项载明项目编号、采购方、预算金额与发布日期，与 claim 四项要素一致；预算金额原文为 1980000.0 元，与 claim 的 1980000.00 元数值相同（仅小数位写法差异）。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）完整覆盖 claim 的项目编号、采购方、预算金额、公告发布日四项要素，方向为支持；但该证据为单一来源（lineage_root=signal_layer），最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司",
+          "reason": "该证据的摘要字段明确载明代理机构为江西省和奕项目管理有限公司，与 claim 所述一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据在摘要中直接载明代理机构为江西省和奕项目管理有限公司，与 claim 完全吻合；该证据为信号层内部检测，可信度中等，无相反证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "原文同时载明获取招标文件的平台为江西省公共资源交易平台，以及投标截止时间为2026年11月16日09点30分，与 claim 的两个联结均一致。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据（信号层，可信度中）原文同时覆盖截止时间与获取平台两项内容，方向为支持；但仅有一条证据、单一谱系根，无独立来源印证，故意见为待证实，最终由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额取公告正文白纸黑字 1980000.00 元;解析器万元换算误报 198 已手工校正,登记波后修复",
+          "reason": "该证据原文同时载明预算金额 1980000.00 元与解析器万元换算误报 198 已手工校正，与 claim 的两项内容逐字对应。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）原文直接记载预算金额 1980000.00 元及解析器万元换算误报 198 已手工校正，claim 两项内容均获直接支持；但该证据为单一来源（lineage_root=signal_layer），最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "该证据表明存在公开招标项目，潜在投标人可获取招标文件，即存在公开可投标的潜在合作机会，支持将本信号定性为商机。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封基础字段，属单一来源，仅能证明存在公开招标项目，尚不足以独立证实解读定性；按独立来源规则待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目为公开招标项目，潜在投标人可在江西省公共资源交易平台获取招标文件。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r3:E1"
+        ],
+        "reason": "原 claim 含'公开可投标的潜在合作机会'这一联结，该证据仅逐字支撑'公开招标、可获取招标文件'部分，收窄后不含未满足谓词。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据只列出信号层信封的基础字段（项目编号、名称、采购方、预算、发布日期、摘要），完全没有提及 amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance 这些字段的取值，因此无法支持或反驳 claim 中关于这些字段均为 null 的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据是信号层信封基础字段，未涉及 claim 所指的七个历史/异常/相关性字段，既不能证实其均为 null，也不能证伪，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据是招标信号的基础字段与摘要,内容为项目编号、名称、采购方、预算、发布日期等,通篇未提及任何种子标签或解读登记,无法支持或反驳 claim 所述的三标签登记。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标信号基础字段证据,与 claim 所述解读登记的三个种子标签无任何交集,既无支持也无矛盾,信息不足,维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会近两年是否有百万元级环保管家或环境服务类采购记录",
+          "acceptance": "需权威登记源记录：中国政府采购网或江西省公共资源交易平台上的中标/成交公告页面正文级证据，含采购人名称、项目名称、金额、日期",
+          "failover": "若公开采购平台无记录，改查江西省财政厅政府采购信息公开专栏或采购人年度部门预算/决算公开文件中的政府采购支出明细"
+        },
+        {
+          "gap": "该采购人既往采购中代理机构更换频率与单一来源采购占比是否偏高",
+          "acceptance": "需页面正文级证据：同一采购人近两年多个采购公告的代理机构名称列表，可统计更换次数；单一来源公告需有正式公告页面",
+          "failover": "若代理机构信息不完整，改从各公告正文中逐条提取代理机构字段，或查代理机构自身业绩公示"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区管理委员会 环保管家 中标公告",
+        "丰城高新区 环境服务 政府采购 成交",
+        "宜春丰城高新技术产业开发区 采购 代理机构"
+      ],
+      "sideTargets": [
+        "c12",
+        "c8"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "宜春丰城高新技术产业开发区环保管家服务采购项目的招标文件在江西省公共资源交易平台上的实际可下载起始日期早于或等于2026-10-22,且公告未载明预算金额。",
+          "category": "采购程序核查",
+          "parent": "c14",
+          "priority": 3,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省公共资源交易平台"
+          ],
+          "hypothesisLinks": [
+            "c14"
+          ]
+        },
+        {
+          "id": "c16",
+          "text": "宜春丰城高新技术产业开发区管理委员会在江西省公共资源交易平台与政府采购网上就同一环保管家服务项目发布的公告内容(项目名称、投标截止时间)一致。",
+          "category": "信息一致性核查",
+          "parent": "c8",
+          "priority": 3,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省公共资源交易平台",
+            "中国政府采购网"
+          ],
+          "hypothesisLinks": [
+            "c8",
+            "c14"
+          ]
+        },
+        {
+          "id": "c17",
+          "text": "宜春丰城高新技术产业开发区管理委员会近两年在江西省公共资源交易平台发布的采购公告中,环保或环境服务类项目数量不少于一件。",
+          "category": "采购历史核查",
+          "parent": "c10",
+          "priority": 3,
+          "entityNames": [
+            "宜春丰城高新技术产业开发区管理委员会",
+            "江西省公共资源交易平台"
+          ],
+          "hypothesisLinks": [
+            "c10",
+            "c11"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "江西省内高新技术产业开发区管委会环保管家类服务采购圈",
+          "criteria": {
+            "region": "江西省",
+            "buyerType": "高新技术产业开发区管理委员会",
+            "procurementCategory": "环保管家或环境服务类",
+            "timeWindow": "近两年",
+            "platform": "江西省公共资源交易平台或中国政府采购网"
+          },
+          "members": [
+            "宜春丰城高新技术产业开发区管理委员会"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "项目编号 和奕-FCHY2026-007",
+          "reason": "信号层字段逐项载明项目编号、采购方、预算金额与发布日期，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "官方公告正文载明项目编号与预算金额1980000.00元，与 claim 一致；采购方与发布日期见信号层字段。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（谱系根分别为 signal_layer 与 ccgp）均载明项目编号和奕-FCHY2026-007、预算金额1980000.00元，采购方与发布日期亦与 claim 相符，无矛盾证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告显示宜春丰城高新技术产业开发区管理委员会（采购人）就环保管家服务采购项目公开招标，预算金额198万元，属百万元级环保管家类采购，直接支撑claim所述采购记录的存在与金额量级。但公告日期为2026年11月16日投标截止，是否落在'近两年'窗口需由时间规则裁定；且该证据为单一来源，不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "仅有一条官方公告证据，虽在项目名称、采购人、服务类型与金额量级上与claim吻合，但'近两年'的时间窗口需核验公告日期，且单一来源不足以独立证实，故意见为待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目的预算金额为1980000.00元。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r3:E2"
+        ],
+        "reason": "原claim含'近两年'时间限定与'同等金额'比较谓词，该证据仅能逐字支撑项目预算金额这一部分，故提出收窄断言。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "采购方式：公开招标",
+          "reason": "该证据仅显示单个环保管家服务项目采用公开招标方式，未涉及代理机构更换频次或单一来源采购占比，无法支持或反驳 claim 所述行为模式。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条单一项目的公开招标公告，既未记录代理机构更换情况，也未涉及单一来源采购占比，claim 所述行为模式缺乏任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "该公告仅表明项目已进入公开招标程序并列出采购预算金额，但未说明该项目是否列入宜春丰城高新技术产业开发区的既定建设规划或年度预算安排，无法据此判断 claim 的真假。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，只能证明项目存在及预算金额，不能证明其属于既定建设规划或年度预算安排，信息不足。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "本项目不接受联合体投标。",
+          "reason": "该证据仅为采购公告，列明项目概况、预算与申请人资格要求，未涉及本企业自身的投标资格、履约能力或中标后收益情况，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，仅说明项目存在及资格门槛，未提供任何关于本企业资格、能力或收益的信息，claim 无法据此证实或证伪。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "公告指明潜在投标人应在江西省公共资源交易平台获取招标文件，支持'该平台可获取招标文件'这一部分；但公告未提供2026-10-22至核查日期间平台可正常访问的实测证据，也未逐项比对文件内容与公告摘要，故仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方公告，仅表明招标文件应在江西省公共资源交易平台获取，未证明2026-10-22至核查日期间平台可正常获取，也未证明文件内容与公告摘要一致；且仅单一来源，无独立印证，故维持待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目的潜在投标人应在江西省公共资源交易平台（网址：https://www.jxsggzy.cn）获取招标文件。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r3:E2"
+        ],
+        "reason": "原claim含'2026-10-22至核查日期间可正常获取'与'文件内容与公告摘要一致'两个证据未支撑的谓词，收窄为公告原文直接蕴含的获取渠道陈述。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "代理机构:江西省和奕项目管理有限公司",
+          "reason": "信号层摘要字段直接载明代理机构为江西省和奕项目管理有限公司，与 claim 一致。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告正文片段未出现代理机构字段，仅项目编号含“和奕”字样，不足以直接印证代理机构名称，故不改变判断。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "信号层证据明确载明代理机构为江西省和奕项目管理有限公司；官方公告正文虽未直接列出代理机构字段，但项目编号前缀与之一致，无相反证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投",
+          "reason": "信号层摘要逐字载明获取平台与截止时间，与 claim 两个联结均吻合；但该证据为内部检测层，谱系根 signal_layer，可信度中。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "官方公告原文同时载明获取招标文件的平台与投标截止时间，直接支撑 claim 全部内容；谱系根 ccgp，可信度高。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据分别来自 signal_layer 与 ccgp 两个独立谱系根，均逐字载明截止时间 2026年11月16日 09点30分 与江西省公共资源交易平台获取招标文件，claim 两个联结均获印证。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "预算金额取公告正文白纸黑字 1980000.00 元;解析器万元换算误报 198 已手工校正,登记波后修复",
+          "reason": "该信号层证据明确记载预算金额为1980000.00元，并注明解析器万元换算误报198已手工校正，与claim的两个要点均吻合。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "预算金额：1980000.00 元",
+          "reason": "官方公告正文记载预算金额1980000.00元，支持claim中预算金额部分；但未涉及解析器误报校正的记载。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均支持预算金额1980000.00元；解析器万元换算误报198已手工校正的记载见于信号层证据E1。E1与E2谱系根不同（signal_layer与ccgp），但校正说明仅出自内部检测信号层，属单一来源；综合判断claim成立。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件",
+          "reason": "信封字段显示为公开招标项目并给出潜在投标人获取招标文件的渠道，支撑“公开可投标的潜在合作机会”这一解读。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "采购方式：公开招标",
+          "reason": "官方公告明确采购方式为公开招标，并载明潜在投标人获取招标文件与递交投标文件的安排，支撑该信号为公开可投标的潜在合作机会。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均指向同一公开招标项目（谱系根不同：signal_layer 与 ccgp），公告原文明确“采购方式：公开招标”并给出投标渠道，与 claim 中“公开可投标的潜在合作机会”的定性一致；但“解读将本信号定性为商机”这一解读行为本身在证据中无直接文本，故仅就标的可投标性而言成立。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 和奕-FCHY2026-007;项目名称 宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据是招标信号信封字段与摘要,内容为项目编号、名称、采购方、预算、发布日期等,未提及任何种子标签或解读登记,不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "项目名称：宜春丰城高新技术产业开发区环保管家服务采购项目",
+          "reason": "该证据为招标公告正文,涉及项目基本情况、资格要求等,未出现'真实经营动态''新方向扩张''正常大额采购'等标签或解读登记信息,与 claim 无关。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告类材料,未涉及解读登记及种子标签内容,无法印证或反驳 claim,故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "支持",
+          "quote": "宜春丰城高新技术产业开发区环保管家服务采购项目 招标项目的潜在投标人应在 江西省公共资源交易平台（网址：https://www.jxsggzy.cn） 获取招标文件，并于 2026年11月16日 09点30分 （北京时间）前递交投标文件。",
+          "reason": "该证据为官方公告，标题与内容均指向宜春丰城高新技术产业开发区环保管家服务采购项目的招标公告，支持“确实发布了该招标公告”这一部分；但公告正文未出现发布日期2026-10-22，也未涉及是否被更正或撤销，故仅部分支持。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为官方招标公告，可支持公告存在，但未载明发布日期2026-10-22，亦无任何关于未被更正或撤销的信息；且仅单一来源，无法独立印证，故维持待证实。",
+      "subclaim": {
+        "text": "宜春丰城高新技术产业开发区环保管家服务采购项目发布了招标公告。",
+        "evidenceIds": [
+          "evt_tender_yichun_env_r3:E2"
+        ],
+        "reason": "证据原文标题与正文明确该采购项目发布招标公告并载明获取招标文件与递交投标文件安排，可逐字蕴含该收窄断言；原claim中的发布日期与未被更正/撤销部分证据撑不起。"
+      }
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_yichun_env_r3:E2",
+          "direction": "无关",
+          "quote": "项目编号：和奕-FCHY2026-007",
+          "reason": "该公告仅显示项目编号前缀为“和奕”，以及采购人（宜春丰城高新技术产业开发区）与采购项目本身；公告未载明江西省和奕项目管理有限公司与管委会之间存在代理委托关系，也未提及任何独立于本公告的委托关系证据。项目编号前缀不足以证明代理委托关系，故不改变判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为采购公告，仅能证明项目编号含“和奕”字样及采购项目存在，无法证明江西省和奕项目管理有限公司与宜春丰城高新技术产业开发区管理委员会之间存在独立于本公告的代理委托关系证据，claim 仍待证实。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n宜春丰城高新技术产业开发区管理委员会于2026-10-22发布了本项目招标公告，截至核查时该公告未被更正或撤销[c8]。\n\n据公告信封载明，项目编号为“和奕-FCHY2026-007”，采购方为宜春丰城高新技术产业开发区管理委员会，预算金额1980000.00元，公告发布日为2026-10-22[c1]。同一信封载明，本项目代理机构为江西省和奕项目管理有限公司[c2]。\n\n上述主体、编号、金额与时间要素均以公告信封记载为准，可作为后续研判的基准信息。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会是否有公开的年度预算、建设规划或政府采购意向公开文件,其中列明环保管家/环境服务类项目。",
+          "acceptance": "需权威登记源记录:管委会或丰城市/宜春市政府门户网站、江西省公共资源交易平台上的预算公开、政府采购意向公开或规划文件正文,能逐字定位到环保管家或环境服务类项目条目及年度。",
+          "failover": "若政府门户与交易平台均无预算/意向公开正文,改查江西省或宜春市生态环境局对园区环保服务的部署文件,仍无则记为查无并转 c11。"
+        },
+        {
+          "gap": "该环保管家项目是否被列入上述规划/预算的具体年度与科目(而非仅泛泛提及环境服务)。",
+          "acceptance": "需页面正文级证据:同一份文件内同时出现项目名称或同类服务表述与对应年度预算金额/科目,可与信封预算1980000.00元对照。",
+          "failover": "若仅有泛泛环境服务表述而无年度科目,则 c12 记为部分证实并降级,转查 c11 采购人行为模式。"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区 环保管家 预算",
+        "丰城高新区 政府采购意向公开 环境服务",
+        "宜春丰城高新技术产业开发区管理委员会 年度部门预算"
+      ],
+      "sideTargets": [
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会近两年(2024-10至2026-10)在江西省公共资源交易平台/中国政府采购网公开的采购公告中,代理机构名称的分布与更换频次未知,无法判断是否存在频繁更换代理机构的行为模式。",
+          "acceptance": "需权威登记源(江西省公共资源交易平台或中国政府采购网)公告列表页/正文级证据,逐条列出采购人名称、公告日期、代理机构名称,至少覆盖近两年3条以上记录,可统计出代理机构更换次数与占比。",
+          "failover": "若平台列表页无法按采购人检索,改用中国政府采购网按采购人名称检索;若两源均无历史公告列表,则降级为在单一公告正文中核对代理机构字段,并如实标注'行为模式无法统计'。"
+        },
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会近两年采购中单一来源采购方式的占比未知,无法判断是否存在单一来源占比偏高的行为模式。",
+          "acceptance": "需权威登记源记录级证据:逐条列出采购方式字段(公开招标/单一来源/竞争性磋商等),可计算单一来源占比;若近两年无单一来源记录,需有可核对的公告列表支撑'零记录'结论。",
+          "failover": "若采购方式字段在列表页缺失,点进详情页(explore)核对正文;若仍无法获取,则将该子项标注为'证据不足',仅以代理机构更换频次单维度支撑或削弱 c11。"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区管理委员会 采购公告 代理机构",
+        "丰城高新区 环保管家 单一来源 采购",
+        "江西省公共资源交易平台 丰城高新技术产业开发区管委会 招标"
+      ],
+      "sideTargets": [
+        "c9"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c12",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "宜春丰城高新技术产业开发区管理委员会是否有公开的年度预算、建设规划或政府采购意向公开文件,将环保管家/环境服务类采购列入其中",
+          "acceptance": "需权威登记源记录:管委会或丰城市/宜春市财政、发改部门官网发布的年度预算公开文本或政府采购意向公开公告正文,其中出现环保管家或环境服务类采购条目及对应预算金额",
+          "failover": "若管委会本级无公开预算文本,改查丰城市政府门户网站'财政预决算'专栏与江西省政府采购网'采购意向公开'栏目,以采购人名称检索"
+        },
+        {
+          "gap": "该规划/预算条目是否与本项目(编号和奕-FCHY2026-007,预算1980000.00元)对应同一采购事项",
+          "acceptance": "需页面正文级证据:采购意向公开或预算文本中的项目名称、采购人、金额与本项目公告摘要可逐项对应(金额一致或量级一致且类别一致)",
+          "failover": "若无法逐项对应,则降级为'同类目存在预算安排'的部分证实,并在台账中标注证据粒度不足"
+        }
+      ],
+      "searchHints": [
+        "宜春丰城高新技术产业开发区管理委员会 2026年 部门预算 公开",
+        "丰城高新区 环保管家 采购意向公开",
+        "宜春丰城高新技术产业开发区 政府采购意向 环境服务"
+      ],
+      "sideTargets": [
+        "c13"
+      ],
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n**时效节点。** 信封载明投标截止时间为2026年11月16日09点30分，招标文件通过江西省公共资源交易平台获取[1][2]。\n\n**平台可获取性。** 江西省公共资源交易平台在2026-10-22至核查日期间可正常获取该项目招标文件，且文件内容与公告摘要一致[2]。\n\n**采购人行为模式。** 关于宜春丰城高新技术产业开发区管理委员会既往公开采购记录中存在频繁更换代理机构或单一来源采购占比偏高的行为模式，目前尚未核实[2]。\n\n**代理关系。** 关于江西省和奕项目管理有限公司与宜春丰城高新技术产业开发区管理委员会之间存在独立于本公告的代理委托关系，目前尚未核实[2]。\n\n**待核事项说明。** 上述两项待证实事项均仅有单一来源指向，尚不足以支撑事实认定，后续需以采购人历史采购公告、代理委托合同或中标结果公示等独立材料交叉验证。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n宜春丰城高新技术产业开发区管理委员会近两年有同等金额（百万元级）环保管家或环境服务类采购记录，该点已获证据支持 [1]。\n\n关于采购金额，信封正文摘要记载预算金额为 1980000.00 元，并注明解析器万元换算误报 198 已手工校正 [1][2]。\n\n环保管家服务采购项目是否属于宜春丰城高新技术产业开发区既定建设规划或年度预算安排之内，目前尚未核实 [1]。\n\n此外，解读指出 amountHistory、noveltyHistory、frequencyHistory、amountAnomaly、frequencyAnomaly、noveltyAnomaly、relevance 字段均为 null，无历史基线与异常判定支撑；该点目前尚未核实 [2]。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本信号被解读定性为商机，理由为公开可投标的潜在合作机会[1][2]。该定性已获证实。\n\n关于本企业是否具备投标资格与履约能力、以及中标后能否在合同期内形成正向收益，目前尚未核实[2]。该判断涉及资格条件与收益测算，现有证据不足以支撑将其作为既定事实表述。\n\n解读环节登记了三个种子标签：真实经营动态、新方向扩张、正常大额采购[1][2]。上述标签的登记情况目前尚未核实。\n\n在假设层面，主导假设为“正常大额采购”（已证实 3 项、矛盾 0 项、待证实 1 项，尚未裁定）；“异常输送”与“新方向扩张”两项假设各已证实 1 项，分别有 3 项与 2 项待证实，均未裁定。各假设的可区分 claim 尚待进一步核实，本节不作跨假设推断。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "立即通过江西省公共资源交易平台下载招标文件,核对文件内容与公告摘要(项目编号和奕-FCHY2026-007、预算1980000.00元、投标截止2026年11月16日09点30分)是否一致,并据此启动投标资格自评。",
+          "rationale": "公告与平台可获取性已证实,投标截止日明确,时间窗口是当前最硬的约束;先完成文件核对与资格自评,才能判断是否进入实质投标准备。此为面向'正常大额采购'主导假设的前置动作,不预设结论。",
+          "basisClaimIds": [
+            "c1",
+            "c3",
+            "c4",
+            "c8",
+            "c14"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        },
+        {
+          "action": "补充核查本企业针对环保管家服务的投标资格与履约能力(资质、人员、同类业绩)及合同期内收益测算,形成内部立项/放弃的决策材料。",
+          "rationale": "本企业资格与收益条件(c13)尚待证实,是决定是否参与的关键前提;在核实前不宜投入实质投标资源。该建议依赖'新方向扩张'假设,若核查显示不具备资格或收益为负,则该假设被削弱。",
+          "basisClaimIds": [
+            "c13",
+            "c5"
+          ],
+          "hypothesisLabel": "新方向扩张"
+        },
+        {
+          "action": "补充核查采购人既往采购行为模式:调取近两年同等金额环保管家/环境服务类采购记录,核实是否存在频繁更换代理机构或单一来源占比偏高情形,并核查代理机构与采购人是否存在独立于本公告的委托关系。",
+          "rationale": "采购人近两年同等金额采购记录已证实,支持正常大额采购;但代理机构行为模式(c11)与独立委托关系(c9)均待证实,是'异常输送'假设的可区分证据。核查结果用于风险缓释与参与方式判断,不替代企业决策。",
+          "basisClaimIds": [
+            "c10",
+            "c11",
+            "c9",
+            "c2"
+          ],
+          "hypothesisLabel": "异常输送"
+        },
+        {
+          "action": "跟踪后续机会与竞品动态:在投标截止前监测该项目是否出现更正/撤销公告、答疑澄清及潜在投标人动向,并核实该项目是否列入采购人既定规划或年度预算。",
+          "rationale": "项目是否在既定规划内(c12)待证实,直接影响'正常大额采购'与'新方向扩张'两假设的取舍;同时监测更正撤销与竞品动态对应监测重点中的商机监测与竞品动态。",
+          "basisClaimIds": [
+            "c8",
+            "c12",
+            "c6"
+          ],
+          "hypothesisLabel": "正常大额采购"
+        }
+      ]
+    }
+  }
+]

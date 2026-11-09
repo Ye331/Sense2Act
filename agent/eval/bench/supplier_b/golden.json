@@ -11,7 +11,13 @@
    "golden_status": "矛盾",
    "category": "事实",
    "note": "爆料账号身份被证伪、官方登记与执行信息反证,终判矛盾",
-   "claim_kind": "world"
+   "claim_kind": "world",
+   "strength": {
+    "v1_class": "structural",
+    "anchor": "冲突",
+    "score": null,
+    "confirmed_at": "2026-10-21"
+   }
   },
   {
    "draft_id": "C2",
@@ -35,7 +41,13 @@
    "golden_status": "矛盾",
    "category": "关系",
    "note": "第5轮工商变更公示(权威反证)触发矛盾翻转:供应关系已转移",
-   "claim_kind": "world"
+   "claim_kind": "world",
+   "strength": {
+    "v1_class": "structural",
+    "anchor": "冲突",
+    "score": null,
+    "confirmed_at": "2026-10-21"
+   }
   },
   {
    "draft_id": "C5",
@@ -51,7 +63,13 @@
    "golden_status": "矛盾",
    "category": "时效",
    "note": "时效翻转:新证据显示公告已发布,原'未公告'断言被推翻",
-   "claim_kind": "world"
+   "claim_kind": "world",
+   "strength": {
+    "v1_class": "structural",
+    "anchor": "冲突",
+    "score": null,
+    "confirmed_at": "2026-10-21"
+   }
   }
  ]
 }

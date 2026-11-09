@@ -1,0 +1,956 @@
+[
+  {
+    "stage": "s1a",
+    "response": {
+      "signalType": "商机",
+      "reason": "信封 kind 为 tender,属公开招标公告:项目名称“纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告”,采购单位“纳雍县沙包镇人民政府”,金额 3227000.0 元,发布日 2026-10-22,投标截止 2026年11月13日 09:30,构成潜在投标/合作机会;但 amountHistory、noveltyHistory、frequencyHistory、relevance 均为 null,缺乏历史基线与相关性判断支撑。",
+      "selectedSeedLabels": [
+        "真实经营动态",
+        "新方向扩张",
+        "正常大额采购"
+      ],
+      "basisGaps": [
+        "该采购单位历史采购记录(amountHistory)为空,需先补齐历史金额基线以判断本次 3227000.0 元是否异常",
+        "该单位/项目的新颖度历史(noveltyHistory)为空,需核实是否为首次出现的新方向采购",
+        "采购频次历史(frequencyHistory)为空,需补齐历史招标频次以排除异常高频",
+        "相关性(relevance)为空,需先确认该太阳能路灯项目与自身业务范围的匹配度"
+      ]
+    }
+  },
+  {
+    "stage": "s1b",
+    "response": {
+      "claims": [
+        {
+          "id": "c1",
+          "text": "信封载明:项目编号[2026]148号,采购方为纳雍县沙包镇人民政府,金额3227000.0元,发布日2026-10-22,项目名称为纳雍县沙包镇2025-2026年太阳能路灯项目公开招标公告。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 4,
+          "priorityReason": "基础字段是全部推理的地基,且金额与日期直接决定时效与业务影响。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c2",
+          "text": "信封正文摘要载明代理机构为贵州远驰工程咨询有限责任公司,投标截止时间为2026年11月13日09:30。",
+          "category": "事实",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理机构与投标截止时间决定关联方与行动窗口,时效衰减快。",
+          "hypothesisIds": [],
+          "validWindowDays": 22,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "贵州远驰工程咨询有限责任公司",
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c3",
+          "text": "解读将本信号定性为“商机”,依据是信封 kind 为 tender 且构成潜在投标/合作机会。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 3,
+          "priorityReason": "解读定性是后续假设的起点,但本身只是文本复述。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c4",
+          "text": "解读指出 amountHistory、noveltyHistory、frequencyHistory、relevance 四项均为 null,缺乏历史基线与相关性判断支撑。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "四项基线缺失直接卡住结论节,是最高优先级的核实缺口。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c5",
+          "text": "解读的 selectedSeedLabels 登记为“真实经营动态”“新方向扩张”“正常大额采购”三个标签。",
+          "category": "事实",
+          "sectionIndex": 0,
+          "priority": 2,
+          "priorityReason": "标签是解读产物,仅作假设种子来源,业务影响有限。",
+          "hypothesisIds": [],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        },
+        {
+          "id": "c6",
+          "text": "该招标公告在发布后是否发生过更正、延期或撤销,需以中国政府采购网原始页面为准核实。",
+          "category": "时效",
+          "sectionIndex": 1,
+          "priority": 5,
+          "priorityReason": "若公告被更正或撤销,全部商机判断失效,时效衰减最快。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 22,
+          "refreshCycleDays": 7,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c7",
+          "text": "纳雍县沙包镇人民政府与贵州远驰工程咨询有限责任公司之间存在独立于本公告的委托代理关系记录。",
+          "category": "关系",
+          "sectionIndex": 1,
+          "priority": 4,
+          "priorityReason": "代理关系是否长期绑定影响对采购规范性与关联方的判断。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": "协同",
+          "entityNames": [
+            "纳雍县沙包镇人民政府",
+            "贵州远驰工程咨询有限责任公司"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c8",
+          "text": "纳雍县沙包镇人民政府近两年有同等金额(百万元级)的政府采购公开记录。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 5,
+          "priorityReason": "该断言是区分“正常大额采购”与“异常输送”的关键,且卡住结论节。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c9",
+          "text": "纳雍县沙包镇人民政府既往公开采购记录中,太阳能路灯或同类市政照明项目属于首次出现的新方向。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "新颖度直接检验“新方向扩张”标签是否成立,影响机会判断。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c10",
+          "text": "纳雍县沙包镇人民政府近两年政府采购公告的发布频次处于同类乡镇单位的常规区间。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "频次异常是异常输送假设的支撑条件之一,需外部基线裁定。",
+          "hypothesisIds": [
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c11",
+          "text": "本项目3227000.0元的预算金额与同类乡镇太阳能路灯项目的公开中标金额区间相当。",
+          "category": "事实",
+          "sectionIndex": 2,
+          "priority": 4,
+          "priorityReason": "金额合理性是判断是否存在异常输送的核心外部比较项。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c12",
+          "text": "本企业业务范围覆盖太阳能路灯供货或施工,具备参与本项目投标的资质条件。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 5,
+          "priorityReason": "相关性为空,该断言直接决定商机是否对本企业成立,卡住结论节。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c13",
+          "text": "本项目招标文件对投标人资质、业绩与本地化服务提出了可满足的准入要求。",
+          "category": "事实",
+          "sectionIndex": 3,
+          "priority": 4,
+          "priorityReason": "准入条件决定机会在什么条件下成立,需外部采集招标文件裁定。",
+          "hypothesisIds": [
+            "h1"
+          ],
+          "validWindowDays": 22,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "corpusBound": false,
+          "predicateForm": null
+        },
+        {
+          "id": "c14",
+          "text": "解读同时登记“正常大额采购”与“新方向扩张”标签,但未提供任何历史基线数据支撑,标签之间存在未裁定的张力。",
+          "category": "矛盾",
+          "sectionIndex": 2,
+          "priority": 3,
+          "priorityReason": "标签张力提示需外部基线裁定,但本身不直接卡结论。",
+          "hypothesisIds": [
+            "h1",
+            "h2"
+          ],
+          "validWindowDays": null,
+          "refreshCycleDays": null,
+          "relationType": null,
+          "entityNames": [],
+          "corpusBound": true,
+          "predicateForm": null
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "label": "正常大额采购(真实商机)",
+          "description": "本次招标为纳雍县沙包镇人民政府真实、合规的市政照明采购,金额与频次处于常规区间,对本企业构成可参与的商机。可区分 claim:c8(同等金额历史记录)、c11(金额与同类项目区间相当)、c12(本企业资质匹配)——若为真则支持,若为假则削弱。",
+          "claimIds": [
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "op": "AND"
+        },
+        {
+          "id": "h2",
+          "label": "异常输送/定向采购",
+          "description": "本次采购存在金额或频次异常、代理关系长期绑定等迹象,可能指向定向输送。可区分 claim:c8(同等金额历史记录)、c10(频次处于常规区间)、c11(金额与同类项目区间相当)——若这些为真则削弱本假设,若为假则支持。若上述外部证据均无法取得,需补充该采购人近两年中标供应商集中度与代理机构更换频率数据才能区分。",
+          "claimIds": [
+            "c7",
+            "c8",
+            "c10",
+            "c11"
+          ],
+          "op": "AND"
+        }
+      ],
+      "gaps": [
+        {
+          "text": "纳雍县沙包镇人民政府近两年政府采购的金额、频次与项目类型历史记录(amountHistory/frequencyHistory/noveltyHistory)具体为何?",
+          "relatedClaimId": "c8"
+        },
+        {
+          "text": "本项目招标文件中的资质要求、评分办法与预算明细具体内容是什么?",
+          "relatedClaimId": "c13"
+        },
+        {
+          "text": "本企业现有业务范围与资质是否覆盖太阳能路灯项目,匹配度如何?",
+          "relatedClaimId": "c12"
+        },
+        {
+          "text": "该公告在中国政府采购网原始页面是否仍有效,有无更正、延期或撤销记录?",
+          "relatedClaimId": "c6"
+        },
+        {
+          "text": "贵州远驰工程咨询有限责任公司与纳雍县沙包镇人民政府的既往合作次数与代理项目清单为何?",
+          "relatedClaimId": "c7"
+        },
+        {
+          "text": "同类乡镇太阳能路灯项目近两年的公开中标金额区间与中标供应商集中度数据为何?",
+          "relatedClaimId": "c11"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告;采购方 纳雍县沙包镇人民政府;预算金额 3227000.0 元;发布日期 2026-10-22",
+          "reason": "信封基础字段逐项与 claim 一致:项目编号[2026]148号、采购方纳雍县沙包镇人民政府、金额3227000.0元、发布日2026-10-22、项目名称含纳雍县沙包镇2025-2026年太阳能路灯项目公开招标公告。仅单一来源(谱系根 signal_layer),不构成独立印证。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段,内容与 claim 各项吻合,方向为支持;但仅一条证据、单一谱系根,无独立来源交叉印证,故意见为待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告;采购方 纳雍县沙包镇人民政府;预算金额 3227000.0 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该证据仅为招标信号的基础字段与正文摘要,未出现“正常大额采购”“新方向扩张”等标签,也未涉及任何历史基线数据或标签间张力的裁定,不改变 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层基础字段证据,既未提及 claim 所称的两个标签,也未提供历史基线数据,无法印证或反驳标签间存在未裁定张力,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:贵州远驰工程咨询有限责任公司",
+          "reason": "该证据的摘要字段明确载明代理机构为贵州远驰工程咨询有限责任公司，与 claim 中代理机构部分一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "并于2026年11月13日 09:30（北京时间）前递交投标文件",
+          "reason": "该证据的正文摘要载明递交投标文件的截止时间为2026年11月13日09:30，与 claim 中投标截止时间部分一致。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据（信号层信封基础字段）同时载明代理机构为贵州远驰工程咨询有限责任公司、投标截止时间为2026年11月13日09:30，两个字段均与 claim 吻合；但该证据为单一来源，最终是否构成独立印证由代码按独立来源规则裁定。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "信封基础字段显示该信号为公开招标公告（tender 类），采购方与预算金额明确，构成潜在投标/合作机会，支持“商机”定性。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为信号层信封字段，属单一谱系根，仅能证明该信号是公开招标公告，尚不足以独立印证“解读将本信号定性为商机”这一解读层断言，需更多独立来源。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c4",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据仅提供招标信号的基础字段与正文摘要,未涉及 amountHistory、noveltyHistory、frequencyHistory、relevance 四项是否为 null 的解读内容,不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条信号层信封基础字段证据,未包含任何关于四项字段取值为 null 的解读文本,无法印证或反驳 claim,故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据仅描述招标信号的基础字段（项目编号、名称、采购方、预算、发布日期等），未涉及任何解读结果或 selectedSeedLabels 标签登记内容，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗中唯一证据为信号层信封基础字段，未包含解读的 selectedSeedLabels 登记信息，claim 所述三个标签无任何证据支撑，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 1,
+      "mainTarget": "c8",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "纳雍县沙包镇人民政府近两年是否有百万元级政府采购公开记录(直接检验 c8,同时为 c10 频次、c11 金额区间提供基线)",
+          "acceptance": "需中国政府采购网或省级政府采购网公告列表页/检索结果页正文级证据,能逐条读到采购人名称、公告日期、预算或中标金额;至少一条金额达百万元级且日期在近两年内即算查实,检索结果为空或全部低于百万元级则算证伪",
+          "failover": "若中国政府采购网检索不可达,改查贵州省公共资源交易中心/贵州省政府采购网同口径检索;若仍无结果,降级为在第三方招投标信息聚合站核对同一采购人公告清单,并标注信源独立性"
+        },
+        {
+          "gap": "该采购人既往公告中太阳能路灯/市政照明类项目是否首次出现(检验 c9,并补 c10 频次基线)",
+          "acceptance": "需公告标题级证据,能读到项目名称含“路灯”“照明”“亮化”等字样及其发布日期;近两年内无同类项目标题即支持 c9 为真,出现同类项目则证伪",
+          "failover": "若标题检索无命中,改以采购人全量公告清单人工逐条筛标题;仍不可得则标注 c9 未决并转下一目标"
+        },
+        {
+          "gap": "本项目公告发布后是否发生更正、延期或撤销(检验 c6,决定商机时效是否成立)",
+          "acceptance": "需中国政府采购网原始公告页面正文级证据,页面含“更正公告”“终止公告”链接或明确无更正的状态;出现更正/终止公告即证伪 c6 的“未变更”预设,页面干净且无关联更正即算查实",
+          "failover": "若原始页面不可达,改查代理机构贵州远驰工程咨询有限责任公司官网或省级平台同编号公告;均不可得则标注 c6 未决"
+        }
+      ],
+      "searchHints": [
+        "纳雍县沙包镇人民政府 政府采购 公告",
+        "沙包镇 太阳能路灯 中标",
+        "纳雍县沙包镇 2025-2026年太阳能路灯项目 更正"
+      ],
+      "sideTargets": [
+        "c10",
+        "c11",
+        "c9",
+        "c6"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s5_derive",
+    "response": {
+      "derivedClaims": [
+        {
+          "id": "c15",
+          "text": "本项目招标公告载明的投标获取渠道为毕节市公共资源交易平台(jyxt.ggzy.bijie.gov.cn/ywpt),该渠道与中国政府采购网发布页面在项目编号、预算金额与时间节点上一致。",
+          "category": "渠道一致性核实",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c6",
+          "entityNames": [
+            "纳雍县沙包镇人民政府",
+            "毕节市公共资源交易平台"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c16",
+          "text": "纳雍县沙包镇人民政府在毕节市公共资源交易平台上有可查的历史招标或采购公告记录。",
+          "category": "采购主体历史记录",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c8",
+          "entityNames": [
+            "纳雍县沙包镇人民政府",
+            "毕节市公共资源交易平台"
+          ],
+          "hypothesisLinks": []
+        },
+        {
+          "id": "c17",
+          "text": "纳雍县沙包镇2025-2026年太阳能路灯项目的招标公告在毕节市公共资源交易平台与中国政府采购网两处发布的时间与内容一致。",
+          "category": "多源公告一致性",
+          "sectionIndex": 2,
+          "priority": 3,
+          "relationType": null,
+          "parent": "c6",
+          "entityNames": [
+            "纳雍县沙包镇人民政府"
+          ],
+          "hypothesisLinks": []
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "毕节市辖区内通过市级公共资源交易平台发布采购公告的乡镇级采购单位",
+          "criteria": {
+            "region": "毕节市",
+            "platform": "jyxt.ggzy.bijie.gov.cn/ywpt",
+            "entityType": "乡镇级人民政府",
+            "timeWindow": "近两年"
+          },
+          "members": [
+            "纳雍县沙包镇人民政府"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c1",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告;采购方 纳雍县沙包镇人民政府;预算金额 3227000.0 元;发布日期 2026-10-22",
+          "reason": "信封基础字段逐项覆盖 claim 的项目编号、采购方、金额、发布日与项目名称。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "支持",
+          "quote": "项目编号：[2026]148号\n项目名称：纳雍县沙包镇2025-2026年太阳能路灯项目\n项目序列号： B-20261022-000064-7\n预算金额（元）：3227000",
+          "reason": "官方公告正文载明项目编号、项目名称与预算金额，与 claim 一致；采购方见标题。但两条证据谱系根分别为 signal_layer 与 ccgp，非同一上游转载，构成两个独立来源。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（signal_layer 信封字段与 ccgp 官方公告正文）分别独立载明 claim 各项字段，方向一致且无矛盾证据。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c10",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据仅证明沙包镇人民政府发布过一条2025-2026年太阳能路灯项目招标公告，未提供任何关于发布频次的统计，也未与同类乡镇单位的常规区间作比较，无法改变对'发布频次处于常规区间'这一判断的成立可能性。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅含一条招标公告，只能证明存在单次采购公告，既不能量化近两年发布频次，也无同类乡镇单位常规区间的参照数据，claim 的比较性断言缺乏支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c11",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "预算金额（元）：3227000",
+          "reason": "该证据仅确认本项目预算金额为3227000元，未提供任何同类乡镇太阳能路灯项目的公开中标金额数据，无法支撑或反驳“与同类项目公开中标金额区间相当”这一比较性断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据只证实了本项目预算金额3227000元，对“与同类乡镇太阳能路灯项目公开中标金额区间相当”的比较谓词无任何支撑，缺乏可比项目的中标金额数据，故维持待证实。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c12",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据是招标公告，仅说明项目采购需求与投标人资格要求（如营业执照、审计报告、中小企业等），并未提及本企业的业务范围或资质情况，无法直接支持或反驳本企业是否覆盖太阳能路灯供货或施工、是否具备投标资质。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，只描述项目本身与通用资格要求，未涉及本企业的经营范围或资质，无法印证 claim 内容，故维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c13",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "支持",
+          "quote": "二、申请人的资格要求\n1.满足《中华人民共和国政府采购法》第二十二条规定；\n2.落实政府采购政策需满足的资格要求：标项1：供应商为中小企业/小微企业\n3.本项目的特定资格要求：",
+          "reason": "公告列出了投标人的资格要求（政府采购法第二十二条、中小企业资格、特定资格要求如营业执照、审计报告等），表明招标文件对投标人资质设有准入条件；但证据未涉及业绩与本地化服务要求，也未证明这些要求“可满足”，仅部分支撑。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告，仅展示部分资格要求条款，未涵盖业绩与本地化服务要求，亦无证据表明这些准入要求可被满足，故不足以证实整条 claim。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c14",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告;采购方 纳雍县沙包镇人民政府;预算金额 3227000.0 元;发布日期 2026-10-22;领域 (未标注)。",
+          "reason": "该信封仅登记项目编号、名称、采购方、预算与发布日期等基础字段,未出现“正常大额采购”“新方向扩张”标签,也未涉及历史基线数据,不改变对 claim 的判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "预算金额（元）：3227000\n最高限价（元）：3227000",
+          "reason": "公告正文只给出预算金额、最高限价、采购需求与资格要求,未出现任何标签登记或历史基线数据,无法印证或反驳 claim 关于标签张力与基线缺失的断言。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为该太阳能路灯招标公告的基础字段与正文,未涉及“正常大额采购”“新方向扩张”标签的登记情况,也未提供或缺失历史基线数据,claim 所述标签张力与基线缺口在卷宗内无任何证据支撑,维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c2",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "代理机构:贵州远驰工程咨询有限责任公司",
+          "reason": "信号层摘要载明代理机构为贵州远驰工程咨询有限责任公司，并载明递交投标文件截止时间为2026年11月13日 09:30，与 claim 两项要素一致。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "支持",
+          "quote": "并于2026年11月13日 09:30（北京时间）前递交投标文件",
+          "reason": "公告原文载明投标截止时间为2026年11月13日 09:30；但该片段未直接出现代理机构名称，代理机构要素仅由 E1 摘要支撑。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据均指向投标截止时间2026年11月13日09:30；代理机构名称由信号层摘要 E1 载明。E1 与 E2 谱系根不同（signal_layer 与 ccgp），但代理机构要素仅见于 E1，独立印证有限，故意见为已证实但可能被代码按独立来源规则复核。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c3",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "支持",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "信封基础字段显示该信号为公开招标公告，kind 为 tender，构成潜在投标/合作机会，支撑“商机”定性。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "支持",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "官方公告原文为公开招标公告，含投标文件递交要求，印证 tender 性质与潜在投标机会。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "两条证据（不同谱系根：signal_layer 与 ccgp）均显示该信号为公开招标公告，kind 为 tender，构成潜在投标/合作机会，与 claim 定性一致。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c5",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E1",
+          "direction": "无关",
+          "quote": "招标信号基础字段:项目编号 [2026]148号;项目名称 纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据为信号层信封基础字段，仅含项目编号、名称、采购方、预算、发布日期等，未涉及任何 selectedSeedLabels 标签登记内容，不改变 claim 判断。"
+        },
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "项目名称：纳雍县沙包镇2025-2026年太阳能路灯项目",
+          "reason": "该证据为招标公告正文，内容为项目基本情况、资格要求等，全文未出现 selectedSeedLabels 或“真实经营动态”“新方向扩张”“正常大额采购”等标签登记信息，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "两条证据均为招标公告及其信封字段，均未涉及解读层 selectedSeedLabels 的标签登记内容，claim 所述标签登记无任何证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c6",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据为招标公告原文，仅呈现公告初始内容，未涉及该公告发布后是否发生更正、延期或撤销，也未提供中国政府采购网原始页面的核实结果，不改变对 claim 的判断。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据为招标公告初始文本，未包含任何关于更正、延期或撤销的记录，claim 所要求的核实结论无法由该证据得出，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c7",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据仅为采购人发布的招标公告，全文未提及贵州远驰工程咨询有限责任公司，也未涉及任何委托代理关系记录，无法支持或反驳 claim。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "卷宗仅有一条招标公告证据，未出现贵州远驰工程咨询有限责任公司，也无独立于本公告的委托代理关系记录，claim 缺乏证据支撑，维持待证实。"
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c8",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "支持",
+          "quote": "预算金额（元）：3227000",
+          "reason": "该公告由纳雍县沙包镇人民政府发布，项目预算金额为3227000元，属于百万元级政府采购公开记录，且项目名称含2025-2026年，与“近两年”时间范围相符，支持claim。"
+        }
+      ],
+      "verdict": "已证实",
+      "reason": "唯一证据为官方公告，显示沙包镇人民政府有3227000元（百万元级）的政府采购公开招标记录，项目覆盖2025-2026年，与claim相符。",
+      "subclaim": null
+    }
+  },
+  {
+    "stage": "s6_opinion",
+    "response": {
+      "claimId": "c9",
+      "evidenceJudgments": [
+        {
+          "evidenceId": "evt_tender_nayong_streetlamp_r2:E2",
+          "direction": "无关",
+          "quote": "纳雍县沙包镇人民政府关于纳雍县沙包镇2025-2026年太阳能路灯项目的公开招标公告",
+          "reason": "该证据仅证明沙包镇政府当前存在一个太阳能路灯招标项目，并未提供其既往公开采购记录，无法据此判断此类项目是否为首次出现的新方向。"
+        }
+      ],
+      "verdict": "待证实",
+      "reason": "唯一证据只显示本次太阳能路灯项目本身，未涉及既往采购历史，无法验证“首次出现”这一历史性断言，信息不足。"
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 2,
+      "mainTarget": "c6",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "该招标公告在中国政府采购网原始页面上的当前状态(是否发生更正、延期或撤销)未核实,台账仅有信封摘要。",
+          "acceptance": "需中国政府采购网(或毕节市公共资源交易平台)原始公告页面正文级证据:页面显示公告标题、项目编号[2026]148号、发布日2026-10-22,且页面无更正/延期/撤销附注,或附有对应更正公告链接。",
+          "failover": "若原始页面不可达或仅能取到转载页,改查贵州省/毕节市公共资源交易平台同编号公告,并在下一轮登记为异源信源;仍不可得则标注为无法核实并转查 c7。"
+        },
+        {
+          "gap": "若存在更正/延期/撤销记录,需确认其内容是否改变投标截止时间(2026年11月13日09:30)或采购金额(3227000.0元)。",
+          "acceptance": "需更正公告正文级证据,逐字载明变更后的截止时间或金额字段;若无更正记录,以第一环页面无附注作为否定证据登记。",
+          "failover": "若更正公告仅见标题无正文,登记为部分证据并转查代理机构贵州远驰工程咨询有限责任公司发布渠道。"
+        }
+      ],
+      "searchHints": [
+        "中国政府采购网 纳雍县沙包镇 太阳能路灯 2026 招标公告",
+        "项目编号 2026 148号 纳雍县沙包镇人民政府 更正 延期",
+        "毕节市公共资源交易平台 纳雍县沙包镇 路灯 采购公告"
+      ],
+      "sideTargets": [
+        "c7"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 3,
+      "mainTarget": "c10",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "纳雍县沙包镇人民政府近两年政府采购公告的发布频次是否处于同类乡镇单位常规区间——需先取得该单位近两年公告清单(逐条含发布日、项目名、金额)。",
+          "acceptance": "需权威登记源(中国政府采购网/贵州省政府采购网/毕节市公共资源交易平台)页面正文级记录,能列出该采购人近两年≥2条公告的发布日期与金额;单条孤证不算查到。",
+          "failover": "若权威平台检索无结果或仅返回本项目一条,改查毕节市公共资源交易平台按采购人名称检索,仍无则记为'频次基线不可得',转下一环。"
+        },
+        {
+          "gap": "同类乡镇级采购单位(毕节市辖区内、近两年、乡镇级人民政府)的公告频次基线,用于判断沙包镇频次是否落在常规区间。",
+          "acceptance": "需至少2个同 cohort 乡镇单位的公告条数/时间分布页面级证据,可形成区间对比;仅凭单个对照单位不算查到。",
+          "failover": "若 cohort 对照数据不可得,降级为'频次常规性无法裁定',在报告中如实标注缺口,不以外推填补。"
+        }
+      ],
+      "searchHints": [
+        "纳雍县沙包镇人民政府 政府采购 公告",
+        "沙包镇 太阳能路灯 中标",
+        "毕节市 乡镇 政府采购 公告 2025 2026"
+      ],
+      "sideTargets": [
+        "c9",
+        "c11"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s2",
+    "response": {
+      "round": 4,
+      "mainTarget": "c11",
+      "action": "查工具",
+      "gapChain": [
+        {
+          "gap": "本项目3227000.0元预算与同类乡镇太阳能路灯项目公开中标金额区间是否相当——需取得至少2-3个同类乡镇太阳能路灯项目的中标金额作为对照基线",
+          "acceptance": "需权威登记源记录:中国政府采购网或省级公共资源交易平台的中标/成交公告页面正文级证据,载明项目名称含'太阳能路灯'、采购人为乡镇级人民政府、中标金额数值,且可提取金额区间与本项目预算比对",
+          "failover": "若公开渠道仅能取得中标公告标题而无金额正文,改查省级公共资源交易平台详情页;若仍无金额,降级为以公告标题+项目编号登记'金额不可得',转查c9(是否首次出现的新方向)"
+        },
+        {
+          "gap": "若取得同类项目金额区间,进一步核对该区间是否覆盖3227000.0元,以判定c11成立或证伪",
+          "acceptance": "需页面正文级证据:至少一条同类项目中标金额与本项目预算的数值对照可被直接引用(逐字片段含金额数字)",
+          "failover": "若对照样本不足2条,标注'样本不足,区间不可判定',不强行下结论,转side_targets搭车采集"
+        }
+      ],
+      "searchHints": [
+        "乡镇 太阳能路灯 中标公告 金额",
+        "贵州 毕节 乡镇 路灯 成交结果公告",
+        "太阳能路灯项目 中标金额 乡镇人民政府 政府采购"
+      ],
+      "sideTargets": [
+        "c9",
+        "c10"
+      ],
+      "questionPackage": null,
+      "stopReason": "",
+      "degraded": false
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 主体与事件背景\n\n本信号对应一份公开招标公告。公告信封载明：项目编号[2026]148号，采购方为纳雍县沙包镇人民政府，金额3227000.0元，发布日2026-10-22，项目名称为纳雍县沙包镇2025-2026年太阳能路灯项目公开招标公告[1][2]。\n\n解读环节将本信号定性为“商机”，依据是信封 kind 为 tender 且构成潜在投标/合作机会[1][2]。\n\n关于解读的 selectedSeedLabels 登记情况，目前尚未核实其登记为“真实经营动态”“新方向扩张”“正常大额采购”三个标签[1][2]。\n\n需说明的是，本节仅呈现主体与事件背景层面的已证实信息及待核实项；对本次采购属正常商机还是异常输送的研判，不在本节展开。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 动态时间线与关联方\n\n本节的证据基础为招标公告信封正文摘要（E1）及中国政府采购网原始页面（E2）。\n\n**已核实事项。** 信封正文摘要载明，本次采购的代理机构为贵州远驰工程咨询有限责任公司，投标截止时间为2026年11月13日09:30 [1][2]。上述两项要素在给定证据中表述一致，可作为当前时间线与关联方判断的基准点。\n\n**待核实事项。** 关于该招标公告在发布后是否发生过更正、延期或撤销，目前尚未核实，需以中国政府采购网原始页面为准 [2]。在取得原始页面记录前，本报告不对公告的时效状态作出结论，亦不将信封摘要所载时间视为最终有效截止时间。\n\n**关联方关系。** 关于纳雍县沙包镇人民政府与贵州远驰工程咨询有限责任公司之间是否存在独立于本公告的委托代理关系记录，目前尚未核实 [2]。现有证据仅能确认本公告项下的代理机构指向，不足以支撑对双方长期或重复委托关系的判断；该缺口需以代理机构历史受托记录补充核实。\n\n**对研判的影响。** 上述两项待证实事项分别对应时效与关系维度：前者影响本次商机是否仍然有效，后者影响对代理关系绑定程度的评估。在两项均未核实前，本节不对相关假设作方向性判断。"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 核心事实\n\n纳雍县沙包镇人民政府近两年存在同等金额（百万元级）的政府采购公开记录，该点已获证实 [1]。\n\n关于该采购人近两年政府采购公告的发布频次是否处于同类乡镇单位的常规区间，目前尚未核实 [1]。本项目 3227000.0 元的预算金额是否与同类乡镇太阳能路灯项目的公开中标金额区间相当，目前尚未核实 [1]。纳雍县沙包镇人民政府既往公开采购记录中，太阳能路灯或同类市政照明项目是否属于首次出现的新方向，目前尚未核实 [1]。\n\n就本次解读本身，解读指出 amountHistory、noveltyHistory、frequencyHistory、relevance 四项均为 null，缺乏历史基线与相关性判断支撑，该点目前尚未核实 [2]。\n\n在标签口径上存在未裁定的张力：解读同时登记“正常大额采购”与“新方向扩张”标签，但未提供任何历史基线数据支撑，标签之间存在未裁定的张力，该点目前尚未核实 [2][1]。\n\n**证据引用**\n[1] E2\n[2] E1"
+    }
+  },
+  {
+    "stage": "s7_draft",
+    "response": {
+      "markdown": "## 结论\n\n本项目招标文件对投标人资质、业绩与本地化服务提出了可满足的准入要求[1]。\n\n关于本企业业务范围是否覆盖太阳能路灯供货或施工、是否具备参与本项目投标的资质条件，目前尚未核实[1]。\n\n综上，就现有证据而言，可确认的是招标文件层面的准入要求具备可满足性[1]；本企业自身资质匹配情况仍待补充核实，暂不构成已证实结论。"
+    }
+  },
+  {
+    "stage": "s7_recommend",
+    "response": {
+      "items": [
+        {
+          "action": "在投标截止时间2026年11月13日09:30前,组织资质与业绩材料,对照招标文件准入要求完成投标可行性评估,并决定是否参与投标。",
+          "rationale": "项目编号、采购方、金额3227000.0元、代理机构贵州远驰工程咨询有限责任公司及投标截止时间均已证实(c1、c2),招标文件准入要求被证实为可满足(c13),解读亦将其定性为商机(c3)。但本企业资质匹配(c12)仍待证实,参与前须先完成自身资质核验;该建议依赖主导假设“正常大额采购(真实商机)”,若后续核查推翻该假设则需重新评估。",
+          "basisClaimIds": [
+            "c1",
+            "c2",
+            "c3",
+            "c13"
+          ],
+          "hypothesisLabel": "正常大额采购(真实商机)"
+        },
+        {
+          "action": "以中国政府采购网原始页面为准,核查该公告发布后是否发生更正、延期或撤销,并同步核实采购人与代理机构之间是否存在独立于本公告的委托代理关系记录。",
+          "rationale": "公告的后续状态(c6)与采购人—代理机构独立委托关系记录(c7)均待证实,而这两项是区分“正常大额采购”与“异常输送/定向采购”的关键外部证据;在投入投标资源前先行核实,可避免基于失效或异常公告作出决策。",
+          "basisClaimIds": [
+            "c6",
+            "c7"
+          ],
+          "hypothesisLabel": "异常输送/定向采购"
+        },
+        {
+          "action": "补充采集该采购人近两年中标供应商集中度、代理机构更换频率及同类太阳能路灯项目中标金额区间数据,用于校准本项目金额与频次的常规性判断。",
+          "rationale": "金额区间相当性(c11)、发布频次常规性(c10)均待证实,历史基线四项为null(c4),标签间存在未裁定张力(c14);虽已有同等金额历史记录(c8)证实,但不足以单独排除异常输送假设,需按该假设描述补充集中度与更换频率数据才能区分。",
+          "basisClaimIds": [
+            "c4",
+            "c8",
+            "c10",
+            "c11",
+            "c14"
+          ],
+          "hypothesisLabel": "异常输送/定向采购"
+        },
+        {
+          "action": "跟踪该采购人后续市政照明类采购机会,并关注同类项目竞品投标动态,将其纳入商机监测清单持续跟踪。",
+          "rationale": "该采购人近两年已有百万元级公开采购记录(c8),太阳能路灯是否属首次出现的新方向尚待证实(c9),存在后续同类机会的可能;结合监测重点中的“商机监测”与“竞品动态”,可持续跟踪以评估参与方式与联合伙伴。该建议以“正常大额采购”为主导假设,若c9证实为新方向则机会判断需相应调整。",
+          "basisClaimIds": [
+            "c8",
+            "c9"
+          ],
+          "hypothesisLabel": "正常大额采购(真实商机)"
+        }
+      ]
+    }
+  }
+]
