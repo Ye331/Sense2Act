@@ -284,7 +284,6 @@ def main(argv: list[str] | None = None) -> int:
         from .capture_cli import main as capture_main
         return capture_main(argv[1:])
 
-
     p = _add_investigate_parser(sub)
 
     pe = sub.add_parser("evaluate",
@@ -402,12 +401,15 @@ def main(argv: list[str] | None = None) -> int:
     pcg.add_argument("--t1-independence", action="store_true",
                      help="根折并照录制口径(与 kb-chain 同款)")
     pcg.add_argument("--format", default="md",
-                     choices=["md", "json", "svg", "html", "png", "md-chain"],
+                     choices=["md", "json", "svg", "html", "png", "md-chain",
+                              "web"],
                      help="html=卷面整页(人看主载体:总览+行式贴身链主图);"
                           "svg=独立主图(自研行式布局);"
                           "png=dot 直出位图(报告嵌入/Word/PPT,必配 --out);"
                           "md-chain=文字版证据链(报告正文嵌入);"
-                          "md=mermaid 投影(机器对账附录);json=graph JSON 第一公民")
+                          "md=mermaid 投影(机器对账附录);json=graph JSON 第一公民;"
+                          "web=chain_web.v1 交互契约 JSON(前端证据工作台数据源,"
+                          "五泳道+provenance 反查+敏感压净,strict 校验不过不出件)")
     pcg.add_argument("--out", default="",
                      help="产物路径(缺省 stdout;独立产物挂账此处写文件)")
 
@@ -565,6 +567,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "chain-graph":
+        from .chain_web_payload import ChainWebError   # web 契约(strict 校验)
         from .chain_graph import (ChainGraphError, build_chain_graph,
                                   graph_section_md, payload_to_json)
         from .chain_svg import (ChainSvgError, main_view_html, render_chain_png,
@@ -599,6 +602,9 @@ def main(argv: list[str] | None = None) -> int:
                 body = main_view_html(graph)
             elif args.format == "md-chain":
                 body = render_md_chain(graph)
+            elif args.format == "web":
+                from .chain_web_payload import from_graph as _web_from
+                body = payload_to_json(_web_from(graph, mains, kb, args.event))
             elif args.format == "png":
                 out_p = render_chain_png(graph, args.out)
                 print(f"[chain-graph] 已写 {out_p}(dot 直出位图;节点 "
@@ -615,9 +621,12 @@ def main(argv: list[str] | None = None) -> int:
                       f"{len(graph['nodes']['claims'])} 条/证据 "
                       f"{graph['meta']['n_evidence_drawn']} 件/缺口 "
                       f"{sum(1 for c in graph['nodes']['claims'] if c['gap'])} 个)")
+                if args.format == "web":
+                    print(f"[chain-graph] web 契约校验通过(strict;"
+                          f"节点/边计数见 meta.web)")
             else:
                 print(body)
-        except (ChainGraphError, ChainSvgError) as exc:
+        except (ChainGraphError, ChainSvgError, ChainWebError) as exc:
             print(f"[chain-graph] {exc}", file=sys.stderr)
             return 1
         finally:
