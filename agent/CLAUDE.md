@@ -9,6 +9,18 @@
 
 ### 1.1 已完成并验收
 
+- **chain_web.v1 交互契约 Phase 0**已完成（2026-11-09，方案=
+  `实施方案/证据链交互化与专业化-设计方案-20261109.md` §四）：新增
+  `sense2act/chain_web_payload.py` 纯投影适配层（`build_chain_web`/`from_graph`
+  双入口 + `validate_chain_web` 九条不变量），`chain-graph --format web` 出件
+  （strict 校验不过不出件）。五泳道 source/fact/verification/reasoning/
+  conclusion；节点 `provenance_ids` 反查、边三向回指；`details` 按 ref 延迟
+  加载（摘录≤160 字，全文留台账）；internal 证据压净只留定位符；LLM 旁车
+  `sidecar` 诚实标注不冒充裁定；折叠照行式贴身链人看语义；确定性全排序。
+  `chain_graph.py`/`chain_svg.py`/`ledger.py` 零改动、台账零写入。23 新测
+  （`tests/test_chain_web.py`）。**Phase 1（React Flow 前端，宿主=本仓
+  `frontend/`，挂点=App.tsx 三处+新建 pages）另批施工；对该前端所在远端
+  （Ye331/Sense2Act）未经明确指示永不 push。**
 - **第八波「行式链与缺口退场」**已完成（照
   `实施方案/证据链卷面改造-行式链与缺口退场-施工单-20261109.md`）：①缺口退出
   人看主图——撤待查证小区、四型徽章、补证通道和翻回行；总览计数、OQ、
@@ -35,11 +47,12 @@
   `实施方案/动态信念修正-D4+D2收口施工单-20261108.md`。
 - **I1 结论启发式、报告文风线一至三批及 P 波、证据链三阶段/批1/批1.5/批2及
   二改**均已施工；稳定行为见下文模块地图和开发纪律，过程记录不再在本文件展开。
-- **最新门禁基线**（第八波施工后复验）：全量 **1090 绿**；双回放 **18/18**
-  （claims + sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
-  **76 卡 / 628 链接 / 390 证据**；忻州 r1–r3、demo 已重出目检（行式组框/
-  支撑明细/待查证清单到位，退休特征零残留）。这里是“最近一次已知基线”，
-  改代码后必须重跑，不可把数字当免测证明。
+- **最新门禁基线**（本仓 2026-11-09 Phase 0 后复验）：全量 **1121 绿**
+  （含 bridge 契约 8 测+chain_web 23 测）；双回放 **18/18**（claims +
+  sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
+  **76 卡 / 628 链接 / 390 证据**；demo/忻州 r1-r2 `--format web` 出件
+  目检（strict 过+双跑字节一致+敏感压净+r2 引文 legacy 回落如实）。这里是
+  “最近一次已知基线”，改代码后必须重跑，不可把数字当免测证明。
 
 ### 1.2 第八波已施工、挂账项（行式链与缺口退场）
 
@@ -108,6 +121,10 @@
   收束结论）；Graphviz dot 只保留 `render_chain_png` PNG 直出（`_dot_source`
   仍供 PNG）；`render_chain_svg` 恒走行式（`engine` 参数保留签名）。「裁定明细」
   已改名「支撑明细」（`ruling_list_lines` 只列 `DRAW_RULINGS` 三类）。
+- `chain_web_payload.py`：chain_web.v1 **交互契约适配层**（纯只读投影，消费
+  graph+台账证据明细/实体/状态史，零 LLM 零网络零写台账）；`--format web`
+  出件=前端证据工作台数据源；internal 压净、旁车诚实标注、确定性全排序；
+  strict 校验失败不出件。Phase 1 前端将消费本契约。
 - `data/config/`：可信度、ESS、KB、平台、别名、官网、呈现和翻转规则的唯一版本化
   来源。`claim_present_rules.json` 管壳词、分流、报告短语、桥/汇流/融合阈值；
   `flip_rules.json` 独立管 D4。缺文件/缺键的关闭语义按各模块测试，不得硬编码兜底。

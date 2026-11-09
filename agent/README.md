@@ -302,6 +302,23 @@ B 线走 browser_auto 隔离通道+本机 playwright 执行器,**有头真浏览
 
 ## 十六、更新日志(摘要)
 
+- **2026-11-09(chain_web.v1 交互契约 Phase 0,方案=《实施方案/证据链交互化
+  与专业化-设计方案-20261109.md》§四)**:前端证据工作台数据契约先行。新增
+  `sense2act/chain_web_payload.py` 纯投影适配层(`build_chain_web`/`from_graph`
+  双入口+`validate_chain_web` 九条不变量校验),`chain-graph --format web` 出件
+  (strict 校验不过不出件)。五泳道 source/fact/verification/reasoning/conclusion,
+  节点带 `provenance_ids` 反查、边带 evidence/claim/ruling 三向回指;`details`
+  顶级键按 ref 索引延迟加载(摘录≤160 字,全文留台账);internal 敏感证据压净
+  只留定位符(title〔internal〕材料,内容/链接/时间/平台/附件全空);LLM 旁车
+  `sidecar` 诚实标注永不冒充裁定,漂移计数进 `omissions` 显式呈现;材料数≠
+  独立根数三字段统计;折叠标记照行式贴身链人看语义(家族非代表/小区命题/
+  被融合材料)。确定性全排序,同输入两次序列化逐字节一致;graph/ledger 零改动
+  台账零写入。23 新测(test_chain_web:Schema/五泳道/边映射/溯源闭环/敏感压净/
+  确定性/零 mutate/台账零写入/校验器/旁车诚实/降级/时间线/引文反查/注入/
+  CLI 冒烟)。门禁:全量 1121 绿+双回放全 OK+eval 三套 rc=0+KB 幂等 76/628/390
+  +demo/忻州 r1-r2 web 出件目检(strict 过+双跑字节一致+敏感压净+legacy 回落
+  如实)。Phase 1(React Flow 前端,宿主=本仓 frontend/)另批施工。
+
 - **2026-11-09(行式链与缺口退场,施工单=《实施方案/证据链卷面改造-行式链与
   缺口退场-施工单-20261109.md》,数据层 chain_graph.py 零改动)**:用户目检
   「证据链是显示结论凭什么」,拍板方案 B 行式贴身链升主引擎 + 缺口退场。①**缺口
