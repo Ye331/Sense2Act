@@ -1,0 +1,112 @@
+// 五类自定义节点 + 泳道头。统一卡头(类型徽章/编号/状态),视觉规范见 chain.css。
+// 只读投影:节点只渲染 Python 侧已判定的状态,禁止前端改写三态/独立根/结论。
+import type { NodeProps } from '@xyflow/react'
+import { Handle, Position } from '@xyflow/react'
+import { memo } from 'react'
+import type { ChainNodeData } from './chainLayout'
+
+const STATUS_CLASS: Record<string, string> = { '已证实': 'verified', '待证实': 'pending', '矛盾': 'contra', chosen: 'chosen', runner_up: 'runnerup' }
+const statusClass = (s: string) => STATUS_CLASS[s] ?? 'neutral'
+
+function ChainCard({ chain, selected, dimmed, children }: { chain: ChainNodeData['chain']; selected?: boolean; dimmed?: boolean; children: React.ReactNode }) {
+  const cls = ['chain-card', `lane-${chain.type}`, dimmed ? 'is-dimmed' : '', selected ? 'is-selected' : ''].join(' ')
+  return <div className={cls}>
+    {/* Handle 是 xyflow 边的连接锚点,视觉隐藏(卷宗风不露圆点);无 Handle 则边无法连接 */}
+    <Handle type="target" position={Position.Left} className="chain-handle" />
+    <div className="chain-card-head">
+      <span className={`chain-lane-badge lane-${chain.type}`}>{laneLabel(chain.type)}</span>
+      {chain.num && <span className="chain-num">{chain.num}</span>}
+      {chain.status && <span className={`chain-status chain-status-${statusClass(chain.status)}`}>{chain.status === 'chosen' ? '主结论' : chain.status === 'runner_up' ? '次选' : chain.status}</span>}
+      {chain.collapsed && <span className="chain-collapse-badge" title="折叠只改视图,不删 JSON 材料">已折叠</span>}
+    </div>
+    {children}
+    <Handle type="source" position={Position.Right} className="chain-handle" />
+  </div>
+}
+
+function laneLabel(type: string): string {
+  return ({ source: '来源', fact: '事实', verification: '验证', reasoning: '推理', conclusion: '结论' } as Record<string, string>)[type] ?? type
+}
+
+/** 来源材料:标题+平台/权威/当事方徽章+同源折叠数+谱系根 */
+export const SourceNode = memo(function SourceNode({ data, selected }: NodeProps) {
+  const { chain, dimmed } = data as ChainNodeData & { dimmed?: boolean }
+  const ev = (data as { evidence?: { platform: string | null; authoritative: boolean; party: boolean; same_root_count: number; published_at: string | null; sensitivity: string } }).evidence
+  return <ChainCard chain={chain} selected={selected} dimmed={dimmed}>
+    <div className="chain-card-title">{chain.label}</div>
+    {ev && <div className="chain-meta-row">
+      {ev.platform && <span className="chip chip-platform">{ev.platform}</span>}
+      {ev.authoritative && <span className="chip chip-auth" title="权威登记源(单源例外)">权威</span>}
+      {ev.party && <span className="chip chip-party" title="当事方自证">当事方</span>}
+      {ev.sensitivity === 'internal' && <span className="chip chip-internal" title="内部材料,仅定位符">internal</span>}
+      {ev.same_root_count > 1 && <span className="chip chip-same" title="同根材料数——十家转载=一根">同源 {ev.same_root_count} 件</span>}
+    </div>}
+    {(chain.lineage_root || ev?.published_at) && <div className="chain-foot">
+      {chain.lineage_root && <span title="谱系根:同根转载折算为一根">根:{chain.lineage_root}</span>}
+      {ev?.published_at && <span>{ev.published_at}</span>}
+    </div>}
+  </ChainCard>
+})
+
+/** 抽取事实:命题三态如实(待证实/矛盾不伪装);锚点+实体 */
+export const FactNode = memo(function FactNode({ data, selected }: NodeProps) {
+  const { chain, dimmed } = data as ChainNodeData & { dimmed?: boolean }
+  const extra = data as { anchor?: string; entities?: string[] }
+  return <ChainCard chain={chain} selected={selected} dimmed={dimmed}>
+    <div className="chain-card-title">{chain.label}</div>
+    {extra.anchor && <div className="chain-foot"><span title="证据强度锚点">{extra.anchor}</span></div>}
+    {extra.entities && extra.entities.length > 0 && <div className="chain-meta-row">{extra.entities.slice(0, 2).map(e => <span key={e} className="chip chip-entity">{e}</span>)}{extra.entities.length > 2 && <span className="chip">+{extra.entities.length - 2}</span>}</div>}
+  </ChainCard>
+})
+
+/** 交叉验证:独立根数/支持反证计数——只显示判决已承认的量 */
+export const VerificationNode = memo(function VerificationNode({ data, selected }: NodeProps) {
+  const { chain, dimmed } = data as ChainNodeData & { dimmed?: boolean }
+  const v = (data as { verification?: { n_independent_roots: number; n_support: number; n_contra: number; n_temporal: number; n_items: number } }).verification
+  return <ChainCard chain={chain} selected={selected} dimmed={dimmed}>
+    <div className="chain-card-title">{chain.label}</div>
+    {v && <div className="chain-count-row">
+      <span className="count" title="独立根数(十家转载=一根)"><b>{v.n_independent_roots}</b>根</span>
+      <span className="count count-pos" title="支持件数"><b>{v.n_support}</b>证</span>
+      <span className={`count ${v.n_contra > 0 ? 'count-neg' : ''}`} title="矛盾件数"><b>{v.n_contra}</b>反</span>
+      {v.n_temporal > 0 && <span className="count count-temporal" title="时效刷新"><b>{v.n_temporal}</b>时</span>}
+    </div>}
+  </ChainCard>
+})
+
+/** 推理关系:论点组/派生/融合/桥;LLM 旁车只标建议不冒充裁定 */
+export const ReasoningNode = memo(function ReasoningNode({ data, selected }: NodeProps) {
+  const { chain, dimmed } = data as ChainNodeData & { dimmed?: boolean }
+  return <ChainCard chain={chain} selected={selected} dimmed={dimmed}>
+    <div className="chain-card-title">{chain.label}</div>
+    {chain.sub_type && <div className="chain-foot"><span className="chip chip-subtype">{chain.sub_type}</span></div>}
+  </ChainCard>
+})
+
+/** 结论假设:主/次选+四问结论行+票型 */
+export const ConclusionNode = memo(function ConclusionNode({ data, selected }: NodeProps) {
+  const { chain, dimmed } = data as ChainNodeData & { dimmed?: boolean }
+  const h = (data as { conclusion?: { verdict_line: string; ticket: { support: number; counter: number; checking: number } } }).conclusion
+  return <ChainCard chain={chain} selected={selected} dimmed={dimmed}>
+    <div className="chain-card-title">{chain.label}</div>
+    {h && <>
+      <div className="chain-verdict">{h.verdict_line}</div>
+      <div className="chain-count-row">
+        <span className="count count-pos" title="支持票"><b>{h.ticket.support}</b>支持</span>
+        <span className={`count ${h.ticket.counter > 0 ? 'count-neg' : ''}`} title="拆台票"><b>{h.ticket.counter}</b>拆台</span>
+        <span className="count" title="在查票"><b>{h.ticket.checking}</b>在查</span>
+      </div>
+    </>}
+  </ChainCard>
+})
+
+/** 泳道头:固定五泳道标题与说明(方案 §3.2) */
+export const LaneHeaderNode = memo(function LaneHeaderNode({ data }: NodeProps) {
+  const { chain, description } = data as ChainNodeData & { description?: string }
+  return <div className={`chain-lane-head lane-${chain.type}`}>
+    <strong>{chain.label}</strong>
+    {description && <small>{description}</small>}
+  </div>
+})
+
+export const chainNodeTypes = { source: SourceNode, fact: FactNode, verification: VerificationNode, reasoning: ReasoningNode, conclusion: ConclusionNode, laneHeader: LaneHeaderNode }
