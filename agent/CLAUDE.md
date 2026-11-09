@@ -18,9 +18,16 @@
   加载（摘录≤160 字，全文留台账）；internal 证据压净只留定位符；LLM 旁车
   `sidecar` 诚实标注不冒充裁定；折叠照行式贴身链人看语义；确定性全排序。
   `chain_graph.py`/`chain_svg.py`/`ledger.py` 零改动、台账零写入。23 新测
-  （`tests/test_chain_web.py`）。**Phase 1（React Flow 前端，宿主=本仓
-  `frontend/`，挂点=App.tsx 三处+新建 pages）另批施工；对该前端所在远端
-  （Ye331/Sense2Act）未经明确指示永不 push。**
+  （`tests/test_chain_web.py`）。
+- **chain_web.v1 交互工作台 Phase 1** 已完成（2026-11-09，`1a4bf79`；方案
+  同上 §四，实录=§九.6）：落点全在 `frontend/`（agent 零改动）——
+  @xyflow/react v12.12.1 五泳道主链+`src/types/chainWeb.ts` 契约类型
+  （校验不过拒渲染）+详情抽屉+筛选/路径高亮+omissions 显式面板；离线版
+  `chain.html`（`--mode chain-offline` IIFE+`scripts/make-offline.mjs`，
+  file:// 双击可用；ES module 在 file:// 被 CORS 拦=实测坑）；主应用挂点
+  `#/chain`；深链 `?src=&open=`；拍板与核实偏差见方案 §九.6。前端自动化
+  测试零（vitest 挂账）。Phase 2（ECharts+REST）与 `feat/frontend-ui`
+  合流待排；**对该前端所在远端（Ye331/Sense2Act）未经明确指示永不 push。**
 - **第八波「行式链与缺口退场」**已完成（照
   `实施方案/证据链卷面改造-行式链与缺口退场-施工单-20261109.md`）：①缺口退出
   人看主图——撤待查证小区、四型徽章、补证通道和翻回行；总览计数、OQ、
@@ -73,9 +80,9 @@
 - Bench v1.0 自包含打包、归一仲裁/别名扩充、Phase 3 专项读数仍挂账，按上级
   项目规划另排，不与当前第八波混做。
 - **本仓=开发主阵地**（2026-11-09 迁入；clone 自 github.com/Ye331/Sense2Act）：
-  当前分支 `main`，本地领先远端 5 笔待用户 push（`2bee203` 调查引擎快照同步/
-  `a3d66d0` bridge 适配/`036f80a` chain_web.v1 Phase 0/`a9b1126`+`00b3ff1`
-  docs 回填与仓口径适配）。
+  当前分支 `main`，本地领先远端 6 笔待用户 push（`2bee203` 调查引擎快照同步/
+  `a3d66d0` bridge 适配/`036f80a` chain_web.v1 Phase 0/`a9b1126`+`b5b159f`
+  docs 回填与仓口径适配/`1a4bf79` chain_web Phase 1 前端）。
   开工先 `git fetch origin` 查队友新笔（活跃分支 `feat/frontend-ui` 等，勿踩），
   施工前 fast-forward；不照抄旧数字。
 - 前身仓 `D:\大创参考\_agent_export`（git.xmu）已转档案：与 origin/fix 同步停
