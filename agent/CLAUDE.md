@@ -72,11 +72,18 @@
   `_s7_probe.py --llm`、`_insight_probe.py --llm` 等对应定标探针。
 - Bench v1.0 自包含打包、归一仲裁/别名扩充、Phase 3 专项读数仍挂账，按上级
   项目规划另排，不与当前第八波混做。
-- 当前开发分支为 `fix`，工作区有多波累计成果；**必须从当前工作副本继续，禁止用
-  HEAD 重建、清理或覆盖**。第八波已 push 至 `origin/fix`（`0376fa6`），PR
-  `fix→main` 由用户操作；任何后续会话都要先重新 fetch/status 核验，不照抄旧数字。
+- **本仓=开发主阵地**（2026-11-09 迁入；clone 自 github.com/Ye331/Sense2Act）：
+  当前分支 `main`，本地领先远端 5 笔待用户 push（`2bee203` 调查引擎快照同步/
+  `a3d66d0` bridge 适配/`036f80a` chain_web.v1 Phase 0/`a9b1126`+`00b3ff1`
+  docs 回填与仓口径适配）。
+  开工先 `git fetch origin` 查队友新笔（活跃分支 `feat/frontend-ui` 等，勿踩），
+  施工前 fast-forward；不照抄旧数字。
+- 前身仓 `D:\大创参考\_agent_export`（git.xmu）已转档案：与 origin/fix 同步停
+  `0376fa6`，其工作区未提交件已按快照同步进本仓，是否在彼侧补 commit+PR 由
+  用户另行决定；本仓禁止用 HEAD 重建、清理或覆盖既有成果。
 - **未经用户明确指示不 commit；commit 授权不蕴含 push 授权；未经明确指示永不
-  push。** `fix → main` PR 由用户亲自操作。不可因“已验收”自行 add/commit/push。
+  push（两远端均然，尤其 Ye331/Sense2Act）。** PR 由用户亲自操作。不可因
+  “已验收”自行 add/commit/push。
 
 ## 2. 稳定目录与模块地图
 
