@@ -92,9 +92,9 @@ _OMISSION_NOTES = {
     "co_root_omitted": "共据边超上限省略(1=是)",
 }
 
-# 关系词白名单(校验器;前五=supports 派生,后三=其他机器边)
+# 关系词白名单(校验器;前五=supports 派生,次四=其他机器边,后四=泳道从属线化)
 _RELATION_WORDS = ("直接证明", "印证", "佐证", "反证", "时效更新",
-                   "前提", "同源共据", "传导")
+                   "前提", "同源共据", "传导", "核验", "入组", "依据")
 
 
 # ---------------------------------------------------------------- 读取
@@ -359,6 +359,32 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "polarity": _REL_POLARITY.get(e["ruling"]),
             "root": e["root"], "root_no": e["root_no"],
             "authoritative": e["authoritative"], "flip": e["flip"]})
+    # ---- 泳道从属边(2026-11-10 交互反馈批:verification/reasoning 此前
+    #      0 边悬空;claim_id/members/basis 均为出件已有字段,线化=可视化
+    #      已有从属,不创造新判定;空 ruling 非支持族=校验器放行)
+    for r in rulings:
+        cid = r["claim_id"]
+        edges.append({
+            "id": f"vfc:{cid}", "source": f"cl:{cid}",
+            "target": f"vf:{cid}", "relation_type": "核验",
+            "status": None, "claim_ids": [cid],
+            "evidence_ids": [], "ruling_ids": [], "polarity": None})
+    if argument:
+        for gi, g in enumerate(argument["groups"]):
+            rgid = f"{argument['hypothesis_id']}#{gi:02d}"
+            for cid in g["members"]:
+                edges.append({
+                    "id": f"rgb:{rgid}|{cid}", "source": f"cl:{cid}",
+                    "target": f"rg:{rgid}", "relation_type": "入组",
+                    "status": None, "claim_ids": [cid],
+                    "evidence_ids": [], "ruling_ids": [], "polarity": None})
+    for b in bridges:
+        for cid in b["basis"]:
+            edges.append({
+                "id": f"brb:{b['insight_id']}|{cid}", "source": f"cl:{cid}",
+                "target": f"br:{b['insight_id']}", "relation_type": "依据",
+                "status": None, "claim_ids": [cid],
+                "evidence_ids": [], "ruling_ids": [], "polarity": None})
     for d in graph["edges"]["derives"]:
         edges.append({
             "id": f"der:{d['src']}|{d['dst']}", "source": f"cl:{d['src']}",

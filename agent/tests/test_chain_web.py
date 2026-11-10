@@ -287,6 +287,44 @@ class EdgeMappingTests(unittest.TestCase):
                 for rid in e["ruling_ids"]:
                     self.assertIn(rid, p["details"])
 
+    def test_affiliation_edges_lanes_not_orphan(self):
+        """泳道从属边(2026-11-10 交互反馈批):核验/入组/依据——
+        verification/reasoning 此前 0 边悬空;从属字段线化,不创造新判定。"""
+        led = _fixture()
+        p = _web(led)
+        by_id = {e["id"]: e for e in p["edges"]}
+        node_types = {n["id"]: n["type"] for n in p["nodes"]}
+        # 核验:每个 verification 节点恰一条 cl→vf,端点泳道正确
+        vf_nodes = [nid for nid, t in node_types.items() if t == "verification"]
+        self.assertTrue(vf_nodes)
+        for nid in vf_nodes:
+            cid = nid.split(":", 1)[1]
+            e = by_id[f"vfc:{cid}"]
+            self.assertEqual((e["source"], e["target"], e["relation_type"]),
+                             (f"cl:{cid}", f"vf:{cid}", "核验"))
+        # 每条 verification 节点都有入边(不再悬空)
+        for e in p["edges"]:
+            if e["relation_type"] in ("核验", "入组", "依据"):
+                self.assertEqual(e["ruling_ids"], [])
+                self.assertIn(e["claim_ids"][0],
+                              {c["claim_id"] for c in p["claims"]})
+        touched = {e["source"] for e in p["edges"]} | {e["target"] for e in p["edges"]}
+        for nid, t in node_types.items():
+            if t == "verification":
+                self.assertIn(nid, touched, f"{nid} verification 节点仍悬空")
+        # 入组:论点组节点若在,每个成员命题有 cl→rg 边
+        for n in p["nodes"]:
+            if n.get("sub_type") == "论点组":
+                gid = n["id"]
+                members = p["details"][n["detail_ref"]]["members"]
+                for cid in members:
+                    self.assertIn(f"rgb:{gid.split(':', 1)[1]}|{cid}", by_id)
+        # 依据:有解读桥时,basis 成员命题有 cl→br 边(fixture 无桥则此段空跑)
+        br_edges = [e for e in p["edges"] if e["relation_type"] == "依据"]
+        for e in br_edges:
+            self.assertTrue(e["source"].startswith("cl:"))
+            self.assertTrue(e["target"].startswith("br:"))
+
     def test_seed_hidden_and_derives_and_fusion_edge(self):
         led = _fixture()
         kbp = os.path.join(tempfile.mkdtemp(), "kb.db")
