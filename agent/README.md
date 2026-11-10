@@ -302,6 +302,19 @@ B 线走 browser_auto 隔离通道+本机 playwright 执行器,**有头真浏览
 
 ## 十六、更新日志(摘要)
 
+- **2026-11-10(证据链线条渲染修正批,方案=《实施方案/证据链线条渲染修正方案
+  -20261110.md》,实录=其 §七;纯前端,agent 零改动)**:`ChainRelEdge` 自建
+  `buildRelPath` 唯一几何源(path 与标签点序一次生成,positions 透传,治 40/40
+  起笔垂直与标签错位);同列边列间通道贪心分道(行位区间着色,竖缝不进卡);
+  长线(泳道差≥2)`zIndex:1` 压卡细线穿行;hover 邻域精准淡化替换 CSS 全量淡化
+  (邻边 0.45,无关边不动)。**计划外根治 Phase 1 遗留 bug**:边样式误读
+  `data.style`(实际在 Edge 顶层)致线色/粗细/虚实/箭头全程未渲染(全灰默认线),
+  探针实锤后透传修复,RELATION_STYLE 全表首次上屏。新增 `frontend/scripts/
+  verify-lines.mjs` 回归验收(playwright-core+本机 Edge,五断言×demo 默认/
+  demo+同源/忻州 r1 三场 20/20;起笔水平率 100%/可见数/竖缝不挤/标签贴合
+  0.00px/hover 邻域四查)。typecheck+build(主+离线 IIFE)过,全量 1122 OK
+  零扰动。挂账:MiniMap 全白(nodeColor CSS var 在 SVG fill 不解析,Phase 1
+  起观感问题,另批)。
 - **2026-11-09(chain_web.v1 交互契约 Phase 0,方案=《实施方案/证据链交互化
   与专业化-设计方案-20261109.md》§四)**:前端证据工作台数据契约先行。新增
   `sense2act/chain_web_payload.py` 纯投影适配层(`build_chain_web`/`from_graph`

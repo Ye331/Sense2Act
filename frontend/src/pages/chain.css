@@ -171,15 +171,15 @@
 /* xyflow 控件/缩略图与卷宗风统一 */
 .react-flow__handle.chain-handle { opacity: 0; pointer-events: none; width: 4px; height: 4px; min-width: 0; min-height: 0; border: none; background: transparent; }
 
-/* ── 边降噪:标签归属/hover 强化(2026-11-10 目检反馈批) ──────────
+/* ── 边降噪:标签归属/hover 强化(2026-11-10 目检反馈批;hover 邻域 F4 批) ─────
    弱语义边(印证/佐证/传导/前提)标签默认隐藏,hover 该边才浮现;
    强语义边(直接证明/反证/时效更新)标签常显(染色在 JS 侧=labelStyle)。
-   悬停任一边时其余边淡化到 0.25——颜色即归属、hover 一锤定音。 */
+   hover 邻域淡化在 ChainPage view useMemo 内 JS 计算(邻边 0.45,无关边不动)——
+   原全量淡化规则(.react-flow__edges:hover … 0.25)已删,不再依赖 CSS hover 链。 */
 .react-flow__edge .react-flow__edge-textwrapper { transition: opacity 0.15s; }
 .react-flow__edge.edge-weak .react-flow__edge-textwrapper { opacity: 0; }
 .react-flow__edge.edge-weak:hover .react-flow__edge-textwrapper,
 .react-flow__edge.edge-weak.selected .react-flow__edge-textwrapper { opacity: 1; }
-.react-flow__edges:hover .react-flow__edge:not(:hover) { opacity: 0.25; }
 .react-flow__edge:hover .react-flow__edge-path,
 .react-flow__edge.selected .react-flow__edge-path { filter: drop-shadow(0 0 1.5px currentColor); }
 .react-flow__controls { box-shadow: 0 2px 8px rgba(24,59,86,0.12); border-radius: 6px; overflow: hidden; }

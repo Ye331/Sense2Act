@@ -10,6 +10,14 @@ const HEAD_H = 64
 // 各泳道行距(节点卡高不一,按泳道取保守值防重叠)
 const ROW_H: Record<LaneId, number> = { source: 170, fact: 150, verification: 132, reasoning: 190, conclusion: 210 }
 
+// ── 线条修正(方案 20261110 §F2)─────────────────────────────
+// 列间通道 = 卡右缘(col*300+278)到邻列卡左缘(col*300+322),空隙 44px;
+// 通道中心距卡右缘 22px((COL_W-卡宽 256)/2),ChainRelEdge 折返竖缝以此为基准。
+export const TURN_INSET = 22
+// 同列短边(前提/同源共据)循环映射的分道偏移表:竖缝落 [282,318] 通道内
+// (不进任何卡片),相邻道距 12px,容 4 道;>4 条循环复用(确定性)
+export const LANE_OFFSET_TABLE = [-18, -6, 6, 18]
+
 /** 自定义节点携带的数据(xyflow 要求 Record<string, unknown>) */
 export interface ChainNodeData extends Record<string, unknown> {
   chain: ChainWebNode
@@ -141,6 +149,46 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   const visibleFinal = afterSameRoot.filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
   const clippedByLane = afterSameRoot.length - visibleFinal.length
 
+  // F2 同列边分道(线条修正方案 20261110 §F2):source/target 同泳道的短边折返时
+  // 共用源卡右缘通道,竖缝依次错开,互不重叠、不进卡片。分组=(源泳道,目标泳道),
+  // 组内按边 id 排序后贪心分道——行位区间与已分道边不相交的复用同道(视觉无叠),
+  // 相交才占新道;4 道全占用时按已分数循环兜底(确定性:id 序+固定表)。
+  const sameLaneGroups = new Map<string, Array<{ id: string; source: string; target: string }>>()
+  for (const e of visibleFinal) {
+    const st = byId.get(e.source)?.type
+    const tt = byId.get(e.target)?.type
+    if (st && tt && st === tt) {
+      const key = `${st}|${tt}`
+      const list = sameLaneGroups.get(key) ?? []
+      list.push({ id: e.id, source: e.source, target: e.target })
+      sameLaneGroups.set(key, list)
+    }
+  }
+  const laneY = (nodeId: string, lane: string): [number, number] | null => {
+    const pos = nodePos.get(nodeId)
+    if (pos === undefined) return null
+    const y = HEAD_H + 28 + pos * (ROW_H[lane as LaneId] ?? 150)
+    return [y, y]
+  }
+  const laneOffsetIdxById = new Map<string, number>()
+  for (const [key, list] of sameLaneGroups) {
+    const lane = key.split('|')[0]
+    const slots: Array<Array<[number, number]>> = LANE_OFFSET_TABLE.map(() => [])
+    let assigned = 0
+    for (const e of [...list].sort((a, b) => a.id.localeCompare(b.id))) {
+      const sY = laneY(e.source, lane)
+      const tY = laneY(e.target, lane)
+      if (!sY || !tY) continue
+      const y0 = Math.min(sY[0], tY[0])
+      const y1 = Math.max(sY[1], tY[1])
+      let idx = slots.findIndex(slot => !slot.some(([a0, a1]) => a0 <= y1 && y0 <= a1))
+      if (idx < 0) idx = assigned % LANE_OFFSET_TABLE.length
+      assigned++
+      slots[idx].push([y0, y1])
+      laneOffsetIdxById.set(e.id, idx)
+    }
+  }
+
   // 标签错位:同一源节点的多条出边标签沿折线循环取 0.36/0.5/0.64,避免全堆在 path 中点
   const sourceOutIdx = new Map<string, number>()
   const edges: Edge[] = visibleFinal.map(e => {
@@ -150,12 +198,22 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     const idx = sourceOutIdx.get(e.source) ?? 0
     sourceOutIdx.set(e.source, idx + 1)
     const labelT = [0.36, 0.5, 0.64][idx % 3]
+    // F3 长线压卡(拍板做法 2):泳道差 ≥2(传导 fact→conclusion、入组/依据 fact→reasoning)
+    // 中缝或水平段会横穿中间列卡区——z 提到卡上,细线半透明笔直全程可见;其余边维持默认
+    // (节点卡压线),短边不发生穿卡。opacity 与折叠淡化并存时取更淡的 dim。
+    const sType = byId.get(e.source)?.type
+    const tType = byId.get(e.target)?.type
+    const sLane = sType ? LANES.indexOf(sType) : -1
+    const tLane = tType ? LANES.indexOf(tType) : -1
+    const longHaul = sLane >= 0 && tLane >= 0 && tLane - sLane >= 2
+    const baseWidth = longHaul ? rs.strokeWidth * 0.75 : rs.strokeWidth
     return {
       id: e.id,
       source: e.source,
       target: e.target,
       type: 'chainRel' as const,
-      style: { stroke: rs.stroke, strokeWidth: rs.strokeWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : undefined },
+      zIndex: longHaul ? 1 : undefined,
+      style: { stroke: rs.stroke, strokeWidth: baseWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : longHaul ? 0.55 : undefined },
       markerEnd: { type: 'arrowclosed' as const, color: rs.stroke },
       data: {
         relation: e.relation_type,
@@ -164,6 +222,8 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
         labelT,
         labelOn: false,
         dim: !!dim,
+        laneOffsetIdx: laneOffsetIdxById.get(e.id),
+        longHaul,
         detailRef: e.ruling_ids[0] ? `ruling:${e.ruling_ids[0]}` : '',
         evidenceIds: e.evidence_ids,
       },
@@ -201,6 +261,25 @@ export function neighborhood(g: ChainGraph, startId: string): { nodes: Set<strin
     if (e.target === startId) { edges.add(e.id); nodes.add(e.source) }
   }
   return { nodes, edges }
+}
+
+/** F4 hover 邻域:端点邻接表(边 id → 与其共享 source 或 target 的边 id 集合) */
+export function edgeNeighborMap(edges: Edge[]): Map<string, Set<string>> {
+  const byNode = new Map<string, string[]>()
+  for (const e of edges) {
+    for (const p of [e.source, e.target]) {
+      const list = byNode.get(p) ?? []
+      list.push(e.id)
+      byNode.set(p, list)
+    }
+  }
+  const m = new Map<string, Set<string>>()
+  for (const e of edges) {
+    const nbrs = new Set<string>()
+    for (const p of [e.source, e.target]) for (const eid of byNode.get(p) ?? []) if (eid !== e.id) nbrs.add(eid)
+    m.set(e.id, nbrs)
+  }
+  return m
 }
 
 /** 关系词→视觉:反证暗红/时效更新琥珀虚线/同源共据点线灰/派生·前提虚线,粗细分层(方案 §五) */

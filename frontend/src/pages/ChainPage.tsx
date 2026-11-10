@@ -10,7 +10,7 @@ import '@xyflow/react/dist/style.css'
 import './chain.css'
 import type { ChainWebPayload, LaneId } from '../types/chainWeb'
 import { validateChainWeb } from '../types/chainWeb'
-import { buildChainGraph, upstreamClosure, neighborhood, LANES } from '../components/chain/chainLayout'
+import { buildChainGraph, upstreamClosure, neighborhood, edgeNeighborMap, LANES } from '../components/chain/chainLayout'
 import type { ChainNodeData } from '../components/chain/chainLayout'
 import { chainNodeTypes } from '../components/chain/ChainNodes'
 import { ChainRelEdge } from '../components/chain/ChainRelEdge'
@@ -76,6 +76,9 @@ export function ChainPage() {
     const g = buildChainGraph(payload, { hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot })
     let keep: { nodes: Set<string>; edges: Set<string> } | null = null
     if (focusId) keep = (onlyPath || g.byId.get(focusId)?.type === 'conclusion') ? upstreamClosure(g, focusId) : neighborhood(g, focusId)
+    // F4 hover 邻域精准淡化(线条修正方案 §F4,替换 CSS 全量淡化):只淡化与 hover 边
+    // 共享端点的邻边(op 0.45),无关边不动;hover 边自身加粗+标签浮现,邻边标签也浮现
+    const hovered = hoveredEdge && g.edges.some(e => e.id === hoveredEdge) ? edgeNeighborMap(g.edges).get(hoveredEdge) : null
     const nodes = g.nodes.map((n): Node<ChainNodeData> => {
       const selected = n.id === focusId
       const inKeep = !keep || keep.nodes.has(n.id) || n.id.startsWith('head:')
@@ -83,9 +86,14 @@ export function ChainPage() {
     })
     const edges = g.edges.map((e): Edge => {
       const inKeep = !keep || keep.edges.has(e.id)
-      const base: Edge = { ...e, data: { ...e.data, labelOn: !e.data!.weak || hoveredEdge === e.id } }
+      const isHover = e.id === hoveredEdge
+      const isNbr = hovered?.has(e.id) ?? false
+      const base: Edge = { ...e, data: { ...e.data, labelOn: !e.data!.weak || isHover || isNbr } }
       if (!inKeep) return { ...base, style: { ...e.style, opacity: 0.12 }, data: { ...base.data, labelOn: false } }
-      return base
+      if (!hovered) return base
+      let style: Edge['style'] = { ...base.style, opacity: isHover ? 1 : isNbr ? 0.45 : e.style?.opacity }
+      if (isHover && typeof style.strokeWidth === 'number') style = { ...style, strokeWidth: style.strokeWidth + 0.8 }
+      return { ...base, style }
     })
     return { nodes, edges, clippedByLane: g.clippedByLane, clippedSameRoot: g.clippedSameRoot }
   }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot, focusId, onlyPath, hoveredEdge])

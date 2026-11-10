@@ -54,7 +54,18 @@
   `实施方案/动态信念修正-D4+D2收口施工单-20261108.md`。
 - **I1 结论启发式、报告文风线一至三批及 P 波、证据链三阶段/批1/批1.5/批2及
   二改**均已施工；稳定行为见下文模块地图和开发纪律，过程记录不再在本文件展开。
-- **最新门禁基线**（本仓 2026-11-10 泳道从属边批后复验）：全量 **1122 绿**
+- **证据链线条渲染修正批**已完成（2026-11-10，方案=
+  `实施方案/证据链线条渲染修正方案-20261110.md`，实录=其 §七；纯前端，
+  agent 零改动）：`buildRelPath` 唯一几何源（positions 透传，起笔水平率
+  100%）+同列边列间通道贪心分道+长线（泳道差≥2）`zIndex:1` 压卡+hover 邻域
+  精准淡化；**计划外根治 Phase 1 遗留 bug**——边样式误读 `data.style`
+  （实际在 Edge 顶层）致线色/粗细/虚实/箭头全程未渲染（全灰默认线），透传
+  修复后 RELATION_STYLE 全表首次上屏。回归验收
+  `frontend/scripts/verify-lines.mjs`（playwright-core+本机 Edge，五断言×
+  demo 默认/demo+同源/忻州 r1 三场 20/20）入仓，
+  `npm run verify:lines` 可复跑。挂账：MiniMap 全白（nodeColor CSS var 在
+  SVG fill 不解析，Phase 1 起观感问题，另批）。
+- **最新门禁基线**（本仓 2026-11-10 线条修正批后复验，Python 侧零改动）：全量 **1122 绿**
   （含 bridge 契约 8 测+chain_web 24 测，新增 affiliation 边断言）；双回放 **18/18**（claims +
   sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
   **76 卡 / 628 链接 / 390 证据**；demo/忻州 r1-r2 `--format web` 出件
@@ -81,11 +92,12 @@
 - Bench v1.0 自包含打包、归一仲裁/别名扩充、Phase 3 专项读数仍挂账，按上级
   项目规划另排，不与当前第八波混做。
 - **本仓=开发主阵地**（2026-11-09 迁入；clone 自 github.com/Ye331/Sense2Act）：
-  当前分支 `main`，本地领先远端 14 笔待用户 push（`2bee203` 调查引擎快照同步/
+  当前分支 `main`，本地领先远端 15 笔待用户 push（`2bee203` 调查引擎快照同步/
   `a3d66d0` bridge 适配/`036f80a` chain_web.v1 Phase 0/`a9b1126`+`b5b159f`
   docs 回填与仓口径适配/`1a4bf79`+`158aeac` Phase 1 前端与 docs/
   `8fc3fde`+`a96abc5` 画布高度两修/`be73dc3`+`5a16e22` 边降噪与标签错位/
-  `c2e5aea` 泳道从属边契约增量/`6e83809` barycenter 拓扑对齐/`14cc2b8` 样板同步）。
+  `c2e5aea` 泳道从属边契约增量/`6e83809` barycenter 拓扑对齐/`14cc2b8` 样板同步/
+  `63c404c` docs 同步/本批线条修正待 push 笔）。
   开工先 `git fetch origin` 查队友新笔（活跃分支 `feat/frontend-ui` 等，勿踩），
   施工前 fast-forward；不照抄旧数字。
 - 前身仓 `D:\大创参考\_agent_export`（git.xmu）已转档案：与 origin/fix 同步停
