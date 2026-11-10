@@ -60,7 +60,9 @@
 
 /* ── 画布与节点卡 ────────────────────────────── */
 .chain-canvas { position: relative; flex: 1; min-height: 540px; }
-.react-flow { background: var(--s2-muted); }
+/* xyflow 给根 div 打了 inline position:relative,且其高度由内容(全 absolute 层)撑=0——
+   父级只有 min-height 时画布塌空白;用 absolute+inset 强制填充父盒(压 inline 只能 !important) */
+.chain-canvas .react-flow { position: absolute !important; inset: 0; background: var(--s2-muted); }
 .react-flow__attribution { display: none; }
 
 .chain-card { width: 256px; background: var(--s2-surface); border: 1px solid var(--s2-line-strong); border-left-width: 4px; border-radius: 6px; box-shadow: 0 1px 3px rgba(24,59,86,0.08); font-size: 12px; color: var(--s2-text); transition: box-shadow 0.15s, opacity 0.15s; }
