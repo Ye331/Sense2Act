@@ -48,6 +48,11 @@
 .stat-status-verified b { color: var(--s2-success-text); }
 .stat-status-pending b { color: var(--s2-warning-text); }
 .stat-status-contra b { color: var(--s2-danger); }
+/* 裁边显式注记(泳道隐藏/同源开关):琥珀,呼应"省略显式呈现,不静默裁剪" */
+.stat-clipped { color: var(--s2-warning-text); background: var(--s2-warning-soft); border-radius: 4px; padding: 1px 8px; border: 1px dashed var(--s2-warning-text); }
+
+/* 自定义关系边标签(EdgeLabelRenderer Portal,JS 控制显隐):chip=边色描边+边色字 */
+.chain-rel-label { position: absolute; z-index: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px; padding: 0 6px; background: var(--s2-surface); border: 1px solid currentColor; border-radius: 999px; pointer-events: none; white-space: nowrap; box-shadow: 0 1px 2px rgba(24,59,86,0.08); }
 .chain-omissions-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--s2-line-strong); background: var(--s2-surface); color: var(--s2-secondary); border-radius: 4px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
 .chain-omissions-btn.has-omissions { border-color: var(--s2-warning-text); color: var(--s2-warning-text); background: var(--s2-warning-soft); }
 .chain-omissions-panel { position: absolute; top: calc(100% + 4px); right: 12px; z-index: 30; width: 420px; max-height: 300px; overflow: auto; background: var(--s2-surface); border: 1px solid var(--s2-line-strong); border-radius: 6px; box-shadow: 0 8px 24px rgba(24,59,86,0.14); padding: 10px 14px; font-size: 12.5px; }

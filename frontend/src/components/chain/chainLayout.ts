@@ -44,6 +44,10 @@ export interface ChainGraph {
   edges: Edge[]
   /** id→节点,供路径高亮反查 */
   byId: Map<string, ChainWebNode>
+  /** 因泳道隐藏而被裁的跨泳道边数(显式注记用,不静默) */
+  clippedByLane: number
+  /** 因「同源边」开关关闭而被裁的同源边数 */
+  clippedSameRoot: number
 }
 
 export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions): ChainGraph {
@@ -99,33 +103,46 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
       deletable: false,
     }))
 
-  const edges: Edge[] = payload.edges
-    .filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
-    .filter(e => opts.showSameRoot || e.relation_type !== '同源共据')
-    .map(e => {
-      const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
-      const dim = byId.get(e.source)?.collapsed || byId.get(e.target)?.collapsed
-      // 标签降噪:强语义边常显;弱语义边 className=edge-weak(hover 才浮现,CSS);
-      // 标签文字/背景描边染色=边色——颜色即归属
-      const weak = !STRONG_RELATIONS.has(e.relation_type)
-      return {
-        id: e.id,
-        source: e.source,
-        target: e.target,
-        type: 'smoothstep' as const,
-        label: e.relation_type,
-        className: weak ? 'edge-weak' : undefined,
-        style: { stroke: rs.stroke, strokeWidth: rs.strokeWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : undefined },
-        labelStyle: { fill: rs.stroke, fontSize: 11, fontWeight: 600 },
-        labelBgStyle: { fill: 'var(--s2-surface)', fillOpacity: 0.95, stroke: rs.stroke, strokeWidth: 1 },
-        labelBgPadding: [5, 2] as [number, number],
-        labelBgBorderRadius: 3,
-        markerEnd: { type: 'arrowclosed' as const, color: rs.stroke },
-        data: { dim: !!dim, detailRef: e.ruling_ids[0] ? `ruling:${e.ruling_ids[0]}` : '', evidenceIds: e.evidence_ids, relation: e.relation_type },
-      }
-    })
+  // 裁边计数(显式注记,不静默——方案 §五 "永远显示省略数量"):
+  // 先按同源开关裁,再按两端可见裁;两段各记各的数
+  let clippedSameRoot = 0
+  const afterSameRoot = opts.showSameRoot ? payload.edges : payload.edges.filter(e => {
+    if (e.relation_type === '同源共据') { clippedSameRoot++; return false }
+    return true
+  })
+  const visibleFinal = afterSameRoot.filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
+  const clippedByLane = afterSameRoot.length - visibleFinal.length
 
-  return { nodes: [...laneHeads, ...nodes], edges, byId }
+  // 标签错位:同一源节点的多条出边标签沿折线循环取 0.36/0.5/0.64,避免全堆在 path 中点
+  const sourceOutIdx = new Map<string, number>()
+  const edges: Edge[] = visibleFinal.map(e => {
+    const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
+    const dim = byId.get(e.source)?.collapsed || byId.get(e.target)?.collapsed
+    const weak = !STRONG_RELATIONS.has(e.relation_type)
+    const idx = sourceOutIdx.get(e.source) ?? 0
+    sourceOutIdx.set(e.source, idx + 1)
+    const labelT = [0.36, 0.5, 0.64][idx % 3]
+    return {
+      id: e.id,
+      source: e.source,
+      target: e.target,
+      type: 'chainRel' as const,
+      style: { stroke: rs.stroke, strokeWidth: rs.strokeWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : undefined },
+      markerEnd: { type: 'arrowclosed' as const, color: rs.stroke },
+      data: {
+        relation: e.relation_type,
+        color: rs.stroke,
+        weak,
+        labelT,
+        labelOn: false,
+        dim: !!dim,
+        detailRef: e.ruling_ids[0] ? `ruling:${e.ruling_ids[0]}` : '',
+        evidenceIds: e.evidence_ids,
+      },
+    }
+  })
+
+  return { nodes: [...laneHeads, ...nodes], edges, byId, clippedByLane, clippedSameRoot }
 }
 
 /** 路径高亮:一级邻接;结论节点=沿边反向回溯全部上游(结论→论点→事实→来源) */

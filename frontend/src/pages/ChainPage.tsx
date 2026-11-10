@@ -13,11 +13,13 @@ import { validateChainWeb } from '../types/chainWeb'
 import { buildChainGraph, upstreamClosure, neighborhood, LANES } from '../components/chain/chainLayout'
 import type { ChainNodeData } from '../components/chain/chainLayout'
 import { chainNodeTypes } from '../components/chain/ChainNodes'
+import { ChainRelEdge } from '../components/chain/ChainRelEdge'
 import { ChainDrawer } from '../components/chain/ChainDrawer'
 import { Icon } from '../components/Icon'
 
 const LANE_LABEL: Record<LaneId, string> = { source: '来源', fact: '事实', verification: '验证', reasoning: '推理', conclusion: '结论' }
 const STATUS_OPTIONS = ['已证实', '待证实', '矛盾']
+const chainEdgeTypes = { chainRel: ChainRelEdge }
 
 type LoadResult = { payload: ChainWebPayload } | { problems: string[]; fileName: string }
 
@@ -31,6 +33,7 @@ export function ChainPage() {
   const [query, setQuery] = useState('')
   const [hideCollapsed, setHideCollapsed] = useState(false)
   const [showSameRoot, setShowSameRoot] = useState(false)
+  const [hoveredEdge, setHoveredEdge] = useState('')
   const [omissionsOpen, setOmissionsOpen] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -80,10 +83,12 @@ export function ChainPage() {
     })
     const edges = g.edges.map((e): Edge => {
       const inKeep = !keep || keep.edges.has(e.id)
-      return inKeep ? e : { ...e, style: { ...e.style, opacity: 0.12 }, labelStyle: { ...e.labelStyle, fill: 'transparent' }, labelBgStyle: { ...e.labelBgStyle, fillOpacity: 0 } }
+      const base: Edge = { ...e, data: { ...e.data, labelOn: !e.data!.weak || hoveredEdge === e.id } }
+      if (!inKeep) return { ...base, style: { ...e.style, opacity: 0.12 }, data: { ...base.data, labelOn: false } }
+      return base
     })
-    return { nodes, edges }
-  }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot, focusId, onlyPath])
+    return { nodes, edges, clippedByLane: g.clippedByLane, clippedSameRoot: g.clippedSameRoot }
+  }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot, focusId, onlyPath, hoveredEdge])
 
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
     if (node.id.startsWith('head:')) return
@@ -95,6 +100,8 @@ export function ChainPage() {
     setFocusId(edge.source)
     setDrawerRef((edge.data as { detailRef?: string } | undefined)?.detailRef ?? '')
   }, [])
+  const onEdgeMouseEnter = useCallback((_: React.MouseEvent, edge: Edge) => setHoveredEdge(edge.id), [])
+  const onEdgeMouseLeave = useCallback(() => setHoveredEdge(''), [])
   const onPaneClick = useCallback(() => { setFocusId(''); setDrawerRef('') }, [])
 
   const toggleLane = (lane: LaneId) => setHiddenLanes(prev => { const next = new Set(prev); if (next.has(lane)) next.delete(lane); else next.add(lane); return next })
@@ -136,6 +143,12 @@ export function ChainPage() {
       <span className="stat stat-strong" title="谱系根数——十家转载=一根,材料数≠独立根数">独立根 <b>{p.stats.n_independent_roots}</b></span>
       <span className="stat" title="同根折算折叠数">同源折叠 <b>{p.stats.n_same_root_collapsed}</b></span>
       {Object.entries(p.stats.status_dist).map(([s, n]) => <span key={s} className={`stat stat-status-${s === '已证实' ? 'verified' : s === '矛盾' ? 'contra' : 'pending'}`}>{s} <b>{n}</b></span>)}
+      {hiddenLanes.size > 0 && view && (hiddenLanes.size > 0) && (
+        <span className="stat stat-clipped" title="隐藏泳道会把跨入该泳道的边一并收起——省略显式呈现,不静默裁剪">
+          隐藏 {hiddenLanes.size} 泳道 · 裁边 <b>{view.clippedByLane}</b>
+        </span>
+      )}
+      {!showSameRoot && <span className="stat stat-clipped" title="「同源共据」为转载折算注记,勾选「同源边」显示">同源边已收 <b>{view?.clippedSameRoot ?? 0}</b></span>}
       <button className={`chain-omissions-btn ${omissionsActive.length ? 'has-omissions' : ''}`} onClick={() => setOmissionsOpen(v => !v)} aria-expanded={omissionsOpen}>
         <Icon name="alert" size={13}/>省略与注记 {p.omissions.reduce((a, o) => a + (o.n > 0 ? 1 : 0), 0)} 项
       </button>
@@ -152,6 +165,9 @@ export function ChainPage() {
               nodes={view.nodes}
               edges={view.edges}
               nodeTypes={chainNodeTypes}
+              edgeTypes={chainEdgeTypes}
+              onEdgeMouseEnter={onEdgeMouseEnter}
+              onEdgeMouseLeave={onEdgeMouseLeave}
               fitView
               minZoom={0.15}
               nodesDraggable={false}
