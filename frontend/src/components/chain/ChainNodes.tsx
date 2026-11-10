@@ -10,7 +10,7 @@ const statusClass = (s: string) => STATUS_CLASS[s] ?? 'neutral'
 
 function ChainCard({ chain, selected, dimmed, children }: { chain: ChainNodeData['chain']; selected?: boolean; dimmed?: boolean; children: React.ReactNode }) {
   const cls = ['chain-card', `lane-${chain.type}`, dimmed ? 'is-dimmed' : '', selected ? 'is-selected' : ''].join(' ')
-  return <div className={cls}>
+  return <div className={cls} data-node-id={chain.id}>
     {/* Handle 是 xyflow 边的连接锚点,视觉隐藏(卷宗风不露圆点);无 Handle 则边无法连接 */}
     <Handle type="target" position={Position.Left} className="chain-handle" />
     <div className="chain-card-head">

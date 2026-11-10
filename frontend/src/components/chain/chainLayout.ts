@@ -65,31 +65,59 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   })
   const visibleIds = new Set(visible.map(n => n.id))
 
-  // 泳道头(不可选中/拖动,zIndex 底)+ 节点坐标:列=泳道序,行=hint 序号
-  const nodes: Node<ChainNodeData>[] = []
-  const laneRows = new Map<LaneId, number[]>()
-  for (const lane of LANES) laneRows.set(lane, [])
-  for (const n of visible) {
-    const [, seqStr] = n.position_hint.split(':')
-    const seq = Number(seqStr) || 0
-    laneRows.get(n.type)!.push(seq)
-    nodes.push({
-      id: n.id,
-      type: n.type,
-      position: { x: 0, y: 0 }, // 占位,下方统一回填
-      data: { chain: n },
-      draggable: false,
-    })
+  // 泳道内行位拓扑对齐(barycenter 启发式,2026-11-10 交叉治理):
+  // 初始序=position_hint 入账序;两轮前后向迭代,每节点按可见邻接对端位置均值重排。
+  // 排序键 (bary, hint) 全确定,同输入同输出;无边节点排尾保原序(不动悬空件)。
+  const laneOrder: Record<string, string[]> = {}
+  const nodePos = new Map<string, number>()
+  const nodeHint = new Map<string, number>()
+  for (const lane of LANES) {
+    const arr = visible.filter(n => n.type === lane).sort((a, b) => a.position_hint.localeCompare(b.position_hint))
+    laneOrder[lane] = arr.map(n => n.id)
+    arr.forEach((n, i) => { nodePos.set(n.id, i); nodeHint.set(n.id, Number(n.position_hint.split(':')[1]) || 0) })
   }
+  const adj = new Map<string, string[]>()
+  for (const e of payload.edges) {
+    if (e.relation_type === '同源共据') continue   // 折算注记线,不参与拓扑排序
+    if (!visibleIds.has(e.source) || !visibleIds.has(e.target)) continue
+    const s = adj.get(e.source) ?? []
+    s.push(e.target)
+    adj.set(e.source, s)
+    const t = adj.get(e.target) ?? []
+    t.push(e.source)
+    adj.set(e.target, t)
+  }
+  const bary = (id: string): number => {
+    const ps = (adj.get(id) ?? []).map(p => nodePos.get(p)).filter((v): v is number => v !== undefined)
+    return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : Number.POSITIVE_INFINITY
+  }
+  for (let round = 0; round < 2; round++) {
+    for (const lane of round % 2 === 0 ? LANES : [...LANES].reverse()) {
+      const arr = laneOrder[lane]
+      arr.sort((a, b) => {
+        const [ba, bb] = [bary(a), bary(b)]
+        if (ba !== bb) return ba - bb
+        return (nodeHint.get(a) ?? 0) - (nodeHint.get(b) ?? 0)
+      })
+      arr.forEach((id, i) => nodePos.set(id, i))
+    }
+  }
+
+  // 泳道头(不可选中/拖动,zIndex 底)+ 节点:坐标在 barycenter 排序后统一回填
+  const nodes: Node<ChainNodeData>[] = visible.map(n => ({
+    id: n.id,
+    type: n.type,
+    position: { x: 0, y: 0 }, // 占位,下方统一回填
+    data: { chain: n },
+    draggable: false,
+  }))
+  const nodeById = new Map(nodes.map(n => [n.id, n]))
   for (const lane of LANES) {
     const col = LANES.indexOf(lane)
-    const rows = [...new Set(laneRows.get(lane)!)].sort((a, b) => a - b)
-    const rowY = new Map(rows.map((seq, i) => [seq, HEAD_H + 28 + i * ROW_H[lane]]))
-    for (const n of nodes) {
-      if (n.data.chain.type !== lane) continue
-      const seq = Number(n.data.chain.position_hint.split(':')[1]) || 0
-      n.position = { x: col * COL_W + 22, y: rowY.get(seq) ?? HEAD_H + 28 }
-    }
+    laneOrder[lane].forEach((id, i) => {
+      const n = nodeById.get(id)
+      if (n) n.position = { x: col * COL_W + 22, y: HEAD_H + 28 + i * ROW_H[lane] }
+    })
   }
   const laneHeads: Node<ChainNodeData>[] = payload.layers
     .filter(l => !opts.hiddenLanes.has(l.id))
@@ -185,6 +213,9 @@ export const RELATION_STYLE: Record<string, { stroke: string; strokeWidth: numbe
   '同源共据': { stroke: 'var(--s2-chain-same)', strokeWidth: 1.2, dotted: true },
   '反证': { stroke: 'var(--s2-chain-against)', strokeWidth: 2.2 },
   '时效更新': { stroke: 'var(--s2-chain-temporal)', strokeWidth: 1.6, dashed: true },
+  '核验': { stroke: 'var(--s2-chain-same)', strokeWidth: 1.1, dashed: true },
+  '入组': { stroke: 'var(--s2-chain-same)', strokeWidth: 1.1, dashed: true },
+  '依据': { stroke: 'var(--s2-chain-same)', strokeWidth: 1.1, dashed: true },
 }
 
 export const FALLBACK_RELATION_STYLE = { stroke: 'var(--s2-chain-same)', strokeWidth: 1.2 }
