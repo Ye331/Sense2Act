@@ -8,7 +8,7 @@
 //   3 折返边竖缝不挤(同列边分道:任意两折返边竖缝 x 距 ≥12px 或 y 区间不相交)
 //   4 标签贴合(标签中心到全部边折线最近距离 <8px)
 //   5 hover 邻域(hover 边加粗 +0.8,邻边 opacity=0.45,无关边保持原样)
-//   6 端口分配(P2a):同节点同侧锚点 y 相邻距 ≥12px + [diag] 非长线穿卡=0 转正
+//   6 端口分配(P2a):同节点同侧锚点 y 相邻距 ≥12px + [diag] ③ 穿卡全量=0(P3-A 转正)
 //     + 确定性(demo 二次加载边/卡/标签逐项一致)
 // P0 布局诊断器(施工单 20261110 §三.P0):四指标 [diag] 读数,只测不治,
 //   非零不阻塞门禁(治理批后逐项转正硬断言),读数回填施工单 §七 作 P1/P2 对照基线。
@@ -32,13 +32,45 @@ const ok = (cond, label) => {
 }
 
 // ── path 几何解析 ───────────────────────────────────────────
-/** d 字符串 → 点序(M/L 终点 + Q 控制点与终点;足够回归判定精度) */
+/** 三次贝塞尔取点(P3-B2:C 指令几何入解析,采样口径与 chainLayout.sampleBezier 同式) */
+function cubicAt(p0, c1, c2, p1, t) {
+  const u = 1 - t
+  return [
+    u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p1[0],
+    u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p1[1],
+  ]
+}
+const BEZIER_SUBDIV = 16  // 每段 C 采样数:8 段时弦偏差可达 ~2.8px(k=120),叠加渲染
+                          // vs 模型 ±2px 锚差会把断言④顶到 7px 级;16 段弦偏差 ~0.7px 留足余量
+
+/** d 字符串 → 点序(M/L 终点 + Q 控制点(终点由后继 L 覆盖,旧口径不动防扰动基线)
+ *  + C 三次贝塞尔按 BEZIER_SUBDIV 采样展开;足够回归判定精度) */
 function parsePathD(d) {
   const pts = []
-  const re = /([MLQ])\s*([\d.eE+-]+)[ ,]+([\d.eE+-]+)/g
+  const re = /([MLQC])([^MLQC]*)/g
   let m
-  while ((m = re.exec(d))) pts.push([Number(m[2]), Number(m[3])])
+  while ((m = re.exec(d))) {
+    const nums = (m[2].match(/[\d.eE+-]+/g) ?? []).map(Number)
+    if (m[1] === 'C') {
+      // 三对坐标 = c1/c2/终点:采样展开成折线(标签贴合/交叉数吃真实曲线几何,
+      // 控制点不入点序——控制多边形偏离曲线可达数十 px,会污染 <8px 断言)
+      if (nums.length >= 6 && pts.length > 0) {
+        const p0 = pts[pts.length - 1]
+        for (let k = 1; k <= BEZIER_SUBDIV; k++) pts.push(cubicAt(p0, [nums[0], nums[1]], [nums[2], nums[3]], [nums[4], nums[5]], k / BEZIER_SUBDIV))
+      }
+      continue
+    }
+    for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]])
+  }
   return pts
+}
+
+/** 断言① 起笔切线水平:M 后第一命令为 L → 终点 dy=0;为 C → 第一控制点 dy=0(切线水平) */
+function pathStartHoriz(d) {
+  const mM = d.match(/^M\s*([\d.eE+-]+)[ ,]+([\d.eE+-]+)/)
+  if (!mM) return false
+  const mNext = d.slice(mM[0].length).match(/^\s*([LC])\s*([\d.eE+-]+)[ ,]+([\d.eE+-]+)/)
+  return !!mNext && Math.abs(Number(mNext[3]) - Number(mM[2])) < 0.01
 }
 /** 竖直段:[x, y0, y1](相邻点 x 相同) */
 function vSegs(pts) {
@@ -111,10 +143,22 @@ async function collectScene(page) {
   return { edges, cards, labels }
 }
 
-/** payload → edgeId → {关系词, 源/目标泳道}(指标④判跨列+同源共据豁免用) */
+/** payload → edgeId → {关系词, 源/目标泳道, 源/目标节点 id}(④判跨列+同源共据豁免;⑧ 扇区分类) */
 function buildEdgeMeta(payload) {
   const laneOf = new Map(payload.nodes.map(n => [n.id, n.type]))
-  return new Map(payload.edges.map(e => [e.id, { rel: e.relation_type, s: laneOf.get(e.source) ?? '', t: laneOf.get(e.target) ?? '' }]))
+  return new Map(payload.edges.map(e => [e.id, { rel: e.relation_type, s: laneOf.get(e.source) ?? '', t: laneOf.get(e.target) ?? '', sid: e.source, tid: e.target }]))
+}
+
+/** 严格内点横穿(⑧ 口径:交点在两线段内部,共线/共点/端点接触不计) */
+function segSegCross(p1, p2, p3, p4) {
+  const d1x = p2[0] - p1[0], d1y = p2[1] - p1[1]
+  const d2x = p4[0] - p3[0], d2y = p4[1] - p3[1]
+  const denom = d1x * d2y - d1y * d2x
+  if (denom === 0) return false
+  const ex = p3[0] - p1[0], ey = p3[1] - p1[1]
+  const t = (ex * d2y - ey * d2x) / denom
+  const u = (ex * d1y - ey * d1x) / denom
+  return t > 1e-9 && t < 1 - 1e-9 && u > 1e-9 && u < 1 - 1e-9
 }
 
 function diagCompute(raw, edgeMeta) {
@@ -122,7 +166,7 @@ function diagCompute(raw, edgeMeta) {
   const geoms = raw.edges
     .filter(e => !e.opacity || Number(e.opacity) > 0.05)
     .map(e => ({ id: e.id, z: e.z, pts: e.ctm ? parsePathD(e.d).map(([x, y]) => toScreen(x, y, e.ctm)) : [] }))
-  const out = { nLabels: raw.labels.length, ll: [], ln: [], en: [], col: [] }
+  const out = { nLabels: raw.labels.length, ll: [], ln: [], en: [], col: [], cross: { '同源扇区': [], '同目标汇入': [], '长线参与': [], '其他': [] } }
   // ① label×label
   for (let i = 0; i < raw.labels.length; i++)
     for (let j = i + 1; j < raw.labels.length; j++)
@@ -166,6 +210,25 @@ function diagCompute(raw, edgeMeta) {
         for (const [xb, yb0, yb1] of seams[j].vs)
           if (Math.abs(xa - xb) < 2 && rectsOverlap(ya0, ya1, yb0, yb1))
             out.col.push({ a: seams[i].id, b: seams[j].id, x: (xa + xb) / 2, y: [Math.max(ya0, yb0), Math.min(ya1, yb1)] })
+  // ⑧ 边×边横穿交点(P3-C 新增 [diag],探针算法入仓;先只测不治,残余读数拍板后再转正):
+  //    方向判定=严格内点横穿,共线/共点不计;分类优先级 同源扇区>同目标汇入>长线参与>其他。
+  for (let i = 0; i < geoms.length; i++) {
+    for (let j = i + 1; j < geoms.length; j++) {
+      const a = geoms[i], b = geoms[j]
+      if (a.pts.length < 2 || b.pts.length < 2) continue
+      let hits = 0
+      for (let si = 1; si < a.pts.length; si++)
+        for (let sj = 1; sj < b.pts.length; sj++)
+          if (segSegCross(a.pts[si - 1], a.pts[si], b.pts[sj - 1], b.pts[sj])) hits++
+      if (!hits) continue
+      const ma = edgeMeta.get(a.id), mb = edgeMeta.get(b.id)
+      let cat = '其他'
+      if (ma && mb && ma.sid === mb.sid) cat = '同源扇区'
+      else if (ma && mb && ma.tid === mb.tid) cat = '同目标汇入'
+      else if (a.z === '1' || b.z === '1') cat = '长线参与'
+      out.cross[cat].push([a.id, b.id, hits])
+    }
+  }
   return out
 }
 
@@ -180,34 +243,38 @@ function printDiag(scene, out) {
   console.log(`  ② label×node 碰撞 ${out.ln.length}(目标 0)`)
   for (const [t, id] of out.ln.slice(0, 20)) console.log(`     - 标签「${t}」× 卡 ${id}`)
   if (out.ln.length > 20) console.log(`     - …共 ${out.ln.length} 处`)
-  console.log(`  ③ edge×node 穿卡 ${out.en.length} 条边 = 长线(z=1,拍板保留形态,供复议)${lh.length} + 非长线(设计应 0)${normal.length};其中压住文字区的长线 ${textHits.length} 条`)
+  console.log(`  ③ edge×node 穿卡 ${out.en.length} 条(P3-A 后全量应 0;长线子集 ${lh.length} / 非长线 ${normal.length});其中压住文字区 ${textHits.length}(监督读数,恒 0)`)
   for (const e of out.en.slice(0, 30)) console.log(`     - ${e.id}${e.z === '1' ? ' [长线]' : ' [!非长线穿卡]'} → ${e.cards.join(', ')}`)
   if (out.en.length > 30) console.log(`     - …共 ${out.en.length} 条`)
   console.log(`  ④ 跨列边非预期共线对 ${out.col.length}(竖缝 x 距<2px 且 y 区间相交;同源共据豁免)`)
   for (const c of out.col.slice(0, 20)) console.log(`     - ${c.a} × ${c.b} @x=${c.x.toFixed(0)} y重叠[${c.y[0].toFixed(0)},${c.y[1].toFixed(0)}]`)
   if (out.col.length > 20) console.log(`     - …共 ${out.col.length} 对`)
-  return { ll: out.ll.length, ln: out.ln.length, enLong: lh.length, enNormal: normal.length, enText: textHits.length, col: out.col.length }
+  // ⑧ 交叉数(P3-C [diag] 只读;严格内点横穿,共线/共点不计)
+  const xTotal = Object.values(out.cross).reduce((a, l) => a + l.length, 0)
+  let xPts = 0
+  for (const l of Object.values(out.cross)) for (const [, , h] of l) xPts += h
+  console.log(`  ⑧ 边×边横穿 ${xPts} 点(${xTotal} 对)= 同源扇区 ${out.cross['同源扇区'].length} + 同目标汇入 ${out.cross['同目标汇入'].length} + 长线参与 ${out.cross['长线参与'].length} + 其他 ${out.cross['其他'].length}`)
+  for (const [cat, list] of Object.entries(out.cross))
+    for (const [a, b, h] of list.slice(0, 8)) console.log(`     - [${cat}] ${a} × ${b} ×${h}`)
+  return { ll: out.ll.length, ln: out.ln.length, enLong: lh.length, enNormal: normal.length, enText: textHits.length, col: out.col.length, xPts, xPairs: xTotal, xFan: out.cross['同源扇区'].length }
 }
 
-/** P2b 治理后转正(施工单 20261110 §五):① label×label ② label×node ④ 跨列非预期共线
- * 三项转正为硬断言(非零 FAIL 阻塞门禁);③ edge×node 长线压卡=拍板保留形态不设 0 目标,
- * 非长线穿卡经 P2a 端口分配治理后亦转正硬断言(折返边接目标右侧 Handle,回程不穿卡)。 */
+/** P3-A 治理后转正(施工单 20261110 §五):edge×node 穿卡全量 = 0(长线走通道+行间
+ * 跳越、非长线接端口后都不碰卡);①②④ 沿用 P2b 转正;压文字子集随全量归零恒 0。 */
 function assertDiag(scene, out) {
   ok(out.ll.length === 0, `${scene} ① label×label 碰撞 = 0(转正)`)
   ok(out.ln.length === 0, `${scene} ② label×node 碰撞 = 0(转正)`)
   ok(out.col.length === 0, `${scene} ④ 跨列边非预期共线对 = 0(转正)`)
-  ok(out.en.filter(e => e.z !== '1').length === 0, `${scene} ③ 非长线穿卡 = 0(P2a 转正)`)
+  ok(out.en.length === 0, `${scene} ③ edge×node 穿卡全量 = 0(P3-A 转正,长线+非长线一并)`)
 }
 
 async function assertAll(page, { expectedEdges, labelPrefix }) {
-  // 1 起笔水平率 = 100%(d 解析全在 node 侧——$$eval 浏览器上下文不可见 node 函数)
+  // 1 起笔水平率 = 100%(P3-B2 曲线边=起笔切线水平:M 后首命令 L 看终点 dy、C 看
+  //   第一控制点 dy;d 解析全在 node 侧——$$eval 浏览器上下文不可见 node 函数)
   const ds = await page.$$eval('.react-flow__edge path.react-flow__edge-path', els => els.map(p => p.getAttribute('d')))
   let horiz = 0
-  for (const d of ds) {
-    const pts = parsePathD(d)
-    if (pts.length >= 2 && Math.abs(pts[1][1] - pts[0][1]) < 0.01) horiz++
-  }
-  ok(horiz === ds.length && ds.length > 0, `${labelPrefix} 起笔水平率 ${horiz}/${ds.length} = 100%`)
+  for (const d of ds) if (pathStartHoriz(d)) horiz++
+  ok(horiz === ds.length && ds.length > 0, `${labelPrefix} 起笔切线水平率 ${horiz}/${ds.length} = 100%`)
   // 2 边可见数 = 预期;长线 zIndex 压卡抽样(xyflow v12 每边独立 svg,zIndex 写在 svg 上)
   const visibles = await page.$$eval('.react-flow__edge path.react-flow__edge-path', els =>
     els.filter(p => { const o = p.style.opacity; return !o || Number(o) > 0.05 }).length)
@@ -398,10 +465,10 @@ try {
   await browser.close()
   // P0 基线汇总(读数供施工单 §七 回填;治理批后①②④转正硬断言,③长线子集另拍板)
   if (diagLog.length) {
-    console.log('\n[diag] P0 基线汇总(四指标;①lab×lab ②lab×node ③穿卡:长线/非长线/压文字 ④跨列共线对)')
+    console.log('\n[diag] 基线汇总(①lab×lab ②lab×node ③穿卡:长线/非长线/压文字 ④跨列共线对 ⑧交叉点/交叉对/同源扇区对)')
     for (const { scene, n } of diagLog)
-      console.log(`  ${scene}\t① ${n.ll}\t② ${n.ln}\t③ ${n.enLong}/${n.enNormal}/${n.enText}\t④ ${n.col}`)
-    console.log('  (①②④ 已转正硬断言;③ 长线压卡拍板保留/非长线穿卡归 P2a,保持只读数)')
+      console.log(`  ${scene}\t① ${n.ll}\t② ${n.ln}\t③ ${n.enLong}/${n.enNormal}/${n.enText}\t④ ${n.col}\t⑧ ${n.xPts}/${n.xPairs}/扇区${n.xFan}`)
+    console.log('  (①②④+非长线穿卡已转正硬断言;③ 长线子集 P3-A 后全量归零;⑧ 只读,残余读数拍板后转正)')
   }
   console.log(failures === 0 ? '\n全部通过' : `\n${failures} 项失败`)
 } finally {
