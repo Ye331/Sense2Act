@@ -65,7 +65,18 @@
   demo 默认/demo+同源/忻州 r1 三场 20/20）入仓，
   `npm run verify:lines` 可复跑。挂账：MiniMap 全白（nodeColor CSS var 在
   SVG fill 不解析，Phase 1 起观感问题，另批）。
-- **最新门禁基线**（本仓 2026-11-10 线条修正批后复验，Python 侧零改动）：全量 **1122 绿**
+- **证据链图布局与边路由治理施工单四批（P0 诊断器/P1 标签避让/P2b 动态车道
+  与列间距/P2a 节点端口分配）**已完成（2026-11-10，`7b3893c`+`a1d4334`+
+  `a103d49`+`b1cfed4`，方案=仓库外本地《实施方案/证据链图布局与边路由治理
+  -施工单-20261110.md》实录=其 §七；纯前端，agent 零改动）：P0 四指标 [diag]
+  只读诊断+P1 labelLayout.ts 避让引擎+P2b 车道不封顶/列间距容量驱动+P2a
+  节点端口分配（拍板=高入出度节点溢出扇出；同列折返边目标接右侧 Handle，
+  根治非长线穿卡 2/6/5→0/0/0 并转正硬断言）。verify-lines 现六断言+四硬断言
+  （①②④+非长线穿卡）+确定性断言，三场 **36/36**（`npm run verify:lines
+  -- --xinzhou <忻州.web.json 绝对路径>`）；diag 三场 ①0②0④0，长线压卡
+  9/9/15 拍板保留。实测坑四件见施工单 §七与记忆 chain-lines-frontend-pitfalls。
+  挂账：长线穿卡待数据复议、P3 全局路由、P4 ELK.js。
+- **最新门禁基线**（本仓 2026-11-10 P2a 端口分配批后复验，Python 侧零改动）：全量 **1122 绿**
   （含 bridge 契约 8 测+chain_web 24 测，新增 affiliation 边断言）；双回放 **18/18**（claims +
   sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
   **76 卡 / 628 链接 / 390 证据**；demo/忻州 r1-r2 `--format web` 出件
@@ -92,12 +103,13 @@
 - Bench v1.0 自包含打包、归一仲裁/别名扩充、Phase 3 专项读数仍挂账，按上级
   项目规划另排，不与当前第八波混做。
 - **本仓=开发主阵地**（2026-11-09 迁入；clone 自 github.com/Ye331/Sense2Act）：
-  当前分支 `main`，本地领先远端 15 笔待用户 push（`2bee203` 调查引擎快照同步/
+  当前分支 `main`，本地领先远端 21 笔待用户 push（`2bee203` 调查引擎快照同步/
   `a3d66d0` bridge 适配/`036f80a` chain_web.v1 Phase 0/`a9b1126`+`b5b159f`
   docs 回填与仓口径适配/`1a4bf79`+`158aeac` Phase 1 前端与 docs/
   `8fc3fde`+`a96abc5` 画布高度两修/`be73dc3`+`5a16e22` 边降噪与标签错位/
   `c2e5aea` 泳道从属边契约增量/`6e83809` barycenter 拓扑对齐/`14cc2b8` 样板同步/
-  `63c404c` docs 同步/本批线条修正待 push 笔）。
+  `63c404c` docs 同步/`38836e6` 线条修正批/`7b3893c`+`a1d4334`+`a103d49`+
+  `b1cfed4` 图布局 P0/P1/P2b/P2a）。
   开工先 `git fetch origin` 查队友新笔（活跃分支 `feat/frontend-ui` 等，勿踩），
   施工前 fast-forward；不照抄旧数字。
 - 前身仓 `D:\大创参考\_agent_export`（git.xmu）已转档案：与 origin/fix 同步停
