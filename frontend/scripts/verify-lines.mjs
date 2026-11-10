@@ -187,6 +187,15 @@ function printDiag(scene, out) {
   return { ll: out.ll.length, ln: out.ln.length, enLong: lh.length, enNormal: normal.length, enText: textHits.length, col: out.col.length }
 }
 
+/** P2b 治理后转正(施工单 20261110 §五):① label×label ② label×node ④ 跨列非预期共线
+ * 三项转正为硬断言(非零 FAIL 阻塞门禁);③ edge×node 长线压卡=拍板保留形态、非长线穿卡
+ * 归 P2a 端口分配,均不设 0 目标,保持 [diag] 只读数。 */
+function assertDiag(scene, out) {
+  ok(out.ll.length === 0, `${scene} ① label×label 碰撞 = 0(转正)`)
+  ok(out.ln.length === 0, `${scene} ② label×node 碰撞 = 0(转正)`)
+  ok(out.col.length === 0, `${scene} ④ 跨列边非预期共线对 = 0(转正)`)
+}
+
 async function assertAll(page, { expectedEdges, labelPrefix }) {
   // 1 起笔水平率 = 100%(d 解析全在 node 侧——$$eval 浏览器上下文不可见 node 函数)
   const ds = await page.$$eval('.react-flow__edge path.react-flow__edge-path', els => els.map(p => p.getAttribute('d')))
@@ -284,14 +293,18 @@ try {
   await page.waitForSelector('.react-flow__edge', { timeout: 30000 })
   await sleep(800)   // fitView 动画落定
   await assertAll(page, { expectedEdges: 40, labelPrefix: 'demo' })
-  diagLog.push({ scene: 'demo', n: printDiag('demo', diagCompute(await collectScene(page), demoMeta)) })
+  const demoDiag = diagCompute(await collectScene(page), demoMeta)
+  diagLog.push({ scene: 'demo', n: printDiag('demo', demoDiag) })
+  assertDiag('demo', demoDiag)
 
   // 分道大样:开启「同源边」开关,ev→ev 同列折返边 ×4 入场(连前提 ×1 = 5 条折返边,
   // 分道表 4 道全启用)——这是 F2 的真考验场
   await page.locator('label.chain-check', { hasText: '同源边' }).locator('input').check()
   await sleep(500)
   await assertAll(page, { expectedEdges: 44, labelPrefix: 'demo+同源' })
-  diagLog.push({ scene: 'demo+同源', n: printDiag('demo+同源', diagCompute(await collectScene(page), demoMeta)) })
+  const demoSR = diagCompute(await collectScene(page), demoMeta)
+  diagLog.push({ scene: 'demo+同源', n: printDiag('demo+同源', demoSR) })
+  assertDiag('demo+同源', demoSR)
   await page.locator('label.chain-check', { hasText: '同源边' }).locator('input').uncheck()
   await sleep(400)
 
@@ -340,7 +353,9 @@ try {
     await sleep(800)
     await assertAll(page, { expectedEdges: 41, labelPrefix: '忻州r1' })
     const xzMeta = buildEdgeMeta(JSON.parse(readFileSync(XINZHOU, 'utf8')))
-    diagLog.push({ scene: '忻州r1', n: printDiag('忻州r1', diagCompute(await collectScene(page), xzMeta)) })
+    const xzDiag = diagCompute(await collectScene(page), xzMeta)
+    diagLog.push({ scene: '忻州r1', n: printDiag('忻州r1', xzDiag) })
+    assertDiag('忻州r1', xzDiag)
   }
 
   await browser.close()
@@ -349,7 +364,7 @@ try {
     console.log('\n[diag] P0 基线汇总(四指标;①lab×lab ②lab×node ③穿卡:长线/非长线/压文字 ④跨列共线对)')
     for (const { scene, n } of diagLog)
       console.log(`  ${scene}\t① ${n.ll}\t② ${n.ln}\t③ ${n.enLong}/${n.enNormal}/${n.enText}\t④ ${n.col}`)
-    console.log('  (P0 阶段 diag 非零不阻塞门禁;退出码只由五断言决定)')
+    console.log('  (①②④ 已转正硬断言;③ 长线压卡拍板保留/非长线穿卡归 P2a,保持只读数)')
   }
   console.log(failures === 0 ? '\n全部通过' : `\n${failures} 项失败`)
 } finally {

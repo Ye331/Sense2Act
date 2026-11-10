@@ -6,18 +6,20 @@ import { labelPlacement } from './labelLayout'
 
 export const LANES: LaneId[] = ['source', 'fact', 'verification', 'reasoning', 'conclusion']
 
-const COL_W = 300
 const HEAD_H = 64
 // 各泳道行距(节点卡高不一,按泳道取保守值防重叠)
 const ROW_H: Record<LaneId, number> = { source: 170, fact: 150, verification: 132, reasoning: 190, conclusion: 210 }
 
-// ── 线条修正(方案 20261110 §F2)─────────────────────────────
-// 列间通道 = 卡右缘(col*300+278)到邻列卡左缘(col*300+322),空隙 44px;
-// 通道中心距卡右缘 22px((COL_W-卡宽 256)/2),ChainRelEdge 折返竖缝以此为基准。
-export const TURN_INSET = 22
-// 同列短边(前提/同源共据)循环映射的分道偏移表:竖缝落 [282,318] 通道内
-// (不进任何卡片),相邻道距 12px,容 4 道;>4 条循环复用(确定性)
-export const LANE_OFFSET_TABLE = [-18, -6, 6, 18]
+// ── P2b 动态车道与列间距(施工单 20261110 §三.P2b)────────────
+// 卡宽(chain.css .chain-card width=256)与节点左缘相对列起点偏移(单一来源)
+export const CARD_W = 256
+const NODE_PAD_X = 22
+const CARD_RIGHT = NODE_PAD_X + CARD_W   // 278 = 卡右缘相对列起点
+const MIN_GAP = 300                      // 最小列间距(现状 300 → 最小中缝 44)
+const LANE_STEP = 12                     // 车道间距(相邻车道竖缝 x 距)
+const LANE_PAD = 6                       // 通道起点到首车道偏移;n 车道占用宽 = 12n+12
+// 各泳道卡高估算(实测 avg/max 之间,偏保守覆盖真实卡高;锚点 y 与标签碰撞矩形同值)
+export const CARD_H: Record<LaneId, number> = { source: 96, fact: 80, verification: 80, reasoning: 82, conclusion: 52 }
 
 /** 自定义节点携带的数据(xyflow 要求 Record<string, unknown>) */
 export interface ChainNodeData extends Record<string, unknown> {
@@ -112,7 +114,7 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     }
   }
 
-  // 泳道头(不可选中/拖动,zIndex 底)+ 节点:坐标在 barycenter 排序后统一回填
+  // 节点占位(坐标在分道 + 列前缀和之后统一回填)
   const nodes: Node<ChainNodeData>[] = visible.map(n => ({
     id: n.id,
     type: n.type,
@@ -121,24 +123,6 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     draggable: false,
   }))
   const nodeById = new Map(nodes.map(n => [n.id, n]))
-  for (const lane of LANES) {
-    const col = LANES.indexOf(lane)
-    laneOrder[lane].forEach((id, i) => {
-      const n = nodeById.get(id)
-      if (n) n.position = { x: col * COL_W + 22, y: HEAD_H + 28 + i * ROW_H[lane] }
-    })
-  }
-  const laneHeads: Node<ChainNodeData>[] = payload.layers
-    .filter(l => !opts.hiddenLanes.has(l.id))
-    .map(l => ({
-      id: `head:${l.id}`,
-      type: 'laneHeader' as const,
-      position: { x: LANES.indexOf(l.id) * COL_W + 22, y: 0 },
-      data: { chain: { id: `head:${l.id}`, type: l.id, label: l.label, status: '', position_hint: '', collapsed: false, provenance_ids: [], detail_ref: '', num: '', lineage_root: '', sub_type: '' }, description: l.description },
-      draggable: false,
-      selectable: false,
-      deletable: false,
-    }))
 
   // 裁边计数(显式注记,不静默——方案 §五 "永远显示省略数量"):
   // 先按同源开关裁,再按两端可见裁;两段各记各的数
@@ -150,43 +134,90 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   const visibleFinal = afterSameRoot.filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
   const clippedByLane = afterSameRoot.length - visibleFinal.length
 
-  // F2 同列边分道(线条修正方案 20261110 §F2):source/target 同泳道的短边折返时
-  // 共用源卡右缘通道,竖缝依次错开,互不重叠、不进卡片。分组=(源泳道,目标泳道),
-  // 组内按边 id 排序后贪心分道——行位区间与已分道边不相交的复用同道(视觉无叠),
-  // 相交才占新道;4 道全占用时按已分数循环兜底(确定性:id 序+固定表)。
-  const sameLaneGroups = new Map<string, Array<{ id: string; source: string; target: string }>>()
-  for (const e of visibleFinal) {
-    const st = byId.get(e.source)?.type
-    const tt = byId.get(e.target)?.type
-    if (st && tt && st === tt) {
-      const key = `${st}|${tt}`
-      const list = sameLaneGroups.get(key) ?? []
-      list.push({ id: e.id, source: e.source, target: e.target })
-      sameLaneGroups.set(key, list)
-    }
-  }
-  const laneY = (nodeId: string, lane: string): [number, number] | null => {
+  // P2b 动态车道(施工单 §三.P2b):竖缝 x 基准相同的边同组——span≤1(同列折返/相邻跨列)
+  // 竖缝落中缝 sLane,共用车道并驱动列间距;span≥2 长线竖缝在中点,按 (sLane,tLane) 分组
+  // 治多对一共线(穿卡仍保留拍板形态,不驱动列间距)。组内扫描线贪心车道不封顶。
+  const nodeAnchorY = (nodeId: string): number | null => {
+    const lane = byId.get(nodeId)?.type
     const pos = nodePos.get(nodeId)
-    if (pos === undefined) return null
-    const y = HEAD_H + 28 + pos * (ROW_H[lane as LaneId] ?? 150)
-    return [y, y]
+    if (!lane || pos === undefined) return null
+    // 锚点 y = 卡中点(左上角 + 卡高/2);用左上角会让跨列边(卡高不同)同行的 y 区间退化单点
+    return HEAD_H + 28 + pos * ROW_H[lane as LaneId] + CARD_H[lane as LaneId] / 2
   }
-  const laneOffsetIdxById = new Map<string, number>()
-  for (const [key, list] of sameLaneGroups) {
-    const lane = key.split('|')[0]
-    const slots: Array<Array<[number, number]>> = LANE_OFFSET_TABLE.map(() => [])
-    let assigned = 0
-    for (const e of [...list].sort((a, b) => a.id.localeCompare(b.id))) {
-      const sY = laneY(e.source, lane)
-      const tY = laneY(e.target, lane)
-      if (!sY || !tY) continue
-      const y0 = Math.min(sY[0], tY[0])
-      const y1 = Math.max(sY[1], tY[1])
-      let idx = slots.findIndex(slot => !slot.some(([a0, a1]) => a0 <= y1 && y0 <= a1))
-      if (idx < 0) idx = assigned % LANE_OFFSET_TABLE.length
-      assigned++
-      slots[idx].push([y0, y1])
-      laneOffsetIdxById.set(e.id, idx)
+  const laneGroups = new Map<string, Array<{ id: string; y0: number; y1: number }>>()
+  for (const e of visibleFinal) {
+    const sType = byId.get(e.source)?.type
+    const tType = byId.get(e.target)?.type
+    const sLane = sType ? LANES.indexOf(sType) : -1
+    const tLane = tType ? LANES.indexOf(tType) : -1
+    if (sLane < 0 || tLane < sLane) continue
+    const sY = nodeAnchorY(e.source)
+    const tY = nodeAnchorY(e.target)
+    if (sY == null || tY == null) continue
+    const key = (tLane - sLane <= 1 ? `seam:${sLane}` : `long:${sLane}:${tLane}`)
+    const list = laneGroups.get(key) ?? []
+    list.push({ id: e.id, y0: Math.min(sY, tY), y1: Math.max(sY, tY) })
+    laneGroups.set(key, list)
+  }
+  const laneIdxById = new Map<string, number>()
+  const laneCounts: number[] = LANES.map(() => 0)
+  for (const [key, rawList] of laneGroups) {
+    // 按 y0 升序(id 兜底)确定性排序,扫描线贪心车道最优
+    const list = [...rawList].sort((a, b) => a.y0 - b.y0 || a.id.localeCompare(b.id))
+    const ends: number[] = []
+    for (const e of list) {
+      let lane = ends.findIndex(end => end <= e.y0)
+      if (lane < 0) { lane = ends.length; ends.push(0) }
+      ends[lane] = Math.max(ends[lane], e.y1)   // 必须 max 更新(直赋会让短边缩短占用记录致误复用)
+      laneIdxById.set(e.id, lane)
+    }
+    if (key.startsWith('seam:')) laneCounts[Number(key.slice(5))] = ends.length
+  }
+
+  // P2b 列间距容量驱动:列 x 改前缀和,列间距 = max(300, 卡宽 + 通道容量),
+  // 通道容量 = 12×车道数 + 12(车道需求来自 source 列右缘通道,即中缝 k)。
+  const colX: number[] = [0]
+  for (let k = 0; k < LANES.length - 1; k++) {
+    const capacity = LANE_STEP * laneCounts[k] + LANE_PAD * 2
+    colX.push(colX[k] + Math.max(MIN_GAP, CARD_W + capacity))
+  }
+
+  // 回填节点坐标 + 泳道头(列 x 前缀和确定后)
+  for (const lane of LANES) {
+    const col = LANES.indexOf(lane)
+    laneOrder[lane].forEach((id, i) => {
+      const n = nodeById.get(id)
+      if (n) n.position = { x: colX[col] + NODE_PAD_X, y: HEAD_H + 28 + i * ROW_H[lane] }
+    })
+  }
+  const laneHeads: Node<ChainNodeData>[] = payload.layers
+    .filter(l => !opts.hiddenLanes.has(l.id))
+    .map(l => ({
+      id: `head:${l.id}`,
+      type: 'laneHeader' as const,
+      position: { x: colX[LANES.indexOf(l.id)] + NODE_PAD_X, y: 0 },
+      data: { chain: { id: `head:${l.id}`, type: l.id, label: l.label, status: '', position_hint: '', collapsed: false, provenance_ids: [], detail_ref: '', num: '', lineage_root: '', sub_type: '' }, description: l.description },
+      draggable: false,
+      selectable: false,
+      deletable: false,
+    }))
+
+  // 每条边竖缝绝对 x:span≤1 = 中缝起点(卡右缘)+6+车道×12;长线 = 中点 + 车道×12
+  // (治多对一共线,竖缝仍穿中间列卡区,保留拍板压卡形态)
+  const xTurnById = new Map<string, number>()
+  for (const e of visibleFinal) {
+    const sType = byId.get(e.source)?.type
+    const tType = byId.get(e.target)?.type
+    const sLane = sType ? LANES.indexOf(sType) : -1
+    const tLane = tType ? LANES.indexOf(tType) : -1
+    if (sLane < 0 || tLane < sLane) continue
+    const lane = laneIdxById.get(e.id) ?? 0
+    if (tLane - sLane >= 2) {
+      const sNode = nodeById.get(e.source)
+      const tNode = nodeById.get(e.target)
+      if (sNode && tNode) xTurnById.set(e.id, (sNode.position.x + CARD_W + tNode.position.x) / 2 + lane * LANE_STEP)
+    } else {
+      xTurnById.set(e.id, colX[sLane] + CARD_RIGHT + LANE_PAD + lane * LANE_STEP)
     }
   }
 
@@ -201,7 +232,7 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   const labelPl = labelPlacement(visibleFinal.map(e => ({
     id: e.id, source: e.source, target: e.target,
     relation: e.relation_type, weak: !STRONG_RELATIONS.has(e.relation_type),
-    laneOffsetIdx: laneOffsetIdxById.get(e.id),
+    xTurn: xTurnById.get(e.id),
   })), nodeGeom)
   const edges: Edge[] = visibleFinal.map(e => {
     const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
@@ -232,7 +263,8 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
         labelConflict: labelPl.conflicts.includes(e.id),
         labelOn: false,
         dim: !!dim,
-        laneOffsetIdx: laneOffsetIdxById.get(e.id),
+        xTurn: xTurnById.get(e.id),
+        laneIdx: laneIdxById.get(e.id),
         longHaul,
         detailRef: e.ruling_ids[0] ? `ruling:${e.ruling_ids[0]}` : '',
         evidenceIds: e.evidence_ids,
@@ -317,23 +349,23 @@ export type Pt = [number, number]
 const CORNER_R = 8
 
 /**
- * 折线几何唯一来源:源点 → 水平至竖折缝 → 竖折 → 水平至目标点。
- * - 常规(target.x > source.x):竖缝在两列中缝 midX(+offset);
- * - 同列折返(target.x <= source.x,前提/同源等短边):竖缝右置进源卡与邻列卡
- *   之间的列间通道(基准 = source.x + TURN_INSET,offset 来自分道表),不进任何卡片;
+ * 折线几何唯一来源:源点 → 水平至竖缝 → 竖折 → 水平至目标点。
+ * 竖缝绝对 x 由调用方传入(xTurn,chainLayout 构图时按车道定位或长线中点算好),
+ * 本函数只拼折线不裁决车道(点序列唯一来源不变,标签参数化与 path 同源)。
+ * - 缺省回落(防御,正常路径不触发):跨列 (sx+tx)/2,折返 sx+22(旧中缝半宽);
  * - 水平(source.y === target.y):两点直线,无拐角。
- * 返回 points = 无圆角折线几何点(标签参数化与 path 同源);path 为带圆角段
+ * 返回 points = 无圆角折线几何点;path 为带圆角段
  * (二次贝塞尔 Q 近似,半径 min(CORNER_R, 相邻半段长))的 d 字符串。
  */
 export function buildRelPath(
   sx: number, sy: number, _sourcePosition: Position,
   tx: number, ty: number, _targetPosition: Position,
-  offset = 0,
+  xTurn?: number,
 ): { path: string; points: Pt[] } {
-  const xTurn = tx > sx ? (sx + tx) / 2 + offset : sx + TURN_INSET + offset
+  const turn = xTurn ?? (tx > sx ? (sx + tx) / 2 : sx + (MIN_GAP - CARD_W) / 2)
   const points: Pt[] = sy === ty
     ? [[sx, sy], [tx, ty]]
-    : [[sx, sy], [xTurn, sy], [xTurn, ty], [tx, ty]]
+    : [[sx, sy], [turn, sy], [turn, ty], [tx, ty]]
   return { path: roundedPathD(points), points }
 }
 

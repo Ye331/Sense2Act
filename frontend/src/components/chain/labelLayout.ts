@@ -7,14 +7,10 @@
 // 标签沿线移动),dy 恒 0;贴线由 ChainRelEdge 用真实 points + pointAt(t) 保证。
 // 避让决策用估算卡高(偏保守覆盖真实卡),判定「不压卡」是安全的(估算矩形 ⊇ 真实卡)。
 
-import { buildRelPath, pointAt, LANE_OFFSET_TABLE } from './chainLayout'
+import { buildRelPath, pointAt, CARD_W, CARD_H } from './chainLayout'
 import type { Pt } from './chainLayout'
 import { Position } from '@xyflow/react'
 import type { LaneId } from '../../types/chainWeb'
-
-const CARD_W = 256
-// 各泳道卡高估算(实测 avg/max 之间,偏保守覆盖真实卡高;折线中心与碰撞矩形同值)
-const CARD_H: Record<LaneId, number> = { source: 96, fact: 80, verification: 80, reasoning: 82, conclusion: 52 }
 const LABEL_H = 16        // 实测 .chain-rel-label offsetHeight
 const LABEL_PAD = 14      // padding 0 6px×2 + border 1px×2
 // 强语义优先级:反证 > 直接证明 > 时效更新;弱语义(印证/佐证/传导/前提)排其后(=3)
@@ -22,7 +18,7 @@ const STRONG_PRIORITY: Record<string, number> = { '反证': 0, '直接证明': 1
 
 export interface LabelPos { t: number; dy: number }
 export interface LabelPlacement { pos: Map<string, LabelPos>; conflicts: string[] }
-export interface LabelEdge { id: string; source: string; target: string; relation: string; weak: boolean; laneOffsetIdx?: number }
+export interface LabelEdge { id: string; source: string; target: string; relation: string; weak: boolean; xTurn?: number }
 export interface NodeGeom { x: number; y: number; lane: LaneId }
 
 /** 标签宽:实测校准——直接证明(4字)=58 / 反证(2字)=36,即 字数×11 + 14(padding+border) */
@@ -81,8 +77,7 @@ export function labelPlacement(
     if (!s || !t) return null
     const sx = s.x + CARD_W, sy = s.y + CARD_H[s.lane] / 2
     const tx = t.x, ty = t.y + CARD_H[t.lane] / 2
-    const offset = e.laneOffsetIdx !== undefined ? LANE_OFFSET_TABLE[e.laneOffsetIdx % LANE_OFFSET_TABLE.length] : 0
-    const { points } = buildRelPath(sx, sy, Position.Right, tx, ty, Position.Left, offset)
+    const { points } = buildRelPath(sx, sy, Position.Right, tx, ty, Position.Left, e.xTurn)
     const priority = STRONG_PRIORITY[e.relation] ?? 3
     return { id: e.id, relation: e.relation, weak: e.weak, priority, points, ts: candidateTs(points), w: labelWidth(e.relation) }
   }).filter((g): g is NonNullable<typeof g> => g !== null)
