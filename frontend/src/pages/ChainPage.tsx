@@ -30,6 +30,7 @@ export function ChainPage() {
   const [statusFilter, setStatusFilter] = useState('')
   const [query, setQuery] = useState('')
   const [hideCollapsed, setHideCollapsed] = useState(false)
+  const [showSameRoot, setShowSameRoot] = useState(false)
   const [omissionsOpen, setOmissionsOpen] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -69,7 +70,7 @@ export function ChainPage() {
 
   const view = useMemo(() => {
     if (!payload) return null
-    const g = buildChainGraph(payload, { hiddenLanes, statusFilter, query, hideCollapsed })
+    const g = buildChainGraph(payload, { hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot })
     let keep: { nodes: Set<string>; edges: Set<string> } | null = null
     if (focusId) keep = (onlyPath || g.byId.get(focusId)?.type === 'conclusion') ? upstreamClosure(g, focusId) : neighborhood(g, focusId)
     const nodes = g.nodes.map((n): Node<ChainNodeData> => {
@@ -82,7 +83,7 @@ export function ChainPage() {
       return inKeep ? e : { ...e, style: { ...e.style, opacity: 0.12 }, labelStyle: { ...e.labelStyle, fill: 'transparent' }, labelBgStyle: { ...e.labelBgStyle, fillOpacity: 0 } }
     })
     return { nodes, edges }
-  }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, focusId, onlyPath])
+  }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot, focusId, onlyPath])
 
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
     if (node.id.startsWith('head:')) return
@@ -125,6 +126,7 @@ export function ChainPage() {
         <input className="chain-search" placeholder="搜命题/证据/编号…" value={query} onChange={e => setQuery(e.target.value)} aria-label="搜索" />
         <label className="chain-check"><input type="checkbox" checked={hideCollapsed} onChange={e => setHideCollapsed(e.target.checked)} />隐藏折叠件</label>
         <label className="chain-check" title="点选节点后只保留该节点的完整支撑/拆台路径,其余淡化"><input type="checkbox" checked={onlyPath} onChange={e => setOnlyPath(e.target.checked)} />只看路径</label>
+        <label className="chain-check" title="「同源共据」是同根转载的折算注记(十家转载=一根),不是推理关系;默认隐藏降噪"><input type="checkbox" checked={showSameRoot} onChange={e => setShowSameRoot(e.target.checked)} />同源边</label>
         <button className="button" onClick={() => fileInput.current?.click()}><Icon name="file" size={14}/>换一份数据</button>
       </div>
     </div>

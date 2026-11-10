@@ -23,7 +23,12 @@ export interface ChainViewOptions {
   query: string
   /** true = 折叠节点也隐藏 */
   hideCollapsed: boolean
+  /** true = 显示「同源共据」边(转载折算注记,默认隐藏=降噪大头) */
+  showSameRoot: boolean
 }
+
+/** 强语义边:标签常显(直接证明/反证/时效更新=会改变结论的信号) */
+const STRONG_RELATIONS = new Set(['直接证明', '反证', '时效更新'])
 
 /** 筛选只改视图不删 JSON 材料(方案 §3.4) */
 function passesFilter(n: ChainWebNode, o: ChainViewOptions, haystack: string): boolean {
@@ -96,18 +101,23 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
 
   const edges: Edge[] = payload.edges
     .filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
+    .filter(e => opts.showSameRoot || e.relation_type !== '同源共据')
     .map(e => {
       const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
       const dim = byId.get(e.source)?.collapsed || byId.get(e.target)?.collapsed
+      // 标签降噪:强语义边常显;弱语义边 className=edge-weak(hover 才浮现,CSS);
+      // 标签文字/背景描边染色=边色——颜色即归属
+      const weak = !STRONG_RELATIONS.has(e.relation_type)
       return {
         id: e.id,
         source: e.source,
         target: e.target,
         type: 'smoothstep' as const,
         label: e.relation_type,
+        className: weak ? 'edge-weak' : undefined,
         style: { stroke: rs.stroke, strokeWidth: rs.strokeWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : undefined },
-        labelStyle: { fill: 'var(--s2-text)', fontSize: 11, fontWeight: 500 },
-        labelBgStyle: { fill: 'var(--s2-surface)', fillOpacity: 0.94 },
+        labelStyle: { fill: rs.stroke, fontSize: 11, fontWeight: 600 },
+        labelBgStyle: { fill: 'var(--s2-surface)', fillOpacity: 0.95, stroke: rs.stroke, strokeWidth: 1 },
         labelBgPadding: [5, 2] as [number, number],
         labelBgBorderRadius: 3,
         markerEnd: { type: 'arrowclosed' as const, color: rs.stroke },
