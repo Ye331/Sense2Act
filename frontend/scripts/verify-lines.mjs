@@ -8,8 +8,11 @@
 //   3 折返边竖缝不挤(同列边分道:任意两折返边竖缝 x 距 ≥12px 或 y 区间不相交)
 //   4 标签贴合(标签中心到全部边折线最近距离 <8px)
 //   5 hover 邻域(hover 边加粗 +0.8,邻边 opacity=0.45,无关边保持原样)
+// P0 布局诊断器(施工单 20261110 §三.P0):四指标 [diag] 读数,只测不治,
+//   非零不阻塞门禁(治理批后逐项转正硬断言),读数回填施工单 §七 作 P1/P2 对照基线。
 // 用法:npm run verify:lines [-- --xinzhou <path-to-xinzhou.web.json>]
 import { spawn } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { chromium } from 'playwright-core'
@@ -47,6 +50,143 @@ function vSegs(pts) {
 }
 function rectsOverlap(a0, a1, b0, b1) { return Math.min(a1, b1) - Math.max(a0, b0) > 1 }
 
+// ── P0 布局诊断器(施工单 20261110 §三.P0)──────────────────
+// 四指标,全部 [diag] 前缀只读数,P0 阶段允许非零、不阻塞门禁:
+//   ① label×label 碰撞对(常显标签 rect 两两相交,目标 0)
+//   ② label×node 碰撞(标签 rect × 节点卡 rect,目标 0)
+//   ③ edge×node 穿卡(边折线段 × 卡 rect;单列 zIndex=1 长线压卡子集及压住的
+//     data-node-id 清单+是否压住文字区——长线穿行=11-10 拍板保留形态,读数供复议;
+//     非长线边穿卡设计上应为 0,非零=新病灶)
+//   ④ 跨列边非预期共线(竖缝 x 距<2px 且 y 区间相交的跨列边对;同源共据=合法共轨
+//     豁免;同列折返边拥挤已由断言③ ≥12px 硬盖,此处只管跨列)
+// 几何口径:与断言同源——parsePathD 解 d、getScreenCTM 转屏幕坐标后与
+// getBoundingClientRect 同系可比;Q 圆角在 d 中仅存控制点(终点被后继 L 覆盖),
+// 拐角近似偏差 ≤8px,诊断精度足够(勿为此改共享 parsePathD,会扰动断言③基线)。
+const CARD_INSET = 2   // 卡 rect 内缩(px):Handle 锚在卡缘,贴边触点不算穿卡
+
+/** 二维矩形相交(重叠 >1px 才算,吸掉发丝级贴边) */
+function rectsHit2D(a, b) {
+  return Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 1 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 1
+}
+/** 线段与矩形相交(Liang-Barsky 参数裁剪;rect=[left,top,right,bottom]) */
+function segHitsRect(x1, y1, x2, y2, r) {
+  let t0 = 0, t1 = 1
+  const dx = x2 - x1, dy = y2 - y1
+  const sides = [[-dx, x1 - r[0]], [dx, r[2] - x1], [-dy, y1 - r[1]], [dy, r[3] - y1]]
+  for (const [p, q] of sides) {
+    if (p === 0) { if (q < 0) return false; continue }
+    const t = q / p
+    if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t }
+    else { if (t < t0) return false; if (t < t1) t1 = t }
+  }
+  return true
+}
+
+/** 一次抓齐场景原始数据(浏览器侧只取原始值,node 侧解析——$$eval 上下文隔离,实测坑) */
+async function collectScene(page) {
+  const edges = await page.$$eval('.react-flow__edge', els => els.map(el => {
+    const p = el.querySelector('path.react-flow__edge-path')
+    const ctm = p?.ownerSVGElement?.getScreenCTM()
+    return {
+      id: el.getAttribute('data-id'),
+      z: el.closest('svg')?.style.zIndex || '',
+      opacity: p?.style.opacity || '',
+      d: p?.getAttribute('d') ?? '',
+      ctm: ctm ? { a: ctm.a, b: ctm.b, c: ctm.c, d: ctm.d, e: ctm.e, f: ctm.f } : null,
+    }
+  }))
+  const cards = await page.$$eval('.chain-card', els => els.map(el => {
+    const r = el.getBoundingClientRect()
+    // 文字区=卡内文本块行盒(标题/结论行/票型/脚注/徽章行),压住行盒≈压住文字
+    const texts = [...el.querySelectorAll('.chain-card-title,.chain-verdict,.chain-count-row,.chain-foot,.chain-meta-row')]
+      .map(t => { const b = t.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom] })
+    return { id: el.getAttribute('data-node-id'), rect: [r.left, r.top, r.right, r.bottom], texts }
+  }))
+  const labels = await page.$$eval('.chain-rel-label', els => els.map(el => {
+    const r = el.getBoundingClientRect()
+    return { text: el.textContent ?? '', rect: [r.left, r.top, r.right, r.bottom] }
+  }))
+  return { edges, cards, labels }
+}
+
+/** payload → edgeId → {关系词, 源/目标泳道}(指标④判跨列+同源共据豁免用) */
+function buildEdgeMeta(payload) {
+  const laneOf = new Map(payload.nodes.map(n => [n.id, n.type]))
+  return new Map(payload.edges.map(e => [e.id, { rel: e.relation_type, s: laneOf.get(e.source) ?? '', t: laneOf.get(e.target) ?? '' }]))
+}
+
+function diagCompute(raw, edgeMeta) {
+  const toScreen = (x, y, m) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]
+  const geoms = raw.edges
+    .filter(e => !e.opacity || Number(e.opacity) > 0.05)
+    .map(e => ({ id: e.id, z: e.z, pts: e.ctm ? parsePathD(e.d).map(([x, y]) => toScreen(x, y, e.ctm)) : [] }))
+  const out = { nLabels: raw.labels.length, ll: [], ln: [], en: [], col: [] }
+  // ① label×label
+  for (let i = 0; i < raw.labels.length; i++)
+    for (let j = i + 1; j < raw.labels.length; j++)
+      if (rectsHit2D(raw.labels[i].rect, raw.labels[j].rect)) out.ll.push([raw.labels[i].text, raw.labels[j].text])
+  // ② label×node
+  for (const lb of raw.labels)
+    for (const c of raw.cards)
+      if (rectsHit2D(lb.rect, c.rect)) out.ln.push([lb.text, c.id])
+  // ③ edge×node(命中某卡即记;记录段命中时顺查该卡文字区)
+  for (const g of geoms) {
+    const hitCards = []
+    for (const c of raw.cards) {
+      const r = [c.rect[0] + CARD_INSET, c.rect[1] + CARD_INSET, c.rect[2] - CARD_INSET, c.rect[3] - CARD_INSET]
+      let hit = false, hitText = false
+      for (let i = 1; i < g.pts.length; i++) {
+        if (segHitsRect(g.pts[i - 1][0], g.pts[i - 1][1], g.pts[i][0], g.pts[i][1], r)) {
+          hit = true
+          hitText = c.texts.some(t => segHitsRect(g.pts[i - 1][0], g.pts[i - 1][1], g.pts[i][0], g.pts[i][1], t))
+          break
+        }
+      }
+      if (hit) hitCards.push(hitText ? `${c.id}(文字)` : c.id)
+    }
+    if (hitCards.length) out.en.push({ id: g.id, z: g.z, cards: hitCards })
+  }
+  // ④ 跨列边非预期共线(每边竖缝取 y 区间并集——Q 伪段按 x 合并,同断言③口径)
+  const seams = geoms
+    .filter(g => { const m = edgeMeta.get(g.id); return m && m.s && m.t && m.s !== m.t && m.rel !== '同源共据' })
+    .map(g => {
+      const byX = new Map()
+      for (const [x, y0, y1] of vSegs(g.pts)) {
+        const k = x.toFixed(1)
+        const prev = byX.get(k)
+        byX.set(k, prev ? [x, Math.min(prev[1], y0), Math.max(prev[2], y1)] : [x, y0, y1])
+      }
+      return { id: g.id, vs: [...byX.values()] }
+    })
+  for (let i = 0; i < seams.length; i++)
+    for (let j = i + 1; j < seams.length; j++)
+      for (const [xa, ya0, ya1] of seams[i].vs)
+        for (const [xb, yb0, yb1] of seams[j].vs)
+          if (Math.abs(xa - xb) < 2 && rectsOverlap(ya0, ya1, yb0, yb1))
+            out.col.push({ a: seams[i].id, b: seams[j].id, x: (xa + xb) / 2, y: [Math.max(ya0, yb0), Math.min(ya1, yb1)] })
+  return out
+}
+
+function printDiag(scene, out) {
+  const lh = out.en.filter(e => e.z === '1')
+  const normal = out.en.filter(e => e.z !== '1')
+  const textHits = lh.filter(e => e.cards.some(c => c.endsWith('(文字)')))
+  console.log(`[diag] ${scene} ─ P0 四指标(P0 只读数,非零不阻塞门禁)`)
+  console.log(`  ① label×label 碰撞对 ${out.ll.length} / 常显标签 ${out.nLabels} 个(目标 0)`)
+  for (const [a, b] of out.ll.slice(0, 20)) console.log(`     - 「${a}」×「${b}」`)
+  if (out.ll.length > 20) console.log(`     - …共 ${out.ll.length} 对`)
+  console.log(`  ② label×node 碰撞 ${out.ln.length}(目标 0)`)
+  for (const [t, id] of out.ln.slice(0, 20)) console.log(`     - 标签「${t}」× 卡 ${id}`)
+  if (out.ln.length > 20) console.log(`     - …共 ${out.ln.length} 处`)
+  console.log(`  ③ edge×node 穿卡 ${out.en.length} 条边 = 长线(z=1,拍板保留形态,供复议)${lh.length} + 非长线(设计应 0)${normal.length};其中压住文字区的长线 ${textHits.length} 条`)
+  for (const e of out.en.slice(0, 30)) console.log(`     - ${e.id}${e.z === '1' ? ' [长线]' : ' [!非长线穿卡]'} → ${e.cards.join(', ')}`)
+  if (out.en.length > 30) console.log(`     - …共 ${out.en.length} 条`)
+  console.log(`  ④ 跨列边非预期共线对 ${out.col.length}(竖缝 x 距<2px 且 y 区间相交;同源共据豁免)`)
+  for (const c of out.col.slice(0, 20)) console.log(`     - ${c.a} × ${c.b} @x=${c.x.toFixed(0)} y重叠[${c.y[0].toFixed(0)},${c.y[1].toFixed(0)}]`)
+  if (out.col.length > 20) console.log(`     - …共 ${out.col.length} 对`)
+  return { ll: out.ll.length, ln: out.ln.length, enLong: lh.length, enNormal: normal.length, enText: textHits.length, col: out.col.length }
+}
+
 async function assertAll(page, { expectedEdges, labelPrefix }) {
   // 1 起笔水平率 = 100%(d 解析全在 node 侧——$$eval 浏览器上下文不可见 node 函数)
   const ds = await page.$$eval('.react-flow__edge path.react-flow__edge-path', els => els.map(p => p.getAttribute('d')))
@@ -73,7 +213,7 @@ async function assertAll(page, { expectedEdges, labelPrefix }) {
     for (const [x, y0, y1] of vSegs(pts)) {
       const k = x.toFixed(1)
       const prev = byX.get(k)
-      byX.set(k, prev ? [Math.min(prev[0], y0), Math.max(prev[1], y1)] : [y0, y1])
+      byX.set(k, prev ? [x, Math.min(prev[1], y0), Math.max(prev[2], y1)] : [x, y0, y1])
     }
     for (const v of byX.values()) turns.push(v)
   }
@@ -133,25 +273,31 @@ try {
 
   const browser = await chromium.launch({ channel: 'msedge', headless: true })
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
+  const diagLog = []
+
+  // demo 场 payload:诊断 meta(边→泳道/关系词)与 hover 步数据源共用,取一次
+  const payload = await fetch(`${BASE}/demo.web.json`).then(r => r.json())
+  const demoMeta = buildEdgeMeta(payload)
 
   // demo 基线:深链 ?src=./demo.web.json(同源 fetch,顺带回归深链通道)
   await page.goto(`${BASE}/chain.html?src=./demo.web.json`)
   await page.waitForSelector('.react-flow__edge', { timeout: 30000 })
   await sleep(800)   // fitView 动画落定
   await assertAll(page, { expectedEdges: 40, labelPrefix: 'demo' })
+  diagLog.push({ scene: 'demo', n: printDiag('demo', diagCompute(await collectScene(page), demoMeta)) })
 
   // 分道大样:开启「同源边」开关,ev→ev 同列折返边 ×4 入场(连前提 ×1 = 5 条折返边,
   // 分道表 4 道全启用)——这是 F2 的真考验场
   await page.locator('label.chain-check', { hasText: '同源边' }).locator('input').check()
   await sleep(500)
   await assertAll(page, { expectedEdges: 44, labelPrefix: 'demo+同源' })
+  diagLog.push({ scene: 'demo+同源', n: printDiag('demo+同源', diagCompute(await collectScene(page), demoMeta)) })
   await page.locator('label.chain-check', { hasText: '同源边' }).locator('input').uncheck()
   await sleep(400)
 
   // 5 hover 邻域:取一条「印证」边(弱语义,邻域/加粗/标签联动全覆盖)。
   // 触发用派发 mouseover(React 合成 onMouseEnter=委托 over/out 模拟)——不用真实
   // mouse.move:长线 interaction 捕获带宽 20px 且 z=1 压节点,几何落点会被抢(实测坑)
-  const payload = await fetch(`${BASE}/demo.web.json`).then(r => r.json())
   const hoverEdge = payload.edges.find(e => e.relation_type === '印证') ?? payload.edges[0]
   const before = await page.$eval(`.react-flow__edge[data-id="${hoverEdge.id}"] path.react-flow__edge-path`, p => ({
     w: Number(p.style.strokeWidth || 0), o: p.style.opacity || '',
@@ -193,9 +339,18 @@ try {
     await page.waitForSelector('.react-flow__edge', { timeout: 30000 })
     await sleep(800)
     await assertAll(page, { expectedEdges: 41, labelPrefix: '忻州r1' })
+    const xzMeta = buildEdgeMeta(JSON.parse(readFileSync(XINZHOU, 'utf8')))
+    diagLog.push({ scene: '忻州r1', n: printDiag('忻州r1', diagCompute(await collectScene(page), xzMeta)) })
   }
 
   await browser.close()
+  // P0 基线汇总(读数供施工单 §七 回填;治理批后①②④转正硬断言,③长线子集另拍板)
+  if (diagLog.length) {
+    console.log('\n[diag] P0 基线汇总(四指标;①lab×lab ②lab×node ③穿卡:长线/非长线/压文字 ④跨列共线对)')
+    for (const { scene, n } of diagLog)
+      console.log(`  ${scene}\t① ${n.ll}\t② ${n.ln}\t③ ${n.enLong}/${n.enNormal}/${n.enText}\t④ ${n.col}`)
+    console.log('  (P0 阶段 diag 非零不阻塞门禁;退出码只由五断言决定)')
+  }
   console.log(failures === 0 ? '\n全部通过' : `\n${failures} 项失败`)
 } finally {
   server.kill()
