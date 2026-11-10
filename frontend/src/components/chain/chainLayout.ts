@@ -1,7 +1,7 @@
 // 五泳道确定性布局:position_hint('泳道:三位序号')→ xyflow 坐标。
 // 同输入同输出;折叠节点照常占位(视觉淡化),不用力导向随机布局。
 import type { Edge, Node, Position } from '@xyflow/react'
-import type { ChainWebPayload, ChainWebNode, LaneId } from '../../types/chainWeb'
+import type { ChainWebPayload, ChainWebNode, ChainWebEdge, LaneId } from '../../types/chainWeb'
 import { labelPlacement } from './labelLayout'
 
 export const LANES: LaneId[] = ['source', 'fact', 'verification', 'reasoning', 'conclusion']
@@ -21,9 +21,30 @@ const LANE_PAD = 6                       // 通道起点到首车道偏移;n 车
 // 各泳道卡高估算(实测 avg/max 之间,偏保守覆盖真实卡高;锚点 y 与标签碰撞矩形同值)
 export const CARD_H: Record<LaneId, number> = { source: 96, fact: 80, verification: 80, reasoning: 82, conclusion: 52 }
 
+// ── P2a 节点端口分配(施工单 20261110 §三.P2a;拍板=溢出扇出)────────────
+// 同节点出/入边按(对端行位 y, edgeId)确定性排序分端口。间距 = max(PORT_MIN_GAP,
+// 卡高估算/(n+1)):低度数在卡内自然展开,高度数(实测忻州 E2 出度 15 / h2 入度 9,
+// 卡内均分仅 6~7px)均匀扇出、溢出到行距空白(Handle 不可见,行距 132~210px 充足)。
+// 下限取 13px 留 DOM 实测浮点余量,保「相邻锚点 ≥12px」恒真。
+export const PORT_MIN_GAP = 13
+
+/** 端口 Handle top 表(px,相对卡顶,基准=估算卡高中点):n=1 → [CARD_H/2]。
+ *  锚点故意用估算中点而非真实中点:真实卡高内容决定、JS 不可知,若锚真实中点,
+ *  真实折线与避让引擎的估算折线差 ≤11px(忻州 source est 96/实 118),标签避让
+ *  判定会「估算 clear/实撞」;锚估算中点后渲染几何 ≡ 布局模型几何,判定精确。 */
+function portTops(n: number, lane: LaneId): number[] {
+  const gap = Math.max(PORT_MIN_GAP, CARD_H[lane] / (n + 1))
+  return Array.from({ length: n }, (_, i) => CARD_H[lane] / 2 + (i - (n - 1) / 2) * gap)
+}
+
+/** 节点三组端口 Handle top(px,相对卡顶,ChainCard 据此渲染多 Handle) */
+export interface NodePorts { out: number[]; in: number[]; rin: number[] }
+
 /** 自定义节点携带的数据(xyflow 要求 Record<string, unknown>) */
 export interface ChainNodeData extends Record<string, unknown> {
   chain: ChainWebNode
+  /** P2a 端口偏移(泳道头等无 Handle 节点不携带) */
+  ports?: NodePorts
 }
 
 export interface ChainViewOptions {
@@ -134,16 +155,68 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   const visibleFinal = afterSameRoot.filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
   const clippedByLane = afterSameRoot.length - visibleFinal.length
 
-  // P2b 动态车道(施工单 §三.P2b):竖缝 x 基准相同的边同组——span≤1(同列折返/相邻跨列)
-  // 竖缝落中缝 sLane,共用车道并驱动列间距;span≥2 长线竖缝在中点,按 (sLane,tLane) 分组
-  // 治多对一共线(穿卡仍保留拍板形态,不驱动列间距)。组内扫描线贪心车道不封顶。
-  const nodeAnchorY = (nodeId: string): number | null => {
+  // P2a 端口分配(施工单 20261110 §三.P2a;拍板=溢出扇出):在可见边集合上统计度数
+  // (筛选裁边后度数随视图变化,端口重排仍确定性)。同列入边(sLane===tLane:前提折返/
+  // 同源共据)走目标卡右侧 Handle(rin 组)——回程水平腿从中缝直接进卡右缘,不再横穿卡体
+  // (P0 诊断 ③ 非长线穿卡 2/6/5 的根治);其余入边走左侧。组内排序键 (对端锚点 y,
+  // edgeId) 全确定;xyflow 按 Handle 实位算锚点,不用虚拟端口。
+  // 位置:先于 P2b 车道分配——车道 y 区间须用端口锚点(见下)。
+  const rowTopY = (nodeId: string): number | null => {
     const lane = byId.get(nodeId)?.type
     const pos = nodePos.get(nodeId)
     if (!lane || pos === undefined) return null
-    // 锚点 y = 卡中点(左上角 + 卡高/2);用左上角会让跨列边(卡高不同)同行的 y 区间退化单点
-    return HEAD_H + 28 + pos * ROW_H[lane as LaneId] + CARD_H[lane as LaneId] / 2
+    return HEAD_H + 28 + pos * ROW_H[lane as LaneId]
   }
+  // 锚点 y = 卡中点(行顶 + 卡高/2);用左上角会让跨列边(卡高不同)同行的 y 区间退化单点
+  const nodeAnchorY = (nodeId: string): number | null => {
+    const lane = byId.get(nodeId)?.type
+    return lane ? (rowTopY(nodeId) ?? 0) + CARD_H[lane as LaneId] / 2 : null
+  }
+  const outBy = new Map<string, ChainWebEdge[]>()
+  const inBy = new Map<string, ChainWebEdge[]>()
+  const foldBy = new Map<string, ChainWebEdge[]>()
+  for (const e of visibleFinal) {
+    const out = outBy.get(e.source) ?? []
+    out.push(e); outBy.set(e.source, out)
+    const sType = byId.get(e.source)?.type
+    const tType = byId.get(e.target)?.type
+    const group = sType && sType === tType ? foldBy : inBy
+    const ins = group.get(e.target) ?? []
+    ins.push(e); group.set(e.target, ins)
+  }
+  const srcHandle = new Map<string, string>()
+  const tgtHandle = new Map<string, string>()
+  const srcOff = new Map<string, number>()
+  const tgtOff = new Map<string, { off: number; side: 'left' | 'right' }>()
+  const nodePorts = new Map<string, NodePorts>()
+  for (const n of nodes) {
+    const lane = byId.get(n.id)?.type as LaneId | undefined
+    if (!lane) continue
+    const byPeer = (a: ChainWebEdge, b: ChainWebEdge, aPeer: string, bPeer: string): number =>
+      (nodeAnchorY(aPeer) ?? 0) - (nodeAnchorY(bPeer) ?? 0) || a.id.localeCompare(b.id)
+    const outs = [...(outBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.target, b.target))
+    const ins = [...(inBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.source, b.source))
+    const rins = [...(foldBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.source, b.source))
+    const outOff = portTops(outs.length, lane)
+    const inOff = portTops(ins.length, lane)
+    const rinOff = portTops(rins.length, lane)
+    nodePorts.set(n.id, { out: outOff, in: inOff, rin: rinOff })
+    outs.forEach((e, i) => { srcHandle.set(e.id, `out:${i}`); srcOff.set(e.id, outOff[i]) })
+    ins.forEach((e, i) => { tgtHandle.set(e.id, `in:${i}`); tgtOff.set(e.id, { off: inOff[i], side: 'left' }) })
+    rins.forEach((e, i) => { tgtHandle.set(e.id, `rin:${i}`); tgtOff.set(e.id, { off: rinOff[i], side: 'right' }) })
+  }
+  // 节点回填端口(泳道头等无 Handle 节点不带 ports,ChainCard 回落单锚点)
+  for (const n of nodes) {
+    const ports = nodePorts.get(n.id)
+    if (ports) n.data = { ...n.data, ports }
+  }
+
+  // P2b 动态车道(施工单 §三.P2b):竖缝 x 基准相同的边同组——span≤1(同列折返/相邻跨列)
+  // 竖缝落中缝 sLane,共用车道并驱动列间距;span≥2 长线竖缝在中点,按 (sLane,tLane) 分组
+  // 治多对一共线(穿卡仍保留拍板形态,不驱动列间距)。组内扫描线贪心车道不封顶。
+  // y 区间锚点=行顶+端口 Handle top(P2a 后含卡高中点基准):扇出后真实竖缝从端口 y 起,
+  // 仍用卡中点会让同一节点扇出的边群 y 区间同锚退化,扫描线 end<=y0 复用同一车道 →
+  // 竖缝共线(实测 E2 fan 撞车)。
   const laneGroups = new Map<string, Array<{ id: string; y0: number; y1: number }>>()
   for (const e of visibleFinal) {
     const sType = byId.get(e.source)?.type
@@ -151,12 +224,14 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     const sLane = sType ? LANES.indexOf(sType) : -1
     const tLane = tType ? LANES.indexOf(tType) : -1
     if (sLane < 0 || tLane < sLane) continue
-    const sY = nodeAnchorY(e.source)
-    const tY = nodeAnchorY(e.target)
+    const sY = rowTopY(e.source)
+    const tY = rowTopY(e.target)
     if (sY == null || tY == null) continue
     const key = (tLane - sLane <= 1 ? `seam:${sLane}` : `long:${sLane}:${tLane}`)
     const list = laneGroups.get(key) ?? []
-    list.push({ id: e.id, y0: Math.min(sY, tY), y1: Math.max(sY, tY) })
+    const sy = sY + (srcOff.get(e.id) ?? 0)
+    const ty = tY + (tgtOff.get(e.id)?.off ?? 0)
+    list.push({ id: e.id, y0: Math.min(sy, ty), y1: Math.max(sy, ty) })
     laneGroups.set(key, list)
   }
   const laneIdxById = new Map<string, number>()
@@ -224,6 +299,7 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   // P1 标签避让:所有边(强语义+弱语义)预计算沿线位置,强语义优先放置(反证>直接证明>
   // 时效更新>弱语义);labelT 循环错位(0.36/0.5/0.64)退役,由避让引擎 t 值取代。
   // 弱语义标签 hover 浮现时直接用预计算位(已避开强语义标签与卡片)。
+  // P2a:避让几何消费端口锚点(sOff/tOff/tSide),与真实折线同源。
   const nodeGeom = new Map<string, { x: number; y: number; lane: LaneId }>()
   for (const n of nodes) {
     const lane = byId.get(n.id)?.type
@@ -233,6 +309,9 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     id: e.id, source: e.source, target: e.target,
     relation: e.relation_type, weak: !STRONG_RELATIONS.has(e.relation_type),
     xTurn: xTurnById.get(e.id),
+    sOff: srcOff.get(e.id) ?? 0,
+    tOff: tgtOff.get(e.id)?.off ?? 0,
+    tSide: tgtOff.get(e.id)?.side ?? 'left',
   })), nodeGeom)
   const edges: Edge[] = visibleFinal.map(e => {
     const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
@@ -251,6 +330,9 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
       id: e.id,
       source: e.source,
       target: e.target,
+      // P2a 端口:xyflow 按 Handle 实位(id 对应)算锚点;同列边目标走右侧 rin Handle
+      sourceHandle: srcHandle.get(e.id),
+      targetHandle: tgtHandle.get(e.id),
       type: 'chainRel' as const,
       zIndex: longHaul ? 1 : undefined,
       style: { stroke: rs.stroke, strokeWidth: baseWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : longHaul ? 0.55 : undefined },

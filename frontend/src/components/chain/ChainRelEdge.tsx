@@ -23,8 +23,9 @@ export interface ChainRelEdgeData extends Record<string, unknown> {
 
 export function ChainRelEdge({ id, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition, style, markerEnd, data, selected }: EdgeProps) {
   const d = (data ?? {}) as Partial<ChainRelEdgeData>
-  // position 一律透传 EdgeProps 实参(节点 Handle=Right/Left,xyflow 已按此算锚点;
-  // 写死或 undefined 会回落 Bottom/Top 垂直走线=本次事故根因,契约 §四.2)
+  // position 一律透传 EdgeProps 实参(锚点由 xyflow 按 Handle 实位算:P2a 后出边/左入边=
+  // Right/Left,同列折返边目标=右侧 rin Handle;写死或 undefined 会回落 Bottom/Top
+  // 垂直走线=本次事故根因,契约 §四.2)
   const { path, points } = buildRelPath(sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition, d.xTurn)
   // P1 避让位:基点仍沿线(pointAt 用真实 points 贴线),dy 只做垂直微偏(<8px 保断言④)
   const lp = d.labelPos ?? { t: 0.5, dy: 0 }

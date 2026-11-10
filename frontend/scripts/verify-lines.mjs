@@ -2,12 +2,14 @@
 // 驱动:playwright-core + 本机 Edge(channel:'msedge',不下载浏览器)。
 // 目标:dev server 免登录壳 chain.html(vite dev 直出,public/ 映射根,
 // ?src=./demo.web.json 深链直开);忻州 r1 件经隐藏 file input 上传喂入。
-// 五断言:
+// 五断言(P2a 起为六断言,另有 [diag] 硬断言四项与确定性断言,见各段注):
 //   1 起笔水平率 = 100%(每条边 path 前两点 dy=0——position 透传契约)
 //   2 边可见数 = 预期(demo 40 / 忻州 41,同源边默认收起)+ 长线 zIndex 压卡抽样
 //   3 折返边竖缝不挤(同列边分道:任意两折返边竖缝 x 距 ≥12px 或 y 区间不相交)
 //   4 标签贴合(标签中心到全部边折线最近距离 <8px)
 //   5 hover 邻域(hover 边加粗 +0.8,邻边 opacity=0.45,无关边保持原样)
+//   6 端口分配(P2a):同节点同侧锚点 y 相邻距 ≥12px + [diag] 非长线穿卡=0 转正
+//     + 确定性(demo 二次加载边/卡/标签逐项一致)
 // P0 布局诊断器(施工单 20261110 §三.P0):四指标 [diag] 读数,只测不治,
 //   非零不阻塞门禁(治理批后逐项转正硬断言),读数回填施工单 §七 作 P1/P2 对照基线。
 // 用法:npm run verify:lines [-- --xinzhou <path-to-xinzhou.web.json>]
@@ -188,12 +190,13 @@ function printDiag(scene, out) {
 }
 
 /** P2b 治理后转正(施工单 20261110 §五):① label×label ② label×node ④ 跨列非预期共线
- * 三项转正为硬断言(非零 FAIL 阻塞门禁);③ edge×node 长线压卡=拍板保留形态、非长线穿卡
- * 归 P2a 端口分配,均不设 0 目标,保持 [diag] 只读数。 */
+ * 三项转正为硬断言(非零 FAIL 阻塞门禁);③ edge×node 长线压卡=拍板保留形态不设 0 目标,
+ * 非长线穿卡经 P2a 端口分配治理后亦转正硬断言(折返边接目标右侧 Handle,回程不穿卡)。 */
 function assertDiag(scene, out) {
   ok(out.ll.length === 0, `${scene} ① label×label 碰撞 = 0(转正)`)
   ok(out.ln.length === 0, `${scene} ② label×node 碰撞 = 0(转正)`)
   ok(out.col.length === 0, `${scene} ④ 跨列边非预期共线对 = 0(转正)`)
+  ok(out.en.filter(e => e.z !== '1').length === 0, `${scene} ③ 非长线穿卡 = 0(P2a 转正)`)
 }
 
 async function assertAll(page, { expectedEdges, labelPrefix }) {
@@ -211,13 +214,14 @@ async function assertAll(page, { expectedEdges, labelPrefix }) {
   ok(visibles === expectedEdges, `${labelPrefix} 边可见数 ${visibles} = 预期 ${expectedEdges}`)
   const zTops = await page.$$eval('.react-flow__edge', els => els.filter(e => (e.closest('svg')?.style.zIndex || '') === '1').length)
   ok(zTops > 0, `${labelPrefix} 长线压卡 zIndex=1 边数 ${zTops} > 0`)
-  // 3 折返边竖缝不挤:折返边 = 进段左向(path 终点 x < 起点 x,同列短边/同源边形态;
-  //   相邻列短边 midX 天然贴近源侧,不能按出段长度判)。Q 圆角伪段按 x 合并,
+  // 3 折返边竖缝不挤:折返边 = 同列边(path 终点 x ≤ 起点 x;P2a 后折返边接目标卡
+  //   右侧 Handle,终点 x == 起点 x,故只豁免「终点严格在起点右侧」;相邻列短边
+  //   midX 天然贴近源侧,不能按出段长度判)。Q 圆角伪段按 x 合并,
   //   每边每竖缝取 y 区间并集;任意两边竖缝 x 距 <12px 且 y 区间相交 = 违规
   const turns = []
   for (const d of ds) {
     const pts = parsePathD(d)
-    if (pts.length < 4 || pts[pts.length - 1][0] >= pts[0][0]) continue
+    if (pts.length < 4 || pts[pts.length - 1][0] > pts[0][0] + 0.5) continue
     const byX = new Map()
     for (const [x, y0, y1] of vSegs(pts)) {
       const k = x.toFixed(1)
@@ -258,6 +262,25 @@ async function assertAll(page, { expectedEdges, labelPrefix }) {
     worst = Math.max(worst, best)
   }
   ok(labels.length > 0 && worst < 8, `${labelPrefix} 标签 ${labels.length} 个,最大偏离 ${worst.toFixed(2)}px < 8px`)
+  // 6 端口分配(P2a):同节点同侧 Handle 锚点 y 互异且相邻距 ≥12px(溢出扇出拍板:
+  //   高入出度节点 13px 均匀扇出;Handle DOM 实测中心, xyflow 自动写 data-handleid)
+  const handles = await page.$$eval('.react-flow__handle', els => els.map(el => {
+    const r = el.getBoundingClientRect()
+    return { id: el.getAttribute('data-handleid') ?? '', node: el.closest('.chain-card')?.getAttribute('data-node-id') ?? '', y: r.top + r.height / 2 }
+  }))
+  const bySide = new Map()
+  for (const h of handles) {
+    const side = h.id.startsWith('out:') ? 'out' : h.id.startsWith('rin:') ? 'rin' : 'in'
+    const k = `${h.node}|${side}`
+    if (!bySide.has(k)) bySide.set(k, [])
+    bySide.get(k).push(h.y)
+  }
+  let badGap = 0
+  for (const ys of bySide.values()) {
+    ys.sort((a, b) => a - b)
+    for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] < 11.9) badGap++
+  }
+  ok(badGap === 0, `${labelPrefix} 端口锚点相邻距 ≥12px:违例 ${badGap} 处(共 ${handles.length} 个 Handle)`)
 }
 
 // ── 主流程 ──────────────────────────────────────────────────
@@ -293,7 +316,8 @@ try {
   await page.waitForSelector('.react-flow__edge', { timeout: 30000 })
   await sleep(800)   // fitView 动画落定
   await assertAll(page, { expectedEdges: 40, labelPrefix: 'demo' })
-  const demoDiag = diagCompute(await collectScene(page), demoMeta)
+  const demoRaw = await collectScene(page)
+  const demoDiag = diagCompute(demoRaw, demoMeta)
   diagLog.push({ scene: 'demo', n: printDiag('demo', demoDiag) })
   assertDiag('demo', demoDiag)
 
@@ -357,6 +381,19 @@ try {
     diagLog.push({ scene: '忻州r1', n: printDiag('忻州r1', xzDiag) })
     assertDiag('忻州r1', xzDiag)
   }
+
+  // 确定性(施工单 §五):同输入两次加载,边 path/卡 rect/标签 rect 逐项一致。
+  // P2a 端口随可见度数重排,确定性风险面变大,固化为脚本断言(rect 取 0.1px 吸浮点)
+  await page.goto(`${BASE}/chain.html?src=./demo.web.json`)
+  await page.waitForSelector('.react-flow__edge', { timeout: 30000 })
+  await sleep(800)
+  const again = await collectScene(page)
+  const norm = s => JSON.stringify({
+    e: s.edges.map(x => [x.id, x.d, x.z]),
+    c: s.cards.map(x => [x.id, x.rect.map(v => Math.round(v * 10))]),
+    l: s.labels.map(x => [x.text, x.rect.map(v => Math.round(v * 10))]),
+  })
+  ok(norm(again) === norm(demoRaw), `确定性 demo 二次加载逐项一致(边 ${again.edges.length}/卡 ${again.cards.length}/标签 ${again.labels.length})`)
 
   await browser.close()
   // P0 基线汇总(读数供施工单 §七 回填;治理批后①②④转正硬断言,③长线子集另拍板)
