@@ -19,8 +19,9 @@
   --s2-chain-same: #9aa7b1;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  /* 不依赖宿主布局链:主应用 .main-content 是普通滚动块(无确定高),
+     height:100% 会塌陷导致画布 0 高;用视口折算兜底 */
+  min-height: calc(100vh - 150px);
   background: var(--s2-muted);
 }
 
@@ -58,7 +59,7 @@
 .chain-omissions-panel code { float: right; }
 
 /* ── 画布与节点卡 ────────────────────────────── */
-.chain-canvas { position: relative; flex: 1; min-height: 0; }
+.chain-canvas { position: relative; flex: 1; min-height: 540px; }
 .react-flow { background: var(--s2-muted); }
 .react-flow__attribution { display: none; }
 
