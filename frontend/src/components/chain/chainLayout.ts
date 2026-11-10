@@ -1,7 +1,8 @@
 // 五泳道确定性布局:position_hint('泳道:三位序号')→ xyflow 坐标。
 // 同输入同输出;折叠节点照常占位(视觉淡化),不用力导向随机布局。
-import type { Edge, Node } from '@xyflow/react'
+import type { Edge, Node, Position } from '@xyflow/react'
 import type { ChainWebPayload, ChainWebNode, LaneId } from '../../types/chainWeb'
+import { labelPlacement } from './labelLayout'
 
 export const LANES: LaneId[] = ['source', 'fact', 'verification', 'reasoning', 'conclusion']
 
@@ -189,15 +190,23 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     }
   }
 
-  // 标签错位:同一源节点的多条出边标签沿折线循环取 0.36/0.5/0.64,避免全堆在 path 中点
-  const sourceOutIdx = new Map<string, number>()
+  // P1 标签避让:所有边(强语义+弱语义)预计算沿线位置,强语义优先放置(反证>直接证明>
+  // 时效更新>弱语义);labelT 循环错位(0.36/0.5/0.64)退役,由避让引擎 t 值取代。
+  // 弱语义标签 hover 浮现时直接用预计算位(已避开强语义标签与卡片)。
+  const nodeGeom = new Map<string, { x: number; y: number; lane: LaneId }>()
+  for (const n of nodes) {
+    const lane = byId.get(n.id)?.type
+    if (lane) nodeGeom.set(n.id, { x: n.position.x, y: n.position.y, lane: lane as LaneId })
+  }
+  const labelPl = labelPlacement(visibleFinal.map(e => ({
+    id: e.id, source: e.source, target: e.target,
+    relation: e.relation_type, weak: !STRONG_RELATIONS.has(e.relation_type),
+    laneOffsetIdx: laneOffsetIdxById.get(e.id),
+  })), nodeGeom)
   const edges: Edge[] = visibleFinal.map(e => {
     const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
     const dim = byId.get(e.source)?.collapsed || byId.get(e.target)?.collapsed
     const weak = !STRONG_RELATIONS.has(e.relation_type)
-    const idx = sourceOutIdx.get(e.source) ?? 0
-    sourceOutIdx.set(e.source, idx + 1)
-    const labelT = [0.36, 0.5, 0.64][idx % 3]
     // F3 长线压卡(拍板做法 2):泳道差 ≥2(传导 fact→conclusion、入组/依据 fact→reasoning)
     // 中缝或水平段会横穿中间列卡区——z 提到卡上,细线半透明笔直全程可见;其余边维持默认
     // (节点卡压线),短边不发生穿卡。opacity 与折叠淡化并存时取更淡的 dim。
@@ -219,7 +228,8 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
         relation: e.relation_type,
         color: rs.stroke,
         weak,
-        labelT,
+        labelPos: labelPl.pos.get(e.id),
+        labelConflict: labelPl.conflicts.includes(e.id),
         labelOn: false,
         dim: !!dim,
         laneOffsetIdx: laneOffsetIdxById.get(e.id),
@@ -298,3 +308,73 @@ export const RELATION_STYLE: Record<string, { stroke: string; strokeWidth: numbe
 }
 
 export const FALLBACK_RELATION_STYLE = { stroke: 'var(--s2-chain-same)', strokeWidth: 1.2 }
+
+// ── 折线几何唯一来源(线条修正方案 20261110 §四.1;原在 ChainRelEdge,迁至共享层
+//    供 labelLayout 复用——点序列与 SVG path 一次生成同源,禁止各处再拼几何)──────
+export type Pt = [number, number]
+
+/** 拐角圆角半径(px),与原 smoothstep 视觉一致 */
+const CORNER_R = 8
+
+/**
+ * 折线几何唯一来源:源点 → 水平至竖折缝 → 竖折 → 水平至目标点。
+ * - 常规(target.x > source.x):竖缝在两列中缝 midX(+offset);
+ * - 同列折返(target.x <= source.x,前提/同源等短边):竖缝右置进源卡与邻列卡
+ *   之间的列间通道(基准 = source.x + TURN_INSET,offset 来自分道表),不进任何卡片;
+ * - 水平(source.y === target.y):两点直线,无拐角。
+ * 返回 points = 无圆角折线几何点(标签参数化与 path 同源);path 为带圆角段
+ * (二次贝塞尔 Q 近似,半径 min(CORNER_R, 相邻半段长))的 d 字符串。
+ */
+export function buildRelPath(
+  sx: number, sy: number, _sourcePosition: Position,
+  tx: number, ty: number, _targetPosition: Position,
+  offset = 0,
+): { path: string; points: Pt[] } {
+  const xTurn = tx > sx ? (sx + tx) / 2 + offset : sx + TURN_INSET + offset
+  const points: Pt[] = sy === ty
+    ? [[sx, sy], [tx, ty]]
+    : [[sx, sy], [xTurn, sy], [xTurn, ty], [tx, ty]]
+  return { path: roundedPathD(points), points }
+}
+
+/** 折线 → SVG path d:每个内点处进入/离开段各留 r,圆角用 Q 指令近似 */
+function roundedPathD(points: Pt[]): string {
+  if (points.length < 2) return ''
+  let d = `M ${points[0][0]} ${points[0][1]}`
+  for (let i = 1; i < points.length - 1; i++) {
+    const [px, py] = points[i - 1]
+    const [cx, cy] = points[i]
+    const [nx, ny] = points[i + 1]
+    const dIn = Math.hypot(cx - px, cy - py)
+    const dOut = Math.hypot(nx - cx, ny - cy)
+    const r = Math.min(CORNER_R, dIn / 2, dOut / 2)
+    const inX = cx - ((cx - px) / dIn) * r
+    const inY = cy - ((cy - py) / dIn) * r
+    const outX = cx + ((nx - cx) / dOut) * r
+    const outY = cy + ((ny - cy) / dOut) * r
+    d += ` L ${inX} ${inY} Q ${cx} ${cy} ${outX} ${outY}`
+  }
+  const last = points[points.length - 1]
+  return `${d} L ${last[0]} ${last[1]}`
+}
+
+/** 沿折线按弧长取 t 点(与 path 同一 points,标签与线天然贴合) */
+export function pointAt(points: Pt[], t: number): { x: number; y: number } {
+  let total = 0
+  const segs: number[] = []
+  for (let i = 1; i < points.length; i++) {
+    const d = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1])
+    segs.push(d)
+    total += d
+  }
+  let rest = Math.max(0, Math.min(1, t)) * total
+  for (let i = 0; i < segs.length; i++) {
+    if (rest <= segs[i] || i === segs.length - 1) {
+      const r = segs[i] === 0 ? 0 : rest / segs[i]
+      return { x: points[i][0] + (points[i + 1][0] - points[i][0]) * r, y: points[i][1] + (points[i + 1][1] - points[i][1]) * r }
+    }
+    rest -= segs[i]
+  }
+  const [x, y] = points[points.length - 1]
+  return { x, y }
+}

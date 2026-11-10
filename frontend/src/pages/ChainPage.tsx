@@ -95,7 +95,7 @@ export function ChainPage() {
       if (isHover && typeof style.strokeWidth === 'number') style = { ...style, strokeWidth: style.strokeWidth + 0.8 }
       return { ...base, style }
     })
-    return { nodes, edges, clippedByLane: g.clippedByLane, clippedSameRoot: g.clippedSameRoot }
+    return { nodes, edges, clippedByLane: g.clippedByLane, clippedSameRoot: g.clippedSameRoot, labelConflicts: g.edges.filter(e => e.data?.labelConflict).length }
   }, [payload, hiddenLanes, statusFilter, query, hideCollapsed, showSameRoot, focusId, onlyPath, hoveredEdge])
 
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
@@ -157,6 +157,7 @@ export function ChainPage() {
         </span>
       )}
       {!showSameRoot && <span className="stat stat-clipped" title="「同源共据」为转载折算注记,勾选「同源边」显示">同源边已收 <b>{view?.clippedSameRoot ?? 0}</b></span>}
+      {!!view?.labelConflicts && <span className="stat stat-clipped" title="标签避让失败(所有候选位置均碰撞),不静默隐藏——对齐「省略显式呈现」纪律">标签避让失败 <b>{view.labelConflicts}</b></span>}
       <button className={`chain-omissions-btn ${omissionsActive.length ? 'has-omissions' : ''}`} onClick={() => setOmissionsOpen(v => !v)} aria-expanded={omissionsOpen}>
         <Icon name="alert" size={13}/>省略与注记 {p.omissions.reduce((a, o) => a + (o.n > 0 ? 1 : 0), 0)} 项
       </button>
