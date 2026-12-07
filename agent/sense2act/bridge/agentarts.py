@@ -1,0 +1,58 @@
+"""AgentArts runtime transport. Invocation response is never an artifact receipt.
+
+No implicit retries: a timeout may have occurred after a remote side effect.
+Endpoint/token are server configuration, never accepted from investigation text.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from urllib.parse import urlsplit
+import requests
+
+
+class RuntimeUnavailable(RuntimeError):
+    pass
+
+
+class RuntimeOutcomeUnknown(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class AgentArtsConfig:
+    invocation_url: str
+    api_key: str
+    runtime_version: str
+
+    def validate(self):
+        url = urlsplit(self.invocation_url)
+        if (url.scheme != "https" or not url.hostname or url.username or url.password
+                or url.query or url.fragment or not url.path.endswith("/invocations")
+                or not self.api_key or not self.runtime_version):
+            raise RuntimeUnavailable("需要 HTTPS 运行时地址、服务端凭据及已发布版本")
+
+
+class AgentArtsRuntime:
+    def __init__(self, config: AgentArtsConfig, transport=None):
+        config.validate()
+        self.config = config
+        self.transport = transport or requests.Session()
+
+    def invoke(self, *, session_id: str, instruction: str, context: dict) -> dict:
+        if not session_id or any(c in session_id for c in "\r\n"):
+            raise ValueError("invalid session id")
+        try:
+            response = self.transport.post(
+                self.config.invocation_url,
+                headers={"Authorization": f"Bearer {self.config.api_key}",
+                         "x-hw-agentarts-session-id": session_id},
+                json={"inputs": {"query": instruction, "execution_context": context}},
+                timeout=(10, 45), allow_redirects=False)
+        except requests.RequestException:
+            raise RuntimeOutcomeUnknown("运行调用结果未知；核对云端会话及业务记录后再重试") from None
+        if response.status_code != 200:
+            # Never echo remote bodies, URLs or credentials into frontend logs.
+            raise RuntimeOutcomeUnknown(f"运行接口 HTTP {response.status_code}，需核对远端状态")
+        return {"status": "invocation_received", "session_id": session_id,
+                "runtime_version": self.config.runtime_version,
+                "content_type": response.headers.get("Content-Type", ""),
+                "response_text": response.text, "artifact_verified": False}

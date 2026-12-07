@@ -1,0 +1,36 @@
+package com.sense2act.backend.api;
+
+import com.sense2act.backend.common.ApiResponse;
+import com.sense2act.backend.domain.execution.ExecutionIntentService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/v1/agent-executions")
+public class ExecutionController {
+    private final ExecutionIntentService service;
+    public ExecutionController(ExecutionIntentService service) { this.service = service; }
+    public record CreateRequest(String report_id, String instruction, String idempotency_key) {}
+    @PostMapping
+    public ApiResponse<Map<String,Object>> create(@AuthenticationPrincipal Jwt jwt, @RequestBody CreateRequest body) {
+        return ApiResponse.ok(service.create(jwt.getSubject(),body.report_id(),body.instruction(),body.idempotency_key()));
+    }
+    @GetMapping
+    public ApiResponse<List<Map<String,Object>>> list(@AuthenticationPrincipal Jwt jwt, @RequestParam String report_id) {
+        return ApiResponse.ok(service.list(jwt.getSubject(), report_id));
+    }
+    @GetMapping("/{id}")
+    public ApiResponse<Map<String,Object>> detail(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        return ApiResponse.ok(service.detail(jwt.getSubject(),id));
+    }
+    @GetMapping("/{id}/events")
+    public ApiResponse<List<Map<String,Object>>> events(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        return ApiResponse.ok(service.events(jwt.getSubject(),id));
+    }
+    @PostMapping("/{id}/cancel")
+    public ApiResponse<Map<String,Object>> cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        return ApiResponse.ok(service.cancel(jwt.getSubject(),id));
+    }
+}

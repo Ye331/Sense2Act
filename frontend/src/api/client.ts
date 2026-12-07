@@ -47,6 +47,7 @@ async function unwrap<T>(response: Response): Promise<T> {
 }
 
 const json = <T>(method: string, path: string, options?: { query?: Query; body?: unknown }) => send(method, path, options).then(unwrap<T>)
+export { json as requestJson }
 
 async function text(path: string, query?: Query): Promise<{ contentType: string; content: string }> {
   const response = await send('GET', path, { query })
