@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestJson } from '../../api/client'
 import { TrustPanel } from './TrustPanel'
+import { ExecutionHistory } from './ExecutionHistory'
 import './execution.css'
 
 interface Intent { id: string; instruction: string; status: string; last_error: string | null; context_json?: string }
@@ -48,7 +49,7 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
     if (pending.current?.instruction !== instruction) pending.current = { instruction, key: crypto.randomUUID() }
     try {
       await request('', { report_id: reportId, instruction, idempotency_key: pending.current!.key })
-      pending.current = null; setInstruction('')
+      pending.current = null; setInstruction(''); setFilter('waiting_user')
       setItems(await request<Intent[]>(`?report_id=${encodeURIComponent(reportId)}`))
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
@@ -65,7 +66,7 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
         title, body, completion_criteria: criteria, assignee_id: assignee, evidence_ids: [],
       })
       setItems(rows => rows.map(row => row.id === id ? item : row))
-      setGrantFor(null); setTitle(''); setBody(''); setCriteria('')
+      setGrantFor(null); setTitle(''); setBody(''); setCriteria(''); setFilter('all')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   return <><TrustPanel reportId={reportId}/><section className="panel report-section execution-panel">
@@ -81,6 +82,7 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       <div className="execution-card-heading"><strong className={`execution-badge state-${item.status}`}>{labels[item.status] || item.status}</strong><small className="execution-reference">{item.id}</small></div><p className="execution-instruction">{item.instruction}</p>
       {item.last_error && <p className="execution-notice">上次任务记录：{item.last_error}</p>}
       {artifacts[item.id]?.map(artifact => <div className="execution-artifact" key={artifact.id}><span>已验证产物 · 已保存并回读</span><a href={`#/work-items/${artifact.business_record_id}`}>{artifact.display_name} →</a><small>{artifact.business_record_id}</small></div>)}
+      <ExecutionHistory taskId={item.id} status={item.status}/>
       {item.status === 'waiting_user' && <button className="button" onClick={() => setGrantFor(item.id)}>指定核查事项并授权</button>}
       {grantFor === item.id && <div className="panel" style={{ padding: 16 }}>
         <p>本次仅授权创建一条后续核查事项。报告中的未核内容仍需在事项中明确为待核。</p>

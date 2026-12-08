@@ -16,6 +16,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from PIL import Image
 
 from agentarts_browser_smoke import load_settings
@@ -33,6 +34,14 @@ def current_url(browser, key: str) -> str:
     if result.get("is_error"):
         raise RuntimeError("Cloud browser page read failed")
     return str(result.get("structured_content", {}).get("current_url", ""))
+
+
+def at_authorized_form(actual: str, target: str) -> bool:
+    current, expected = urlsplit(actual), urlsplit(target)
+    return ((current.scheme, current.netloc, current.path) ==
+            (expected.scheme, expected.netloc, expected.path)
+            and current.fragment == "/work-items"
+            and parse_qs(current.query).get("execution") == parse_qs(expected.query).get("execution"))
 
 
 def save_button_center(browser, key: str) -> tuple[int, int] | None:
@@ -90,6 +99,7 @@ def main() -> None:
     started = False
     runtime_execution_id = None
     stage = "start"
+    defer_reason = "执行结果未确认，请检查浏览器和关联事项后重新授权"
     try:
         task = api.call("POST", f"/internal/agent-executions/{args.task_id}/start", {}, internal=True)
         started = True
@@ -126,7 +136,8 @@ def main() -> None:
             browser.navigate(url=target, api_key=browser_key)
             browser.refresh(api_key=browser_key)
             browser.wait(8.0, api_key=browser_key)
-            if not current_url(browser, browser_key).endswith("#/work-items"):
+            if not at_authorized_form(current_url(browser, browser_key), target):
+                defer_reason = "云浏览器未到达已授权事项页；请检查预览入口或应用登录，当前未确认产物"
                 raise RuntimeError("Authenticated work item page was not reached")
             if args.inspect_only:
                 print("inspection_ready=true")
@@ -193,7 +204,7 @@ def main() -> None:
         if started:
             try:
                 api.call("POST", f"/internal/agent-executions/{args.task_id}/defer", {
-                    "reason": "执行结果未确认，请检查浏览器和关联事项后重新授权"
+                    "reason": defer_reason
                 }, internal=True)
             except Exception:
                 pass

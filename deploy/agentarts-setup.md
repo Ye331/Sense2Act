@@ -98,6 +98,8 @@ docker run --rm --name sense2act-p0-tunnel --network sense2act_default cloudflar
 
 ## 本地验证
 
+已完成登录的演示环境可启动 `scripts/agentarts_execution_worker.py`，自动领取指定用户已授权的排队任务。配置、启动、失败核查与录制流程见 [云端执行复现与重置](../docs/演示交付/个人Agent云端执行复现与重置-20261209.md)。此进程需要保持运行；它不会创建浏览器会话或替用户登录。
+
 - 云浏览器只读冒烟（从仓库根目录）：`python -m venv .venv`、`.\.venv\Scripts\python.exe -m pip install agentarts-sdk Pillow`、`.\.venv\Scripts\python.exe scripts\agentarts_browser_smoke.py`。脚本只读取被 Git 忽略的 `.env.agentarts`，在独立云浏览器会话中打开 `https://example.com`，核对页面标题并调用截图；不保存截图，结束时自动关闭会话。它不执行表单写入，也不代表产物回读验收。
 - agent 目录：`python -m unittest discover -s tests -p "test_execution_context.py"`；`python -m unittest discover -s tests -p "test_agentarts.py"`。
 - Windows 全量回归应将 TEMP/TMP 指向工作区可写目录，再运行 `python -m unittest discover -s tests -p "test_*.py"`。不要改动冻结回放数据来掩盖失败。

@@ -14,8 +14,9 @@ public class InternalExecutionController {
     public InternalExecutionController(ExecutionIntentService service) { this.service = service; }
 
     @GetMapping
-    public ApiResponse<List<Map<String,Object>>> queued(@RequestParam(defaultValue = "10") int limit) {
-        return ApiResponse.ok(service.queued(limit));
+    public ApiResponse<List<Map<String,Object>>> queued(@RequestParam(defaultValue = "10") int limit,
+            @RequestParam(required = false) String requested_by) {
+        return ApiResponse.ok(service.queued(limit, requested_by));
     }
     @PostMapping("/{id}/start")
     public ApiResponse<Map<String,Object>> start(@PathVariable String id) {

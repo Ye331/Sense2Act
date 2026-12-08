@@ -25,6 +25,14 @@ try {
   await page.getByRole('button', { name: /^已完成/ }).click()
   const task = page.locator('article').filter({ hasText: taskId })
   await task.getByText('已完成', { exact: true }).waitFor()
+  await task.getByText('查看执行记录', { exact: true }).click()
+  await task.getByText('已按编号独立回读事项', { exact: false }).waitFor()
+  if (process.env.S2A_CAPTURE_PREVIEW === '1') {
+    // Capture this component without the unrelated fixed navigation overlay.
+    const style = await page.addStyleTag({ content: '.topbar { visibility: hidden !important }' })
+    await task.screenshot({ path: '.venv/execution-history-preview.png' })
+    await style.evaluate(node => node.remove())
+  }
   if (await page.locator('.execution-card .execution-badge').filter({ hasNotText: '已完成' }).count()) throw new Error('Completed filter includes other task states')
   const artifact = task.locator(`a[href="#/work-items/${workItemId}"]`)
   await artifact.waitFor()

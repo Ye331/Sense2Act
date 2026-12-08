@@ -11,6 +11,21 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Map;
 
 class ExecutionIntentTest {
+    @Test void queueIsScopedBeforeLimitAndRejectsInvalidOwner() {
+        String owner = "usr_" + "A".repeat(26);
+        var db = new JdbcTemplate() {
+            @Override public List<Map<String,Object>> queryForList(String sql, Object... args) {
+                assertTrue(sql.contains("status='queued' AND requested_by=?"));
+                assertTrue(sql.indexOf("requested_by=?") < sql.indexOf("LIMIT ?"));
+                assertEquals(owner, args[0]);
+                assertEquals(20, args[1]);
+                return List.of();
+            }
+        };
+        var service = new ExecutionIntentService(db,new ObjectMapper(),null,null,null);
+        assertEquals(List.of(), service.queued(999, owner));
+        assertThrows(BusinessException.class, () -> service.queued(1, ""));
+    }
     static class EmptyDatabase extends JdbcTemplate {
         int queries;
         @Override public List<Map<String,Object>> queryForList(String sql, Object... args) {

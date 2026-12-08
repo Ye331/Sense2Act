@@ -22,6 +22,10 @@
 .execution-artifact{display:grid;gap:6px;padding:16px 18px;margin:16px 0;background:#f0f8f4;border:1px solid #cde4d7;border-radius:10px}
 .execution-artifact>span{font-size:12px;color:#426d54}.execution-artifact>a{font-size:16px;font-weight:600;color:#226340}.execution-artifact>small{color:#62806d;overflow-wrap:anywhere}
 .execution-card>.button{margin:8px 10px 0 0}.execution-empty{padding:24px;text-align:center;color:var(--execution-muted);background:#f7f9fb;border-radius:12px}
+.execution-history{margin-top:16px;border-top:1px solid var(--execution-border);padding-top:14px;color:var(--execution-muted);font-size:13px}
+.execution-history summary{cursor:pointer;color:#256b93;font-weight:600}.execution-history ol{list-style:none;margin:18px 0 0 8px;padding:0 0 0 20px;border-left:2px solid #dce6ec}
+.execution-history li{position:relative;padding:0 0 18px}.execution-history li:before{content:"";position:absolute;left:-26px;top:5px;width:10px;height:10px;border-radius:50%;background:#5991ae;border:2px solid #fff}
+.execution-history li p{margin:6px 0 0;line-height:1.8;color:var(--execution-ink)}.execution-history time{font-variant-numeric:tabular-nums}
 .trust-panel .trust-claim{border:1px solid var(--execution-border);border-radius:12px;margin:14px 0;padding:0;overflow:hidden}
 .trust-claim>summary{padding:16px!important;cursor:pointer;line-height:1.8;background:#f7fafc}
 .trust-claim>summary>span:first-child{margin-right:12px}.trust-claim>summary>.execution-badge{margin-top:6px}

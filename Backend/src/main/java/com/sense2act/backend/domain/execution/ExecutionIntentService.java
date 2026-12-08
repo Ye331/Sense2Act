@@ -105,9 +105,9 @@ public class ExecutionIntentService {
         var id = IdGen.next("exe");
         int inserted = db.update("INSERT INTO agent_executions(id,requested_by,report_id,instruction,idempotency_key,request_hash,context_snapshot,authorization_snapshot,status,last_error) VALUES (?,?,?,?,?,?,?::jsonb,?::jsonb,'waiting_user',?) ON CONFLICT(requested_by,idempotency_key) DO NOTHING",
             id, user, reportId, instruction, key, fingerprint, encode(context),
-            encode(Map.of("requested_by", user, "allowed_actions", List.of(), "reason", "云端执行接入未验收，尚未授予工具动作")),
-            "AgentArts 云端执行尚未接通；任务已保存，尚未执行网页操作");
-        if (inserted == 1) db.update("INSERT INTO execution_events(execution_id,seq,phase,summary) VALUES (?,1,'integration_pending',?)", id, "指令和证据版本已保存；等待云端接入验收");
+            encode(Map.of("requested_by", user, "allowed_actions", List.of(), "reason", "等待用户指定事项内容并授权")),
+            "任务已保存；请指定核查事项内容并授权，尚未执行网页操作");
+        if (inserted == 1) db.update("INSERT INTO execution_events(execution_id,seq,phase,summary) VALUES (?,1,'authorization_pending',?)", id, "指令和证据版本已保存；等待用户明确授权");
         var row = db.queryForMap("SELECT id,request_hash FROM agent_executions WHERE requested_by=? AND idempotency_key=?", user, key);
         if (!fingerprint.equals(row.get("request_hash"))) throw BusinessException.conflict("同一幂等键对应的指令不同");
         return detail(user, row.get("id").toString());
@@ -216,8 +216,13 @@ public class ExecutionIntentService {
         appendEvent(id, "authorized", "用户授权创建一条内部后续核查事项；标题、正文、负责人和证据引用已锁定");
         return detail(user,id);
     }
-    public List<Map<String,Object>> queued(int limit) {
+    public List<Map<String,Object>> queued(int limit, String requestedBy) {
         int safeLimit = Math.max(1, Math.min(limit, 20));
+        if (requestedBy != null) {
+            if (!requestedBy.matches("usr_[A-Za-z0-9]{20,30}"))
+                throw BusinessException.badRequest("执行队列需要有效的用户编号");
+            return db.queryForList("SELECT id,requested_by,report_id FROM agent_executions WHERE status='queued' AND requested_by=? ORDER BY created_at,id LIMIT ?", requestedBy, safeLimit);
+        }
         return db.queryForList("SELECT id,requested_by,report_id,instruction,context_snapshot::text AS context_json,authorization_snapshot::text AS authorization_json FROM agent_executions WHERE status='queued' ORDER BY created_at LIMIT ?", safeLimit);
     }
     @Transactional
