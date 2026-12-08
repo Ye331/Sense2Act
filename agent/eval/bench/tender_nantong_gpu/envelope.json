@@ -1,0 +1,24 @@
+{
+  "kind": "tender",
+  "eventId": "",
+  "tender": {
+    "projectId": "JSZC-320600-JZCG-G2026-0212",
+    "projectName": "江苏省南通市人民检察院GPU服务器建设项目采购公告",
+    "purchaser": "江苏省南通市人民检察院",
+    "amountYuan": 2600000,
+    "publishedDate": "2026-11-24",
+    "domain": "",
+    "projectSummary": "官方公告载明采购预算和最高限价为260万元，采购需求详细内容见招标文件第四章，合同履行期限为1年，投标文件提交截止时间为2026年12月23日10:00。公告本身未给出具体GPU配置和供货截止期限，需核对采购文件及更正公告。",
+    "sourceUrl": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20261124/2b3c110a3c79423cb5641590b3d915f0.html",
+    "contentSourceNote": "江苏省公共资源交易网转载江苏省政府采购信息；原始公告页面由本次采集录制",
+    "companyProfile": "",
+    "amountHistory": null,
+    "noveltyHistory": null,
+    "frequencyHistory": null,
+    "amountAnomaly": null,
+    "frequencyAnomaly": null,
+    "noveltyAnomaly": null,
+    "relevance": null
+  },
+  "rumor": null
+}
