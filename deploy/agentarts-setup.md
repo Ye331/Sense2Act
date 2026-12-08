@@ -37,7 +37,7 @@
 3. 云浏览器不能访问开发机的 `127.0.0.1`。若不部署正式域名，仍需给当前前后端提供临时 HTTPS 地址，并保持服务运行。将这个根地址填入本地 `.env.agentarts` 的 `SENSE2ACT_PUBLIC_BASE_URL`，例如 `https://<实际临时主机>`；不要填写 `/#/work-items` 或 `/api/v1`。该地址须同时可访问前端页面及同源 `/api/v1`。
 4. 对外持续开放前，先把种子账号密码、`JWT_SECRET` 和 `INTERNAL_API_KEY` 换成强值，限制测试入口的访问范围；不要把本地默认演示口令直接暴露到无保护的公网入口。云浏览器通过页面登录后，才能用 SDK 完成填写、保存、刷新及按编号回读。记录实际页面字段、会话编号和执行任务状态，不以 HTTP 200 或模型文本代替验收。
 
-目前本地容器和表单回读已验证，`SENSE2ACT_PUBLIC_BASE_URL` 仍为空；因此第 3–4 步未执行。
+目前本地容器和表单回读已验证。临时 HTTPS 根地址已填入本机忽略的 `.env.agentarts`；公网口令网关通过未登录拦截、登录后同源前端和 `/api/v1` 回读验证。云浏览器写入和独立回读仍待完成。
 
 ### 无正式域名时的 P0 临时 HTTPS 入口
 
@@ -70,6 +70,29 @@ docker run --rm --name sense2act-p0-tunnel --network sense2act_default cloudflar
 1. 在 [ngrok 注册页](https://dashboard.ngrok.com/signup)注册并登录，进入控制台 **Your Authtoken**，复制 authtoken。将其填入仓库根目录已创建、被 Git 忽略的 `.env.ngrok`：`NGROK_AUTHTOKEN=<实际值>`。不要在聊天中发送令牌。策略保存在同样被忽略的 `.env.ngrok-policy.json`，当前仅允许指定 GitHub 邮箱登录。
 2. 保持 Sense2Act 容器运行，在仓库根目录 PowerShell 执行 `./scripts/start_ngrok_preview.ps1`。脚本在策略或令牌缺失时拒绝启动；运行后从输出读取 `https://...ngrok-free.app` 或控制台分配的 HTTPS 根地址。保持窗口运行。
 3. 首次访问可能先出现 ngrok 的免费版确认页；继续后用允许的 GitHub 账号登录，再登录 Sense2Act。将实际 HTTPS 根地址填入 `.env.agentarts` 的 `SENSE2ACT_PUBLIC_BASE_URL`。结束时按 `Ctrl+C`；必要时在另一窗口执行 `docker stop sense2act-p0-ngrok`。不要将 `.env.ngrok` 或 `.env.ngrok-policy.json` 提交到仓库。
+
+### GitHub 设备验证不可用时的临时口令网关
+
+本次云浏览器在 GitHub 官方 `github.com/sessions/verified-device` 页面遇到 404。可改用仓库提供的临时口令网关：ngrok 只连接网关容器，网关在未登录时拦截页面和 API；登录后设置一小时的 Secure/HttpOnly Cookie，再代理同源前端和 `/api/v1`。这是本次测试入口，不能替代正式部署的身份服务。
+
+1. 在仓库根目录的本机 PowerShell 中生成被 Git 忽略的口令文件（只需一次）：
+
+   ```powershell
+   .\.venv\Scripts\python.exe -c "import pathlib,secrets; p=pathlib.Path('.env.preview-gate'); assert not p.exists(); p.write_text('S2A_PREVIEW_PASSWORD='+secrets.token_urlsafe(24)+'\nS2A_PREVIEW_SIGNING_KEY='+secrets.token_urlsafe(48)+'\n',encoding='utf-8')"
+   ```
+
+2. 运行 `./scripts/start_preview_cookie_gate.ps1`。脚本以只读、无特权容器启动网关，且不发布本机端口。再运行 `./scripts/start_ngrok_gate_preview.ps1`，只把 `sense2act-p0-gate:8088` 暴露给 ngrok。不要同时启动前一节的 GitHub OAuth 隧道；若已启动，先执行 `docker stop sense2act-p0-ngrok`。从 ngrok 输出记录实际 HTTPS 根地址并更新本地 `SENSE2ACT_PUBLIC_BASE_URL`。
+3. 从本机把临时口令复制到剪贴板，不要在聊天中发送：
+
+   ```powershell
+   $line = Get-Content -LiteralPath '.env.preview-gate' | Where-Object { $_.StartsWith('S2A_PREVIEW_PASSWORD=') } | Select-Object -First 1
+   Set-Clipboard -Value $line.Substring('S2A_PREVIEW_PASSWORD='.Length)
+   ```
+
+   在云浏览器打开 HTTPS 根地址，在“Sense2Act 临时预览入口”粘贴口令，随后用 Sense2Act 账号登录。人工接管后须点“交还智能体”，SDK 才能继续操作。
+4. 本机可运行 `./.venv/Scripts/python.exe scripts/probe_preview_gate_public.py`，只输出是否通过，不打印口令或 Cookie。结束时分别停止 `sense2act-p0-ngrok` 和 `sense2act-p0-gate` 容器，删除本地临时口令文件以撤销会话。
+
+本次验证：内网及公网均确认未登录页面被重定向、未登录 API 返回 401、正确口令后前端返回 200 且同源 API 到达应用、篡改 Cookie 被拒绝。此时云浏览器写入尚未完成。
 
 ## 本地验证
 
