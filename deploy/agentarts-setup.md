@@ -35,9 +35,24 @@
 1. 本机启动 Docker Desktop，确认引擎运行。在仓库根目录执行 `docker compose up -d --build postgres api frontend`，再执行 `docker compose ps`。本工作区的本地 `docker-compose.override.yml` 将前端映射为 `127.0.0.1:5190`，联调时访问 `http://127.0.0.1:5190/#/work-items`；若在其他机器没有该覆盖文件，以 `docker compose ps` 的前端 `PORTS` 为准。
 2. 用分析员账号登录，进入“业务事项”。创建一个仅含非敏感测试文本的事项；保存后应跳到带 `wki_` 编号的详情页。刷新页面后再次打开编号，核对标题、正文、负责人、完成条件和状态。负责人可接手、答复，创建者可验收。也可从仓库根目录执行 `node frontend/scripts/smoke-work-item-ui.mjs`，用本地 `.env` 的测试账号经 Edge 自动完成登录、表单保存与刷新回读；脚本不会打印口令或 JWT，会留下一条明确标记的测试事项。
 3. 云浏览器不能访问开发机的 `127.0.0.1`。若不部署正式域名，仍需给当前前后端提供临时 HTTPS 地址，并保持服务运行。将这个根地址填入本地 `.env.agentarts` 的 `SENSE2ACT_PUBLIC_BASE_URL`，例如 `https://<实际临时主机>`；不要填写 `/#/work-items` 或 `/api/v1`。该地址须同时可访问前端页面及同源 `/api/v1`。
-4. 在对外开放前，先把种子账号密码、`JWT_SECRET` 和 `INTERNAL_API_KEY` 换成强值，限制测试入口的访问范围；不要把本地默认演示口令直接暴露到公网。云浏览器通过页面登录后，才能用 SDK 完成填写、保存、刷新及按编号回读。记录实际页面字段、会话编号和执行任务状态，不以 HTTP 200 或模型文本代替验收。
+4. 对外持续开放前，先把种子账号密码、`JWT_SECRET` 和 `INTERNAL_API_KEY` 换成强值，限制测试入口的访问范围；不要把本地默认演示口令直接暴露到无保护的公网入口。云浏览器通过页面登录后，才能用 SDK 完成填写、保存、刷新及按编号回读。记录实际页面字段、会话编号和执行任务状态，不以 HTTP 200 或模型文本代替验收。
 
 目前本地容器和表单回读已验证，`SENSE2ACT_PUBLIC_BASE_URL` 仍为空；因此第 3–4 步未执行。
+
+### 无正式域名时的 P0 临时 HTTPS 入口
+
+仅用于临时网页保存回读。按 [Cloudflare Windows 下载页](https://developers.cloudflare.com/tunnel/downloads/)下载最新版 64 位 `cloudflared-windows-amd64.exe`，放在用户下载目录。在新的 PowerShell 窗口执行：
+
+```powershell
+$cloudflared = Join-Path $env:USERPROFILE 'Downloads\cloudflared-windows-amd64.exe'
+& $cloudflared --version
+$allowedMail = Read-Host '接收临时入口验证码的邮箱'
+& $cloudflared tunnel --url http://127.0.0.1:5190 --allowed-mail $allowedMail
+```
+
+版本必须不低于 2026.9.2；`--allowed-mail` 通过邮件一次性验证码限制访问。保持该 PowerShell 窗口运行，复制日志中的 `https://...trycloudflare.com` **根地址**到 `SENSE2ACT_PUBLIC_BASE_URL`，不附加 `/#/work-items` 或 `/api/v1`。在云浏览器中首次打开需由邮箱持有人完成验证码交互；不要在聊天中发送验证码或 Sense2Act 密码。结束测试时在隧道窗口按 `Ctrl+C`，临时地址随之失效。
+
+当前本地 `.env` 仍使用默认演示账号和密钥，禁止移除邮箱访问限制后直接公开。Quick Tunnel 不支持 SSE，不适合后续要求实时调查状态的完整演示；P0 之后需改用支持 SSE 的受保护正式入口。见 [Cloudflare Quick Tunnel 说明](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)。
 
 ## 本地验证
 
