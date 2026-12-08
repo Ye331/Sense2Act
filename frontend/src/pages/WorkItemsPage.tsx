@@ -3,17 +3,20 @@ import { requestJson } from '../api/client'
 import type { User } from '../api/client'
 import { PageHeading } from '../components/UI'
 import { errorText } from '../services/investigations'
+import '../components/execution/execution.css'
 
 interface WorkItem {
   id: string
   created_by?: string
   assignee_id: string
+  assignee_name?: string
   title: string
   body?: string
   completion_criteria?: string
   status: 'open' | 'in_progress' | 'submitted' | 'completed'
   investigation_id: string | null
   report_id: string | null
+  report_investigation_id?: string | null
   evidence_ids_json?: string
   execution_id: string | null
   created_at: string
@@ -86,17 +89,26 @@ export function WorkItemsPage({ user, id }: { user: User; id?: string }) {
     } catch (err) { setError(errorText(err)) } finally { setBusy(false) }
   }
   const refs: string[] = item?.evidence_ids_json ? JSON.parse(item.evidence_ids_json) : []
+  const reportInvestigationId = item?.report_investigation_id || item?.investigation_id
+  const assigneeName = item && (item.assignee_name || assignees.find(person => person.id === item.assignee_id)?.name || item.assignee_id)
   return <div className="page tasks-page">
     <PageHeading eyebrow="研判工作 / 业务事项" title={item ? item.title : '业务事项'}
       description="保存调查后的行动任务，负责人可接手并答复；执行任务状态与事项处理状态分别记录。"
       action={item ? <a className="button button-secondary" href="#/work-items">返回事项列表</a> : undefined}/>
     {error && <p className="form-error" role="alert">{error}</p>}
-    {id ? item && <section className="panel" style={{ padding: 24 }}>
-      <p><strong>事项编号：</strong>{item.id}　<strong>状态：</strong>{labels[item.status]}</p>
-      <p><strong>正文：</strong>{item.body}</p><p><strong>完成条件：</strong>{item.completion_criteria}</p>
-      <p><strong>负责人：</strong>{item.assignee_id}</p>
-      <p><strong>调查：</strong>{item.investigation_id || '未关联'}　<strong>报告：</strong>{item.report_id || '未关联'}</p>
-      <p><strong>证据引用：</strong>{refs.length ? refs.join('、') : '无'}　<strong>执行任务：</strong>{item.execution_id || '无'}</p>
+    {id ? item && <section className="panel work-detail">
+      <div className="work-detail-heading"><p><strong>事项编号：</strong>{item.id}</p><span className={`execution-badge state-${item.status}`}><strong>状态：</strong>{labels[item.status]}</span></div>
+      <div className="work-owner"><span className="work-avatar" aria-hidden="true">{assigneeName?.slice(0, 1)}</span><p><strong>负责人：</strong>{assigneeName}</p></div>
+      <div className="work-content"><h2>待办内容</h2><p>{item.body}</p></div><div className="work-criteria"><h2>完成条件</h2><p>{item.completion_criteria}</p></div>
+      <div className="work-related"><h2>关联调查与依据</h2>
+      <p><strong>调查：</strong>{item.investigation_id
+        ? <><a href={`#/tasks/${item.investigation_id}`}>查看调查过程</a>（{item.investigation_id}）</>
+        : '未关联'}</p>
+      <p><strong>报告：</strong>{item.report_id && reportInvestigationId
+        ? <><a href={`#/reports/${reportInvestigationId}`}>查看完整报告与任务核验</a>（{item.report_id}）</>
+        : item.report_id || '未关联'}</p>
+      <p><strong>事项直接证据引用：</strong>{refs.length ? refs.join('、') : '未单独绑定'}　<strong>执行任务：</strong>{item.execution_id || '无'}</p>
+      </div>
       {item.assignee_id === user.id && item.status === 'open' && <button className="button button-secondary" disabled={busy} onClick={() => action('start')}>接手事项</button>}
       {item.assignee_id === user.id && ['open', 'in_progress'].includes(item.status) && <div className="field"><label htmlFor="work-item-reply">处理答复</label><textarea id="work-item-reply" value={reply} onChange={event => setReply(event.target.value)}/><button className="button button-primary" disabled={busy || !reply.trim()} onClick={() => action('responses')}>提交答复</button></div>}
       {item.created_by === user.id && item.status === 'submitted' && <button className="button button-primary" disabled={busy} onClick={() => action('complete')}>验收完成</button>}

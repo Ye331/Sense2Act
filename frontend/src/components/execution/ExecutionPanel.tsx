@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestJson } from '../../api/client'
 import { TrustPanel } from './TrustPanel'
+import './execution.css'
 
 interface Intent { id: string; instruction: string; status: string; last_error: string | null; context_json?: string }
 interface Assignee { id: string; name: string }
 interface Artifact { id: string; business_record_id: string; display_name: string }
-const labels: Record<string, string> = { waiting_user: '等待授权', queued: '排队中', running: '执行中', verifying: '回读核验中', cancelled: '已取消', failed: '失败', succeeded: '已完成' }
+const labels: Record<string, string> = { waiting_investigation: '等待调查', waiting_user: '等待授权', queued: '排队中', running: '执行中', verifying: '回读核验中', cancelled: '已取消', failed: '失败', succeeded: '已完成' }
 async function request<T>(path: string, body?: unknown): Promise<T> {
   return requestJson<T>(body === undefined ? 'GET' : 'POST', `/agent-executions${path}`, { body })
 }
@@ -13,6 +14,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 export function ExecutionPanel({ reportId }: { reportId: string }) {
   const [instruction, setInstruction] = useState('')
   const [items, setItems] = useState<Intent[]>([])
+  const [filter, setFilter] = useState<'all' | 'succeeded' | 'waiting_user'>('all')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [grantFor, setGrantFor] = useState<string | null>(null)
@@ -66,17 +68,19 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       setGrantFor(null); setTitle(''); setBody(''); setCriteria('')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
-  return <><TrustPanel reportId={reportId}/><section className="panel report-section">
+  return <><TrustPanel reportId={reportId}/><section className="panel report-section execution-panel">
     <div className="panel-heading"><h2>交给我的 Agent</h2></div>
     <p>指令关联当前报告。创建内部核查事项前，请指定并授权准确内容；只有保存后的字段回读匹配，任务才显示完成。</p>
     <label className="field"><span>希望 Agent 完成什么</span><textarea value={instruction} maxLength={8000} onChange={e => setInstruction(e.target.value)} placeholder="说明负责人、需核实的问题和完成条件" /></label>
     <button className="button button-primary" disabled={busy || !instruction.trim()} onClick={submit}>保存任务</button>
     {error && <p role="alert">{error}</p>}
-    {items.map(item => <article key={item.id}>
-      <strong>{labels[item.status] || item.status}</strong><p>{item.instruction}</p>
-      {item.last_error && <p>{item.last_error}</p>}
-      <small>{item.id}</small>
-      {artifacts[item.id]?.map(artifact => <p key={artifact.id}>已验证产物：<a href={`#/work-items/${artifact.business_record_id}`}>{artifact.display_name}</a>（{artifact.business_record_id}）</p>)}
+    <div className="execution-overview" aria-label="筛选执行任务">{([['all', '全部任务'], ['succeeded', '已完成'], ['waiting_user', '待授权']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} <b>{value === 'all' ? items.length : items.filter(item => item.status === value).length}</b></button>)}</div>
+    {!items.length && <p className="execution-empty">还没有执行任务。写下希望办理的事项，保存后确认本次授权内容。</p>}
+    {items.length > 0 && !items.some(item => filter === 'all' || item.status === filter) && <p className="execution-empty">当前没有{filter === 'succeeded' ? '已完成' : '待授权'}的任务。</p>}
+    {items.filter(item => filter === 'all' || item.status === filter).map(item => <article key={item.id} className="execution-card">
+      <div className="execution-card-heading"><strong className={`execution-badge state-${item.status}`}>{labels[item.status] || item.status}</strong><small className="execution-reference">{item.id}</small></div><p className="execution-instruction">{item.instruction}</p>
+      {item.last_error && <p className="execution-notice">上次任务记录：{item.last_error}</p>}
+      {artifacts[item.id]?.map(artifact => <div className="execution-artifact" key={artifact.id}><span>已验证产物 · 已保存并回读</span><a href={`#/work-items/${artifact.business_record_id}`}>{artifact.display_name} →</a><small>{artifact.business_record_id}</small></div>)}
       {item.status === 'waiting_user' && <button className="button" onClick={() => setGrantFor(item.id)}>指定核查事项并授权</button>}
       {grantFor === item.id && <div className="panel" style={{ padding: 16 }}>
         <p>本次仅授权创建一条后续核查事项。报告中的未核内容仍需在事项中明确为待核。</p>

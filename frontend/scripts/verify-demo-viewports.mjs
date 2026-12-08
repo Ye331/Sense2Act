@@ -30,6 +30,12 @@ try {
       body: document.body.scrollWidth - innerWidth,
     }))
     if (overflow.document > 2 || overflow.body > 2) throw new Error(`${width}: horizontal overflow ${JSON.stringify(overflow)}`)
+    const trustWidth = await page.locator('.trust-panel').evaluate(node => node.getBoundingClientRect().width)
+    if (trustWidth < 650) throw new Error(`${width}: trust content squeezed into a narrow column`)
+    if (process.env.S2A_CAPTURE_PREVIEW === '1') {
+      await page.locator('section[aria-label="任务相关可信核验"]').screenshot({ path: `.venv/trust-preview-${width}.png` })
+      await page.locator('.execution-panel').screenshot({ path: `.venv/execution-preview-${width}.png` })
+    }
     console.log(`viewport=${width}x${height} trust_visible=true task_visible=true horizontal_overflow=false`)
     await page.close()
   }

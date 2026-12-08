@@ -18,6 +18,12 @@ const decisionLabels: Record<string, string> = {
   eligible: '适用于所列用途', condition_not_met: '条件不成立，拒绝采信',
   unknown: '未知，需继续核对', unauthorized: '未授权',
 }
+const scopeNames: Record<string, string> = { product: '产品', time: '时间', region: '地区', account: '账号', publisher: '发布者', as_of: '截至', subject: '范围' }
+const scopeValues: Record<string, string> = { not_specified: '未指定', unknown: '未知', specific_user_unknown: '当前用户未核实' }
+function scopeText(value: string): string {
+  return Object.entries(parse<Record<string, unknown>>(value, {})).map(([key, item]) =>
+    `${scopeNames[key] || key}：${scopeValues[String(item)] || String(item)}`).join(' · ')
+}
 function parse<T>(value: string, fallback: T): T {
   try { return JSON.parse(value) as T } catch { return fallback }
 }
@@ -61,7 +67,7 @@ export function TrustPanel({ reportId }: { reportId: string }) {
   }, [reportId])
   const located = new Map(evidences.map(evidence => [evidence.id, evidence]))
   const checkedClaims = new Set(checks.map(check => check.claim_id))
-  return <section className="panel report-section" aria-label="任务相关可信核验">
+  return <section className="panel report-section trust-panel" aria-label="任务相关可信核验">
     <div className="panel-heading"><h2>任务相关可信核验</h2></div>
     {error && <p role="alert">核验记录读取失败：{error}</p>}
     <p>五维分别核对。官方来源仅说明出处；视频内容的专业鉴伪尚未接通，标为未检查。</p>
@@ -69,20 +75,20 @@ export function TrustPanel({ reportId }: { reportId: string }) {
     {!checks.length && <ul>{dimensionKeys.map(key => <li key={key}>{names[key]}：未检查</li>)}</ul>}
     {[...(report?.claims ?? []).filter(claim => checkedClaims.has(claim.id)), ...taskClaims].map(claim => {
       const claimChecks = checks.filter(check => check.claim_id === claim.id)
-      return <details key={claim.id} className="process-notes"><summary>{'origin' in claim ? '任务追加待核 · ' : '报告声明 · '}{claim.text}</summary>
+      return <details key={claim.id} className="process-notes trust-claim"><summary><span>{'origin' in claim ? '任务追加待核 · ' : '报告声明 · '}{claim.text}</span>{'origin' in claim && <span className={`execution-badge state-${decisions[claim.id] || 'unknown'}`}>{decisionLabels[decisions[claim.id]] || '读取中'}</span>}</summary>
         {'origin' in claim && <p><strong>本次用途判定：{decisionLabels[decisions[claim.id]] || '读取中'}</strong></p>}
-        <dl>{dimensionKeys.map(key => {
+        <dl className="trust-dimensions">{dimensionKeys.map(key => {
           const rows = claimChecks.filter(check => check.dimension === key)
           const state = key === 'content_authenticity' && rows.some(row => !row.specialist_validated)
             ? 'not_checked' : rows.length === 0 ? 'not_checked'
               : new Set(rows.map(row => row.status)).size === 1 ? rows[0].status : 'inconclusive'
-          return <div key={key}><dt>{names[key]}：{statuses[state] || state}</dt>
+          return <div key={key} className={`trust-dimension state-${state}`}><dt>{names[key]}：{statuses[state] || state}</dt>
             <dd>{rows.length ? rows.map(row => <div key={row.id}>
               <p>{row.reason}</p>
-              <small>用途：{row.intended_use} · 动作：{row.action_type} · 范围：{row.scope_json} · 检查：{row.checked_at}</small>
+              <small>用途：{row.intended_use}<br/>{scopeText(row.scope_json)}<br/>检查时间：{new Date(row.checked_at).toLocaleString('zh-CN')}</small>
               {parse<string[]>(row.evidence_json, []).map(id => {
                 const ev = located.get(id)
-                return ev ? <p key={id}><a href={ev.source_url} target="_blank" rel="noreferrer">{location(ev)} · 打开原始来源</a><br/><small>{ev.source_role} · 同源根 {ev.lineage_root}</small><br/>{ev.excerpt}</p>
+                return ev ? <p key={id} className="trust-evidence"><a href={ev.source_url} target="_blank" rel="noreferrer">{location(ev)} · 打开原始来源</a><br/><small>来源：{ev.lineage_root}</small><br/>{ev.excerpt}</p>
                   : <p key={id}>证据 {id} 定位记录未读到</p>
               })}
             </div>) : '尚无适用于当前任务的检查记录。'}</dd></div>

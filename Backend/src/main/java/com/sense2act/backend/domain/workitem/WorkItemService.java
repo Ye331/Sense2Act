@@ -101,9 +101,12 @@ public class WorkItemService {
             "FROM work_items WHERE created_by=? OR assignee_id=? ORDER BY created_at DESC LIMIT 100", actor, actor);
     }
     public Map<String,Object> detail(String actor, String id) {
-        var rows = db.queryForList("SELECT id,created_by,assignee_id,title,body,completion_criteria,status,investigation_id,report_id," +
-            "evidence_ids::text AS evidence_ids_json,execution_id,created_at,updated_at FROM work_items " +
-            "WHERE id=? AND (created_by=? OR assignee_id=?)", id, actor, actor);
+        var rows = db.queryForList("SELECT w.id,w.created_by,w.assignee_id,u.name AS assignee_name,w.title,w.body," +
+            "w.completion_criteria,w.status,w.investigation_id,w.report_id," +
+            "COALESCE(w.investigation_id,r.investigation_id) AS report_investigation_id," +
+            "w.evidence_ids::text AS evidence_ids_json,w.execution_id,w.created_at,w.updated_at " +
+            "FROM work_items w JOIN users u ON u.id=w.assignee_id LEFT JOIN reports r ON r.id=w.report_id " +
+            "WHERE w.id=? AND (w.created_by=? OR w.assignee_id=?)", id, actor, actor);
         if (rows.isEmpty()) throw BusinessException.notFound("业务事项不存在");
         return rows.getFirst();
     }
