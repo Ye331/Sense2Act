@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { requestJson } from '../../api/client'
 
 interface Intent { id: string; instruction: string; status: string; last_error: string | null; context_json?: string }
-const labels: Record<string, string> = { waiting_user: '等待接入', queued: '排队中', running: '执行中', cancelled: '已取消', failed: '失败', succeeded: '已完成' }
+interface Assignee { id: string; name: string }
+interface Artifact { id: string; business_record_id: string; display_name: string }
+const labels: Record<string, string> = { waiting_user: '等待授权', queued: '排队中', running: '执行中', verifying: '回读核验中', cancelled: '已取消', failed: '失败', succeeded: '已完成' }
 async function request<T>(path: string, body?: unknown): Promise<T> {
   return requestJson<T>(body === undefined ? 'GET' : 'POST', `/agent-executions${path}`, { body })
 }
@@ -12,11 +14,28 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
   const [items, setItems] = useState<Intent[]>([])
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [grantFor, setGrantFor] = useState<string | null>(null)
+  const [title, setTitle] = useState('')
+  const [body, setBody] = useState('')
+  const [criteria, setCriteria] = useState('')
+  const [assignee, setAssignee] = useState('')
+  const [assignees, setAssignees] = useState<Assignee[]>([])
+  const [artifacts, setArtifacts] = useState<Record<string, Artifact[]>>({})
   const pending = useRef<{ instruction: string; key: string } | null>(null)
+  useEffect(() => { void requestJson<Assignee[]>('GET', '/users/assignees').then(rows => {
+    setAssignees(rows); setAssignee(current => current || rows[0]?.id || '')
+  }).catch(e => setError((e as Error).message)) }, [])
   useEffect(() => {
     let active = true
     const load = () => request<Intent[]>(`?report_id=${encodeURIComponent(reportId)}`)
-      .then(rows => { if (active) setItems(rows) }).catch(e => { if (active) setError(e.message) })
+      .then(rows => {
+        if (!active) return
+        setItems(rows)
+        void Promise.all(rows.filter(row => row.status === 'succeeded').map(async row => {
+          const found = await request<Artifact[]>(`/${row.id}/artifacts`)
+          if (active) setArtifacts(current => ({ ...current, [row.id]: found }))
+        })).catch(e => { if (active) setError((e as Error).message) })
+      }).catch(e => { if (active) setError(e.message) })
     void load()
     const timer = setInterval(load, 5000)
     return () => { active = false; clearInterval(timer) }
@@ -36,9 +55,19 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       setItems(rows => rows.map(row => row.id === id ? item : row))
     } catch (e) { setError((e as Error).message) }
   }
+  async function authorize(id: string) {
+    setBusy(true); setError('')
+    try {
+      const item = await request<Intent>(`/${id}/authorize-work-item`, {
+        title, body, completion_criteria: criteria, assignee_id: assignee, evidence_ids: [],
+      })
+      setItems(rows => rows.map(row => row.id === id ? item : row))
+      setGrantFor(null); setTitle(''); setBody(''); setCriteria('')
+    } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+  }
   return <section className="panel report-section">
     <div className="panel-heading"><h2>交给我的 Agent</h2></div>
-    <p>指令关联当前报告。云端执行尚未接通，当前可保存任务和证据版本，网页操作尚不可用。</p>
+    <p>指令关联当前报告。创建内部核查事项前，请指定并授权准确内容；只有保存后的字段回读匹配，任务才显示完成。</p>
     <label className="field"><span>希望 Agent 完成什么</span><textarea value={instruction} maxLength={8000} onChange={e => setInstruction(e.target.value)} placeholder="说明负责人、需核实的问题和完成条件" /></label>
     <button className="button button-primary" disabled={busy || !instruction.trim()} onClick={submit}>保存任务</button>
     {error && <p role="alert">{error}</p>}
@@ -46,6 +75,17 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       <strong>{labels[item.status] || item.status}</strong><p>{item.instruction}</p>
       {item.last_error && <p>{item.last_error}</p>}
       <small>{item.id}</small>
+      {artifacts[item.id]?.map(artifact => <p key={artifact.id}>已验证产物：<a href={`#/work-items/${artifact.business_record_id}`}>{artifact.display_name}</a>（{artifact.business_record_id}）</p>)}
+      {item.status === 'waiting_user' && <button className="button" onClick={() => setGrantFor(item.id)}>指定核查事项并授权</button>}
+      {grantFor === item.id && <div className="panel" style={{ padding: 16 }}>
+        <p>本次仅授权创建一条后续核查事项。报告中的未核内容仍需在事项中明确为待核。</p>
+        <label className="field"><span>事项标题</span><input value={title} maxLength={200} onChange={e => setTitle(e.target.value)} /></label>
+        <label className="field"><span>事项正文</span><textarea value={body} maxLength={16000} onChange={e => setBody(e.target.value)} /></label>
+        <label className="field"><span>完成条件</span><textarea value={criteria} maxLength={4000} onChange={e => setCriteria(e.target.value)} /></label>
+        <label className="field"><span>负责人</span><select value={assignee} onChange={e => setAssignee(e.target.value)}>{assignees.map(person => <option key={person.id} value={person.id}>{person.name}</option>)}</select></label>
+        <button className="button button-primary" disabled={busy || !title.trim() || !body.trim() || !criteria.trim() || !assignee} onClick={() => authorize(item.id)}>授权并排队</button>
+        <button className="button" onClick={() => setGrantFor(null)}>收起</button>
+      </div>}
       {['waiting_user', 'queued', 'waiting_investigation'].includes(item.status) && <button className="button" onClick={() => cancel(item.id)}>取消任务</button>}
     </article>)}
   </section>

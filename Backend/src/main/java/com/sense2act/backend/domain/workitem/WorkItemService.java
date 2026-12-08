@@ -1,6 +1,7 @@
 package com.sense2act.backend.domain.workitem;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.sense2act.backend.common.BusinessException;
 import com.sense2act.backend.common.IdGen;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -12,6 +13,7 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class WorkItemService {
@@ -58,6 +60,23 @@ public class WorkItemService {
             throw BusinessException.badRequest("引用证据时必须关联调查");
         for (String ref : refs) if (!exists("SELECT EXISTS(SELECT 1 FROM evidences WHERE id=? AND investigation_id=?)", ref, draft.investigation_id()))
             throw BusinessException.badRequest("证据不属于关联调查: " + ref);
+        if (draft.execution_id() != null) {
+            var tasks = db.queryForList("SELECT status,authorization_snapshot::text AS authorization_json FROM agent_executions WHERE id=? AND requested_by=? FOR UPDATE", draft.execution_id(), actor);
+            if (tasks.isEmpty() || !"running".equals(tasks.getFirst().get("status")))
+                throw BusinessException.conflict("关联执行任务尚未开始或已停止");
+            JsonNode grant;
+            try { grant = json.readTree(tasks.getFirst().get("authorization_json").toString()); }
+            catch (Exception e) { throw new IllegalStateException("Invalid saved work item authorization", e); }
+            if (!"create_follow_up_work_item".equals(grant.path("action").asText())
+                || !Objects.equals(grant.path("title").asText(), draft.title().trim())
+                || !Objects.equals(grant.path("body").asText(), draft.body().trim())
+                || !Objects.equals(grant.path("completion_criteria").asText(), draft.completion_criteria().trim())
+                || !Objects.equals(grant.path("assignee_id").asText(), draft.assignee_id())
+                || !Objects.equals(grant.path("report_id").asText(), draft.report_id())
+                || !Objects.equals(grant.path("investigation_id").asText(), draft.investigation_id())
+                || !grant.path("evidence_ids").equals(json.valueToTree(refs)))
+                throw BusinessException.conflict("事项内容超出本次用户授权");
+        }
     }
 
     @Transactional

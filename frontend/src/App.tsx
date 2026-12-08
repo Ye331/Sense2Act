@@ -93,7 +93,7 @@ export default function App() {
     : section === 'documents' || section === 'signals' || section === 'evidences' ? <CataloguePage key={`${section}/${id || ''}/${revision}`} section={section} id={id} onChange={refresh}/>
     : section === 'reports' && id ? <ReportPage key={id} investigationId={id}/>
     : section === 'reports' ? <ReportsIndex tasks={tasks}/>
-    : section === 'work-items' ? <WorkItemsPage user={user} id={id}/>
+    : section === 'work-items' ? <WorkItemsPage key={id || 'list'} user={user} id={id}/>
     : section === 'sources' ? <SourcesPage canEdit={user.role === 'admin'}/>
     : section === 'events' ? <EventsPage id={id}/>
     : section === 'chain' ? <ChainPage/>

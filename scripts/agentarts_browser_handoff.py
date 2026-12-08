@@ -62,6 +62,9 @@ def main() -> int:
                     browser.key_press(str(command["key"]), presses=int(command.get("presses", 1)), api_key=key)
                 elif op == "refresh":
                     browser.refresh(api_key=key)
+                elif op == "scroll":
+                    browser.mouse_scroll(int(command["x"]), int(command["y"]), 0,
+                                         int(command["delta_y"]), api_key=key)
                 else:
                     raise ValueError("Unknown operation")
                 print("ok=" + str(op), flush=True)

@@ -20,11 +20,14 @@ class RuntimeTest(unittest.TestCase):
             'data: {"event":"summary_response","content":"plan only","executionId":"run-1"}\n\n'
             'data: {"event":"done"}\n\n'))
         runtime = AgentArtsRuntime(AgentArtsConfig("https://example.com/runtimes/x/invocations", "secret", "v1"), transport)
-        result = runtime.invoke(session_id="execution-attempt-1", instruction="test", context={})
+        result = runtime.invoke(session_id="execution-attempt-1", instruction="test",
+                                context={"test_marker": "visible-in-query"})
         self.assertFalse(result["artifact_verified"])
         self.assertEqual(result["summary"], "plan only")
         self.assertFalse(transport.post.call_args.kwargs["allow_redirects"])
         self.assertEqual(transport.post.call_args.kwargs["headers"]["X-Invoke-Mode"], "published")
+        self.assertIn('"test_marker":"visible-in-query"',
+                      transport.post.call_args.kwargs["json"]["inputs"]["query"])
 
     def test_http_200_with_error_event_fails_closed(self):
         transport = Mock()

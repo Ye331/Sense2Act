@@ -29,6 +29,15 @@ public class ExecutionController {
     public ApiResponse<List<Map<String,Object>>> events(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
         return ApiResponse.ok(service.events(jwt.getSubject(),id));
     }
+    @GetMapping("/{id}/artifacts")
+    public ApiResponse<List<Map<String,Object>>> artifacts(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+        return ApiResponse.ok(service.artifacts(jwt.getSubject(), id));
+    }
+    @PostMapping("/{id}/authorize-work-item")
+    public ApiResponse<Map<String,Object>> authorizeWorkItem(@AuthenticationPrincipal Jwt jwt, @PathVariable String id,
+                                                              @RequestBody ExecutionIntentService.WorkItemGrant grant) {
+        return ApiResponse.ok(service.authorizeWorkItem(jwt.getSubject(), id, grant));
+    }
     @PostMapping("/{id}/cancel")
     public ApiResponse<Map<String,Object>> cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
         return ApiResponse.ok(service.cancel(jwt.getSubject(),id));

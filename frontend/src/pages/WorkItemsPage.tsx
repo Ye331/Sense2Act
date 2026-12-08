@@ -20,6 +20,8 @@ interface WorkItem {
 }
 interface Response { id: string; author_id: string; body: string; created_at: string }
 interface Assignee { id: string; name: string }
+interface ExecutionGrant { action: string; title: string; body: string; completion_criteria: string; assignee_id: string; investigation_id: string; report_id: string; evidence_ids: string[] }
+interface ExecutionTask { id: string; status: string; authorization_json: string }
 const labels: Record<WorkItem['status'], string> = { open: '待接手', in_progress: '处理中', submitted: '已提交', completed: '已完成' }
 const get = <T,>(path: string) => requestJson<T>('GET', `/work-items${path}`)
 const post = <T,>(path: string, body: unknown = {}) => requestJson<T>('POST', `/work-items${path}`, { body })
@@ -37,6 +39,7 @@ export function WorkItemsPage({ user, id }: { user: User; id?: string }) {
   const [report, setReport] = useState('')
   const [evidence, setEvidence] = useState('')
   const [reply, setReply] = useState('')
+  const [executionId, setExecutionId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const pending = useRef<{ key: string; fingerprint: string } | null>(null)
@@ -45,13 +48,27 @@ export function WorkItemsPage({ user, id }: { user: User; id?: string }) {
     : get<WorkItem[]>('').then(setItems)
   useEffect(() => { setError(''); void load().catch(err => setError(errorText(err))) }, [id])
   useEffect(() => { void requestJson<Assignee[]>('GET', '/users/assignees').then(setAssignees).catch(err => setError(errorText(err))) }, [])
+  useEffect(() => {
+    if (id) return
+    const execution = new URLSearchParams(window.location.search).get('execution')
+    if (!execution) return
+    void requestJson<ExecutionTask>('GET', `/agent-executions/${encodeURIComponent(execution)}`).then(task => {
+      if (task.status !== 'running') throw new Error('关联执行任务尚未开始')
+      const grant = JSON.parse(task.authorization_json) as ExecutionGrant
+      if (grant.action !== 'create_follow_up_work_item') throw new Error('执行任务未授权创建核查事项')
+      setExecutionId(task.id); setTitle(grant.title); setBody(grant.body)
+      setCriteria(grant.completion_criteria); setAssignee(grant.assignee_id)
+      setInvestigation(grant.investigation_id); setReport(grant.report_id)
+      setEvidence(grant.evidence_ids.join(', '))
+    }).catch(err => setError(errorText(err)))
+  }, [id])
   const create = async (event: React.FormEvent) => {
     event.preventDefault(); setBusy(true); setError('')
     const payload = {
       title, body, completion_criteria: criteria, assignee_id: assignee,
       investigation_id: investigation.trim() || null, report_id: report.trim() || null,
       evidence_ids: evidence.split(/[\s,，]+/).map(ref => ref.trim()).filter(Boolean),
-      execution_id: null,
+      execution_id: executionId,
     }
     const fingerprint = JSON.stringify(payload)
     if (pending.current?.fingerprint !== fingerprint) pending.current = { key: crypto.randomUUID(), fingerprint }
@@ -94,7 +111,7 @@ export function WorkItemsPage({ user, id }: { user: User; id?: string }) {
         <div className="field"><label htmlFor="work-item-report">关联报告 ID（可选）</label><input id="work-item-report" value={report} onChange={event => setReport(event.target.value)}/></div>
         <div className="field"><label htmlFor="work-item-evidence">证据 ID（可选，逗号分隔；需属于关联调查）</label><input id="work-item-evidence" value={evidence} onChange={event => setEvidence(event.target.value)}/></div>
         <button className="button button-primary" disabled={busy || !title.trim() || !body.trim() || !criteria.trim() || !assignee.trim()}>{busy ? '保存中…' : '保存事项'}</button>
-      </form></section>}
+      </form>{executionId && <p>关联执行任务：{executionId}。已按用户授权预填，修改字段会被服务端拒绝。</p>}</section>}
       <section className="panel" style={{ padding: 24 }}><h2>已有事项</h2>{items.length ? items.map(row => <p key={row.id}><a href={`#/work-items/${row.id}`}>{row.title}</a> · {labels[row.status]} · {row.id}</p>) : <p>暂无事项</p>}</section>
     </>}
   </div>
