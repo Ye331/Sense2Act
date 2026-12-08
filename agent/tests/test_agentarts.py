@@ -15,11 +15,34 @@ class RuntimeTest(unittest.TestCase):
 
     def test_response_is_not_success(self):
         transport = Mock()
-        transport.post.return_value = Mock(status_code=200, headers={}, text='claimed success')
+        transport.post.return_value = Mock(status_code=200, headers={}, text=(
+            'data: {"event":"start"}\n\n'
+            'data: {"event":"summary_response","content":"plan only","executionId":"run-1"}\n\n'
+            'data: {"event":"done"}\n\n'))
         runtime = AgentArtsRuntime(AgentArtsConfig("https://example.com/runtimes/x/invocations", "secret", "v1"), transport)
         result = runtime.invoke(session_id="execution-attempt-1", instruction="test", context={})
         self.assertFalse(result["artifact_verified"])
+        self.assertEqual(result["summary"], "plan only")
         self.assertFalse(transport.post.call_args.kwargs["allow_redirects"])
+        self.assertEqual(transport.post.call_args.kwargs["headers"]["X-Invoke-Mode"], "published")
+
+    def test_http_200_with_error_event_fails_closed(self):
+        transport = Mock()
+        transport.post.return_value = Mock(status_code=200, headers={}, text=(
+            'data: {"event":"start"}\n\n'
+            'data: {"event":"error","data":{"message":"model unavailable"}}\n\n'
+            'data: {"event":"done"}\n\n'))
+        runtime = AgentArtsRuntime(AgentArtsConfig("https://example.com/runtimes/x/invocations", "secret", "v1"), transport)
+        with self.assertRaises(RuntimeUnavailable):
+            runtime.invoke(session_id="attempt", instruction="test", context={})
+
+    def test_truncated_stream_is_unknown(self):
+        transport = Mock()
+        transport.post.return_value = Mock(status_code=200, headers={}, text=(
+            'data: {"event":"summary_response","content":"maybe"}\n\n'))
+        runtime = AgentArtsRuntime(AgentArtsConfig("https://example.com/runtimes/x/invocations", "secret", "v1"), transport)
+        with self.assertRaises(RuntimeOutcomeUnknown):
+            runtime.invoke(session_id="attempt", instruction="test", context={})
 
     def test_timeout_never_retries(self):
         transport = Mock()

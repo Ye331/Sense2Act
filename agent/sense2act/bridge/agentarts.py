@@ -6,6 +6,7 @@ Endpoint/token are server configuration, never accepted from investigation text.
 from __future__ import annotations
 from dataclasses import dataclass
 from urllib.parse import urlsplit
+import json
 import requests
 
 
@@ -15,6 +16,31 @@ class RuntimeUnavailable(RuntimeError):
 
 class RuntimeOutcomeUnknown(RuntimeError):
     pass
+
+
+def parse_runtime_sse(body: str) -> dict:
+    """A transport 200 is not success; require the terminal response event."""
+    summary = None
+    done = False
+    for line in body.splitlines():
+        if not line.startswith("data:"):
+            continue
+        try:
+            event = json.loads(line[5:].strip())
+        except (ValueError, TypeError):
+            raise RuntimeOutcomeUnknown("运行流含无效事件；需核对云端会话") from None
+        if not isinstance(event, dict):
+            raise RuntimeOutcomeUnknown("运行流事件格式无效；需核对云端会话")
+        if event.get("event") == "error":
+            raise RuntimeUnavailable("AgentArts 运行流报告错误；未执行后续网页动作")
+        if event.get("event") == "summary_response":
+            summary = {"content": event.get("content"),
+                       "execution_id": event.get("executionId")}
+        if event.get("event") == "done":
+            done = True
+    if not done or not summary or not isinstance(summary["content"], str):
+        raise RuntimeOutcomeUnknown("运行流缺少完整结果；需核对云端会话")
+    return summary
 
 
 @dataclass(frozen=True)
@@ -44,7 +70,8 @@ class AgentArtsRuntime:
             response = self.transport.post(
                 self.config.invocation_url,
                 headers={"Authorization": f"Bearer {self.config.api_key}",
-                         "x-hw-agentarts-session-id": session_id},
+                         "x-hw-agentarts-session-id": session_id,
+                         "X-Invoke-Mode": "published"},
                 json={"inputs": {"query": instruction, "execution_context": context}},
                 timeout=(10, 45), allow_redirects=False)
         except requests.RequestException:
@@ -52,7 +79,9 @@ class AgentArtsRuntime:
         if response.status_code != 200:
             # Never echo remote bodies, URLs or credentials into frontend logs.
             raise RuntimeOutcomeUnknown(f"运行接口 HTTP {response.status_code}，需核对远端状态")
+        summary = parse_runtime_sse(response.text)
         return {"status": "invocation_received", "session_id": session_id,
                 "runtime_version": self.config.runtime_version,
                 "content_type": response.headers.get("Content-Type", ""),
-                "response_text": response.text, "artifact_verified": False}
+                "summary": summary["content"], "execution_id": summary["execution_id"],
+                "artifact_verified": False}
