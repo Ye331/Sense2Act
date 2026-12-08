@@ -32,6 +32,7 @@
 
 ## 本地验证
 
+- 云浏览器只读冒烟（从仓库根目录）：`python -m venv .venv`、`.\.venv\Scripts\python.exe -m pip install agentarts-sdk`、`.\.venv\Scripts\python.exe scripts\agentarts_browser_smoke.py`。脚本只读取被 Git 忽略的 `.env.agentarts`，在独立云浏览器会话中打开 `https://example.com`，核对页面标题并调用截图；不保存截图，结束时自动关闭会话。它不执行表单写入，也不代表产物回读验收。
 - agent 目录：`python -m unittest discover -s tests -p "test_execution_context.py"`；`python -m unittest discover -s tests -p "test_agentarts.py"`。
 - Windows 全量回归应将 TEMP/TMP 指向工作区可写目录，再运行 `python -m unittest discover -s tests -p "test_*.py"`。不要改动冻结回放数据来掩盖失败。
 - frontend 目录：`npm run build`。
