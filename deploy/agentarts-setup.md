@@ -52,6 +52,15 @@ $allowedMail = Read-Host '接收临时入口验证码的邮箱'
 
 版本必须不低于 2026.9.2；`--allowed-mail` 通过邮件一次性验证码限制访问。保持该 PowerShell 窗口运行，复制日志中的 `https://...trycloudflare.com` **根地址**到 `SENSE2ACT_PUBLIC_BASE_URL`，不附加 `/#/work-items` 或 `/api/v1`。在云浏览器中首次打开需由邮箱持有人完成验证码交互；不要在聊天中发送验证码或 Sense2Act 密码。结束测试时在隧道窗口按 `Ctrl+C`，临时地址随之失效。
 
+如果 GitHub 的 Windows 下载链接不可访问，使用 Docker 官方镜像。镜像 `cloudflare/cloudflared:2026.12.0` 已在本机下载并核对版本、`--allowed-mail` 参数；`sense2act_default` 网络中的 `http://frontend:80/` 已返回 200。在新的 PowerShell 窗口执行：
+
+```powershell
+$allowedMail = Read-Host '接收临时入口验证码的邮箱'
+docker run --rm --name sense2act-p0-tunnel --network sense2act_default cloudflare/cloudflared:2026.12.0 tunnel --url http://frontend:80 --allowed-mail "$allowedMail"
+```
+
+此命令连接现有 Docker Compose 前端容器，无需 GitHub 下载或购买域名。保持窗口打开；测试结束按 `Ctrl+C`，若容器未退出可在另一 PowerShell 窗口执行 `docker stop sense2act-p0-tunnel`。
+
 当前本地 `.env` 仍使用默认演示账号和密钥，禁止移除邮箱访问限制后直接公开。Quick Tunnel 不支持 SSE，不适合后续要求实时调查状态的完整演示；P0 之后需改用支持 SSE 的受保护正式入口。见 [Cloudflare Quick Tunnel 说明](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)。
 
 ## 本地验证
