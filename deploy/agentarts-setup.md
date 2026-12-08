@@ -32,7 +32,7 @@
 
 ## 用 Sense2Act 前端做业务系统
 
-1. 本机启动 Docker Desktop，确认引擎运行。在仓库根目录执行 `docker compose up -d --build postgres api frontend`，再执行 `docker compose ps`。仅本机联调时访问 `http://127.0.0.1:5173/#/work-items`。
+1. 本机启动 Docker Desktop，确认引擎运行。在仓库根目录执行 `docker compose up -d --build postgres api frontend`，再执行 `docker compose ps`。本工作区的本地 `docker-compose.override.yml` 将前端映射为 `127.0.0.1:5190`，联调时访问 `http://127.0.0.1:5190/#/work-items`；若在其他机器没有该覆盖文件，以 `docker compose ps` 的前端 `PORTS` 为准。
 2. 用分析员账号登录，进入“业务事项”。创建一个仅含非敏感测试文本的事项；保存后应跳到带 `wki_` 编号的详情页。刷新页面后再次打开编号，核对标题、正文、负责人、完成条件和状态。负责人可接手、答复，创建者可验收。此步骤先验证数据库迁移、登录和页面交互。
 3. 云浏览器不能访问开发机的 `127.0.0.1`。若不部署正式域名，仍需给当前前后端提供临时 HTTPS 地址，并保持服务运行。将这个根地址填入本地 `.env.agentarts` 的 `SENSE2ACT_PUBLIC_BASE_URL`，例如 `https://<实际临时主机>`；不要填写 `/#/work-items` 或 `/api/v1`。该地址须同时可访问前端页面及同源 `/api/v1`。
 4. 在对外开放前，先把种子账号密码、`JWT_SECRET` 和 `INTERNAL_API_KEY` 换成强值，限制测试入口的访问范围；不要把本地默认演示口令直接暴露到公网。云浏览器通过页面登录后，才能用 SDK 完成填写、保存、刷新及按编号回读。记录实际页面字段、会话编号和执行任务状态，不以 HTTP 200 或模型文本代替验收。
