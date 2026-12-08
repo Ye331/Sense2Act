@@ -26,13 +26,13 @@ class ExecutionIntentTest {
     }
     @Test void rejectsMissingInstructionBeforeDatabaseWrite() {
         var db = new EmptyDatabase();
-        var service = new ExecutionIntentService(db,new ObjectMapper(),null);
+        var service = new ExecutionIntentService(db,new ObjectMapper(),null,null,null);
         assertThrows(BusinessException.class, () -> service.create("u","r"," ","key-12345"));
         assertEquals(0, db.queries);
     }
     @Test void foreignOwnerCannotReadOrCancel() {
         var db = new EmptyDatabase();
-        var service = new ExecutionIntentService(db,new ObjectMapper(),null);
+        var service = new ExecutionIntentService(db,new ObjectMapper(),null,null,null);
         assertThrows(BusinessException.class, () -> service.detail("other-user","exe"));
         assertThrows(BusinessException.class, () -> service.cancel("other-user","exe"));
         assertEquals(2, db.queries);

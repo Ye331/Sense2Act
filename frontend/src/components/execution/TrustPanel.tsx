@@ -1,0 +1,94 @@
+import { useEffect, useState } from 'react'
+import { requestJson } from '../../api/client'
+import type { Report } from '../../api/client'
+
+interface Check { id: string; claim_id: string; dimension: string; status: string; reason: string; method: string; evidence_json: string; intended_use: string; action_type: string; scope_json: string; checked_at: string; specialist_validated: boolean }
+interface LocatedEvidence { id: string; source_url: string; source_role: string; lineage_root: string; locator_json: string; excerpt: string; retrieved_at: string }
+interface TaskClaim { id: string; text: string; intended_use: string; action_type: string; scope_json: string; origin: string }
+const names: Record<string, string> = {
+  content_authenticity: '内容真实性', factual_accuracy: '事实真实性',
+  context_consistency: '语境一致性', source_reliability: '来源可靠性',
+  evidence_sufficiency: '证据充分性',
+}
+const statuses: Record<string, string> = {
+  supported: '支持', refuted: '反驳', inconclusive: '未定', not_checked: '未检查',
+}
+const dimensionKeys = Object.keys(names)
+const decisionLabels: Record<string, string> = {
+  eligible: '适用于所列用途', condition_not_met: '条件不成立，拒绝采信',
+  unknown: '未知，需继续核对', unauthorized: '未授权',
+}
+function parse<T>(value: string, fallback: T): T {
+  try { return JSON.parse(value) as T } catch { return fallback }
+}
+function location(evidence: LocatedEvidence): string {
+  const value = parse<Record<string, unknown>>(evidence.locator_json, {})
+  if (value.kind === 'video' && typeof value.start_ms === 'number')
+    return `视频 ${Math.floor(value.start_ms / 1000)}–${Math.floor(Number(value.end_ms) / 1000)} 秒`
+  if (value.kind === 'pdf') return `PDF 第 ${value.page} 页`
+  if (value.kind === 'web') return `网页位置 ${String(value.selector || '')}`
+  return '位置未识别'
+}
+
+/** Shows the trusted check registry, including explicit gaps and source locations. */
+export function TrustPanel({ reportId }: { reportId: string }) {
+  const [report, setReport] = useState<Report | null>(null)
+  const [checks, setChecks] = useState<Check[]>([])
+  const [evidences, setEvidences] = useState<LocatedEvidence[]>([])
+  const [taskClaims, setTaskClaims] = useState<TaskClaim[]>([])
+  const [decisions, setDecisions] = useState<Record<string,string>>({})
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let active = true
+    void Promise.all([
+      requestJson<Report>('GET', `/reports/${encodeURIComponent(reportId)}`),
+      requestJson<Check[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-checks`),
+      requestJson<LocatedEvidence[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-evidences`),
+      requestJson<TaskClaim[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-claims`),
+    ]).then(async ([nextReport, nextChecks, nextEvidences, nextTaskClaims]) => {
+      if (active) { setReport(nextReport); setChecks(nextChecks); setEvidences(nextEvidences); setTaskClaims(nextTaskClaims) }
+      const assessed = await Promise.all(nextTaskClaims.map(async claim => {
+        const result = await requestJson<{ decision: string }>('POST',
+          `/reports/${encodeURIComponent(reportId)}/trust-assessment`, {
+            body: { intended_use: claim.intended_use, action_type: claim.action_type,
+              scope: parse<Record<string,unknown>>(claim.scope_json, {}) },
+          })
+        return [claim.id, result.decision] as const
+      }))
+      if (active) setDecisions(Object.fromEntries(assessed))
+    }).catch(failure => { if (active) setError((failure as Error).message) })
+    return () => { active = false }
+  }, [reportId])
+  const located = new Map(evidences.map(evidence => [evidence.id, evidence]))
+  const checkedClaims = new Set(checks.map(check => check.claim_id))
+  return <section className="panel report-section" aria-label="任务相关可信核验">
+    <div className="panel-heading"><h2>任务相关可信核验</h2></div>
+    {error && <p role="alert">核验记录读取失败：{error}</p>}
+    <p>五维分别核对。官方来源仅说明出处；视频内容的专业鉴伪尚未接通，标为未检查。</p>
+    {report && <p>报告声明 {report.claims.length} 条，任务追加待核声明 {taskClaims.length} 条；已有检查 {checkedClaims.size} 条，其余维持未知。</p>}
+    {!checks.length && <ul>{dimensionKeys.map(key => <li key={key}>{names[key]}：未检查</li>)}</ul>}
+    {[...(report?.claims ?? []).filter(claim => checkedClaims.has(claim.id)), ...taskClaims].map(claim => {
+      const claimChecks = checks.filter(check => check.claim_id === claim.id)
+      return <details key={claim.id} className="process-notes"><summary>{'origin' in claim ? '任务追加待核 · ' : '报告声明 · '}{claim.text}</summary>
+        {'origin' in claim && <p><strong>本次用途判定：{decisionLabels[decisions[claim.id]] || '读取中'}</strong></p>}
+        <dl>{dimensionKeys.map(key => {
+          const rows = claimChecks.filter(check => check.dimension === key)
+          const state = key === 'content_authenticity' && rows.some(row => !row.specialist_validated)
+            ? 'not_checked' : rows.length === 0 ? 'not_checked'
+              : new Set(rows.map(row => row.status)).size === 1 ? rows[0].status : 'inconclusive'
+          return <div key={key}><dt>{names[key]}：{statuses[state] || state}</dt>
+            <dd>{rows.length ? rows.map(row => <div key={row.id}>
+              <p>{row.reason}</p>
+              <small>用途：{row.intended_use} · 动作：{row.action_type} · 范围：{row.scope_json} · 检查：{row.checked_at}</small>
+              {parse<string[]>(row.evidence_json, []).map(id => {
+                const ev = located.get(id)
+                return ev ? <p key={id}><a href={ev.source_url} target="_blank" rel="noreferrer">{location(ev)} · 打开原始来源</a><br/><small>{ev.source_role} · 同源根 {ev.lineage_root}</small><br/>{ev.excerpt}</p>
+                  : <p key={id}>证据 {id} 定位记录未读到</p>
+              })}
+            </div>) : '尚无适用于当前任务的检查记录。'}</dd></div>
+        })}</dl>
+        <p>使用条件：仅适用上列用途和范围；用途、时间、版本、地区或账号变化时重新核对。实际操作仍需用户授权。</p>
+      </details>
+    })}
+  </section>
+}

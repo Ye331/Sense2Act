@@ -1,0 +1,35 @@
+{
+  "case_id": "apple_wwdc25_foundation_models",
+  "source_url": "https://developer.apple.com/videos/play/wwdc2025/286/",
+  "source_role": "official_publisher_transcript",
+  "fetched_at": "2026-12-08T15:17:24.663811+00:00",
+  "http_status": 200,
+  "html_sha256": "4eb3b61d3b7a4062d47ed54a4da143d4ce9f13629e152cb965601feefbec7073",
+  "locator_method": "official HTML span[data-start] transcript",
+  "segments": [
+    {
+      "start_ms": 61000,
+      "text": "All of this runs on-device,"
+    },
+    {
+      "start_ms": 63000,
+      "text": "so all data going into and out of the model stays private."
+    },
+    {
+      "start_ms": 68000,
+      "text": "That also means it can run offline!"
+    },
+    {
+      "start_ms": 207000,
+      "text": "It’s not designed for world knowledge or advanced reasoning,"
+    },
+    {
+      "start_ms": 1198000,
+      "text": "you can access the availability property on the SystemLanguageModel."
+    },
+    {
+      "start_ms": 1209000,
+      "text": "If it’s unavailable, you also receive a reason"
+    }
+  ]
+}

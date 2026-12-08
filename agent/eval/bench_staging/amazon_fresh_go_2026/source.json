@@ -1,0 +1,36 @@
+{
+  "case_id": "amazon_fresh_go_2026",
+  "source_url": "https://www.aboutamazon.com/news/company-news/amazon-fresh-go-stores-closing-expanding-whole-foods",
+  "source_role": "company_original_statement",
+  "published_date": "2026-01-27",
+  "page_updated_date": "2026-05-12",
+  "retrieved_at": "2026-12-08T16:25:24.066583+00:00",
+  "http_status": 200,
+  "html_sha256": "62f8f66d34c66938d3ebd13eab78ac1422b4548e717ecce452fd734e90180f5f",
+  "passages": [
+    {
+      "anchor": "close our Amazon Go",
+      "text": " best serve customers, we've made the difficult decision to close our Amazon Go and Amazon Fresh  physical stores, converting various locations into Whole Foods Market stores. Customers can continue to shop Amazon Fresh online in available areas for fast and convenient delivery. ",
+      "locator": {
+        "kind": "web",
+        "selector": "text:close our Amazon Go"
+      }
+    },
+    {
+      "anchor": "continue to shop Amazon Fresh online",
+      "text": "ous locations into Whole Foods Market stores. Customers can continue to shop Amazon Fresh online in available areas for fast and convenient delivery. We're grateful to our team members for their many contributions over the years and are working whenever possible to help them find",
+      "locator": {
+        "kind": "web",
+        "selector": "text:continue to shop Amazon Fresh online"
+      }
+    },
+    {
+      "anchor": "Just Walk Out technology",
+      "text": "n Go locations served as innovation hubs where we developed Just Walk Out technology—now a scalable checkout-free solution operating in over 360 third-party locations across five countries. The customer impact has been transformative, from reducing cafeteria wait times from 25 to",
+      "locator": {
+        "kind": "web",
+        "selector": "text:Just Walk Out technology"
+      }
+    }
+  ]
+}

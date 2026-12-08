@@ -1,0 +1,27 @@
+{
+  "source_url": "https://developer.apple.com/videos/play/wwdc2025/286/",
+  "source_html_sha256": "4eb3b61d3b7a4062d47ed54a4da143d4ce9f13629e152cb965601feefbec7073",
+  "cases": [
+    {
+      "case": "historical_internal_note",
+      "expected": "eligible",
+      "actual": "eligible",
+      "context_version": "3bbe9d060a637a5d72972e12d87a12f39e82380156ca1e980afd8fb1a0a1256f",
+      "locator_ms": 61000
+    },
+    {
+      "case": "wrong_capability_adoption",
+      "expected": "condition_not_met",
+      "actual": "condition_not_met",
+      "context_version": "70b69ac2fe635d0b630c824eb95215fcd7653ada5cba180e5443b60e48016312",
+      "locator_ms": 207000
+    },
+    {
+      "case": "current_account_availability",
+      "expected": "unknown",
+      "actual": "unknown",
+      "context_version": "5b5f192da2e184dea41486d314e30664fb2af798ba98b26d6a6b2578c01534e5",
+      "locator_ms": 1198000
+    }
+  ]
+}

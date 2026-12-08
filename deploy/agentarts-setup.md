@@ -1,4 +1,6 @@
-# AgentArts 接入准备（2026-12-07）
+# AgentArts 接入准备与历史联调记录
+
+2026-12-09 最新验收：个人 Agent 已经由现有前端接收用户指令，使用已完成调查和任务相关可信核验上下文，经 AgentArts 受限判断后在云浏览器中创建业务事项。南通、Apple、Amazon 三组新案例都有真实网页事项与刷新回读；修复人工接管后的控制权后，Apple、Amazon、Apple 三条独立任务连续自动成功。完整复现、验证和范围重置见 [个人 Agent 云端执行复现与重置](../docs/演示交付/个人Agent云端执行复现与重置-20261209.md)。本文件下面保留接入时的故障排查过程，历史“尚未实现”描述以日期为准。
 
 当前已验证运行时模型调用、云浏览器公开网页导航/读取/截图，以及在受保护的 Sense2Act HTTPS 页面填写事项、保存、刷新和按编号重新打开回读。配置文件存在不等于运行时已部署。
 
@@ -20,7 +22,7 @@
 - [浏览器密钥获取](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_225.html)
 - [Browser SDK](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_117.html)
 
-## 当前实现与验证边界
+## 2026-12-07 实现与验证边界（历史）
 
 `ExecutionIntentService` 保存原始指令、报告上下文版本和空动作授权。当前任务进入 `waiting_user` 并明确记录接入未完成，尚无自动云端调度器。只允许本人查询和取消；既有 Spring Security 限制 viewer 写入。V11 迁移需在已有 V10 基线上应用。
 
@@ -96,7 +98,7 @@ docker run --rm --name sense2act-p0-tunnel --network sense2act_default cloudflar
 
 ## 本地验证
 
-- 云浏览器只读冒烟（从仓库根目录）：`python -m venv .venv`、`.\.venv\Scripts\python.exe -m pip install agentarts-sdk`、`.\.venv\Scripts\python.exe scripts\agentarts_browser_smoke.py`。脚本只读取被 Git 忽略的 `.env.agentarts`，在独立云浏览器会话中打开 `https://example.com`，核对页面标题并调用截图；不保存截图，结束时自动关闭会话。它不执行表单写入，也不代表产物回读验收。
+- 云浏览器只读冒烟（从仓库根目录）：`python -m venv .venv`、`.\.venv\Scripts\python.exe -m pip install agentarts-sdk Pillow`、`.\.venv\Scripts\python.exe scripts\agentarts_browser_smoke.py`。脚本只读取被 Git 忽略的 `.env.agentarts`，在独立云浏览器会话中打开 `https://example.com`，核对页面标题并调用截图；不保存截图，结束时自动关闭会话。它不执行表单写入，也不代表产物回读验收。
 - agent 目录：`python -m unittest discover -s tests -p "test_execution_context.py"`；`python -m unittest discover -s tests -p "test_agentarts.py"`。
 - Windows 全量回归应将 TEMP/TMP 指向工作区可写目录，再运行 `python -m unittest discover -s tests -p "test_*.py"`。不要改动冻结回放数据来掩盖失败。
 - frontend 目录：`npm run build`。

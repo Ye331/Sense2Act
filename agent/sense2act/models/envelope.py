@@ -101,6 +101,8 @@ class InvestigationEnvelope(SchemaModel):
     event_id: str = ""               # 留空则代码派生(项目 ID 哈希)
     tender: TenderSignal | None = None
     rumor: RumorSignal | None = None
+    request_origin: str = "signal"    # signal | user_request; provenance, not evidence
+    requested_question: str = ""     # user's task focus; never an evidence assertion
 
     def signal_label(self) -> str:
         if self.kind == "tender" and self.tender:

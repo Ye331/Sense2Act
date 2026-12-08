@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestJson } from '../../api/client'
+import { TrustPanel } from './TrustPanel'
 
 interface Intent { id: string; instruction: string; status: string; last_error: string | null; context_json?: string }
 interface Assignee { id: string; name: string }
@@ -65,7 +66,7 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       setGrantFor(null); setTitle(''); setBody(''); setCriteria('')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
-  return <section className="panel report-section">
+  return <><TrustPanel reportId={reportId}/><section className="panel report-section">
     <div className="panel-heading"><h2>交给我的 Agent</h2></div>
     <p>指令关联当前报告。创建内部核查事项前，请指定并授权准确内容；只有保存后的字段回读匹配，任务才显示完成。</p>
     <label className="field"><span>希望 Agent 完成什么</span><textarea value={instruction} maxLength={8000} onChange={e => setInstruction(e.target.value)} placeholder="说明负责人、需核实的问题和完成条件" /></label>
@@ -88,5 +89,5 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       </div>}
       {['waiting_user', 'queued', 'waiting_investigation'].includes(item.status) && <button className="button" onClick={() => cancel(item.id)}>取消任务</button>}
     </article>)}
-  </section>
+  </section></>
 }

@@ -44,9 +44,12 @@ class LLMSignalAnalyzer:
 
     def analyze_light(self, envelope: InvestigationEnvelope,
                       seed_labels: list[str]) -> QualificationResult:
+        focus = ("\n\n用户调查问题（任务目标，不是事实或证据；应优先拆解需核实的前提）：\n"
+                 + envelope.requested_question) if envelope.request_origin == "user_request" else ""
         user = (
-            "信号信封:\n"
+            ("用户指定的调查材料:\n" if focus else "信号信封:\n")
             + json.dumps(envelope.model_dump(by_alias=True), ensure_ascii=False)
+            + focus
             + "\n\n可选假设种子标签(只能从中选):\n"
             + json.dumps(seed_labels, ensure_ascii=False)
         )
@@ -56,9 +59,12 @@ class LLMSignalAnalyzer:
     def analyze_deep(self, envelope: InvestigationEnvelope,
                      qualification: QualificationResult,
                      relation_vocab: list[str]) -> AnalysisBlueprint:
+        focus = ("\n\n用户调查问题（作为规划优先级；不得当作已证实的事实）：\n"
+                 + envelope.requested_question + "\n需逐项指出哪些前提未取得证据。") if envelope.request_origin == "user_request" else ""
         user = (
-            "信号信封:\n"
+            ("用户指定的调查材料:\n" if focus else "信号信封:\n")
             + json.dumps(envelope.model_dump(by_alias=True), ensure_ascii=False)
+            + focus
             + "\n\n已定性的解读:\n"
             + json.dumps(qualification.model_dump(by_alias=True), ensure_ascii=False)
             + "\n\n报告固定节(claim 的 section_index 只能取 0-3):\n"
@@ -134,7 +140,8 @@ def envelope_evidence_seeds(envelope: InvestigationEnvelope,
     if envelope.kind == "tender" and envelope.tender:
         t = envelope.tender
         # 信封基础字段(第一方结构化事实,先于检测器入账)
-        items.append({
+        if envelope.request_origin != "user_request":
+            items.append({
             "platform": "signal_layer", "source": "signal_layer",
             "title": "信号层信封基础字段",
             "content": (
@@ -144,7 +151,7 @@ def envelope_evidence_seeds(envelope: InvestigationEnvelope,
                 f"摘要:{t.project_summary}"),
             "lineage_root": "signal_layer", "author_type": "内部检测",
             "credibility": "中", "url": "", "published_at": t.published_date,
-        })
+            })
         for name, det in (
             ("金额异常", t.amount_anomaly), ("频率异常", t.frequency_anomaly),
             ("新颖性", t.novelty_anomaly), ("相关性", t.relevance),

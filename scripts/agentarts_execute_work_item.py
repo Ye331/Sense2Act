@@ -8,12 +8,15 @@ browser session is managed separately; this script never handles passwords.
 from __future__ import annotations
 
 import argparse
+import base64
+from io import BytesIO
 import json
 import os
 import re
 import sys
 import time
 from pathlib import Path
+from PIL import Image
 
 from agentarts_browser_smoke import load_settings
 from agentarts_followup_gate_probe import GATE_QUERY
@@ -32,6 +35,45 @@ def current_url(browser, key: str) -> str:
     return str(result.get("structured_content", {}).get("current_url", ""))
 
 
+def save_button_center(browser, key: str) -> tuple[int, int] | None:
+    """Find the single blue Save button in the 1280x720 authorized form.
+
+    A visual locator fails closed when login pages, layout changes, or an
+    unexpected blue control occupy this region. The server still verifies every
+    saved field against the exact user grant after browser readback.
+    """
+    for attempt in range(2):
+        try:
+            response = browser.screenshot(format="jpeg", quality=45, api_key=key)
+            break
+        except ToolsAPIError:
+            if attempt:
+                raise
+            time.sleep(1)
+    result = response.get("result", {})
+    if result.get("is_error"):
+        raise RuntimeError("Cloud browser screenshot failed")
+    block = next((item for item in result.get("content", [])
+                  if item.get("type") == "image" and item.get("data")), None)
+    if block is None:
+        raise RuntimeError("Cloud browser screenshot has no image")
+    image = Image.open(BytesIO(base64.b64decode(block["data"], validate=True))).convert("RGB")
+    if image.size != (1280, 720):
+        raise RuntimeError("Unexpected cloud browser viewport")
+    bands: list[int] = []
+    for y in range(200, 650):
+        blue = 0
+        for x in range(285, 375):
+            red, green, channel_blue = image.getpixel((x, y))
+            if red < 85 and 65 < green < 170 and 90 < channel_blue < 210 and channel_blue > red + 45:
+                blue += 1
+        if blue > 60:
+            bands.append(y)
+    if len(bands) < 20 or bands[-1] - bands[0] > 70:
+        return None
+    return (330, (bands[0] + bands[-1]) // 2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task-id", required=True)
@@ -47,6 +89,7 @@ def main() -> None:
     api = Api("http://127.0.0.1:8080", os.getenv("INTERNAL_API_KEY", "local-dev-internal-key"))
     started = False
     runtime_execution_id = None
+    stage = "start"
     try:
         task = api.call("POST", f"/internal/agent-executions/{args.task_id}/start", {}, internal=True)
         started = True
@@ -58,6 +101,7 @@ def main() -> None:
         runtime = AgentArtsRuntime(AgentArtsConfig(
             settings["AGENTARTS_INVOCATION_URL"], settings["AGENTARTS_RUNTIME_API_KEY"],
             settings["AGENTARTS_RUNTIME_VERSION"]))
+        stage = "agentarts_plan"
         plan = runtime.invoke(session_id="sense2act-" + args.task_id,
                               instruction=GATE_QUERY, context=context)
         runtime_execution_id = plan["execution_id"]
@@ -76,7 +120,9 @@ def main() -> None:
             browser.browser_name = settings["AGENTARTS_BROWSER_NAME"]
             browser.session_id = args.session_id
             browser_key = settings["HUAWEICLOUD_SDK_BROWSER_API_KEY"]
+            browser.release_control(api_key=browser_key)
             target = root + "/?execution=" + args.task_id + "#/work-items"
+            stage = "browser_navigation"
             browser.navigate(url=target, api_key=browser_key)
             browser.refresh(api_key=browser_key)
             browser.wait(8.0, api_key=browser_key)
@@ -86,29 +132,52 @@ def main() -> None:
                 print("inspection_ready=true")
                 print("runtime_execution_id=" + str(runtime_execution_id))
                 return
-            # The authorized form is prefilled by the owner-scoped API. A fixed
-            # first-field position and keyboard order are checked in the smoke run.
-            browser.key_press("Home", api_key=browser_key)
-            browser.mouse_click(500, 317, api_key=browser_key)
-            browser.key_press("Tab", presses=7, api_key=browser_key)
-            browser.key_press("Enter", api_key=browser_key)
-            work_item_id = None
-            for _ in range(10):
-                url = current_url(browser, browser_key)
-                match = re.search(r"/work-items/(wki_[A-Za-z0-9]+)", url)
-                if match:
-                    work_item_id = match.group(1)
+            # The owner-scoped form is prefilled. Scroll to the action, locate
+            # its visible blue control, then independently read the saved row.
+            button = None
+            # After refresh the browser may still focus an input. PageDown would
+            # scroll that input instead of the document until focus is cleared.
+            browser.mouse_click(1000, 200, api_key=browser_key)
+            for _ in range(3):
+                browser.key_press("PageDown", presses=2, api_key=browser_key)
+                browser.wait(2.0, api_key=browser_key)
+                button = save_button_center(browser, browser_key)
+                if button is not None:
                     break
-                time.sleep(1)
-            if not work_item_id:
+            if button is None:
+                raise RuntimeError("Authorized Save button not visible; login or layout needs review")
+            stage = "browser_submit"
+            work_item_id = None
+            for attempt in range(3):
+                print("save_button=" + str(button) + " attempt=" + str(attempt + 1), flush=True)
+                browser.mouse_click(*button, api_key=browser_key)
+                for _ in range(5):
+                    url = current_url(browser, browser_key)
+                    match = re.search(r"/work-items/(wki_[A-Za-z0-9]+)", url)
+                    if match:
+                        work_item_id = match.group(1)
+                        break
+                    time.sleep(1)
+                if work_item_id:
+                    break
                 found = api.call("GET", f"/internal/agent-executions/{args.task_id}/work-items", internal=True)
-                if len(found) != 1:
-                    raise RuntimeError("Browser submission result is unknown")
-                work_item_id = found[0]["id"]
+                if len(found) == 1:
+                    work_item_id = found[0]["id"]
+                    break
+                if len(found) > 1:
+                    raise RuntimeError("Browser created multiple records; manual review required")
+                browser.wait(1.0, api_key=browser_key)
+                button = save_button_center(browser, browser_key)
+                if button is None:
+                    raise RuntimeError("Save button disappeared without a verified record")
+            if not work_item_id:
+                raise RuntimeError("Browser submission result is unknown")
+            stage = "browser_readback"
             browser.refresh(api_key=browser_key)
             if work_item_id not in current_url(browser, browser_key):
                 raise RuntimeError("Browser could not reopen the saved business record")
 
+        stage = "server_verification"
         verified = api.call("POST", f"/internal/agent-executions/{args.task_id}/verify-work-item", {
             "work_item_id": work_item_id,
             "runtime_execution_id": runtime_execution_id,
@@ -128,7 +197,7 @@ def main() -> None:
                 }, internal=True)
             except Exception:
                 pass
-        print("execution_needs_review=" + type(exc).__name__, file=sys.stderr)
+        print("execution_needs_review=" + type(exc).__name__ + " stage=" + stage, file=sys.stderr)
         raise SystemExit(1)
 
 
