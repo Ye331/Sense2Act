@@ -63,6 +63,14 @@ docker run --rm --name sense2act-p0-tunnel --network sense2act_default cloudflar
 
 当前本地 `.env` 仍使用默认演示账号和密钥，禁止移除邮箱访问限制后直接公开。Quick Tunnel 不支持 SSE，不适合后续要求实时调查状态的完整演示；P0 之后需改用支持 SSE 的受保护正式入口。见 [Cloudflare Quick Tunnel 说明](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)。
 
+### Cloudflare 申请地址返回 429 时
+
+`quick tunnel provisioning failed with status 429` 表示临时地址尚未生成；不要把本机地址填入 `SENSE2ACT_PUBLIC_BASE_URL`。可以稍后重试一次；持续失败则改用已在本机下载的 ngrok 官方 Docker 镜像。ngrok 需要免费账号和 authtoken，但不需要 Windows 可执行文件。入口使用 GitHub OAuth 会话 Cookie，并限制到本地策略列出的邮箱，以免把演示账号直接暴露。见 [ngrok Docker 说明](https://ngrok.com/download/docker)和 [OAuth Traffic Policy 说明](https://ngrok.com/docs/gateway/traffic-policy/examples/oauth-protection)。
+
+1. 在 [ngrok 注册页](https://dashboard.ngrok.com/signup)注册并登录，进入控制台 **Your Authtoken**，复制 authtoken。将其填入仓库根目录已创建、被 Git 忽略的 `.env.ngrok`：`NGROK_AUTHTOKEN=<实际值>`。不要在聊天中发送令牌。策略保存在同样被忽略的 `.env.ngrok-policy.json`，当前仅允许指定 GitHub 邮箱登录。
+2. 保持 Sense2Act 容器运行，在仓库根目录 PowerShell 执行 `./scripts/start_ngrok_preview.ps1`。脚本在策略或令牌缺失时拒绝启动；运行后从输出读取 `https://...ngrok-free.app` 或控制台分配的 HTTPS 根地址。保持窗口运行。
+3. 首次访问可能先出现 ngrok 的免费版确认页；继续后用允许的 GitHub 账号登录，再登录 Sense2Act。将实际 HTTPS 根地址填入 `.env.agentarts` 的 `SENSE2ACT_PUBLIC_BASE_URL`。结束时按 `Ctrl+C`；必要时在另一窗口执行 `docker stop sense2act-p0-ngrok`。不要将 `.env.ngrok` 或 `.env.ngrok-policy.json` 提交到仓库。
+
 ## 本地验证
 
 - 云浏览器只读冒烟（从仓库根目录）：`python -m venv .venv`、`.\.venv\Scripts\python.exe -m pip install agentarts-sdk`、`.\.venv\Scripts\python.exe scripts\agentarts_browser_smoke.py`。脚本只读取被 Git 忽略的 `.env.agentarts`，在独立云浏览器会话中打开 `https://example.com`，核对页面标题并调用截图；不保存截图，结束时自动关闭会话。它不执行表单写入，也不代表产物回读验收。
