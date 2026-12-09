@@ -15,11 +15,37 @@ import subprocess
 import sys
 import time
 import uuid
+import threading
 
 from demo import Api
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"exe_[A-Za-z0-9]{20,30}")
+
+
+class WorkerHeartbeat:
+    def __init__(self, api, owner):
+        self.api, self.owner, self.state = api, owner, 'idle'
+        self.stop = threading.Event()
+    def send(self):
+        try:
+            self.api.call('POST','/internal/execution-workers/heartbeat',
+                          {'owner_id':self.owner,'state':self.state},internal=True)
+        except Exception:
+            print('worker_heartbeat_unavailable=true',flush=True)
+    def loop(self):
+        while not self.stop.wait(10): self.send()
+    def __enter__(self):
+        self.send(); self.thread=threading.Thread(target=self.loop,daemon=True); self.thread.start(); return self
+    def execute(self, callback, task):
+        self.state='executing'; self.send()
+        success=callback(task)
+        self.state='idle' if success else 'needs_review'; self.send()
+        return success
+    def __exit__(self,*_):
+        self.stop.set()
+        if self.state != 'needs_review': self.state='stopped'
+        self.send()
 
 
 def local_settings(path: Path) -> dict[str, str]:
@@ -173,8 +199,9 @@ def main() -> int:
     environment = {**os.environ, "INTERNAL_API_KEY": internal_key, "PYTHONUTF8": "1"}
     with session_lock(session_id, ROOT / ".venv"):
         print("worker_started=true owner=" + args.owner_id, flush=True)
-        return dispatch(api, args.owner_id,
-                        lambda task: run_one(api, task, session_id, args.task_timeout, environment), **options)
+        with WorkerHeartbeat(api,args.owner_id) as heartbeat:
+            return dispatch(api, args.owner_id,
+                lambda task: heartbeat.execute(lambda item: run_one(api,item,session_id,args.task_timeout,environment),task), **options)
 
 
 if __name__ == "__main__":

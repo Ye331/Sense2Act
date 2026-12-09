@@ -90,6 +90,15 @@ public class ExecutionIntentService {
         result.put("action_suggestions", report.actionSuggestions());
         result.put("evidences", verified.get("evidences"));
         result.put("task_trust_assessments", trust.available(reportId));
+        result.put("media_reference_reviews", db.queryForList("SELECT id,title,result,created_at FROM media_reviews WHERE report_id=? ORDER BY created_at DESC LIMIT 10",reportId).stream().map(row -> {
+            var media=new LinkedHashMap<String,Object>();
+            media.put("id",row.get("id")); media.put("title",row.get("title"));
+            try { var data=json.readTree(row.get("result").toString());
+                ((com.fasterxml.jackson.databind.node.ObjectNode)data).remove(List.of("previews","sample_preview"));
+                media.put("result",data);
+            } catch(Exception e) { media.put("decision","unknown"); }
+            return media;
+        }).toList());
         result.put("action_type", "internal_follow_up"); result.put("scope", Map.of());
         result.put("decision", verified.get("decision"));
         result.put("context_version", hash(encode(result)));

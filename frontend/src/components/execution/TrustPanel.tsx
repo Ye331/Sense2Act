@@ -71,11 +71,11 @@ export function TrustPanel({ reportId }: { reportId: string }) {
     <div className="panel-heading"><h2>任务相关可信核验</h2></div>
     {error && <p role="alert">核验记录读取失败：{error}</p>}
     <p>五维分别核对。官方来源仅说明出处；视频内容的专业鉴伪尚未接通，标为未检查。</p>
-    {report && <p>报告声明 {report.claims.length} 条，任务追加待核声明 {taskClaims.length} 条；已有检查 {checkedClaims.size} 条，其余维持未知。</p>}
+    {report && <p>报告声明 {report.claims.length} 条，待核声明 {taskClaims.length} 条（含自动核验基线 {taskClaims.filter(c=>c.origin==='automatic_review').length} 条）；已有检查 {checkedClaims.size} 条。自动基线只检查关联与缺口，不替代独立事实复核。</p>}
     {!checks.length && <ul>{dimensionKeys.map(key => <li key={key}>{names[key]}：未检查</li>)}</ul>}
     {[...(report?.claims ?? []).filter(claim => checkedClaims.has(claim.id)), ...taskClaims].map(claim => {
       const claimChecks = checks.filter(check => check.claim_id === claim.id)
-      return <details key={claim.id} className="process-notes trust-claim"><summary><span>{'origin' in claim ? '任务追加待核 · ' : '报告声明 · '}{claim.text}</span>{'origin' in claim && <span className={`execution-badge state-${decisions[claim.id] || 'unknown'}`}>{decisionLabels[decisions[claim.id]] || '读取中'}</span>}</summary>
+      return <details key={claim.id} className="process-notes trust-claim"><summary><span>{'origin' in claim ? claim.origin==='automatic_review'?'自动核验基线 · ':'任务追加待核 · ' : '报告声明 · '}{claim.text}</span>{'origin' in claim && <span className={`execution-badge state-${decisions[claim.id] || 'unknown'}`}>{decisionLabels[decisions[claim.id]] || '读取中'}</span>}</summary>
         {'origin' in claim && <p><strong>本次用途判定：{decisionLabels[decisions[claim.id]] || '读取中'}</strong></p>}
         <dl className="trust-dimensions">{dimensionKeys.map(key => {
           const rows = claimChecks.filter(check => check.dimension === key)

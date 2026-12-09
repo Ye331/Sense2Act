@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { requestJson } from '../../api/client'
 import { TrustPanel } from './TrustPanel'
 import { ExecutionHistory } from './ExecutionHistory'
+import { MediaReviewPanel } from './MediaReviewPanel'
 import './execution.css'
 
 interface Intent { id: string; instruction: string; status: string; last_error: string | null; context_json?: string }
@@ -59,6 +60,11 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       setItems(rows => rows.map(row => row.id === id ? item : row))
     } catch (e) { setError((e as Error).message) }
   }
+  async function recover(id: string) {
+    setError('')
+    try { await request(`/${id}/recover-interrupted`,{});setItems(await request<Intent[]>(`?report_id=${encodeURIComponent(reportId)}`)) }
+    catch(e) { setError((e as Error).message) }
+  }
   async function authorize(id: string) {
     setBusy(true); setError('')
     try {
@@ -83,6 +89,7 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       {item.last_error && <p className="execution-notice">上次任务记录：{item.last_error}</p>}
       {artifacts[item.id]?.map(artifact => <div className="execution-artifact" key={artifact.id}><span>已验证产物 · 已保存并回读</span><a href={`#/work-items/${artifact.business_record_id}`}>{artifact.display_name} →</a><small>{artifact.business_record_id}</small></div>)}
       <ExecutionHistory taskId={item.id} status={item.status}/>
+      {item.status==='running'&&<details className="execution-history"><summary>执行长时间没有变化？</summary><p>只有执行器失联且任务超过十分钟未更新，才能转入待复核。先查看关联事项，恢复不会重新执行网页操作。</p><button className="button" onClick={()=>recover(item.id)}>检查并恢复中断任务</button></details>}
       {item.status === 'waiting_user' && <button className="button" onClick={() => setGrantFor(item.id)}>指定核查事项并授权</button>}
       {grantFor === item.id && <div className="panel" style={{ padding: 16 }}>
         <p>本次仅授权创建一条后续核查事项。报告中的未核内容仍需在事项中明确为待核。</p>
@@ -95,5 +102,5 @@ export function ExecutionPanel({ reportId }: { reportId: string }) {
       </div>}
       {['waiting_user', 'queued', 'waiting_investigation'].includes(item.status) && <button className="button" onClick={() => cancel(item.id)}>取消任务</button>}
     </article>)}
-  </section></>
+  </section><MediaReviewPanel reportId={reportId}/></>
 }
