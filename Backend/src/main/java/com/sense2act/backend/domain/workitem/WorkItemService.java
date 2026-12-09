@@ -19,6 +19,8 @@ import java.util.Objects;
 public class WorkItemService {
     private final JdbcTemplate db;
     private final ObjectMapper json;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sense2act.backend.domain.execution.PlanExecutionGuard planningGuard;
     public WorkItemService(JdbcTemplate db, ObjectMapper json) { this.db = db; this.json = json; }
 
     public record Draft(String title, String body, String assignee_id, String completion_criteria,
@@ -64,6 +66,7 @@ public class WorkItemService {
             var tasks = db.queryForList("SELECT status,authorization_snapshot::text AS authorization_json FROM agent_executions WHERE id=? AND requested_by=? FOR UPDATE", draft.execution_id(), actor);
             if (tasks.isEmpty() || !"running".equals(tasks.getFirst().get("status")))
                 throw BusinessException.conflict("关联执行任务尚未开始或已停止");
+            if (planningGuard != null) planningGuard.assertWrite(draft.execution_id());
             JsonNode grant;
             try { grant = json.readTree(tasks.getFirst().get("authorization_json").toString()); }
             catch (Exception e) { throw new IllegalStateException("Invalid saved work item authorization", e); }

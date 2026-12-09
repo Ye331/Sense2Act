@@ -12,6 +12,17 @@ export function MediaReviewPanel({ reportId }: { reportId: string }) {
   const [rows,setRows]=useState<Review[]>([]),[jobs,setJobs]=useState<Job[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false)
   const [candidate,setCandidate]=useState<File|null>(null),[reference,setReference]=useState<File|null>(null),[title,setTitle]=useState('参考视频一致性核验')
   const [showAll,setShowAll]=useState(false)
+  useEffect(()=>{
+    let timer:ReturnType<typeof setTimeout>|undefined
+    const reveal=(event:Event)=>{
+      const id=(event as CustomEvent<string>).detail
+      if(!rows.some(row=>row.id===id))return
+      setShowAll(true)
+      timer=setTimeout(()=>document.getElementById('media-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}),0)
+    }
+    window.addEventListener('sense2act:show-media',reveal)
+    return()=>{window.removeEventListener('sense2act:show-media',reveal);clearTimeout(timer)}
+  },[rows])
   useEffect(()=>{ let active=true
     setRows([]);setJobs([]);setShowAll(false);setError('')
     const load=()=>Promise.all([requestJson<Review[]>('GET',`/reports/${reportId}/media-reviews`),requestJson<Job[]>('GET',`/reports/${reportId}/media-jobs`)])
@@ -39,7 +50,7 @@ export function MediaReviewPanel({ reportId }: { reportId: string }) {
     {!rows.length&&<p className="execution-empty">尚无视频文件核验结果。字幕定位与视频文件核验分别记录。</p>}
     {rows.length>4&&<button className="button button-secondary" onClick={()=>setShowAll(!showAll)}>{showAll?'只看最近四条':`查看全部 ${rows.length} 条核验记录`}</button>}
     {(showAll?rows:rows.slice(0,4)).map(row=>{let data:Result;try{data=JSON.parse(row.result_json)}catch{return <p key={row.id}>核验记录无法解析</p>}
-      return <article className="media-result" key={row.id}><h3>{row.title}</h3><strong className={`execution-badge state-${data.decision==='reference_match'?'eligible':'unknown'}`}>{decisions[data.decision]||'未知'}</strong>
+      return <article className="media-result" key={row.id} id={`media-${row.id}`}><h3>{row.title}</h3><strong className={`execution-badge state-${data.decision==='reference_match'?'eligible':'unknown'}`}>{decisions[data.decision]||'未知'}</strong>
         <p>画面差异 {data.frame_differences.length} 处 · 音轨差异 {data.audio_differences.length} 段 · 深伪鉴定：未检查</p>
         {data.audio_track_presence_changed&&<p>两份视频的音轨有无不一致，需复核。</p>}
         {data.candidate_metadata&&<p>待核时长 {data.candidate_metadata.duration_seconds.toFixed(2)} 秒{data.reference_metadata&&` · 参考时长 ${data.reference_metadata.duration_seconds.toFixed(2)} 秒`}</p>}

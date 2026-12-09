@@ -1,4 +1,4 @@
-param([switch]$Build, [switch]$CheckOnly, [switch]$WithCloudWorker)
+param([switch]$Build, [switch]$CheckOnly, [switch]$WithCloudWorker, [switch]$WithPlanningWorker)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
@@ -46,6 +46,13 @@ if ($WithCloudWorker -and -not $CheckOnly) {
     }
 }
 Write-Host 'API: ready'
+if (($WithPlanningWorker -or $WithCloudWorker) -and -not $CheckOnly) {
+    $planningPath = Join-Path $projectRoot 'scripts\agentarts_planning_worker.py'
+    $planningProcess = Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -and $_.CommandLine.Contains($planningPath) }
+    if (-not $planningProcess) {
+        Start-Process -FilePath $pythonPath -ArgumentList @("`"$planningPath`"") -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $projectRoot '.venv\planning-worker.out.log') -RedirectStandardError (Join-Path $projectRoot '.venv\planning-worker.err.log') | Out-Null
+    }
+}
 Write-Host 'Frontend: ready'
 Write-Host 'Demo: http://127.0.0.1:5190/#/demo'
 Write-Host 'Cloud browser login and preview access are checked when an authorized task runs. Worker heartbeat is visible on the demo page.'

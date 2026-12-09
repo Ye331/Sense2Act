@@ -70,7 +70,9 @@ export default function App() {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [route])
   useEffect(() => {
     if (!session.token()) { setAuthChecked(true); return }
-    api.me().then(setUser).catch(() => session.clear()).finally(() => setAuthChecked(true))
+    // Only an actual 401 invalidates credentials (handled by the API client).
+    // A navigation abort or temporary network failure must not erase a valid login.
+    api.me().then(setUser).catch(() => setToast('暂时无法读取登录状态，请刷新重试。')).finally(() => setAuthChecked(true))
   }, [])
   useEffect(() => {
     if (!user) return

@@ -29,6 +29,16 @@ sys.path.insert(0, str(ROOT / "agent"))
 from sense2act.bridge.agentarts import AgentArtsConfig, AgentArtsRuntime  # noqa: E402
 
 
+def execution_context(context: dict, grant: dict) -> dict:
+    """Use the confirmed task assessment for the final gate, without report duplication."""
+    if 'task_verification' in context:
+        required=('task_plan','task_verification','approved_draft','original_decision')
+        if any(key not in context for key in required):
+            raise RuntimeError('Incomplete confirmed task context')
+        context={key:context[key] for key in required}
+    return {**context,'authorized_action':grant}
+
+
 def current_url(browser, key: str) -> str:
     result = browser.get_page_info(api_key=key).get("result", {})
     if result.get("is_error"):
@@ -106,12 +116,12 @@ def main() -> None:
         grant = json.loads(task["authorization_json"])
         if grant.get("action") != "create_follow_up_work_item":
             raise RuntimeError("Unsupported action authorization")
-        context = json.loads(task["context_json"])
-        context["authorized_action"] = grant
+        context = execution_context(json.loads(task["context_json"]),grant)
         runtime = AgentArtsRuntime(AgentArtsConfig(
             settings["AGENTARTS_INVOCATION_URL"], settings["AGENTARTS_RUNTIME_API_KEY"],
             settings["AGENTARTS_RUNTIME_VERSION"]))
         stage = "agentarts_plan"
+        defer_reason = "执行前模型检查未完成，尚未开始网页操作。请查看记录并重新确认草稿。"
         plan = runtime.invoke(session_id="sense2act-" + args.task_id,
                               instruction=GATE_QUERY, context=context)
         runtime_execution_id = plan["execution_id"]
@@ -124,6 +134,7 @@ def main() -> None:
         if existing:
             work_item_id = existing[0]["id"]
         else:
+            defer_reason = "执行结果未确认，请检查浏览器和关联事项后重新授权"
             os.environ["AGENTARTS_BROWSER_DATA_ENDPOINT"] = settings["AGENTARTS_BROWSER_DATA_ENDPOINT"]
             from agentarts.sdk.tools import Browser
             browser = Browser(region=settings["AGENTARTS_REGION"], auth_type="API_KEY", verify_ssl=False)
@@ -134,7 +145,6 @@ def main() -> None:
             target = root + "/?execution=" + args.task_id + "#/work-items"
             stage = "browser_navigation"
             browser.navigate(url=target, api_key=browser_key)
-            browser.refresh(api_key=browser_key)
             browser.wait(8.0, api_key=browser_key)
             if not at_authorized_form(current_url(browser, browser_key), target):
                 defer_reason = "云浏览器未到达已授权事项页；请检查预览入口或应用登录，当前未确认产物"
@@ -145,16 +155,21 @@ def main() -> None:
                 return
             # The owner-scoped form is prefilled. Scroll to the action, locate
             # its visible blue control, then independently read the saved row.
-            button = None
+            button = save_button_center(browser, browser_key)
             # After refresh the browser may still focus an input. PageDown would
             # scroll that input instead of the document until focus is cleared.
             browser.mouse_click(1000, 200, api_key=browser_key)
-            for _ in range(3):
-                browser.key_press("PageDown", presses=2, api_key=browser_key)
+            for _ in range(6):
+                if button is not None:
+                    break
+                browser.key_press("PageDown", presses=1, api_key=browser_key)
                 browser.wait(2.0, api_key=browser_key)
                 button = save_button_center(browser, browser_key)
                 if button is not None:
                     break
+            if button is None:
+                browser.wait(2.0, api_key=browser_key)
+                button = save_button_center(browser, browser_key)
             if button is None:
                 raise RuntimeError("Authorized Save button not visible; login or layout needs review")
             stage = "browser_submit"

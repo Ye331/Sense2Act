@@ -26,6 +26,8 @@ public class ExecutionIntentService {
     private final ReportService reports;
     private final InvestigationService investigations;
     private final TrustAssessmentService trust;
+    @org.springframework.beans.factory.annotation.Autowired
+    private PlanExecutionGuard planningGuard;
     public ExecutionIntentService(JdbcTemplate db, ObjectMapper json, ReportService reports,
                                   InvestigationService investigations, TrustAssessmentService trust) {
         this.db = db; this.json = json; this.reports = reports; this.investigations = investigations;
@@ -195,8 +197,9 @@ public class ExecutionIntentService {
         var rows = db.queryForList("SELECT report_id,status,context_snapshot::text AS context_json FROM agent_executions WHERE id=? AND requested_by=? FOR UPDATE", id, user);
         if (rows.isEmpty()) throw BusinessException.notFound("执行任务不存在");
         if (!"waiting_user".equals(rows.getFirst().get("status"))) throw BusinessException.conflict("任务不在等待授权状态");
+        boolean planned = planningGuard != null && planningGuard.assertGrant(id, grant);
         try {
-            if ("condition_not_met".equals(json.readTree(rows.getFirst().get("context_json").toString())
+            if (!planned && "condition_not_met".equals(json.readTree(rows.getFirst().get("context_json").toString())
                     .path("decision").asText()))
                 throw BusinessException.conflict("任务相关核验反驳了动作前提，不得授权执行");
         } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
@@ -234,8 +237,12 @@ public class ExecutionIntentService {
         }
         return db.queryForList("SELECT id,requested_by,report_id,instruction,context_snapshot::text AS context_json,authorization_snapshot::text AS authorization_json FROM agent_executions WHERE status='queued' ORDER BY created_at LIMIT ?", safeLimit);
     }
-    @Transactional
+    @Transactional(noRollbackFor = BusinessException.class)
     public Map<String,Object> startInternal(String id) {
+        var locked = db.queryForList("SELECT status FROM agent_executions WHERE id=? FOR UPDATE", id);
+        if (locked.isEmpty() || !"queued".equals(locked.getFirst().get("status")))
+            throw BusinessException.conflict("任务已被领取或不在队列中");
+        if (planningGuard != null) planningGuard.assertStart(id);
         int changed = db.update("UPDATE agent_executions SET status='running',updated_at=now() WHERE id=? AND status='queued'", id);
         if (changed != 1) throw BusinessException.conflict("任务已被领取或不在队列中");
         appendEvent(id, "browser_started", "云浏览器执行器已领取任务，尚未生成产物");

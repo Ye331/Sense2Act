@@ -22,7 +22,7 @@ WHERE e.id='{task_id}' AND u.email='analyst@sense2act.local'
 GROUP BY e.id,e.status"""
     if not apply:
         return "BEGIN TRANSACTION READ ONLY;\n" + target + ";\nROLLBACK;\n"
-    return "BEGIN;\nCREATE TEMP TABLE demo_reset_target ON COMMIT DROP AS\n" + target + ";\n" + f"""
+    return "BEGIN;\nSELECT id FROM agent_executions WHERE id='"+task_id+"' FOR UPDATE;\nSELECT execution_id FROM agent_plans WHERE execution_id='"+task_id+"' FOR UPDATE;\nCREATE TEMP TABLE demo_reset_target ON COMMIT DROP AS\n" + target + ";\n" + f"""
 SELECT id,status,item_count,changed_items,response_count FROM demo_reset_target;
 DO $guard$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM demo_reset_target) THEN
@@ -31,6 +31,9 @@ DO $guard$ BEGIN
   IF EXISTS (SELECT 1 FROM demo_reset_target WHERE status IN ('running','verifying','waiting_investigation')
       OR item_count > 1 OR changed_items > 0 OR response_count > 0) THEN
     RAISE EXCEPTION 'Execution is active or its business record has been handled';
+  END IF;
+  IF EXISTS (SELECT 1 FROM agent_plans WHERE execution_id='{task_id}' AND state IN ('queued','running','waiting_investigation')) THEN
+    RAISE EXCEPTION 'Planning is active; cancel the task before resetting';
   END IF;
 END $guard$;
 DELETE FROM execution_artifacts WHERE execution_id='{task_id}';
