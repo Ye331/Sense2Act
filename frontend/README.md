@@ -18,7 +18,7 @@ npm run build      # 类型检查 + 产物
 ```
 src/api/client.ts            唯一的后端客户端：{code,message,data} 解包、JWT、401 回登录、快照/Markdown 文本响应、SSE
 src/services/investigations.ts  视图模型：investigation + signal + steps + report 拼成调查任务；步骤文案
-src/pages/                   页面（总览、信号（招投标 / 新闻）、调查详情/实时时间线、报告（Markdown 下载、打印 / 存为 PDF）、文档库、事件图谱、证据链工作台、信息源（含采集配置）、系统管理）
+src/pages/                   页面（总览、信号、调查、报告、我的 Agent、可信核验、媒体核验、说明文档、证据链工作台、信息源、系统管理）
 src/pages/ChainPage.tsx      证据链工作台主页面（导入 / 筛选 / 路径高亮 / omissions，零后端依赖）
 src/components/chain/        证据链画布：chainLayout（五泳道确定性布局 + 边样式）、ChainNodes（五类节点 + 泳道头）、ChainDrawer（详情抽屉）
 src/types/chainWeb.ts        chain_web.v1 数据契约类型 + 运行时轻校验（校验失败拒绝渲染）
@@ -47,8 +47,9 @@ python -m sense2act chain-graph --event-id <id> --db data/<库>.db --format web 
 ```
 
 视觉规范：审计卷宗风（低饱和五泳道色 + 三重编码），变量组在 `src/pages/chain.css`
-的 `.chain-page` 作用域，复用 `brand.css --s2-*` 基础色板。方案与施工实录见
-`大创参考/实施方案/证据链交互化与专业化-设计方案-20261109.md` §四/§九。
+的 `.chain-page` 作用域，复用 `brand.css --s2-*` 基础色板。
+
+“我的 Agent”任务详情在同一任务内切换内容与对话；内容页展示原始目标、补充要求、计划和产物，对话页用于提出修订。可移植启动、历史案例和交互运行条件见[仓库 README](../README.md)及[可移植演示说明](../docs/演示交付/可移植演示与既有数据说明-20261210.md)。
 
 ## 数据流
 

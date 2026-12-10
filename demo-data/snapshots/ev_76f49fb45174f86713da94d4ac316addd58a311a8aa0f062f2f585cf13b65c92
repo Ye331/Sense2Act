@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><h1>已采集正文快照（非原网页 HTML）</h1><pre>[Snapshot lines 320-337]
+Valid Result Policy
+A publishable result must include:
+JSON report produced by the benchmark.
+Markdown summary or table derived from the same JSON.
+Exact commit SHA.
+Device model and hardware identifier.
+OS version and build.
+Model route: on-device, PCC, or adapter name.
+Warmups, repetitions, sample selection, seed, and session mode.
+Thermal state, Low Power Mode, and timestamp.
+PCC entitlement evidence for PCC runs.
+Disclosure of failures and unavailable scenarios.
+Invalid as benchmark evidence:
+Simulator runs.
+Manually edited reports.
+Results without OS build.
+PCC numbers from an unsigned or unentitled process.
+Comparisons that change fixtures, seed, sample selection, warmups, or repetitions
+
+[Collector scope note; not source quotation]
+Methodology is not a measured result; hardware/build/results audit pending. Same publisher materials are not independent corroboration. No device test was performed.</pre>

@@ -305,8 +305,16 @@ class TestCcgpRegistrationAndRouting(unittest.TestCase):
         router = ToolRouter(make_domain().platform_rules)
         req = router.route("查询该项目的中标结果公告", ["中标公告"], "claim")
         # 2026-10-30 R6 扇出并入 official_website(当事方官网通道,语义反转同步断言)
-        self.assertEqual(req.platforms,
-                         ["ccgp", "tianjin_zfcg", "official_website"])
+        self.assertEqual(req.platforms, ["ccgp"])
+
+    def test_tianjin_source_is_region_scoped(self):
+        router = ToolRouter(make_domain().platform_rules)
+        shanxi = router.route("查询忻州项目中标公告", ["中标公告"], "claim",
+                              search_context={"buyer": "忻州市人民医院"})
+        self.assertNotIn("tianjin_zfcg", shanxi.platforms)
+        tianjin = router.route("查询天津项目中标公告", ["天津 中标公告"], "claim",
+                               search_context={"buyer": "天津市某单位"})
+        self.assertIn("tianjin_zfcg", tianjin.platforms)
         domain = make_domain()
         self.assertEqual(domain.upstream_root("www.ccgp.gov.cn"), "ccgp")
         self.assertEqual(domain.credibility_of("ccgp"), "高")   # 权威根
@@ -341,6 +349,7 @@ class TestCcgpSourceUrlFetch(unittest.TestCase):
             "中国历史研究院《（新编）中国通史》纂修工程出版服务项目公开招标公告")
         self.assertEqual(item["dedup_key"], "ccgp:27467046")
         self.assertEqual(item["published_at"][:10], "2026-10-11")
+        self.assertEqual(item["published_at_source"], "detail")
         self.assertIn("预算:1684万元", item["content"])
         self.assertIn("投标截止:2026-11-02 13:30", item["content"])
         self.assertIn("代理机构:华采招标集团有限公司", item["content"])
@@ -380,6 +389,21 @@ class TestCcgpSourceUrlFetch(unittest.TestCase):
             {self.TARGET_URL: (200, LIST_BLOCKED)})).search(
             "q", 10, source_url=self.TARGET_URL)
         self.assertEqual(result.status, "authentication_required")
+
+    def test_standard_url_recovers_date_when_detail_has_none(self):
+        page = self.TARGET_PAGE.replace("发布时间： 2026-10-11 09:30", "")
+        item = CcgpAdapter(http_get=routed_transport({self.TARGET_URL: (200, page)})).search(
+            "q", 10, source_url=self.TARGET_URL).items[0]
+        self.assertEqual(item["published_at"], "2026-10-11")
+        self.assertEqual(item["published_at_source"], "url")
+
+    def test_exact_envelope_date_is_last_resort(self):
+        url = "https://www.ccgp.gov.cn/notice/target.htm"
+        page = self.TARGET_PAGE.replace("发布时间： 2026-10-11 09:30", "")
+        item = CcgpAdapter(http_get=routed_transport({url: (200, page)})).search(
+            "q", 10, source_url=url, published_date="2026-09-26").items[0]
+        self.assertEqual(item["published_at_source"], "envelope_exact")
+        self.assertEqual(item["published_at"], "2026-09-26")
 
 
 if __name__ == "__main__":

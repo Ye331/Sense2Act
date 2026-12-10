@@ -4,6 +4,7 @@
 // 前端只消费,禁止改写 claim 状态/关系判定/独立根数/结论——机器判决在 Python/台账侧。
 
 export type LaneId = 'source' | 'fact' | 'verification' | 'reasoning' | 'conclusion'
+export type EvidenceState = 'supported' | 'contested' | 'unadjudicated' | 'no_direct'
 
 export interface ChainWebLayer {
   id: LaneId
@@ -29,6 +30,31 @@ export interface ChainWebNode {
   lineage_root: string
   /** fact | zone | family | 论点组 | '' 等 */
   sub_type: string
+  evidence_state?: EvidenceState
+  n_direct_support?: number
+  n_counter?: number
+  n_unadjudicated?: number
+  n_irrelevant_tried?: number
+  edge_group_ids?: string[]
+  edge_group_id?: string
+  member_claim_ids?: string[]
+  aggregate_n?: number
+  relation_type?: string
+  family_members?: string[]
+  family_status_dist?: Record<string, number>
+  family_evidence_state_dist?: Record<EvidenceState, number>
+  status_dist?: Record<string, number>
+  evidence_state_dist?: Record<EvidenceState, number>
+  inference_text?: string
+  basis_claim_ids?: string[]
+  rule?: string
+  target_hypothesis_ids?: string[]
+  premise_status_summary?: Record<string, number>
+  condition_or_gap?: string
+  fingerprint?: string
+  sidecar_provenance?: string
+  fingerprint_verified?: boolean
+  intentional_orphan?: boolean
 }
 
 export interface ChainWebEdge {
@@ -42,6 +68,26 @@ export interface ChainWebEdge {
   evidence_ids: string[]
   ruling_ids: string[]
   polarity: string | null
+  edge_group_id?: string
+  aggregate?: boolean
+  aggregate_n?: number
+  relation_label?: string
+  raw_edge_ids?: string[]
+}
+
+export interface ChainWebEdgeGroup {
+  id: string
+  node_id: string
+  source: string
+  evidence_id: string
+  relation_type: string
+  group: string
+  members: string[]
+  raw_member_claim_ids: string[]
+  raw_edge_ids: string[]
+  n: number
+  status_dist: Record<string, number>
+  evidence_state_dist: Record<EvidenceState, number>
 }
 
 export interface ChainWebEvidence {
@@ -77,6 +123,19 @@ export interface ChainWebClaimRulingSummary {
   n_dup_root: number
 }
 
+/** 新件的补证缺口为结构化对象；string 只保留给旧 chain_web.v1。 */
+export interface ChainWebGap {
+  type?: string
+  label?: string
+  next?: string
+  channel?: string
+  next_channel?: string
+  tries?: number
+  unadjudicated?: number
+  channel_rationale?: string
+  [key: string]: unknown
+}
+
 export interface ChainWebClaim {
   claim_id: string
   draft_id: string
@@ -92,7 +151,8 @@ export interface ChainWebClaim {
   /** 证据强度锚点人话(如"强(权威单源)") */
   anchor_name: string
   family_rep: string
-  gap: string | null
+  family_members: string[]
+  gap: ChainWebGap | string | null
   flipback_note: string | null
   reborn_from: string
   in_main: boolean
@@ -101,6 +161,11 @@ export interface ChainWebClaim {
   interpretive: string | null
   evidence_morph: string | null
   ruling_summary: ChainWebClaimRulingSummary
+  evidence_state: EvidenceState
+  n_direct_support: number
+  n_counter: number
+  n_unadjudicated: number
+  n_irrelevant_tried: number
 }
 
 export interface ChainWebVerificationItem {
@@ -133,6 +198,11 @@ export interface ChainWebVerification {
   threshold_note: string
   unruled_nums: string[]
   morph: string | null
+  evidence_state: EvidenceState
+  n_direct_support: number
+  n_counter: number
+  n_unadjudicated: number
+  n_irrelevant_tried: number
 }
 
 export interface ChainWebGroupPolarity {
@@ -159,6 +229,17 @@ export interface ChainWebConclusion {
   runners_up: string[]
   group_polarity: ChainWebGroupPolarity[]
   grouping_source: string
+  /** 同源结构化结论视图；旧件可全部缺省。 */
+  description?: string
+  summary?: string
+  supporting_claim_ids?: string[]
+  pending_claim_ids?: string[]
+  contradicted_claim_ids?: string[]
+  alternatives?: Array<{ hypothesis_id: string; label: string; state: string; reason: string }>
+  change_conditions?: string[]
+  next_steps?: string[]
+  source_ref?: string
+  source_snapshot_version?: string
 }
 
 export interface ChainWebTransition {
@@ -186,6 +267,7 @@ export interface ChainWebStats {
   platform_dist: Record<string, number>
   ruling_dist: Record<string, number>
   status_dist: Record<string, number>
+  evidence_state_dist: Record<EvidenceState, number>
 }
 
 export interface ChainWebEvent {
@@ -201,6 +283,9 @@ export interface ChainWebMeta {
   as_of_round: number | null
   event_id: string
   kb_version: string
+  generated_at?: string
+  generator_revision?: string
+  projection_version?: string
   web: {
     n_nodes: number
     n_edges: number
@@ -208,6 +293,8 @@ export interface ChainWebMeta {
     n_claims: number
     n_collapsed: number
     n_details: number
+    n_raw_edges?: number
+    n_edge_groups?: number
     web_validation: string[]
   }
   [key: string]: unknown
@@ -265,6 +352,8 @@ export interface ChainWebPayload {
   layers: ChainWebLayer[]
   nodes: ChainWebNode[]
   edges: ChainWebEdge[]
+  raw_edges: ChainWebEdge[]
+  edge_groups: ChainWebEdgeGroup[]
   evidence: ChainWebEvidence[]
   claims: ChainWebClaim[]
   verification: ChainWebVerification[]
@@ -284,16 +373,51 @@ export function validateChainWeb(data: unknown): { ok: true; payload: ChainWebPa
   for (const key of ['event', 'meta', 'stats', 'details'] as const) if (typeof p[key] !== 'object' || p[key] === null) problems.push(`缺 ${key}`)
   for (const key of ['layers', 'nodes', 'edges', 'evidence', 'claims', 'verification', 'conclusions', 'timeline', 'omissions'] as const) if (!Array.isArray(p[key])) problems.push(`缺 ${key} 数组`)
   if (problems.length) return { ok: false, problems }
+  // 旧版 chain_web.v1 没有语义投影增量键：仍允许加载，页面明示
+  // 「旧版出件」，不伪造 edge_groups/新鲜度。
+  const normalized = {
+    ...(data as ChainWebPayload),
+    raw_edges: Array.isArray((p as Partial<ChainWebPayload>).raw_edges) ? (p as Partial<ChainWebPayload>).raw_edges! : p.edges!,
+    edge_groups: Array.isArray((p as Partial<ChainWebPayload>).edge_groups) ? (p as Partial<ChainWebPayload>).edge_groups! : [],
+  } as ChainWebPayload
   const ids = new Set<string>()
-  for (const n of p.nodes!) {
+  for (const n of normalized.nodes) {
     if (!n.id || !n.type) problems.push(`节点缺 id/type:${JSON.stringify(n).slice(0, 80)}`)
     else ids.add(n.id)
   }
-  for (const e of p.edges!) {
+  for (const e of normalized.edges) {
     if (!ids.has(e.source)) problems.push(`边 ${e.id} 的 source 不在节点集:${e.source}`)
     if (!ids.has(e.target)) problems.push(`边 ${e.id} 的 target 不在节点集:${e.target}`)
   }
-  if (!p.layers!.some(l => l.id === 'source') || !p.layers!.some(l => l.id === 'conclusion')) problems.push('layers 缺 source/conclusion 泳道')
+  if (!normalized.layers.some(l => l.id === 'source') || !normalized.layers.some(l => l.id === 'conclusion')) problems.push('layers 缺 source/conclusion 泳道')
+  if (normalized.meta.projection_version && (!normalized.meta.generated_at || !normalized.meta.generator_revision)) problems.push('新投影缺 generated_at/generator_revision')
+  const rawIds = new Set(normalized.raw_edges.map(e => e.id))
+  for (const g of normalized.edge_groups) {
+    if (!ids.has(g.source) || !ids.has(g.node_id)) problems.push(`edge_group ${g.id} 端点不在节点集`)
+    if (g.n !== g.raw_edge_ids.length) problems.push(`edge_group ${g.id} 的 n/raw_edge_ids 不一致`)
+    if (g.raw_edge_ids.some(id => !rawIds.has(id))) problems.push(`edge_group ${g.id} 原边反查悬空`)
+  }
+  const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+    const proto = Object.getPrototypeOf(value)
+    return proto === Object.prototype || proto === null
+  }
+  const gapTextKeys = ['type', 'label', 'next', 'channel', 'next_channel', 'channel_rationale'] as const
+  const gapCountKeys = ['tries', 'unadjudicated'] as const
+  for (const rawClaim of normalized.claims as unknown[]) {
+    if (!isPlainObject(rawClaim)) { problems.push('claims[] 含非对象项'); continue }
+    const cid = typeof rawClaim.claim_id === 'string' ? rawClaim.claim_id : '?'
+    if (typeof rawClaim.claim_id !== 'string') problems.push(`claim ${cid} 缺 claim_id`)
+    const gap = rawClaim.gap
+    if (gap !== null && gap !== undefined && typeof gap !== 'string' && !isPlainObject(gap)) {
+      problems.push(`claim ${cid} gap 必须为 null/string/plain object`)
+      continue
+    }
+    if (isPlainObject(gap)) {
+      for (const key of gapTextKeys) if (key in gap && typeof gap[key] !== 'string') problems.push(`claim ${cid} gap.${key} 必须为 string`)
+      for (const key of gapCountKeys) if (key in gap && typeof gap[key] !== 'number') problems.push(`claim ${cid} gap.${key} 必须为 number`)
+    }
+  }
   if (problems.length) return { ok: false, problems }
-  return { ok: true, payload: data as ChainWebPayload }
+  return { ok: true, payload: normalized }
 }

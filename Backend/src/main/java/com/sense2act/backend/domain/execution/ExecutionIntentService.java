@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.*;
@@ -17,6 +18,7 @@ import java.util.*;
 /** Persistent intake only: never interpret receipt of an intent as execution success. */
 @Service
 public class ExecutionIntentService {
+    @Value("${SENSE2ACT_RUN_MODE:cloud}") private String runMode="cloud";
     public record WorkItemGrant(String title, String body, String completion_criteria,
                                 String assignee_id, List<String> evidence_ids) {}
     public record InvestigateThenAct(String subject, String question, String domain, String document_id,
@@ -118,7 +120,11 @@ public class ExecutionIntentService {
             id, user, reportId, instruction, key, fingerprint, encode(context),
             encode(Map.of("requested_by", user, "allowed_actions", List.of(), "reason", "等待用户指定事项内容并授权")),
             "任务已保存；请指定核查事项内容并授权，尚未执行网页操作");
-        if (inserted == 1) db.update("INSERT INTO execution_events(execution_id,seq,phase,summary) VALUES (?,1,'authorization_pending',?)", id, "指令和证据版本已保存；等待用户明确授权");
+        if (inserted == 1) {
+            db.update("INSERT INTO execution_events(execution_id,seq,phase,summary) VALUES (?,1,'authorization_pending',?)", id, "指令和证据版本已保存；等待用户明确授权");
+            db.update("INSERT INTO agent_conversations(root_execution_id,owner_id,report_id) VALUES (?,?,?)",id,user,reportId);
+            db.update("INSERT INTO agent_conversation_messages(root_execution_id,execution_id,role,content) VALUES (?,?,'user',?)",id,id,instruction);
+        }
         var row = db.queryForMap("SELECT id,request_hash FROM agent_executions WHERE requested_by=? AND idempotency_key=?", user, key);
         if (!fingerprint.equals(row.get("request_hash"))) throw BusinessException.conflict("同一幂等键对应的指令不同");
         return detail(user, row.get("id").toString());
@@ -143,6 +149,8 @@ public class ExecutionIntentService {
                 id, user, investigation.id(), request.instruction(), request.idempotency_key(), fingerprint,
                 encode(Map.of("schema_version", "execution_context.v1", "decision", "unknown", "reason", "waiting_investigation")),
                 encode(Map.of("requested_by", user, "allowed_actions", List.of())));
+        db.update("INSERT INTO agent_conversations(root_execution_id,owner_id) VALUES (?,?)",id,user);
+        db.update("INSERT INTO agent_conversation_messages(root_execution_id,execution_id,role,content) VALUES (?,?,'user',?)",id,id,request.instruction());
         appendEvent(id, "investigation_requested", "用户主动调查已立项；等待报告，不执行网页动作");
         return detail(user, id);
     }
@@ -165,24 +173,31 @@ public class ExecutionIntentService {
             var task = db.queryForMap("SELECT instruction FROM agent_executions WHERE id=?", id);
             String contextJson = encode(context(reportId, task.get("instruction").toString()));
             if (db.update("UPDATE agent_executions SET report_id=?,context_snapshot=?::jsonb,status='waiting_user',last_error=NULL,updated_at=now() WHERE id=? AND status='waiting_investigation'",
-                    reportId, contextJson, id) == 1)
+                    reportId, contextJson, id) == 1) {
+                db.update("UPDATE agent_conversations SET report_id=? WHERE root_execution_id=?",reportId,id);
                 appendEvent(id, "investigation_completed", "调查报告已形成；等待用户指定并授权网页事项");
+            }
         }
     }
     public List<Map<String,Object>> list(String user, String reportId) {
-        return db.queryForList("SELECT id,report_id,instruction,status,last_error,created_at FROM agent_executions WHERE requested_by=? AND report_id=? ORDER BY created_at DESC LIMIT 100", user, reportId);
+        return db.queryForList("SELECT id,report_id,instruction,status,last_error,created_at FROM agent_executions WHERE requested_by=? AND report_id=? AND root_execution_id IS NULL ORDER BY created_at DESC LIMIT 100", user, reportId);
+    }
+    public List<Map<String,Object>> listPage(String user,String report,String query,String status,int page) {
+        if(page<0 || page>10000 || query.length()>200 || !Set.of("all","succeeded","waiting_user").contains(status))
+            throw BusinessException.badRequest("任务筛选条件不正确");
+        return db.queryForList("SELECT id,report_id,instruction,status,last_error,created_at FROM agent_executions WHERE requested_by=? AND report_id=? AND root_execution_id IS NULL AND (?='all' OR status=?) AND position(lower(?) in lower(instruction))>0 ORDER BY updated_at DESC,id LIMIT 20 OFFSET ?",user,report,status,status,query,page*20);
     }
     public List<Map<String,Object>> listByInvestigation(String user, String investigationId) {
-        return db.queryForList("SELECT id,report_id,investigation_id,instruction,status,last_error,created_at FROM agent_executions WHERE requested_by=? AND investigation_id=? ORDER BY created_at DESC LIMIT 100", user, investigationId);
+        return db.queryForList("SELECT id,report_id,investigation_id,instruction,status,last_error,created_at FROM agent_executions WHERE requested_by=? AND investigation_id=? AND root_execution_id IS NULL ORDER BY created_at DESC LIMIT 100", user, investigationId);
     }
     public Map<String,Object> detail(String user, String id) {
-        var rows = db.queryForList("SELECT id,report_id,investigation_id,instruction,status,outcome,last_error,execution_environment,context_snapshot::text AS context_json,authorization_snapshot::text AS authorization_json,created_at FROM agent_executions WHERE requested_by=? AND id=?", user, id);
+        var rows = db.queryForList("SELECT id,report_id,investigation_id,instruction,status,outcome,last_error,execution_environment,root_execution_id,parent_document_id,base_document_version,context_snapshot::text AS context_json,authorization_snapshot::text AS authorization_json,created_at FROM agent_executions WHERE requested_by=? AND id=?", user, id);
         if (rows.isEmpty()) throw BusinessException.notFound("执行任务不存在");
         return rows.getFirst();
     }
     public List<Map<String,Object>> artifacts(String user, String id) {
         detail(user, id);
-        return db.queryForList("SELECT id,artifact_type,target_system,business_record_id,display_name,verification::text AS verification_json,created_at FROM execution_artifacts WHERE execution_id=? ORDER BY created_at", id);
+        return db.queryForList("SELECT id,artifact_type,target_system,business_record_id,document_id,display_name,verification::text AS verification_json,created_at FROM execution_artifacts WHERE execution_id=? ORDER BY created_at", id);
     }
     private void appendEvent(String id, String phase, String summary) {
         db.update("INSERT INTO execution_events(execution_id,seq,phase,summary) SELECT ?,COALESCE(MAX(seq),0)+1,?,? FROM execution_events WHERE execution_id=?", id, phase, summary, id);
@@ -239,13 +254,23 @@ public class ExecutionIntentService {
     }
     @Transactional(noRollbackFor = BusinessException.class)
     public Map<String,Object> startInternal(String id) {
+        return startAuthorized(id,false);
+    }
+    @Transactional(noRollbackFor = BusinessException.class)
+    public Map<String,Object> startLocalDocumentInternal(String id) {
+        if(!"interactive".equals(runMode))throw BusinessException.conflict("本机文档执行服务未启用");
+        return startAuthorized(id,true);
+    }
+    private Map<String,Object> startAuthorized(String id,boolean localDocument) {
         var locked = db.queryForList("SELECT status FROM agent_executions WHERE id=? FOR UPDATE", id);
         if (locked.isEmpty() || !"queued".equals(locked.getFirst().get("status")))
             throw BusinessException.conflict("任务已被领取或不在队列中");
+        if(localDocument && !Boolean.TRUE.equals(db.queryForObject("SELECT authorization_snapshot->>'action'='create_business_document' FROM agent_executions WHERE id=?",Boolean.class,id)))
+            throw BusinessException.conflict("本机执行器只处理说明文档授权");
         if (planningGuard != null) planningGuard.assertStart(id);
         int changed = db.update("UPDATE agent_executions SET status='running',updated_at=now() WHERE id=? AND status='queued'", id);
         if (changed != 1) throw BusinessException.conflict("任务已被领取或不在队列中");
-        appendEvent(id, "browser_started", "云浏览器执行器已领取任务，尚未生成产物");
+        appendEvent(id, localDocument?"local_document_started":"browser_started", localDocument?"本机文档执行器已领取授权任务，尚未生成产物":"云浏览器执行器已领取任务，尚未生成产物");
         return db.queryForMap("SELECT id,requested_by,report_id,instruction,status,context_snapshot::text AS context_json,authorization_snapshot::text AS authorization_json FROM agent_executions WHERE id=?", id);
     }
     public List<Map<String,Object>> workItemsInternal(String id) {

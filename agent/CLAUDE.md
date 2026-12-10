@@ -5,9 +5,25 @@
 > 稳定开发契约、门禁、陷阱和高频命令**。历次施工细节查对应实施方案、
 > README 更新日志和 Git 历史，不在这里重复。
 
-## 1. 当前状态（2026-11-09）
+## 1. 当前状态（2026-11-11）
 
 ### 1.1 已完成并验收
+
+- **证据链详情稳定性、节点防重叠与结论同源补全**已完成（2026-11-11，
+  本地工作树未提交；施工单：`D:\大创参考\实施方案\证据链详情稳定性、节点防重叠与结论同源补全-施工单-20261111.md`）：
+  `gap` 支持 object/string/null，前后端严格验型并专门渲染，抽屉加局部 Error
+  Boundary；c20/c21/c23 及全可见节点遍历 `pageerror=0`。事实卡三行限幅，
+  实测最大 190.4px，高度模型/row 回填为 196/224px；结论卡最大
+  170.3px，模型/row=176/210px；`verify-lines` 新增节点×节点硬门禁，
+  c14/c19 与全场重叠均为 0。新增 `conclusion_present.py` 作为报告/Web
+  共享结论投影，h1/h2/h3 均带假设说明、当前判断、依据、缺口、改变
+  条件、下一步和快照来源；h3 明确“潜在机会≠可执行商机”，c18/c19
+  仍为待证实。主链保持 54 节点/118 边/28 claims/16 已证实+12 待证实/
+  独立根 1/h3 chosen。验收：全量 Python `1128 OK, 1 skipped`，前端
+  typecheck/build 与 demo、demo+同源、忻州全几何/交互门禁全绿；新增
+  `chain_semantic_xinzhou_gap_c20.png` 和 `chain_semantic_xinzhou_conclusion_h3.png`。
+
+- **证据链语义分层、事实归并与推理增强**已完成（2026-11-11，本地工作树未提交；施工单：`D:\大创参考\实施方案\证据链语义分层、事实归并与推理增强-施工单-20261111.md`）：保持主链 `claims=28`、`supported/pending/contested=16/12/0`、唯一根 `h3` 及 `h1/h2` runner-up 不变；新鲜产物 `agent/runs/chain_web_xinzhou_semantic_r1.json` 为 `54 nodes / 118 edges`、默认可见 `44`，证据状态为 `supported=14 / contested=0 / unadjudicated=3 / no_direct_evidence=4`，含 1 个 `equivalence_group(E2)`（10 个成员）、2 个事实家族（3 个合并成员）和 3 条结构化推理桥。相关测试 `105 passed, 1 skipped`，受影响模块在仓库全量复核中 `132 passed`；前端 typecheck/build、三场景浏览器校验及几何硬门禁通过。
 
 - **chain_web.v1 交互契约 Phase 0**已完成（2026-11-09，方案=
   `实施方案/证据链交互化与专业化-设计方案-20261109.md` §四）：新增
@@ -28,6 +44,43 @@
   `#/chain`；深链 `?src=&open=`；拍板与核实偏差见方案 §九.6。前端自动化
   测试零（vitest 挂账）。Phase 2（ECharts+REST）与 `feat/frontend-ui`
   合流待排；**对该前端所在远端（Ye331/Sense2Act）未经明确指示永不 push。**
+- **证据链工作台免选文件直查（梯度0）**已完成（2026-11-11，本地工作树
+  未提交；施工单：`D:\大创参考\实施方案\证据链工作台免选文件直查-施工单-20261110.md`）：
+  `sync-chain-runs.mjs` 将本地 `.web.json` 同步到被 Git 整目录忽略的
+  `frontend/public/runs/` 并全量重建确定性清单；`#/chain` 在无 `?src=` 时
+  自动加载最新出件，顶栏可切换 run，404/空清单显式回落到导入态；`?src=`
+  优先级、`file://` 纯导入、chain_web.v1 严格校验和两个 file input 均保持。
+  `verify-lines` 新增自清理直查场及 404 回落态留图；前端 typecheck/build、
+  浏览器全门禁与 Python 全量 `1128 OK, 1 skipped` 通过。
+- **证据链工作台 Backend REST 直查（梯度1）原方案已被下条闭环方案吸收**（2026-11-11；
+  施工单：`D:\大创参考\实施方案\证据链工作台Backend REST直查-梯度1施工单-20261111.md`）。
+  当前真实边界：bridge worker 已实时回写 steps/questions/evidences、提交普通报告并
+  complete，但不会自动生成 `chain_web.v1`；因此梯度1不是“Backend 两只读接口”
+  的半天小改。施工范围锁定为 P0 worker 复用 `build_chain_web` 严格校验并原子写
+  `<investigation_id>/runs/chain.web.json` → P1 Backend 只读挂 `agentdata`，提供
+  JWT 列表与 `/investigations/{id}/chain-web` 详情 → P2 前端 REST 主数据源、
+  `?investigation=` 直达及任务/报告入口 → P3 Compose replay 全栈冒烟。梯度0与
+  file:// 导入保留；本批不做 JSONB、迁表、HTTP 大 JSON 上传，梯度2留给跨主机、
+  历史版本和保留策略。原方案曾暂缓且未施工；固定路径、只读共享卷和 REST 骨架继续
+  有效，失败语义与新增采集前置项以下条闭环方案为准。
+- **忻州证据质量与证据链工作台闭环方案已写定、待施工**（2026-11-11；仓内方案：
+  `docs/忻州证据质量与证据链工作台闭环-实施方案-20261111.md`）。现场只读核对基线：
+  Agent 台账候选证据 43 条（天津政采 30/官网 10/信号层 2/CCGP 1），Backend 最终登记
+  12 条（内部 2/网页 10）；唯一相关 CCGP 忻州公告有 URL 但缺 `published_at`，未登记，
+  已登记网页却全部是无关北大人民医院新闻。旧运行栈最终报告 24 条结论中，第 6–24 条
+  被旧投影错误回退到同一 E1 信封。该任务目录没有 `chain.web.json`，前端静态清单也只
+  有两个 demo。新方案按 P0 采集日期/地域/主体相关性闸 → P1 部署报告治理并新建调查重跑
+  → P2 Worker 自动链出件与历史 backfill → P3 Backend 只读 REST → P4 前端动态数据源
+  → P5 Compose 忻州冒烟施工。它吸收并更新上条梯度1方案：**报告是主交付，链生成失败
+  不得阻断报告或 completed；必须写 `chain.status.json` 显式降级、可观测且可补生成。**
+- **Agent 更新报告内容与前端最小对接已完成**（2026-11-11，本地工作树未提交；施工单：
+  `D:\大创参考\实施方案\Agent更新报告内容与前端最小对接-施工单-20261111.md`）：
+  demo/忻州审计确认新版结论是 S7 渲染期投影、台账 section 仍留旧稿，原 bridge
+  因而漏传；现复用 `build_conclusion_views` 同源投影，把当前判断/依据/缺口/改变
+  条件/下一步写入既有 `summary`，2000 字边界改完整行确定性装箱，不再硬切半句或
+  引用 ID。`title/claims/action_suggestions/event_extraction` 与 evidence ID 契约不变，
+  前端/Backend 零改。bridge 专项 10 passed；全量 1129 passed, 1 skipped；前端
+  typecheck/build 通过。梯度1共享卷/REST/跳链仍未做。
 - **第八波「行式链与缺口退场」**已完成（照
   `实施方案/证据链卷面改造-行式链与缺口退场-施工单-20261109.md`）：①缺口退出
   人看主图——撤待查证小区、四型徽章、补证通道和翻回行；总览计数、OQ、
@@ -95,8 +148,8 @@
   外本地）已写定待开工：B2 删净回直角+交叉区别化（color-mix 向白混色步进，
   先探针实证）+标签末尾锚定（dy=−12，断言④ 整体改口径）；P3-A 长线路由/
   P2a 端口/F4 hover 保留不动；⑧ 回弹 ~245 量级=拍板接受非回归（单内 §1.2）。
-- **最新门禁基线**（本仓 2026-11-10 P3 批后复验，Python 侧零改动）：全量 **1122 绿**
-  （含 bridge 契约 8 测+chain_web 24 测，新增 affiliation 边断言）；双回放 **18/18**（claims +
+- **最新门禁基线**（本仓 2026-11-11 报告内容最小对接批后复验）：全量
+  **1129 OK, 1 skipped**；双回放最近已知基线 **18/18**（claims +
   sections）；三套评测 `rc=0`（Dalian `0.7368` 零扰动）；KB 幂等
   **76 卡 / 628 链接 / 390 证据**；demo/忻州 r1-r2 `--format web` 出件
   目检（strict 过+敏感压净+r2 引文 legacy 回落如实；demo 件 2026-11-10 重出
@@ -115,6 +168,30 @@
    等遗留，见对应施工单挂账。
 
 ### 1.3 待办与协作边界
+
+- **Agent 报告证据治理与前端结构化对接代码施工完成**（2026-11-11；方案：
+  `docs/Agent报告证据治理与前端结构化对接-实施方案-20261111.md`，工作树未提交）。
+  bridge 已删除普通 claim 的 E1 全局兜底，并把报告证据方向切为 exact：支持与反证
+  不再互相替代；只有字段锚与信封原值同时命中的项目名/采购人/金额/日期/编号等基础
+  事实可引用 E1。无专属同向证据的终态条目与待证推导进入 `pending_findings`，
+  interpretation/meta 进入 `process_notes`。新增 `report_projection.py`，同源输出
+  `conclusions/claims/pending_findings/process_notes/attachments`，结构化结论的
+  supporting IDs 再与实际提交 claims 取交集，避免 Backend 引用漂移。
+  Backend 新增 Flyway V10、稳定 `source_claim_id/status`、四类 JSONB 投影字段以及
+  JWT 附件读取接口；附件只接受同调查证据绑定的 png/jpeg/webp、相对 storage key、
+  受限大小和匹配 SHA-256，Compose 对 `agentdata` 只读挂载。前端报告页按当前判断/
+  已有依据/待补证/改变条件/下一步/事实依据/调查说明分区，图片经鉴权 blob 读取，
+  旧报告仍回退 `summary + claims`，不解析 Agent HTML。
+  验收：bridge 13/13；Agent 全量 1132 中 1124 通过、1 skipped，另 8 个仅因受限系统
+  TEMP 的 Windows rename 权限失败，改用仓内 TEMP 后 8/8 通过；Backend
+  `ReportFlowTest` 5/5（含 Flyway V10、旧 Draft 兼容、路径越界、篡改检测）；前端
+  typecheck/build 与 Agent/API/Frontend 三镜像构建通过。当前已有 Compose 栈在运行，
+  本次未擅自重启迁移其持久数据库；忻州录制信号的部署后浏览器冒烟仍须在获准重启后做。
+
+- **Agent 新报告内容最小对接已收口**（施工单见 §1.1）；当前工作树仍含梯度0与
+  语义/布局等未提交改动，后续不得覆盖或清理。梯度1 已被上述忻州闭环方案吸收，当前
+  状态是“方案已写定、尚未施工”，不能把静态 demo 直查描述成实时工作台；未经授权不
+  commit、不 push。
 
 - **P6/live 合批**：K2 `--kb on` 热路径与集成死锁验收；gist/P 波/I2 新录制件；
   D4 `--flip-guard on` 配对验收；F4、I3；如仍同批则含 PDF。live 前先复跑
@@ -186,6 +263,10 @@
   graph+台账证据明细/实体/状态史，零 LLM 零网络零写台账）；`--format web`
   出件=前端证据工作台数据源；internal 压净、旁车诚实标注、确定性全排序；
   strict 校验失败不出件。Phase 1 前端将消费本契约。
+- `bridge/worker.py` 当前（2026-11-11）只负责调查、报告提交和 complete，**尚未自动
+  生成 chain-web**；`frontend/public/runs/` 只是构建期/开发期静态样本，不代表最新
+  调查。后续以闭环方案为准：worker 生成 `chain.web.json + chain.status.json`，Backend
+  只读 REST 提供，前端按 investigation/latest ready 加载；链失败软降级但必须可见。
 - `data/config/`：可信度、ESS、KB、平台、别名、官网、呈现和翻转规则的唯一版本化
   来源。`claim_present_rules.json` 管壳词、分流、报告短语、桥/汇流/融合阈值；
   `flip_rules.json` 独立管 D4。缺文件/缺键的关闭语义按各模块测试，不得硬编码兜底。

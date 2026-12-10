@@ -39,7 +39,30 @@ public class TaskVerificationService {
         return value;
     }
     public Map<String,Object> source(String report) {
-        var evidence=trust.evidences(report);
+        var evidence=new ArrayList<>(trust.evidences(report));
+        // A collected source is readable even if no claim has yet been proven
+        // from it. Do not require a positive trust check to expose counterevidence.
+        for (var item : db.queryForList("SELECT e.id,e.url AS source_url,e.excerpt,e.content_hash AS source_sha256,e.fetched_at AS retrieved_at,e.published_at,d.raw::text AS document_metadata,d.content_text AS collected_text FROM evidences e JOIN reports r ON r.investigation_id=e.investigation_id LEFT JOIN documents d ON d.id=e.doc_id WHERE r.id=? ORDER BY e.id", report)) {
+            String url=Objects.toString(item.get("source_url"),"");
+            java.net.URI uri;
+            try { uri=java.net.URI.create(url); } catch(Exception ignored) { continue; }
+            if (!Set.of("http","https").contains(Objects.toString(uri.getScheme(),"")) || uri.getHost()==null) continue;
+            var metadata=parse(Objects.toString(item.remove("document_metadata"),"{}"));
+            var collected=item.remove("collected_text");
+            if(collected!=null && !collected.toString().isBlank())item.put("excerpt",collected.toString());
+            item.put("id","iev_"+item.get("id"));
+            item.put("source_role",metadata.path("source_role").asText("investigation_source"));
+            item.put("lineage_root",metadata.path("lineage_root").asText(uri.getHost()));
+            var locators=json.createArrayNode();
+            for(var part:metadata.path("located_excerpts")) {
+                var locator=part.deepCopy();if(locator.isObject())((ObjectNode)locator).remove("text");locators.add(locator);
+            }
+            item.put("locator_json",encode(Map.of("kind","web","selector","已保存采集正文；Snapshot lines 对应采集快照行号","located_excerpts",locators)));
+            item.put("source_date_label",metadata.path("source_date_label").asText("unknown"));
+            item.put("source_retrieved_at",metadata.path("retrieved_at").asText("unknown"));
+            item.put("verification_status","not_inferred_from_registration");
+            evidence.add(item);
+        }
         var claims=trust.claims(report);
         var media=db.queryForList("SELECT id,title,result::text AS result_json FROM media_reviews WHERE report_id=? ORDER BY id",report);
         var mediaSummary=new ArrayList<Map<String,Object>>();
@@ -48,7 +71,7 @@ public class TaskVerificationService {
             var summary=new LinkedHashMap<String,Object>(Map.of("id",row.get("id"),"title",row.get("title"),"decision",data.path("decision").asText("unknown"),
                 "input_sha256",data.path("candidate_sha256").asText(),"result_hash",hash(data),
                 "deepfake_detection","not_checked","usage_conditions",data.path("usage_conditions")));
-            for(String key:List.of("frame_differences","audio_differences","candidate_metadata","reference_metadata","uncertainty"))summary.put(key,data.path(key));
+            for(String key:List.of("frame_differences","audio_differences","candidate_metadata","reference_metadata","uncertainty","scope","sample_kind","controlled_transformation","provenance"))summary.put(key,data.path(key));
             mediaSummary.add(summary);
         }
         var result=new LinkedHashMap<String,Object>();
@@ -150,7 +173,9 @@ public class TaskVerificationService {
         for(String id:evidenceIds) {var e=indexed.get(id);citations.add(Map.of("kind","trust_evidence","id",id,"url",e.get("source_url"),"locator",parse(e.get("locator_json").toString()),"excerpt",e.get("excerpt"),"retrieved_at",e.get("retrieved_at")));}
         for(String id:mediaIds) {
             var selected=media.stream().filter(m->id.equals(m.get("id"))).findFirst().orElseThrow();
-            citations.add(Map.of("kind","media_review","id",id,"report_id",selected.getOrDefault("report_id",report)));
+            citations.add(Map.of("kind","media_review","id",id,"report_id",selected.getOrDefault("report_id",report),
+                "locator",selected.getOrDefault("scope",Map.of()),"observation",selected,
+                "excerpt","媒体记录："+selected.get("title")+"；文件比对结果："+selected.get("decision")+"。仅适用所给片段与参考，不证明事件或陈述真实。"));
         }
         var result=new LinkedHashMap<String,Object>();
         result.put("schema_version","task_verification.v1");result.put("purpose",purpose);result.put("claim_text",request.path("claim_text").asText());

@@ -427,10 +427,17 @@ def main(argv: list[str] | None = None) -> int:
                       help="假设种子 json(缺省 data/config/hypothesis_seeds.json;"
                            "人工 polarity 条目自动跳过=人工优先)")
 
+    pcb = sub.add_parser("chain-backfill", help="只读台账补生成 chain.web/status 副产物")
+    pcb.add_argument("--data-dir", default="data/worker", help="Worker 数据根目录")
+    pcb.add_argument("--config-dir", default="data/config")
+    group = pcb.add_mutually_exclusive_group(required=True)
+    group.add_argument("--investigation", default="", help="指定 investigation id")
+    group.add_argument("--all-missing", action="store_true", help="补生成所有非 ready 任务")
+
     args = parser.parse_args(argv)
     if args.command not in ("investigate", "evaluate", "assemble",
                             "kb-derive", "kb-chain", "kb-import",
-                            "kb-check", "chain-graph", "chain-gen"):
+                            "kb-check", "chain-graph", "chain-gen", "chain-backfill"):
         parser.error(f"未知子命令: {args.command}")
 
     # Windows 控制台默认 GBK,中文摘要会乱码
@@ -445,6 +452,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "assemble":
         from .assemble import main as assemble_main
         return assemble_main(args)
+
+    if args.command == "chain-backfill":
+        from .bridge.chain_artifact import backfill
+        try:
+            results = backfill(args.data_dir, args.config_dir,
+                               investigation=args.investigation,
+                               all_missing=args.all_missing)
+        except Exception as exc:  # 命令行保持非零且不吞失败
+            print(f"[chain-backfill] {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+        return 0
 
     if args.command == "kb-derive":
         from .kb_derive import KbDeriveError, derive_db, derive_suite
@@ -604,7 +623,8 @@ def main(argv: list[str] | None = None) -> int:
                 body = render_md_chain(graph)
             elif args.format == "web":
                 from .chain_web_payload import from_graph as _web_from
-                body = payload_to_json(_web_from(graph, mains, kb, args.event))
+                body = payload_to_json(_web_from(
+                    graph, mains, kb, args.event, config_dir=args.config_dir))
             elif args.format == "png":
                 out_p = render_chain_png(graph, args.out)
                 print(f"[chain-graph] 已写 {out_p}(dot 直出位图;节点 "

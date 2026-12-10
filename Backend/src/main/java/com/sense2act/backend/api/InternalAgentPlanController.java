@@ -15,6 +15,8 @@ public class InternalAgentPlanController {
     public record Failure(int revision,String code) {}
     @PostMapping("/claim")
     public ApiResponse<List<Map<String,Object>>> claim() {return ApiResponse.ok(service.claim());}
+    @PostMapping("/recover-stale")
+    public ApiResponse<Map<String,Object>> recoverStale() {return ApiResponse.ok(Map.of("recovered",service.recoverStale()));}
     @GetMapping("/{id}/context")
     public ApiResponse<Map<String,Object>> context(@PathVariable String id) {return ApiResponse.ok(service.workerContext(id));}
     @PostMapping("/{id}/tool")

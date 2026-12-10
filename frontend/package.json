@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build --configLoader runner && vite build --configLoader runner --mode chain-offline && node scripts/make-offline.mjs",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview --host 127.0.0.1",
-    "verify:lines": "node scripts/verify-lines.mjs"
+    "verify:lines": "node scripts/verify-lines.mjs",
+    "sync:runs": "node scripts/sync-chain-runs.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.12.1",

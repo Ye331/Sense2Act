@@ -1,0 +1,30 @@
+{
+  "case_id": "tender_xinzhou_college",
+  "title": "忻州职院代州黄酒产业学院建设物资采购（真实录制案例）",
+  "source": {
+    "name": "复测-忻州职业技术学院真实采购",
+    "url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202610/t20261022_27545297.htm"
+  },
+  "envelope": "agent/eval/bench/tender_xinzhou_college/envelope.json",
+  "collection": "agent/eval/bench_staging/tender_xinzhou_college/collection_r1.json",
+  "category": "职业教育建设物资",
+  "region": "山西省忻州市",
+  "signal": {
+    "detector": "recorded-case/xinzhou-college-r1",
+    "score": 0.0,
+    "hits": [
+      {
+        "rule_type": "semantic_match",
+        "rule_id": null,
+        "rule_version": null,
+        "weight": 0.0,
+        "detail": {
+          "score": 0.0,
+          "reliable": false,
+          "profile": "",
+          "explanation": "人工复测已终审真实信号；本次不重算相关性或异常分，相关性需在调查中核实"
+        }
+      }
+    ]
+  }
+}

@@ -31,9 +31,13 @@ ruling_ids,双向可反查(结论→论点→事实→来源,来源→事实→�
 from __future__ import annotations
 
 import json
+import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
 
-from .chain_graph import ChainGraphError, build_chain_graph  # noqa: F401 (再导出)
+from .chain_graph import (ChainGraphError, build_chain_graph, classify_claim,
+                          load_present_rules)  # noqa: F401 (再导出)
+from .conclusion_present import build_conclusion_views
 
 
 class ChainWebError(Exception):
@@ -41,6 +45,20 @@ class ChainWebError(Exception):
 
 
 SCHEMA_VERSION = "chain_web.v1"
+PROJECTION_VERSION = "chain-web.semantic.v1"
+
+
+def _generator_revision() -> str:
+    """可复现的生成器标识:两个纯投影模块字节指纹。
+
+    工作树尚未 commit 时 git HEAD 不能代表实际生成代码；源码指纹
+    能让用户精确区分「同一数据、不同投影实现」。
+    """
+    h = hashlib.sha256()
+    for p in (Path(__file__), Path(__file__).with_name("chain_graph.py"),
+              Path(__file__).with_name("conclusion_present.py")):
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
 
 # 五泳道(方案 §3.2;顺序=推理方向;前端布点只消费 position_hint,不改拓扑)
 LANES = (
@@ -81,6 +99,9 @@ _OMISSION_NOTES = {
     "n_fusion_drifted": "融合旁车漂移弃用数(不落卡)",
     "n_fusion_blocked": "融合卡被机器闸拦下数(不落卡)",
     "n_bridges_blocked": "解读桥被机器闸拦下数(不落卡)",
+    "n_inferences_blocked": "结构化推理桥未通过前提/目标/指纹门禁数",
+    "n_semantic_routed": "Web 语义分流 claim 数(正本仍在 claims/details)",
+    "n_routed_unbound": "解读型 claim 未绑定可审计推理桥而不上主图数",
     "n_insight_drifted": "解读旁车镜像漂移数(不分流)",
     "sidecar_drifted": "极性/通道旁车指纹漂移弃用数",
     "n_summary_drifted": "材料概括旁车漂移数(词典短语兜底)",
@@ -148,18 +169,22 @@ def _event_kind(led, event_id: str) -> str:
 def build_chain_web(mains, kb, event_id: str, *, ess_rules=None,
                     auth_roots=None, near_dup_dist=None, seeds_path=None,
                     config_dir: str | Path = "data/config",
-                    as_of_round: int | None = None) -> dict:
+                    as_of_round: int | None = None,
+                    generated_at: str | None = None) -> dict:
     """同型签名主入口:透传 build_chain_graph → from_graph(测试/程序化
     调用;CLI 走 from_graph 复用已建 graph 不二次建图)。"""
     graph = build_chain_graph(
         mains, kb, event_id, ess_rules=ess_rules, auth_roots=auth_roots,
         near_dup_dist=near_dup_dist, seeds_path=seeds_path,
         config_dir=config_dir, as_of_round=as_of_round)
-    return from_graph(graph, mains, kb, event_id, as_of_round=as_of_round)
+    return from_graph(graph, mains, kb, event_id, as_of_round=as_of_round,
+                      config_dir=config_dir, generated_at=generated_at)
 
 
 def from_graph(graph: dict, mains, kb, event_id: str, *,
-               as_of_round: int | None = None) -> dict:
+               as_of_round: int | None = None,
+               config_dir: str | Path = "data/config",
+               generated_at: str | None = None) -> dict:
     """低层纯装配:graph 只读(零 mutate);mains[event_id] 补查证据明细/
     实体/状态史;kb 仅备签名对称(graph 已消费完旁车)。"""
     led = mains.get(event_id) if hasattr(mains, "get") else None
@@ -173,12 +198,41 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
     rulings = graph.get("rulings") or []
     fusions = graph.get("fusions") or []
     bridges = graph.get("bridges") or []
+    inferences = graph.get("inferences") or []
     argument = graph.get("argument")
     ov_hyps = (graph.get("overview") or {}).get("hypotheses") or []
     meta = dict(graph["meta"])
+    rules = load_present_rules(config_dir)
+    generated_at = generated_at or datetime.now(timezone.utc).isoformat(
+        timespec="seconds")
+    meta.update({"generated_at": generated_at,
+                 "generator_revision": _generator_revision(),
+                 "projection_version": PROJECTION_VERSION})
 
     ev_rows = _evidence_rows(led, event_id)
     ents = _entities_by_claim(led, event_id)
+
+    # ---- Web 语义分流(只读投影,绝不反向影响 graph 的论证区资格/
+    #      chosen/runner-up):有效 sidecar 分支优先，否则用窄前缀规则表
+    #      保守归位。这正是「不改正本，只改五泳道投影」的边界。
+    branch_alias = {"bridge": "interpretation", "clue": "gap_hint",
+                    "meta": "meta_info", "interpretation": "interpretation",
+                    "gap_hint": "gap_hint", "meta_info": "meta_info"}
+    branch_by_claim: dict[str, str] = {}
+    for c in cards:
+        branch = branch_alias.get(c.get("interpretive") or "")
+        if branch is None:
+            branch = classify_claim(c.get("text") or "", rules)
+        if branch:
+            branch_by_claim[c["claim_id"]] = branch
+    routed_bound = {cid for inf in inferences
+                    for cid in inf.get("routed_claim_ids") or []}
+    context_bound = {cid for inf in inferences
+                     for cid in inf.get("context_claim_ids") or []}
+    n_routed_unbound = sum(1 for cid, branch in branch_by_claim.items()
+                           if branch == "interpretation" and cid not in routed_bound)
+    meta["n_semantic_routed"] = len(branch_by_claim)
+    meta["n_routed_unbound"] = n_routed_unbound
 
     # ---- 家族成员映射(代表→全家族含代表;照 chain_cards 证据并集口径)
     fam_members: dict[str, list[str]] = {c["claim_id"]: [c["claim_id"]]
@@ -189,14 +243,46 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             fam_members.setdefault(rep, [rep]).append(c["claim_id"])
 
     sup_by_dst: dict[str, list[dict]] = {}
+    sup_by_src: dict[str, list[dict]] = {}
     for e in sup_edges:
         sup_by_dst.setdefault(e["dst"], []).append(e)
+        sup_by_src.setdefault(e["src"], []).append(e)
     rulings_by: dict[str, dict] = {r["claim_id"]: r for r in rulings}
     fusion_by_source: dict[str, dict] = {f["source_claim_id"]: f
                                          for f in fusions}
     fusion_all: set[str] = set()
     for f in fusions:
         fusion_all.update(f["all_members"])
+
+    # ---- 直接证据状态:只认已被裁定承认且真正画入 supports 的边，
+    #      provenance 只是「可反查到材料」，绝不再充当 supported 判据。
+    evidence_metrics: dict[str, dict] = {}
+    for c in cards:
+        cid = c["claim_id"]
+        accepted = sup_by_dst.get(cid, [])
+        r = rulings_by.get(cid) or {}
+        items = r.get("items") or []
+        n_direct_support = sum(1 for e in accepted
+                               if e.get("ruling") in ("支持", "时效刷新"))
+        n_counter = sum(1 for e in accepted if e.get("ruling") == "矛盾")
+        n_unadjudicated = len(r.get("unruled_nums") or [])
+        n_irrelevant_tried = sum(1 for it in items
+                                 if it.get("ruling") == "无关")
+        if n_counter:
+            state = "contested"
+        elif n_direct_support:
+            state = "supported"
+        elif n_unadjudicated:
+            state = "unadjudicated"
+        else:
+            state = "no_direct"
+        evidence_metrics[cid] = {
+            "evidence_state": state,
+            "n_direct_support": n_direct_support,
+            "n_counter": n_counter,
+            "n_unadjudicated": n_unadjudicated,
+            "n_irrelevant_tried": n_irrelevant_tried,
+        }
 
     # ---- 命题证据闭包(fact 正向 provenance):本命题+家族成员的支撑
     #      ∪ 裁定挂账(含信封种子件——rulings 全量口径)∪ 被融合材料
@@ -215,6 +301,57 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
 
     prov_by_claim = {c["claim_id"]: _claim_prov(c["claim_id"]) for c in cards}
     internal_ids = {eid for eid, row in ev_rows.items() if row["sensitive"]}
+
+    # ---- fanout_merges → Web edge_groups(原始 supports 仍全量保留)。
+    #      graph 元数据可能是语义分流前算出，因此 Web 层只剪掉已
+    #      routed claim，关系词/来源/根绝不重分组。
+    edge_groups: list[dict] = []
+    edge_group_ids_by_claim: dict[str, list[str]] = {}
+    try:
+        fanin_min = int(rules.get("fanin_merge_min", 0))
+    except (TypeError, ValueError):
+        fanin_min = 0
+    for merge in graph.get("fanout_merges") or []:
+        ev = merge.get("evidence_id") or ""
+        rel = merge.get("relation") or ""
+        projected = set(merge.get("members") or [])
+        raw = [e for e in sup_edges
+               if e.get("src") == ev and e.get("relation") == rel
+               and ((claim_by.get(e.get("dst"), {}).get("family_rep")
+                     or e.get("dst")) in projected)
+               and e.get("dst") not in branch_by_claim]
+        raw_members = sorted({e["dst"] for e in raw})
+        members = sorted({claim_by.get(e["dst"], {}).get("family_rep")
+                          or e["dst"] for e in raw})
+        if len(raw) < max(2, fanin_min) or not members:
+            continue
+        digest = hashlib.sha256((ev + "\0" + rel + "\0"
+                                 + str(merge.get("group") or "")).encode(
+                                     "utf-8")).hexdigest()[:12]
+        gid = f"eg:{digest}"
+        node_id = f"fg:{digest}"
+        status_dist = {s: sum(1 for cid in raw_members
+                              if claim_by.get(cid, {}).get("status") == s)
+                       for s in ("已证实", "待证实", "矛盾")}
+        state_dist = {s: sum(1 for cid in raw_members
+                             if evidence_metrics.get(cid, {}).get(
+                                 "evidence_state") == s)
+                      for s in ("supported", "contested", "unadjudicated",
+                                "no_direct")}
+        group = {
+            "id": gid, "node_id": node_id, "source": f"ev:{ev}",
+            "evidence_id": ev, "relation_type": rel,
+            "group": str(merge.get("group") or "事实簇"),
+            "members": members,
+            "raw_member_claim_ids": raw_members,
+            "raw_edge_ids": [f"sup:{e['src']}|{e['dst']}" for e in raw],
+            "n": len(raw), "status_dist": status_dist,
+            "evidence_state_dist": state_dist,
+        }
+        edge_groups.append(group)
+        for cid in members:
+            edge_group_ids_by_claim.setdefault(cid, []).append(gid)
+    edge_groups.sort(key=lambda x: x["id"])
 
     # ---- evidence[] 目录 = 上图材料 ∪ 裁定挂账件(含信封种子件;未裁/
     #      无关不进目录,只留计数与短号定位——「未裁不冒充方向」)
@@ -246,7 +383,7 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
     #      chain_graph 覆写为〔internal〕,原样带出=单口径)
     for i, e in enumerate(drawn):
         eid = e["evidence_id"]
-        targets = {x["dst"] for x in sup_by_dst.get(eid, [])}
+        targets = {x["dst"] for x in sup_by_src.get(eid, [])}
         # 折叠口径:全部支撑目标都是家族非代表(随代表折叠),或本件已被
         # 融合卡收编(被融合材料在人看主图替代式折叠——chain_cards 同口径)
         folded = ((bool(targets)
@@ -259,54 +396,155 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
                           else f"evidence:{eid}"),   # internal 无内容可看
               num=e["num"], lineage_root=e["root"])
 
-    # ---- fact 泳道:rows 行序(第八波行式贴身链语义为准)→ 小区 → 无边
-    row_ids = [r["claim_id"] for r in (graph.get("rows") or [])]
-    zone_ids = [c["claim_id"] for c in cards if c.get("in_zone")]
+    # ---- fact 泳道:只放客观命题；interpretation/gap/meta 严禁重复
+    #      生成事实卡。高扇出成员和 family 非代表仍保留节点，但
+    #      缺省 collapsed，前端「展开明细/显示折叠件」才恢复。
+    row_ids = [r["claim_id"] for r in (graph.get("rows") or [])
+               if r["claim_id"] not in branch_by_claim]
+    zone_ids = [c["claim_id"] for c in cards if c.get("in_zone")
+                and c["claim_id"] not in branch_by_claim]
     rest_ids = sorted(c["claim_id"] for c in cards
                       if not c["in_main"] and not c.get("in_zone")
-                      and not c["interpretive"])
+                      and c["claim_id"] not in branch_by_claim)
     fact_seq = list(dict.fromkeys(row_ids + zone_ids + rest_ids))
     for i, cid in enumerate(fact_seq):
         c = claim_by[cid]
         # 折叠口径(第八波人看语义):家族非代表随代表折叠;小区命题
         # 上图不上线缺省折叠;融合目标是命题本身不折叠(融合折叠的是
         # 证据成员,见 source 泳道)
-        folded = bool(c.get("family_rep")) or bool(c.get("in_zone"))
+        group_ids = sorted(edge_group_ids_by_claim.get(cid, []))
+        folded = bool(c.get("family_rep")) or bool(group_ids)
         prov = prov_by_claim[cid]
+        family = fam_members.get(cid, [cid])
+        family_status_dist = {s: sum(1 for mid in family
+                                     if claim_by.get(mid, {}).get("status") == s)
+                              for s in ("已证实", "待证实", "矛盾")}
+        family_state_dist = {s: sum(1 for mid in family
+                                    if evidence_metrics.get(mid, {}).get(
+                                        "evidence_state") == s)
+                             for s in ("supported", "contested",
+                                       "unadjudicated", "no_direct")}
         _node(f"cl:{cid}", "fact", c["label"], c["status"], f"fact:{i:03d}",
               collapsed=folded, prov=prov,
               detail_ref=f"claim:{cid}",
               sub_type=("zone" if c.get("in_zone")
                         else "family" if c.get("family_rep")
                         else "fact"),
-              **({"no_direct_evidence": True} if not prov else {}))
+              num=c.get("draft_id", ""), edge_group_ids=group_ids,
+              family_members=family,
+              family_status_dist=family_status_dist,
+              family_evidence_state_dist=family_state_dist,
+              **evidence_metrics[cid],
+              **({"no_direct_evidence": True}
+                 if evidence_metrics[cid]["evidence_state"] in (
+                     "unadjudicated", "no_direct")
+                 else {}))
 
-    # ---- verification 泳道(rulings 逐条口径;只显示判决已承认的量)
+    # 高扇出事实簇是 fact 泳道的虚拟投影卡；成员/原边全在
+    # claims/raw_edges/details 可反查，卡本身不是新 claim。
+    fact_base = len(fact_seq)
+    for i, group in enumerate(edge_groups):
+        details[f"edge_group:{group['id']}"] = dict(group)
+        _node(group["node_id"], "fact", group["group"], "",
+              f"fact:{fact_base + i:03d}",
+              prov=[group["evidence_id"]],
+              detail_ref=f"edge_group:{group['id']}",
+              sub_type="fact_cluster", edge_group_id=group["id"],
+              member_claim_ids=list(group["members"]),
+              aggregate_n=group["n"], relation_type=group["relation_type"],
+              status_dist=dict(group["status_dist"]),
+              evidence_state_dist=dict(group["evidence_state_dist"]))
+
+    # ---- verification 泳道:普通 claim 逐条核验；gap_hint 独立缺口卡;
+    #      meta_info 同类合并为「信封字段覆盖缺口」，不再冒充事实。
     for i, r in enumerate(rulings):
         cid = r["claim_id"]
+        if cid in branch_by_claim:
+            continue
         vprov = sorted({it["evidence_id"] for it in r["items"]})
+        group_ids = sorted(edge_group_ids_by_claim.get(cid, []))
         _node(f"vf:{cid}", "verification", r["label"], r["status"],
-              f"verification:{i:03d}", prov=vprov,
+              f"verification:{i:03d}", collapsed=bool(group_ids), prov=vprov,
               detail_ref=f"verification:{cid}",
-              **({"no_direct_evidence": True} if not vprov else {}))
+              edge_group_ids=group_ids, **evidence_metrics[cid],
+              **({"no_direct_evidence": True}
+                 if evidence_metrics[cid]["evidence_state"] in (
+                     "unadjudicated", "no_direct")
+                 else {}))
 
-    # ---- reasoning 泳道:论点组 → 融合卡 → 解读桥 → 分流条
+    verification_gap_node_by_claim: dict[str, str] = {}
+    vg_index = len(rulings)
+    for cid in sorted(k for k, branch in branch_by_claim.items()
+                      if branch == "gap_hint"):
+        c = claim_by[cid]
+        nid = f"vg:{cid}"
+        verification_gap_node_by_claim[cid] = nid
+        details[f"routed_gap:{cid}"] = {
+            "kind": "gap_hint", "claim_ids": [cid],
+            "items": [{"claim_id": cid, "text": c["text"],
+                       "status": c["status"]}],
+        }
+        _node(nid, "verification", "基础核验缺口", "",
+              f"verification:{vg_index:03d}", prov=prov_by_claim[cid],
+              detail_ref=f"routed_gap:{cid}", sub_type="gap_hint",
+              member_claim_ids=[cid], evidence_state="no_direct",
+              n_direct_support=0, n_counter=0, n_unadjudicated=0,
+              n_irrelevant_tried=0, no_direct_evidence=True,
+              intentional_orphan=cid not in context_bound)
+        vg_index += 1
+
+    meta_claim_ids = sorted(k for k, branch in branch_by_claim.items()
+                            if branch == "meta_info")
+    if meta_claim_ids:
+        nid = f"vg:meta:{event_id}"
+        for cid in meta_claim_ids:
+            verification_gap_node_by_claim[cid] = nid
+        details[f"routed_meta:{event_id}"] = {
+            "kind": "meta_info", "claim_ids": meta_claim_ids,
+            "items": [{"claim_id": cid, "text": claim_by[cid]["text"],
+                       "status": claim_by[cid]["status"]}
+                      for cid in meta_claim_ids],
+        }
+        prov = sorted({eid for cid in meta_claim_ids
+                       for eid in prov_by_claim.get(cid, [])})
+        _node(nid, "verification", "信封字段覆盖缺口", "",
+              f"verification:{vg_index:03d}", prov=prov,
+              detail_ref=f"routed_meta:{event_id}", sub_type="meta_info",
+              member_claim_ids=meta_claim_ids, evidence_state="no_direct",
+              n_direct_support=0, n_counter=0,
+              n_unadjudicated=sum(evidence_metrics[cid]["n_unadjudicated"]
+                                  for cid in meta_claim_ids),
+              n_irrelevant_tried=sum(
+                  evidence_metrics[cid]["n_irrelevant_tried"]
+                  for cid in meta_claim_ids), no_direct_evidence=True,
+              intentional_orphan=not bool(set(meta_claim_ids) & context_bound))
+
+    # ---- reasoning 泳道:论点组 → 融合卡 → legacy 解读桥 →
+    #      结构化推理桥。规则命中的 interpretation claim 不再单独复制卡;
+    #      已绑定者进推理桥 details，未绑定者进 omissions。
     j = 0
+    reasoning_group_node_by_name: dict[str, str] = {}
     if argument:
         gp = {g["group"]: g for g in argument.get("group_polarity") or []}
         for gi, g in enumerate(argument["groups"]):
+            visible_members = [cid for cid in g["members"]
+                               if cid not in branch_by_claim]
+            if not visible_members:
+                continue
             rgid = f"{argument['hypothesis_id']}#{gi:02d}"
+            reasoning_group_node_by_name[g["name"]] = f"rg:{rgid}"
             prov: set[str] = set()
-            for cid in g["members"]:
+            for cid in visible_members:
                 prov.update(prov_by_claim.get(cid, []))
             details[f"group:{rgid}"] = {
                 "name": g["name"], "members": list(g["members"]),
+                "visible_members": visible_members,
                 "polarity": gp.get(g["name"],
                                    {"n_pos": 0, "n_rev": 0, "n_none": 0})}
             _node(f"rg:{rgid}", "reasoning", g["name"], "",
                   f"reasoning:{j:03d}", prov=sorted(prov),
                   detail_ref=f"group:{rgid}", sub_type="论点组",
-                  members=list(g["members"]))
+                  members=visible_members)
             j += 1
     for f in fusions:
         sid = f["source_claim_id"]
@@ -324,13 +562,23 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
               detail_ref=f"bridge:{b['insight_id']}", sub_type="解读桥",
               sidecar={"kind": "structure", "n_verified": b["n_verified"]})
         j += 1
-    for cid in sorted(c["claim_id"] for c in cards if c["interpretive"]):
-        c = claim_by[cid]
-        prov = prov_by_claim[cid]
-        _node(f"cl:{cid}", "reasoning", c["label"], c["status"],
+    for inf in inferences:
+        iid = inf["inference_id"]
+        prov = sorted({eid for cid in inf["basis_claim_ids"]
+                       for eid in prov_by_claim.get(cid, [])})
+        details[f"inference:{iid}"] = dict(inf)
+        _node(f"ir:{iid}", "reasoning", inf["label"], "",
               f"reasoning:{j:03d}", prov=prov,
-              detail_ref=f"claim:{cid}", sub_type=c["interpretive"],
-              **({"no_direct_evidence": True} if not prov else {}))
+              detail_ref=f"inference:{iid}", sub_type="结构化推理",
+              inference_text=inf["inference_text"],
+              basis_claim_ids=list(inf["basis_claim_ids"]),
+              rule=inf["rule"],
+              target_hypothesis_ids=list(inf["target_hypothesis_ids"]),
+              premise_status_summary=dict(inf["premise_status_summary"]),
+              condition_or_gap=inf["condition_or_gap"],
+              fingerprint=inf["fingerprint"],
+              sidecar_provenance=inf["sidecar_provenance"],
+              fingerprint_verified=bool(inf["fingerprint_verified"]))
         j += 1
 
     # ---- conclusion 泳道(总览四态;成员=conveys 反查)
@@ -347,10 +595,14 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
               detail_ref=f"hypothesis:{hid}",
               **({"no_direct_evidence": True} if not prov else {}))
 
-    # ---- edges(supports 逐条全量——汇流折叠交前端按 fanout_merges 徽章;
-    #      端点含分流条时指向其 reasoning 泳道节点,JSON 全量口径)
+    # ---- edges:raw_edges 是机器对账全量;edges 是可见/可展开投影。
+    #      routed claim 的原边仍在 raw_edges+verification details，但不再造
+    #      一张伪事实卡来承接端点。
+    raw_edges: list[dict] = []
+    raw_group_by_edge = {eid: g["id"] for g in edge_groups
+                         for eid in g["raw_edge_ids"]}
     for e in sup_edges:
-        edges.append({
+        raw = {
             "id": f"sup:{e['src']}|{e['dst']}", "source": f"ev:{e['src']}",
             "target": f"cl:{e['dst']}", "relation_type": e["relation"],
             "status": e["ruling"], "claim_ids": [e["dst"]],
@@ -358,12 +610,35 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "ruling_ids": [f"ruling:{e['dst']}|{e['src']}"],
             "polarity": _REL_POLARITY.get(e["ruling"]),
             "root": e["root"], "root_no": e["root_no"],
-            "authoritative": e["authoritative"], "flip": e["flip"]})
+            "authoritative": e["authoritative"], "flip": e["flip"]}
+        if raw["id"] in raw_group_by_edge:
+            raw["edge_group_id"] = raw_group_by_edge[raw["id"]]
+        raw_edges.append(raw)
+        if e["dst"] not in branch_by_claim:
+            edges.append(dict(raw))
+    # 汇流聚合边:原边不删，前端依 edge_group_id 在聚合/展开两态切换。
+    for group in edge_groups:
+        ruling_ids = [f"ruling:{rid.split('|', 1)[1]}|{group['evidence_id']}"
+                      for rid in group["raw_edge_ids"]]
+        edges.append({
+            "id": f"agg:{group['id']}", "source": group["source"],
+            "target": group["node_id"],
+            "relation_type": group["relation_type"], "status": None,
+            "claim_ids": list(group["raw_member_claim_ids"]),
+            "evidence_ids": [group["evidence_id"]],
+            "ruling_ids": ruling_ids, "polarity": "正向",
+            "edge_group_id": group["id"], "aggregate": True,
+            "aggregate_n": group["n"],
+            "relation_label": f"{group['relation_type']} ×{group['n']}",
+            "raw_edge_ids": list(group["raw_edge_ids"]),
+        })
     # ---- 泳道从属边(2026-11-10 交互反馈批:verification/reasoning 此前
     #      0 边悬空;claim_id/members/basis 均为出件已有字段,线化=可视化
     #      已有从属,不创造新判定;空 ruling 非支持族=校验器放行)
     for r in rulings:
         cid = r["claim_id"]
+        if cid in branch_by_claim:
+            continue
         edges.append({
             "id": f"vfc:{cid}", "source": f"cl:{cid}",
             "target": f"vf:{cid}", "relation_type": "核验",
@@ -372,20 +647,110 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
     if argument:
         for gi, g in enumerate(argument["groups"]):
             rgid = f"{argument['hypothesis_id']}#{gi:02d}"
-            for cid in g["members"]:
+            rg_node = reasoning_group_node_by_name.get(g["name"])
+            if not rg_node:
+                continue
+            visible_members = [cid for cid in g["members"]
+                               if cid not in branch_by_claim]
+            for cid in visible_members:
                 edges.append({
                     "id": f"rgb:{rgid}|{cid}", "source": f"cl:{cid}",
-                    "target": f"rg:{rgid}", "relation_type": "入组",
+                    "target": rg_node, "relation_type": "入组",
                     "status": None, "claim_ids": [cid],
                     "evidence_ids": [], "ruling_ids": [], "polarity": None})
+            # 论点组不再是只进不出的装饰卡:明确传导到当前论证结论。
+            gp = next((x for x in argument.get("group_polarity") or []
+                       if x["group"] == g["name"]), None) or {}
+            polarity = ("反向" if gp.get("n_rev", 0) else
+                        "正向" if gp.get("n_pos", 0) else None)
+            edges.append({
+                "id": f"rgc:{rgid}", "source": rg_node,
+                "target": f"hy:{argument['hypothesis_id']}",
+                "relation_type": "传导", "status": None,
+                "claim_ids": visible_members, "evidence_ids": [],
+                "ruling_ids": [], "polarity": polarity,
+                "rationale": "论点组成员向当前论证结论的聚合传导"})
     for b in bridges:
         for cid in b["basis"]:
+            if cid in branch_by_claim:
+                continue
             edges.append({
                 "id": f"brb:{b['insight_id']}|{cid}", "source": f"cl:{cid}",
                 "target": f"br:{b['insight_id']}", "relation_type": "依据",
                 "status": None, "claim_ids": [cid],
                 "evidence_ids": [], "ruling_ids": [], "polarity": None})
+        if argument:
+            edges.append({
+                "id": f"brc:{b['insight_id']}",
+                "source": f"br:{b['insight_id']}",
+                "target": f"hy:{argument['hypothesis_id']}",
+                "relation_type": "传导", "status": None,
+                "claim_ids": [b["conclusion"]], "evidence_ids": [],
+                "ruling_ids": [], "polarity": None,
+                "rationale": b.get("rationale") or "解读桥条件传导"})
+    # 结构化推理:前提/缺口→推理桥→假设。家族 basis 连到代表卡，
+    # 但 claim_ids 仍保留原始前提，详情可完整反查。
+    edge_group_by_id = {g["id"]: g for g in edge_groups}
+    for inf in inferences:
+        iid = inf["inference_id"]
+        target_node = f"ir:{iid}"
+        projected_basis = {claim_by.get(cid, {}).get("family_rep") or cid: cid
+                           for cid in inf["basis_claim_ids"]}
+        grouped_basis: set[str] = set()
+        for gid, group in edge_group_by_id.items():
+            overlap = sorted(set(group["members"]) & set(projected_basis))
+            if not overlap:
+                continue
+            grouped_basis.update(overlap)
+            raw_claims = sorted(projected_basis[cid] for cid in overlap)
+            edges.append({
+                "id": f"egb:{gid}|{iid}", "source": group["node_id"],
+                "target": target_node, "relation_type": "依据",
+                "status": None, "claim_ids": raw_claims,
+                "evidence_ids": [group["evidence_id"]],
+                "ruling_ids": [], "polarity": None,
+                "edge_group_id": gid, "aggregate": True,
+                "aggregate_n": len(raw_claims),
+                "relation_label": f"依据 ×{len(raw_claims)}",
+            })
+        for projected, raw_cid in sorted(projected_basis.items()):
+            edges.append({
+                "id": f"irb:{iid}|{raw_cid}",
+                "source": f"cl:{projected}", "target": target_node,
+                "relation_type": "依据", "status": None,
+                "claim_ids": [raw_cid],
+                "evidence_ids": prov_by_claim.get(raw_cid, []),
+                "ruling_ids": [], "polarity": None,
+                **({"edge_group_id": next(
+                    (gid for gid, group in edge_group_by_id.items()
+                     if projected in group["members"]), "")}
+                   if projected in grouped_basis else {}),
+            })
+        context_nodes: dict[str, list[str]] = {}
+        for cid in inf.get("context_claim_ids") or []:
+            nid = verification_gap_node_by_claim.get(cid)
+            if nid:
+                context_nodes.setdefault(nid, []).append(cid)
+        for nid, cids in sorted(context_nodes.items()):
+            edges.append({
+                "id": f"irc:{iid}|{nid}", "source": nid,
+                "target": target_node, "relation_type": "依据",
+                "status": None, "claim_ids": sorted(cids),
+                "evidence_ids": [], "ruling_ids": [], "polarity": None,
+            })
+        for target in inf["targets"]:
+            hid = target["hypothesis_id"]
+            edges.append({
+                "id": f"irt:{iid}|{hid}", "source": target_node,
+                "target": f"hy:{hid}", "relation_type": "传导",
+                "status": None, "claim_ids": list(inf["basis_claim_ids"]),
+                "evidence_ids": [], "ruling_ids": [],
+                "polarity": target.get("polarity"),
+                "rationale": target.get("rationale") or "",
+            })
     for d in graph["edges"]["derives"]:
+        if d["src"] in branch_by_claim or d["dst"] in branch_by_claim:
+            continue
         edges.append({
             "id": f"der:{d['src']}|{d['dst']}", "source": f"cl:{d['src']}",
             "target": f"cl:{d['dst']}", "relation_type": "前提",
@@ -393,6 +758,8 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "evidence_ids": prov_by_claim.get(d["src"], []),
             "ruling_ids": [], "polarity": None})
     for cr in graph["edges"]["co_roots"]:
+        if cr["a"] in branch_by_claim or cr["b"] in branch_by_claim:
+            continue
         shared = sorted({e["src"] for e in sup_edges
                          if e["root"] in set(cr["roots"])
                          and e["dst"] in (cr["a"], cr["b"])})
@@ -402,6 +769,8 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "status": None, "claim_ids": [cr["a"], cr["b"]],
             "evidence_ids": shared, "ruling_ids": [], "polarity": None})
     for cv in graph["edges"]["conveys"]:
+        if cv["src"] in branch_by_claim:
+            continue
         edges.append({
             "id": f"con:{cv['src']}|{cv['dst']}", "source": f"cl:{cv['src']}",
             "target": f"hy:{cv['dst']}", "relation_type": "传导",
@@ -410,6 +779,16 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "ruling_ids": [], "polarity": cv["polarity"],
             "rationale": cv["rationale"], "manual": cv["manual"]})
     for f in fusions:
+        for eid in sorted(set(f["all_members"])):
+            edges.append({
+                "id": f"fub:{f['source_claim_id']}|{eid}",
+                "source": f"ev:{eid}",
+                "target": f"fu:{f['source_claim_id']}",
+                "relation_type": "依据", "status": None,
+                "claim_ids": [f["source_claim_id"]],
+                "evidence_ids": [eid], "ruling_ids": [],
+                "polarity": None,
+            })
         edges.append({
             "id": f"fue:{f['source_claim_id']}",
             "source": f"fu:{f['source_claim_id']}",
@@ -503,13 +882,27 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
                 "unruled": len(r["unruled_nums"]) if r else 0},
             "priority": c["priority"], "anchor_name": c["anchor_name"],
             "corpus_bound": c["corpus_bound"],
-            "interpretive": c["interpretive"],
+            "interpretive": branch_by_claim.get(cid),
             "reborn_from": c["reborn_from"], "gap": c["gap"],
             "in_main": c["in_main"], "in_zone": bool(c.get("in_zone")),
             "family_rep": c.get("family_rep", ""),
+            "family_members": list(fam_members.get(cid, [cid])),
+            **evidence_metrics[cid],
             "evidence_morph": c.get("evidence_morph"),
             "flipback_note": c.get("flipback_note")})
-        details[f"claim:{cid}"] = {"text": c["text"], "gist": c["gist"]}
+        family = fam_members.get(cid, [cid])
+        details[f"claim:{cid}"] = {
+            "text": c["text"], "gist": c["gist"],
+            "evidence_state": evidence_metrics[cid]["evidence_state"],
+            "evidence_state_reason": _evidence_state_reason(
+                evidence_metrics[cid]),
+            "family_members": [{
+                "claim_id": mid, "text": claim_by[mid]["text"],
+                "status": claim_by[mid]["status"],
+                "evidence_state": evidence_metrics[mid]["evidence_state"],
+                "provenance_ids": prov_by_claim.get(mid, []),
+            } for mid in family],
+        }
 
     # ---- verification[](逐命题验证单元;rep_evidence=每根最小 id 代表)
     verifications = []
@@ -557,6 +950,7 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
                 "masked": internal, "legacy": legacy}
         verifications.append({
             "claim_id": cid, "status": r["status"],
+            **evidence_metrics[cid],
             "n_independent_roots": r["n_roots"], "n_items": r["n_items"],
             "n_dup_root": sum(1 for x in items if x["dup_root"]),
             "n_support": counts_of(items, "支持"),
@@ -565,10 +959,51 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             "rep_evidence": [reps[k] for k in sorted(reps)],
             "unruled_nums": list(r["unruled_nums"]),
             "morph": c.get("evidence_morph"), "threshold_note": note})
-        details[f"verification:{cid}"] = {"threshold_note": note,
-                                          "items": items}
+        details[f"verification:{cid}"] = {
+            "threshold_note": note, "items": items,
+            "evidence_state": evidence_metrics[cid]["evidence_state"],
+            "evidence_state_reason": _evidence_state_reason(
+                evidence_metrics[cid])}
 
-    # ---- conclusions[](总览四态+论证区四问素材;narrative 指纹有效才有)
+    # ---- conclusions[](报告/Web 同源的结构化结论视图)
+    # 假设说明与全量成员直接读台账；chosen/runner-up 仍只消费
+    # graph overview/argument，本层不改记分与裁定。
+    hyp_rows: dict[str, dict] = {}
+    for row in led.conn.execute(
+            "SELECT h.hypothesis_id,h.label,h.description,hc.claim_id "
+            "FROM hypotheses h LEFT JOIN hypothesis_claims hc "
+            "ON hc.hypothesis_id=h.hypothesis_id WHERE h.event_id=? "
+            "ORDER BY h.registered_round,h.hypothesis_id,hc.claim_id",
+            (event_id,)):
+        rec = hyp_rows.setdefault(row["hypothesis_id"], {
+            "hypothesis_id": row["hypothesis_id"], "label": row["label"],
+            "description": row["description"] or "", "member_ids": []})
+        if row["claim_id"]:
+            rec["member_ids"].append(row["claim_id"])
+    ov_by_hid = {h["hypothesis_id"]: h for h in ov_hyps}
+    arg_hid = argument.get("hypothesis_id") if argument else ""
+    hyp_inputs = []
+    for h in ov_hyps:
+        hid = h["hypothesis_id"]
+        rec = dict(hyp_rows.get(hid) or {
+            "hypothesis_id": hid, "label": h.get("label", hid),
+            "description": "", "member_ids": h.get("member_ids") or []})
+        rec.update({"state": h.get("state", ""),
+                    "score": h.get("score", 0),
+                    "chosen": bool(argument and hid == arg_hid)})
+        hyp_inputs.append(rec)
+    snapshot_version = (f"{meta.get('as_of') or 'unknown'}|"
+                        f"round:{meta.get('as_of_round') if meta.get('as_of_round') is not None else 'latest'}")
+    excluded_from_conclusion = {
+        cid for cid, branch in branch_by_claim.items()
+        if branch in ("interpretation", "gap_hint", "meta_info")}
+    conclusion_views = build_conclusion_views(
+        graph, claims_out, hyp_inputs,
+        excluded_claim_ids=excluded_from_conclusion,
+        source_section_id=f"{event_id}:S3",
+        snapshot_version=snapshot_version)
+    view_by_hid = {v["hypothesis_id"]: v for v in conclusion_views}
+
     conclusions = []
     runner_ids = [h["hypothesis_id"] for h in ov_hyps
                   if h["state"] == "runner_up"]
@@ -577,6 +1012,22 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
         entry = dict(h)
         entry["chosen"] = bool(argument
                                and hid == argument["hypothesis_id"])
+        member_ids = list((hyp_rows.get(hid) or {}).get("member_ids") or
+                          entry.get("member_ids") or [])
+        member_status = [claim_by[cid]["status"] for cid in member_ids
+                         if cid in claim_by]
+        entry.setdefault("member_ids", member_ids)
+        entry.setdefault("n_members", len(member_ids))
+        entry.setdefault("n_verified", member_status.count("已证实"))
+        entry.setdefault("ticket", {
+            "support": member_status.count("已证实"),
+            "counter": member_status.count("矛盾"),
+            "checking": member_status.count("待证实")})
+        entry.setdefault("verdict_line",
+                         f"已证实 {entry['n_verified']}/{entry['n_members']} 项")
+        entry.setdefault("group_polarity", [])
+        entry.setdefault("grouping_source", "ledger")
+        entry.setdefault("runners_up", runner_ids if entry["chosen"] else [])
         if entry["chosen"]:
             entry["verdict_line"] = argument["verdict_line"]
             entry["ticket"] = argument["ticket"]
@@ -586,6 +1037,20 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
             entry["runners_up"] = runner_ids
             if argument.get("narrative"):
                 entry["narrative"] = argument["narrative"]
+        present = view_by_hid.get(hid)
+        if present:
+            entry.update({
+                "description": present["description"],
+                "summary": present["current_judgment"],
+                "supporting_claim_ids": present["supporting_claim_ids"],
+                "pending_claim_ids": present["pending_claim_ids"],
+                "contradicted_claim_ids": present["contradicted_claim_ids"],
+                "alternatives": present["alternatives"],
+                "change_conditions": present["change_conditions"],
+                "next_steps": present["next_steps"],
+                "source_ref": f"section:{present['source_section_id']}",
+                "source_snapshot_version": present["snapshot_version"],
+            })
         conclusions.append(entry)
         details[f"hypothesis:{hid}"] = entry
     conclusions.sort(key=lambda h: (not h["chosen"], h["hypothesis_id"]))
@@ -658,6 +1123,12 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
         "lanes": {lane["id"]: lane_counts.get(lane["id"], 0)
                   for lane in LANES},
         "status_dist": status_dist,
+        "evidence_state_dist": {
+            state: sum(1 for cid, metric in evidence_metrics.items()
+                       if cid not in branch_by_claim
+                       and metric["evidence_state"] == state)
+            for state in ("supported", "contested", "unadjudicated",
+                          "no_direct")},
         "ruling_dist": {"支持": n_sup["支持"], "矛盾": n_sup["矛盾"],
                         "时效刷新": n_sup["时效刷新"],
                         "无关票": meta.get("n_tried_hidden", 0),
@@ -680,6 +1151,8 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
         "layers": [dict(l) for l in LANES],
         "nodes": nodes,
         "edges": edges,
+        "raw_edges": sorted(raw_edges, key=lambda e: e["id"]),
+        "edge_groups": edge_groups,
         "evidence": evidence_out,
         "claims": claims_out,
         "verification": verifications,
@@ -691,6 +1164,7 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
     }
     payload["meta"]["web"] = {
         "n_nodes": len(nodes), "n_edges": len(edges),
+        "n_raw_edges": len(raw_edges), "n_edge_groups": len(edge_groups),
         "n_evidence": len(evidence_out), "n_claims": len(claims_out),
         "n_collapsed": collapsed_n, "n_details": len(details),
         "web_validation": []}
@@ -704,6 +1178,21 @@ def from_graph(graph: dict, mains, kb, event_id: str, *,
 
 def counts_of(items: list[dict], ruling: str) -> int:
     return sum(1 for x in items if x["ruling"] == ruling)
+
+
+def _evidence_state_reason(metrics: dict) -> str:
+    """直接证据徽章的人话解释(数值只来自已计算机械口径)。"""
+    state = metrics.get("evidence_state")
+    if state == "contested":
+        return (f"存在 {metrics.get('n_counter', 0)} 条已承认反证;"
+                f"正向/时效边 {metrics.get('n_direct_support', 0)} 条")
+    if state == "supported":
+        return f"有 {metrics.get('n_direct_support', 0)} 条已承认直接支持/时效边"
+    if state == "unadjudicated":
+        return f"有 {metrics.get('n_unadjudicated', 0)} 件关联材料尚未裁定"
+    tried = metrics.get("n_irrelevant_tried", 0)
+    return (f"没有被承认的直接证据;"
+            + (f"已查过 {tried} 件但判为无关" if tried else "尚待补证"))
 
 
 _CATEGORY_CACHE: dict[int, dict[str, str]] = {}
@@ -753,13 +1242,56 @@ def validate_chain_web(payload: dict, strict: bool = True) -> list[str]:
     internal = {e["evidence_id"] for e in payload.get("evidence") or []
                 if e.get("sensitivity") == "internal"}
 
+    # gap 新件为结构化对象，旧件字符串兼容。已知字段严格验型，
+    # 未知字段可保留但前端绝不直接当 React child 渲染。
+    gap_text_keys = ("type", "label", "next", "channel", "next_channel",
+                     "channel_rationale")
+    gap_count_keys = ("tries", "unadjudicated")
+    for c in payload.get("claims") or []:
+        gap = c.get("gap")
+        cid = c.get("claim_id") or "?"
+        if gap is not None and not isinstance(gap, (str, dict)):
+            bad(f"claim {cid} gap 必须为 null/string/object")
+            continue
+        if isinstance(gap, dict):
+            for key in gap_text_keys:
+                if key in gap and not isinstance(gap[key], str):
+                    bad(f"claim {cid} gap.{key} 必须为 string")
+            for key in gap_count_keys:
+                value = gap.get(key)
+                if key in gap and (not isinstance(value, (int, float))
+                                   or isinstance(value, bool)):
+                    bad(f"claim {cid} gap.{key} 必须为 number")
+
+    for h in payload.get("conclusions") or []:
+        hid = h.get("hypothesis_id") or "?"
+        for key in ("description", "summary", "source_ref",
+                    "source_snapshot_version"):
+            if key in h and not isinstance(h[key], str):
+                bad(f"conclusion {hid} {key} 必须为 string")
+        for key in ("supporting_claim_ids", "pending_claim_ids",
+                    "contradicted_claim_ids"):
+            if key in h:
+                value = h[key]
+                if (not isinstance(value, list)
+                        or any(not isinstance(cid, str) for cid in value)):
+                    bad(f"conclusion {hid} {key} 必须为 string[]")
+                elif any(cid not in claim_ids for cid in value):
+                    bad(f"conclusion {hid} {key} 存在 claim 悬空")
+
     for n in nodes:
         ref = n.get("detail_ref")
         if ref and ref not in details:
             bad(f"节点 {n['id']} detail_ref 悬空: {ref}")
-        if n.get("type") in ("fact", "verification"):
+        if (n.get("type") in ("fact", "verification")
+                and n.get("sub_type") not in ("fact_cluster", "gap_hint",
+                                               "meta_info")):
             if n.get("status") not in ("已证实", "矛盾", "待证实"):
                 bad(f"节点 {n['id']} status 非三态: {n.get('status')!r}")
+        if n.get("type") == "fact" and n.get("sub_type") != "fact_cluster":
+            if n.get("evidence_state") not in (
+                    "supported", "contested", "unadjudicated", "no_direct"):
+                bad(f"事实节点 {n['id']} evidence_state 越界")
 
     relations = set(_RELATION_WORDS)
     for e in payload.get("edges") or []:
@@ -780,6 +1312,36 @@ def validate_chain_web(payload: dict, strict: bool = True) -> list[str]:
                                        "时效更新") and not e.get("ruling_ids")
                 and not e.get("sidecar")):   # 融合卡边=旁车聚合,非裁定
             bad(f"边 {e.get('id')} 支持族边缺 ruling 反查")
+
+    # raw_edges 全量口径允许指向已语义分流、不在 nodes 的 claim;
+    # 但 claim/evidence/ruling 三向反查仍必须完整。
+    raw_edges = payload.get("raw_edges") or []
+    for e in raw_edges:
+        for eid in e.get("evidence_ids") or []:
+            if eid not in evidence_ids:
+                bad(f"原始边 {e.get('id')} evidence 悬空: {eid}")
+        for cid in e.get("claim_ids") or []:
+            if cid not in claim_ids:
+                bad(f"原始边 {e.get('id')} claim 悬空: {cid}")
+        for rid in e.get("ruling_ids") or []:
+            if rid not in details:
+                bad(f"原始边 {e.get('id')} ruling 反查悬空: {rid}")
+
+    raw_ids = {e.get("id") for e in raw_edges}
+    group_ids: set[str] = set()
+    for g in payload.get("edge_groups") or []:
+        gid = g.get("id")
+        if not gid or gid in group_ids:
+            bad(f"edge_group id 不唯一: {gid!r}")
+        group_ids.add(gid)
+        if g.get("source") not in id_set or g.get("node_id") not in id_set:
+            bad(f"edge_group {gid} 端点悬空")
+        if g.get("n") != len(g.get("raw_edge_ids") or []):
+            bad(f"edge_group {gid} n 与 raw_edge_ids 不一致")
+        if not set(g.get("raw_edge_ids") or []) <= raw_ids:
+            bad(f"edge_group {gid} 原始边反查悬空")
+        if not set(g.get("members") or []) <= claim_ids:
+            bad(f"edge_group {gid} 成员 claim 悬空")
 
     for n in nodes:
         if n.get("type") in ("fact", "verification", "reasoning",
@@ -822,8 +1384,25 @@ def validate_chain_web(payload: dict, strict: bool = True) -> list[str]:
             continue
         if c.get("family_rep") and not n.get("collapsed"):
             bad(f"家族非代表 {n['id']} 未折叠")
-        if c.get("in_zone") and not n.get("collapsed"):
-            bad(f"小区命题 {n['id']} 未折叠")
+
+    # routed claim 唯一映射:不得同时冒出 fact 和逐 claim verification。
+    routed_ids = {c["claim_id"] for c in payload.get("claims") or []
+                  if c.get("interpretive")}
+    for cid in routed_ids:
+        if f"cl:{cid}" in id_set or f"vf:{cid}" in id_set:
+            bad(f"分流 claim {cid} 重复生成 fact/verification 卡")
+
+    # 可见 reasoning 必须有入边和出边，避免「为了好看」的孤立推理。
+    incoming = {e.get("target") for e in payload.get("edges") or []}
+    outgoing = {e.get("source") for e in payload.get("edges") or []}
+    for n in nodes:
+        if (n.get("type") == "verification" and n["id"] not in incoming
+                and n["id"] not in outgoing
+                and not n.get("intentional_orphan")):
+            bad(f"验证节点 {n['id']} 孤立且未标 intentional_orphan")
+        if n.get("type") == "reasoning":
+            if n["id"] not in incoming or n["id"] not in outgoing:
+                bad(f"推理节点 {n['id']} 缺入边或出边")
 
     # 计数一致
     st = payload.get("stats") or {}

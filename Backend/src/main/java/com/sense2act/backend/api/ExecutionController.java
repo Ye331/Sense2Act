@@ -25,8 +25,11 @@ public class ExecutionController {
     @GetMapping
     public ApiResponse<List<Map<String,Object>>> list(@AuthenticationPrincipal Jwt jwt,
             @RequestParam(required = false) String report_id,
-            @RequestParam(required = false) String investigation_id) {
-        if (report_id != null) return ApiResponse.ok(service.list(jwt.getSubject(), report_id));
+            @RequestParam(required = false) String investigation_id,
+            @RequestParam(defaultValue = "") String query,
+            @RequestParam(defaultValue = "all") String status,
+            @RequestParam(defaultValue = "0") int page) {
+        if (report_id != null) return ApiResponse.ok(service.listPage(jwt.getSubject(), report_id,query,status,page));
         if (investigation_id != null) return ApiResponse.ok(service.listByInvestigation(jwt.getSubject(), investigation_id));
         throw com.sense2act.backend.common.BusinessException.badRequest("需要 report_id 或 investigation_id");
     }

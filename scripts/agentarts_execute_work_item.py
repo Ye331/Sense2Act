@@ -54,7 +54,7 @@ def at_authorized_form(actual: str, target: str) -> bool:
             and parse_qs(current.query).get("execution") == parse_qs(expected.query).get("execution"))
 
 
-def save_button_center(browser, key: str) -> tuple[int, int] | None:
+def save_button_center(browser, key: str, *, minimum_blue=60, minimum_rows=20, document_mode=False) -> tuple[int, int] | None:
     """Find the single blue Save button in the 1280x720 authorized form.
 
     A visual locator fails closed when login pages, layout changes, or an
@@ -86,9 +86,17 @@ def save_button_center(browser, key: str) -> tuple[int, int] | None:
             red, green, channel_blue = image.getpixel((x, y))
             if red < 85 and 65 < green < 170 and 90 < channel_blue < 210 and channel_blue > red + 45:
                 blue += 1
-        if blue > 60:
+        if blue > minimum_blue:
             bands.append(y)
-    if len(bands) < 20 or bands[-1] - bands[0] > 70:
+    if document_mode:
+        groups=[]
+        for y in bands:
+            if not groups or y-groups[-1][-1]>3:groups.append([])
+            groups[-1].append(y)
+        candidates=[group for group in groups if len(group)>=20 and 28<=group[-1]-group[0]<=60]
+        if len(candidates)!=1:return None
+        bands=candidates[0]
+    if len(bands) < minimum_rows or bands[-1] - bands[0] > 70:
         return None
     return (330, (bands[0] + bands[-1]) // 2)
 
@@ -114,6 +122,12 @@ def main() -> None:
         task = api.call("POST", f"/internal/agent-executions/{args.task_id}/start", {}, internal=True)
         started = True
         grant = json.loads(task["authorization_json"])
+        if grant.get("action") == "create_business_document":
+            stage = "document_execution"
+            defer_reason = "说明文档执行尚未确认；请核对已有文档与授权，重新确认同一版本后再执行。"
+            from agentarts_execute_document import execute_document
+            execute_document(api,task,grant,settings,args.session_id,args.inspect_only)
+            return
         if grant.get("action") != "create_follow_up_work_item":
             raise RuntimeError("Unsupported action authorization")
         context = execution_context(json.loads(task["context_json"]),grant)
@@ -224,6 +238,8 @@ def main() -> None:
             except Exception:
                 pass
         print("execution_needs_review=" + type(exc).__name__ + " stage=" + stage, file=sys.stderr)
+        if isinstance(exc,RuntimeError) and str(exc).startswith(('POST /internal/agent-executions/','Document execution gate','Authorized document','Document save result','Multiple documents')):
+            print('execution_validation='+str(exc)[:300],file=sys.stderr)
         raise SystemExit(1)
 
 

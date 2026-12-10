@@ -1,6 +1,7 @@
 """Local media processor. No cloud account or external detection service required."""
 import argparse
 import base64
+import subprocess
 import tempfile
 import time
 import threading
@@ -21,8 +22,14 @@ def tick(api):
             if job.get('reference'):
                 reference=directory/'reference.video'; reference.write_bytes(base64.b64decode(job['reference'],validate=True))
             result=review(candidate,reference)
-        except Exception:
-            api.call('POST',f"/internal/media-jobs/{job['id']}/finish",{'error':'processing_failed'},internal=True)
+        except Exception as exc:
+            if isinstance(exc,ValueError) and '30 seconds' in str(exc): error='duration_invalid'
+            elif isinstance(exc,ValueError) and 'video track' in str(exc): error='video_track_missing'
+            elif isinstance(exc,subprocess.TimeoutExpired): error='process_timeout'
+            elif isinstance(exc,subprocess.CalledProcessError): error='decode_failed'
+            elif isinstance(exc,RuntimeError) and 'ffmpeg' in str(exc).lower(): error='processor_unavailable'
+            else: error='processing_failed'
+            api.call('POST',f"/internal/media-jobs/{job['id']}/finish",{'error':error},internal=True)
             print('media_job_failed='+job['id'],flush=True); return True
         api.call('POST',f"/internal/media-jobs/{job['id']}/finish",{'result':result},internal=True)
         print('media_job_completed='+job['id']+' decision='+result['decision'],flush=True)

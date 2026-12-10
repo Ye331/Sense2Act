@@ -17,6 +17,8 @@ import { AdminPage } from './pages/AdminPage'
 import { ChainPage } from './pages/ChainPage'
 import { WorkItemsPage } from './pages/WorkItemsPage'
 import { DemoPage } from './pages/DemoPage'
+import { AgentWorkspacePage } from './pages/AgentWorkspacePage'
+import { BusinessDocumentPage } from './pages/BusinessDocumentPage'
 
 const nav = [
   { label: '研判工作', items: [
@@ -25,6 +27,9 @@ const nav = [
     { href: '#/signals', label: '商机信号', icon: 'activity' as const },
     { href: '#/tasks', label: '调查任务', icon: 'tasks' as const },
     { href: '#/reports', label: '调查报告', icon: 'report' as const },
+    { href: '#/agent', label: '我的 Agent', icon: 'tasks' as const },
+    { href: '#/trust', label: '可信核验', icon: 'shield' as const },
+    { href: '#/media', label: '媒体核验', icon: 'search' as const },
     { href: '#/work-items', label: '业务事项', icon: 'tasks' as const },
   ] },
   { label: '资料与关联', items: [
@@ -37,7 +42,7 @@ const nav = [
     { href: '#/admin/rules', label: '系统管理', icon: 'shield' as const },
   ] },
 ]
-const titles: Record<string, string> = { demo: '演示工作台', overview: '情报总览', signals: '商机信号', tasks: '调查任务', reports: '调查报告', 'work-items': '业务事项', documents: '文档库', evidences: '证据详情', events: '事件图谱', chain: '证据链工作台', organizations: '机构详情', sources: '信息源管理', admin: '系统管理' }
+const titles: Record<string, string> = { artifacts: '说明文档', agent: '我的 Agent', trust: '可信核验', media: '媒体核验', demo: '演示工作台', overview: '情报总览', signals: '商机信号', tasks: '调查任务', reports: '调查报告', 'work-items': '业务事项', documents: '文档库', evidences: '证据详情', events: '事件图谱', chain: '证据链工作台', organizations: '机构详情', sources: '信息源管理', admin: '系统管理' }
 const roleLabels: Record<string, string> = { admin: '管理员', analyst: '分析员', viewer: '访客' }
 const noticeLabels: Record<string, string> = { signal_created: '发现新信号', report_ready: '报告已生成', investigation_completed: '调查已完成', source_degraded: '信息源异常' }
 const noticeHref = (item: StreamEvent) => item.event === 'signal_created' ? `#/signals/${item.data.signal_id}`
@@ -99,6 +104,8 @@ export default function App() {
     : section === 'reports' ? <ReportsIndex tasks={tasks}/>
     : section === 'work-items' ? <WorkItemsPage key={id || 'list'} user={user} id={id}/>
     : section === 'demo' ? <DemoPage/>
+    : section === 'agent' || section === 'trust' || section === 'media' ? <AgentWorkspacePage kind={section} route={route} userName={user.name}/>
+    : section === 'artifacts' ? <BusinessDocumentPage id={id}/>
     : section === 'sources' ? <SourcesPage canEdit={user.role === 'admin'}/>
     : section === 'events' ? <EventsPage id={id}/>
     : section === 'chain' ? <ChainPage/>

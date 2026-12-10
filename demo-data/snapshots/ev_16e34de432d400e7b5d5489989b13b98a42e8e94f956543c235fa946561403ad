@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><h1>已采集正文快照（非原网页 HTML）</h1><pre>[Snapshot lines 10-16]
+content type paperpublished July 2025
+Apple Intelligence Foundation Language Models Tech Report 2025
+View publication
+Copy Bibtex
+We introduce two multilingual, multimodal foundation language models that power Apple Intelligence features across Apple devices and services: (i) a &sim;3B-parameter on-device model optimized for Apple silicon through architectural innovations such as KV-cache sharing and 2-bit quantization-aware training; and (ii) a scalable server model built on a novel Parallel-Track Mixture-of-Experts (PT-MoE) transformer that combines track parallelism, mixture-of-experts sparse computation, and interleaved global&ndash;local attention to deliver high quality with competitive cost on Apple&rsquo;s Private Cloud Compute platform. Both models are trained on large-scale multilingual and multimodal datasets sourced via responsible web crawling, licensed corpora, and high-quality synthetic data, then further refined with supervised fine-tuning and reinforcement learning on a new asynchronous platform. The resulting models support several additional languages while understanding images and executing tool calls. In public benchmarks and human evaluations, both the server model and the on-device model match or surpass comparably sized open baselines.
+A new Swift-centric Foundation Models framework exposes guided generation, constrained tool calling, and LoRA adapter fine-tuning, allowing developers to integrate these capabilities with a few lines of code. The latest advancements in Apple Intelligence models are grounded in our Responsible AI approach with safeguards like content filtering and locale-specific evaluation, as well as our commitment to protecting our users&rsquo; privacy with innovations like Private Cloud Compute.
+This paper provides technical details for Updates to Apple&rsquo;s On-Device and Server Foundation Language Models, introduced on June 9, 2025, in this post.
+
+[Collector scope note; not source quotation]
+Research landing page only. Server and device results must remain separate; paper-level audit pending. Same publisher materials are not independent corroboration. No device test was performed.</pre>

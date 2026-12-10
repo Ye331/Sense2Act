@@ -195,6 +195,41 @@ def relation_of(ruling: str, root: str, sup_roots: list, auth: set) -> str:
 MERGE_SIM_MIN = 0.80   # 家族近文阈值(规范后 difflib ratio;忻州家族实测 0.86-0.93)
 
 
+def _decimal_token(raw: str) -> str:
+    """数值口径规范化:999,910 / 999910.0 / 999910 归一。
+
+    只用于同一撞号谱系闭包内的保守语义键，不做跨谱系、
+    跨谓词的全局文本聚类。
+    """
+    token = (raw or "").replace(",", "")
+    try:
+        value = float(token)
+    except ValueError:
+        return token
+    if value.is_integer():
+        return str(int(value))
+    return ("%.12f" % value).rstrip("0").rstrip(".")
+
+
+def _family_semantic_key(text: str) -> tuple[str, str] | None:
+    """同文家族的确定性谓词键(首批只收金额断言)。
+
+    门禁:
+    - 候选仍必须先在同一 lineage 撞号闭包内;
+    - 只收「预算金额为 N 元」的客观谓词;
+    - 出现历史中位数/异常/偏离/比较等判断词立即退出，
+      防止把「金额是多少」与「金额是否异常」误并。
+    """
+    t = unicodedata.normalize("NFKC", text or "")
+    if any(k in t for k in ("中位数", "异常", "偏离", "相比", "高于", "低于",
+                            "倍数", "波动", "常态", "是否")):
+        return None
+    m = re.search(r"预算金额(?:约)?(?:为|是|=)?\s*([0-9][0-9,]*(?:\.\d+)?)\s*元", t)
+    if not m:
+        return None
+    return ("budget_amount_yuan", _decimal_token(m.group(1)))
+
+
 def _derived_suffix(cid: str, parent_cid: str) -> bool:
     """撞号边形态判定:dst 的 draft 段=parent 的 draft 段+小写尾缀(字母
     +可选数字;跨 run 撞号口 _resolve_claim_id 的 d 后缀形态与旧 a 后缀
@@ -228,8 +263,13 @@ def lineage_families(claim_rows: list[dict]) -> list[list[str]]:
             adj[r["claim_id"]].add(p)
             adj[p].add(r["claim_id"])
 
+    semantic_of = {r["claim_id"]: _family_semantic_key(r["text"])
+                   for r in claim_rows}
+
     def _near(a: str, b: str) -> bool:
-        return (text_of[a] == text_of[b]
+        semantic_match = (semantic_of.get(a) is not None
+                          and semantic_of.get(a) == semantic_of.get(b))
+        return (semantic_match or text_of[a] == text_of[b]
                 or difflib.SequenceMatcher(
                     None, text_of[a], text_of[b]).ratio() >= MERGE_SIM_MIN)
 
@@ -478,7 +518,8 @@ def sidecar_rows(kb, event_id: str, kind: str) -> list[dict]:
     return []
 
 
-def load_manual_grouping(seeds_path: str | Path | None) -> dict[str, list[dict]]:
+def load_manual_grouping(seeds_path: str | Path | None,
+                         event_id: str | None = None) -> dict[str, list[dict]]:
     """hypothesis_seeds.json 人工 grouping 覆写口(加法式,旧文件零兼容成本;
     卷面改造 §五-④:分组类人工优先,polarity map 同款)。
 
@@ -494,6 +535,9 @@ def load_manual_grouping(seeds_path: str | Path | None) -> dict[str, list[dict]]
     data = json.loads(p.read_text(encoding="utf-8-sig"))
     out: dict[str, list[dict]] = {}
     for entry in data if isinstance(data, list) else []:
+        scoped = entry.get("event_id") if isinstance(entry, dict) else None
+        if scoped and event_id and scoped != event_id:
+            continue
         groups = entry.get("grouping") if isinstance(entry, dict) else None
         label = entry.get("label") if isinstance(entry, dict) else None
         if not isinstance(groups, list) or not label:
@@ -510,6 +554,55 @@ def load_manual_grouping(seeds_path: str | Path | None) -> dict[str, list[dict]]
                 ok.append({"name": name.strip(), "members": list(members)})
         if ok:
             out[str(label)] = ok
+    return out
+
+
+def inference_fp(label: str, basis_rows: list[dict], rule: str,
+                 inference_text: str, condition_or_gap: str,
+                 target_hypothesis_ids: list[str]) -> str:
+    """结构化推理指纹:前提正本文本+三态、规则、条件结论和目标集。
+
+    本指纹不参与判决，只用于证明主图推理卡确实绑定了当前
+    claim 正本与目标假设；任一前提文本/状态漂移都会产生新指纹。
+    """
+    payload = {
+        "for": "structured_inference",
+        "label": _norm(label),
+        "basis": [{"claim_id": r["claim_id"], "text": _norm(r["text"]),
+                   "status": r["status"]} for r in sorted(
+                       basis_rows, key=lambda x: x["claim_id"])],
+        "rule": _norm(rule),
+        "inference_text": _norm(inference_text),
+        "condition_or_gap": _norm(condition_or_gap),
+        "targets": sorted(target_hypothesis_ids),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True,
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def load_manual_inferences(seeds_path: str | Path | None,
+                           event_id: str) -> list[dict]:
+    """读取版本化人工推理桥定义；只做形状预过滤，存在性/覆盖/
+    指纹门禁在 build_chain_graph 绑定真实 claim/hypothesis 后执行。"""
+    if not seeds_path:
+        return []
+    p = Path(seeds_path)
+    if not p.exists():
+        return []
+    data = json.loads(p.read_text(encoding="utf-8-sig"))
+    out: list[dict] = []
+    for entry in data if isinstance(data, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        scoped = entry.get("event_id")
+        if scoped and scoped != event_id:
+            continue
+        defs = entry.get("reasoning_bridges")
+        if not isinstance(defs, list):
+            continue
+        for item in defs:
+            if isinstance(item, dict):
+                out.append(dict(item))
     return out
 
 
@@ -755,7 +848,6 @@ def build_chain_graph(mains, kb, event_id: str, *, ess_rules=None,
                 n_insight_drifted += 1
                 continue
             routed[cid] = branch
-
     # ---- 节点:claims(含缺口)/evidence(仅裁定在案的进图;无关票=查证
     #      尝试计数,挂账未裁=另一种留痕——语义分开注记,不冒充「已查」)
     ev_tries: dict[str, int] = {}     # 无关票(查过没有的「查过」)
@@ -980,7 +1072,7 @@ def build_chain_graph(mains, kb, event_id: str, *, ess_rules=None,
     # ---- 论证区(§4-1 机械判据,代码判;每卷至多 1 个):资格=有已证实成员
     #      (候审不算——章是挣来的);排序=已证实成员数降序→记分降序→id 升序;
     #      落选者进总览一行,无够格=无论证区不冒充(不降级砍图)。
-    manual_g_all = load_manual_grouping(seeds_path)
+    manual_g_all = load_manual_grouping(seeds_path, event_id)
     argument = None
     arg_member_set: set[str] = set()
     # 资格收紧(P4):解读型不计已证实数(两侧同源——chain_gen 传同一集合)
@@ -1151,6 +1243,80 @@ def build_chain_graph(mains, kb, event_id: str, *, ess_rules=None,
                         "n_verified": n_ver, "target_group": target,
                         "rationale": (v.get("rationale") or "").strip()})
     bridges.sort(key=lambda b: b["insight_id"])
+
+    # ---- 结构化推理桥(语义分层施工单 P3):人工配置只是可审计
+    #      投影素材，不写 claim/三态/假设裁定。渲染资格=前提和目标
+    #      全存在∧至少两前提(或一前提+明确规则)∧字段完整。
+    #      失败整桥拒绝且计数，绝不凭空补结论。
+    inferences: list[dict] = []
+    n_inferences_blocked = 0
+    draft_to_cid = {r["draft_id"]: r["claim_id"] for r in claim_rows}
+    claim_row_by_id = {r["claim_id"]: r for r in claim_rows}
+    hyp_by_label = {h["label"]: h["hypothesis_id"] for h in hyp_rows}
+    for raw in load_manual_inferences(seeds_path, event_id):
+        iid = str(raw.get("id") or "").strip()
+        label = str(raw.get("label") or "").strip()
+        rule = str(raw.get("rule") or "").strip()
+        inference_text = str(raw.get("inference_text") or "").strip()
+        condition = str(raw.get("condition_or_gap") or "").strip()
+        basis_drafts = raw.get("basis") if isinstance(raw.get("basis"), list) else []
+        context_drafts = raw.get("context") if isinstance(raw.get("context"), list) else []
+        routed_drafts = (raw.get("routed_claims")
+                         if isinstance(raw.get("routed_claims"), list) else [])
+        targets_raw = raw.get("targets") if isinstance(raw.get("targets"), list) else []
+        basis = [draft_to_cid.get(str(x), "") for x in basis_drafts]
+        context = [draft_to_cid.get(str(x), "") for x in context_drafts]
+        routed_claim_ids = [draft_to_cid.get(str(x), "") for x in routed_drafts]
+        targets: list[dict] = []
+        targets_ok = True
+        for target in targets_raw:
+            if not isinstance(target, dict):
+                targets_ok = False
+                break
+            hid = hyp_by_label.get(str(target.get("label") or ""), "")
+            if not hid:
+                targets_ok = False
+                break
+            targets.append({
+                "hypothesis_id": hid,
+                "polarity": (str(target.get("polarity") or "").strip()
+                             or None),
+                "rationale": str(target.get("rationale") or "").strip(),
+            })
+        all_refs_ok = (all(basis) and all(context) and all(routed_claim_ids))
+        enough_premises = len(basis) >= 2 or (len(basis) == 1 and bool(rule))
+        if (not iid or not label or not inference_text or not condition
+                or not all_refs_ok or not enough_premises or not targets
+                or not targets_ok or len(set(basis)) != len(basis)):
+            n_inferences_blocked += 1
+            continue
+        basis_rows = []
+        for cid in basis:
+            r = dict(claim_row_by_id[cid])
+            r["status"] = status_by_id.get(cid, r["status"])
+            basis_rows.append(r)
+        status_summary = {s: sum(1 for cid in basis
+                                 if status_by_id.get(cid) == s)
+                          for s in ("已证实", "待证实", "矛盾")}
+        target_ids = [t["hypothesis_id"] for t in targets]
+        inferences.append({
+            "inference_id": iid,
+            "label": label,
+            "inference_text": inference_text,
+            "basis_claim_ids": basis,
+            "rule": rule,
+            "target_hypothesis_ids": target_ids,
+            "targets": targets,
+            "premise_status_summary": status_summary,
+            "condition_or_gap": condition,
+            "context_claim_ids": context,
+            "routed_claim_ids": routed_claim_ids,
+            "fingerprint": inference_fp(label, basis_rows, rule,
+                                         inference_text, condition, target_ids),
+            "sidecar_provenance": "manual_config",
+            "fingerprint_verified": True,
+        })
+    inferences.sort(key=lambda x: x["inference_id"])
 
     # ---- v3 行式结构(§四 P1:每行≈一条推理线——证据─关系词→命题→论点
     #      →结论;独立事实止于命题层 terminal=True。确定性按论证区组→
@@ -1445,6 +1611,8 @@ def build_chain_graph(mains, kb, event_id: str, *, ess_rules=None,
             "n_routed": n_routed,
             "n_bridges_drawn": len(bridges),
             "n_bridges_blocked": n_bridges_blocked,
+            "n_inferences_drawn": len(inferences),
+            "n_inferences_blocked": n_inferences_blocked,
             "n_insight_drifted": n_insight_drifted,
             "n_lineage_families": len(fams),
             "n_lineage_merged": sum(len(m) - 1 for m in fams),
@@ -1467,6 +1635,8 @@ def build_chain_graph(mains, kb, event_id: str, *, ess_rules=None,
         "fact_groups": fact_groups,
         # v3 顶键(三阶段 §四/§五;加法式——解读桥+行式结构)
         "bridges": bridges,
+        # 语义分层 P3:可审计结构化推理桥(配置投影,不改判决)
+        "inferences": inferences,
         "rows": rows,
         # v4 顶键(四阶段 §五/§六;加法式——谱系归并+扇出汇流元数据)
         "fanout_merges": fanout_merges,

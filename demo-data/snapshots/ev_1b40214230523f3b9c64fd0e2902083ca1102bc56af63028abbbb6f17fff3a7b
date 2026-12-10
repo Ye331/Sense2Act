@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><h1>已采集正文快照（非原网页 HTML）</h1><pre>[Snapshot lines 3-9]
+&quot;availability&quot; : [
+&quot;iOS: 26.0.0 -&quot;,
+&quot;iPadOS: 26.0.0 -&quot;,
+&quot;macCatalyst: 26.0.0 -&quot;,
+&quot;macOS: 26.0.0 -&quot;,
+&quot;visionOS: 26.0.0 -&quot;
+],
+
+[Snapshot lines 26-30]
+# availability
+The availability of the language model.
+```
+final var availability: SystemLanguageModel.Availability { get }
+```
+
+[Collector scope note; not source quotation]
+API contract only; actual device availability has not been tested. Same publisher materials are not independent corroboration. No device test was performed.</pre>

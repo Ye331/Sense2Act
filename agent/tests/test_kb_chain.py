@@ -435,7 +435,7 @@ class TestOqMountAndSafety(unittest.TestCase):
                "--kind", "conclusion", "--claim", "evt_t:C1",
                "--db", _db_file(self.b.led), "--kb", kbp]
         r = subprocess.run(cmd, capture_output=True, text=True, env=env,
-                           cwd=str(_REPO))
+                           encoding="utf-8", errors="replace", cwd=str(_REPO))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("结论链", r.stdout)
         cmd2 = [sys.executable, "-m", "sense2act", "kb-chain",
@@ -444,14 +444,15 @@ class TestOqMountAndSafety(unittest.TestCase):
                 "--db", _db_file(self.b.led), "--kb", kbp,
                 "--format", "json"]
         r2 = subprocess.run(cmd2, capture_output=True, text=True, env=env,
-                            cwd=str(_REPO))
+                            encoding="utf-8", errors="replace", cwd=str(_REPO))
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertIn('"members"', r2.stdout)
         # 门禁:缺必配参数 rc=2
         r3 = subprocess.run(
             [sys.executable, "-m", "sense2act", "kb-chain",
              "--kind", "conclusion", "--db", _db_file(self.b.led)],
-            capture_output=True, text=True, env=env, cwd=str(_REPO))
+            capture_output=True, text=True, env=env,
+            encoding="utf-8", errors="replace", cwd=str(_REPO))
         self.assertEqual(r3.returncode, 2)
 
 

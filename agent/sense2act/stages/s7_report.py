@@ -29,6 +29,7 @@ from pydantic import Field
 
 from ..chain_graph import (build_chain_graph, claim_tier, classify_claim,
                            strip_shell)
+from ..conclusion_present import build_conclusion_views
 from ..chain_svg import (ChainSvgError, render_chain_png,
                          render_chain_svg, render_md_chain)
 from ..config import DomainConfig, InvestigationConfig
@@ -1717,8 +1718,42 @@ class ReportBuilder:
                 (event_id,)):
             hc_map.setdefault(r["hypothesis_id"], []).append(r["claim_id"])
 
+        # 报告与 chain_web 同源：都先生成结构化结论视图，再各自
+        # 渲染 Markdown/抽屉。这里不读 report.md，也不重算假设胜负。
+        standing_by_id = {s["hypothesis_id"]: s for s in standings}
+        hyp_inputs = []
+        for h in ov:
+            hid = h["hypothesis_id"]
+            standing = standing_by_id.get(hid) or {}
+            hyp_inputs.append({
+                "hypothesis_id": hid, "label": h.get("label", hid),
+                "description": standing.get("description", ""),
+                "state": h.get("state", ""), "score": h.get("score", 0),
+                "chosen": bool(arg and hid == arg.get("hypothesis_id")),
+                "member_ids": hc_map.get(hid, []),
+            })
+        excluded = {cid for cid, c in by_cid.items()
+                    if _claim_tier(c.get("text") or "", rules)}
+        gmeta = graph.get("meta") or {}
+        snapshot = (f"{gmeta.get('as_of') or 'unknown'}|"
+                    f"round:{gmeta.get('as_of_round') if gmeta.get('as_of_round') is not None else 'latest'}")
+        conclusion_views = build_conclusion_views(
+            graph, list(by_cid.values()), hyp_inputs,
+            excluded_claim_ids=excluded,
+            source_section_id=f"{event_id}:S3",
+            snapshot_version=snapshot)
+        present_by_hid = {v["hypothesis_id"]: v
+                          for v in conclusion_views}
+
         def facts_of(hid: str) -> list[str]:
             """假设成员中可上卡的事实成员(M1 同判据:挡除/转写类不上卡)。"""
+            present = present_by_hid.get(hid)
+            if present:
+                return list(dict.fromkeys([
+                    *present["supporting_claim_ids"],
+                    *present["pending_claim_ids"],
+                    *present["contradicted_claim_ids"],
+                ]))
             out = []
             for cid in hc_map.get(hid, []):
                 c = by_cid.get(cid)
@@ -1795,6 +1830,10 @@ class ReportBuilder:
             lines.append(f"**当前研判:{label}**({qual};{len(ver)} 项事实"
                          f"支撑{tail})")
             lines.append("")
+            present = present_by_hid.get(arg["hypothesis_id"])
+            if present and present.get("current_judgment"):
+                lines.append(f"- 当前判断:{present['current_judgment']}")
+                lines.append("")
             items = [p for p in (phrase_of(cid) for cid in ver) if p]
             if items:
                 lines.append(f"- 支撑结构({len(items)} 项已查证):")
@@ -1810,7 +1849,7 @@ class ReportBuilder:
             if runners:
                 lines.append("**为何不是其他假设**:")
                 lines.append("")
-                top_set = set(arg["member_ids"])
+                top_set = set(facts)
                 for h in runners:
                     mem = facts_of(h["hypothesis_id"])
                     hver = [cid for cid in mem

@@ -8,7 +8,7 @@ export const LANES: LaneId[] = ['source', 'fact', 'verification', 'reasoning', '
 
 const HEAD_H = 64
 // 各泳道行距(节点卡高不一,按泳道取保守值防重叠)
-const ROW_H: Record<LaneId, number> = { source: 170, fact: 150, verification: 132, reasoning: 190, conclusion: 210 }
+const ROW_H: Record<LaneId, number> = { source: 170, fact: 224, verification: 156, reasoning: 292, conclusion: 210 }
 
 // ── P2b 动态车道与列间距(施工单 20261110 §三.P2b)────────────
 // 卡宽(chain.css .chain-card width=256)与节点左缘相对列起点偏移(单一来源)
@@ -19,29 +19,29 @@ const MIN_GAP = 300                      // 最小列间距(现状 300 → 最�
 const LANE_STEP = 12                     // 车道间距(相邻车道竖缝 x 距)
 const LANE_PAD = 6                       // 通道起点到首车道偏移;n 车道占用宽 = 12n+12
 // 各泳道卡高估算(实测 avg/max 之间,偏保守覆盖真实卡高;锚点 y 与标签碰撞矩形同值)
-export const CARD_H: Record<LaneId, number> = { source: 96, fact: 80, verification: 80, reasoning: 82, conclusion: 52 }
+export const CARD_H: Record<LaneId, number> = { source: 96, fact: 196, verification: 104, reasoning: 220, conclusion: 176 }
 /** 卡高估算向下单侧扩(卡顶由行位固定、内容向下生长,误差单侧)——行间空隙扫描与
  *  标签避让卡矩形同一估算单一来源(原 labelLayout 局部常量, P3 提为共享) */
 export const CARD_H_SLACK = 24
 /** P3-A 行间跳越 y 最小间距(同列两条跳越水平腿互距下限,与车道 LANE_STEP 同量级) */
 export const JUMP_MIN_GAP = 12
-/** P3-B2 曲线扇触发:单节点单侧扇区(span1)边数下限(数据驱动防滥用;当前唯一
- *  命中=忻州 E2 出边 15。demo 最大度 4、h2/h1/h3 汇入扇为 span3 长线不参与) */
-export const FAN_CURVE_MIN = 8
-
 // ── P2a 节点端口分配(施工单 20261110 §三.P2a;拍板=溢出扇出)────────────
 // 同节点出/入边按(对端行位 y, edgeId)确定性排序分端口。间距 = max(PORT_MIN_GAP,
 // 卡高估算/(n+1)):低度数在卡内自然展开,高度数(实测忻州 E2 出度 15 / h2 入度 9,
 // 卡内均分仅 6~7px)均匀扇出、溢出到行距空白(Handle 不可见,行距 132~210px 充足)。
 // 下限取 13px 留 DOM 实测浮点余量,保「相邻锚点 ≥12px」恒真。
 export const PORT_MIN_GAP = 13
+// 结论入边的 hover 标签都落在末腿上;标签实高约 16px,取 18px 使相邻标签即使
+// 同 x 也不相碰。只作用于结论泳道,不放大事实/验证高扇出的端口占用。
+const CONCLUSION_PORT_MIN_GAP = 18
 
 /** 端口 Handle top 表(px,相对卡顶,基准=估算卡高中点):n=1 → [CARD_H/2]。
  *  锚点故意用估算中点而非真实中点:真实卡高内容决定、JS 不可知,若锚真实中点,
  *  真实折线与避让引擎的估算折线差 ≤11px(忻州 source est 96/实 118),标签避让
  *  判定会「估算 clear/实撞」;锚估算中点后渲染几何 ≡ 布局模型几何,判定精确。 */
 function portTops(n: number, lane: LaneId): number[] {
-  const gap = Math.max(PORT_MIN_GAP, CARD_H[lane] / (n + 1))
+  const minGap = lane === 'conclusion' ? CONCLUSION_PORT_MIN_GAP : PORT_MIN_GAP
+  const gap = Math.max(minGap, CARD_H[lane] / (n + 1))
   return Array.from({ length: n }, (_, i) => CARD_H[lane] / 2 + (i - (n - 1) / 2) * gap)
 }
 
@@ -65,15 +65,28 @@ export interface ChainViewOptions {
   hideCollapsed: boolean
   /** true = 显示「同源共据」边(转载折算注记,默认隐藏=降噪大头) */
   showSameRoot: boolean
+  /** 只保留 contested/unadjudicated/no_direct 事实卡 */
+  onlyNeedsEvidence: boolean
+  /** 已点开的高扇出汇流组 id */
+  expandedEdgeGroups: Set<string>
 }
 
 /** 强语义边:标签常显(直接证明/反证/时效更新=会改变结论的信号) */
 const STRONG_RELATIONS = new Set(['直接证明', '反证', '时效更新'])
 
+/** 同源扇区/同目标汇入组的最浅档:最多向白混 45%,保留关系语义色系。 */
+const MAX_MIX = 45
+
 /** 筛选只改视图不删 JSON 材料(方案 §3.4) */
-function passesFilter(n: ChainWebNode, o: ChainViewOptions, haystack: string): boolean {
+function passesFilter(n: ChainWebNode, o: ChainViewOptions, haystack: string, forceExpanded = false): boolean {
   if (o.hiddenLanes.has(n.type)) return false
-  if (o.hideCollapsed && n.collapsed) return false
+  if (o.hideCollapsed && n.collapsed && !forceExpanded) return false
+  if (o.onlyNeedsEvidence && n.type === 'fact') {
+    if (n.sub_type === 'fact_cluster') {
+      const dist = n.evidence_state_dist
+      if (!dist || (dist.contested + dist.unadjudicated + dist.no_direct) === 0) return false
+    } else if (n.evidence_state === 'supported') return false
+  }
   if (o.statusFilter && n.status !== o.statusFilter) return false
   if (o.query && !haystack.includes(o.query.toLowerCase())) return false
   return true
@@ -92,14 +105,34 @@ export interface ChainGraph {
 
 export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions): ChainGraph {
   const byId = new Map(payload.nodes.map(n => [n.id, n]))
+  const expandedMembers = new Set<string>()
+  const collapsedMembers = new Set<string>()
+  for (const group of payload.edge_groups) {
+    const dst = opts.expandedEdgeGroups.has(group.id) ? expandedMembers : collapsedMembers
+    for (const cid of group.raw_member_claim_ids) dst.add(cid)
+  }
+  // 同一 claim 如同时落入多组，显式展开优先，避免「点开了仍不出现」。
+  for (const cid of expandedMembers) collapsedMembers.delete(cid)
+  const projectedNodes = payload.nodes.filter(n => {
+    const gid = n.edge_group_id
+    if (n.sub_type === 'fact_cluster' && gid && opts.expandedEdgeGroups.has(gid)) return false
+    const fullCid = n.id.startsWith('cl:') || n.id.startsWith('vf:') ? n.id.slice(3) : ''
+    return !collapsedMembers.has(fullCid)
+  })
+  const projectedEdges = payload.edges.filter(e => {
+    if (!e.edge_group_id) return true
+    const expanded = opts.expandedEdgeGroups.has(e.edge_group_id)
+    return e.aggregate ? !expanded : expanded
+  })
   // 搜索haystack:节点自身 + 关联 claim/evidence 文本,搜得到才显示
   const claimText = new Map<string, string>()
   for (const c of payload.claims) claimText.set(`cl:${c.claim_id}`, `${c.gist} ${c.label} ${c.text} ${c.draft_id} ${c.entities.join(' ')}`.toLowerCase())
   const evText = new Map<string, string>()
   for (const e of payload.evidence) evText.set(`ev:${e.evidence_id}`, `${e.title} ${e.excerpt} ${e.num} ${e.platform ?? ''} ${e.lineage_root}`.toLowerCase())
 
-  const visible = payload.nodes.filter(n => {
-    if (!passesFilter(n, opts, `${n.label} ${n.num}`.toLowerCase())) return false
+  const visible = projectedNodes.filter(n => {
+    const fullCid = n.id.startsWith('cl:') || n.id.startsWith('vf:') ? n.id.slice(3) : ''
+    if (!passesFilter(n, opts, `${n.label} ${n.num}`.toLowerCase(), expandedMembers.has(fullCid))) return false
     const hay = n.type === 'fact' || n.type === 'conclusion' ? `${n.label} ${n.num} ${claimText.get(n.id) ?? ''}` : n.type === 'source' ? `${n.label} ${n.num} ${evText.get(n.id) ?? ''}` : `${n.label} ${n.num}`
     return !opts.query || hay.toLowerCase().includes(opts.query.toLowerCase())
   })
@@ -117,7 +150,7 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     arr.forEach((n, i) => { nodePos.set(n.id, i); nodeHint.set(n.id, Number(n.position_hint.split(':')[1]) || 0) })
   }
   const adj = new Map<string, string[]>()
-  for (const e of payload.edges) {
+  for (const e of projectedEdges) {
     if (e.relation_type === '同源共据') continue   // 折算注记线,不参与拓扑排序
     if (!visibleIds.has(e.source) || !visibleIds.has(e.target)) continue
     const s = adj.get(e.source) ?? []
@@ -144,11 +177,23 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   }
 
   // 节点占位(坐标在分道 + 列前缀和之后统一回填)
+  const evidenceById = new Map(payload.evidence.map(e => [`ev:${e.evidence_id}`, e]))
+  const claimById = new Map(payload.claims.map(c => [`cl:${c.claim_id}`, c]))
+  const verificationById = new Map(payload.verification.map(v => [`vf:${v.claim_id}`, v]))
+  const conclusionById = new Map(payload.conclusions.map(h => [`hy:${h.hypothesis_id}`, h]))
   const nodes: Node<ChainNodeData>[] = visible.map(n => ({
     id: n.id,
     type: n.type,
     position: { x: 0, y: 0 }, // 占位,下方统一回填
-    data: { chain: n },
+    data: {
+      chain: n,
+      evidence: evidenceById.get(n.id),
+      claim: claimById.get(n.id),
+      verification: verificationById.get(n.id),
+      conclusion: conclusionById.get(n.id),
+      anchor: claimById.get(n.id)?.anchor_name,
+      entities: claimById.get(n.id)?.entities,
+    },
     draggable: false,
   }))
   const nodeById = new Map(nodes.map(n => [n.id, n]))
@@ -156,7 +201,7 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   // 裁边计数(显式注记,不静默——方案 §五 "永远显示省略数量"):
   // 先按同源开关裁,再按两端可见裁;两段各记各的数
   let clippedSameRoot = 0
-  const afterSameRoot = opts.showSameRoot ? payload.edges : payload.edges.filter(e => {
+  const afterSameRoot = opts.showSameRoot ? projectedEdges : projectedEdges.filter(e => {
     if (e.relation_type === '同源共据') { clippedSameRoot++; return false }
     return true
   })
@@ -197,6 +242,17 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   const srcOff = new Map<string, number>()
   const tgtOff = new Map<string, { off: number; side: 'left' | 'right' }>()
   const nodePorts = new Map<string, NodePorts>()
+  // 交叉区别化:仅对跨列且度数 ≥3 的同源扇区/同目标汇入组做向白明度步进。
+  // 组内序复用端口排序键(对端锚点 y,edgeId);一条边同时落入两组时取较大的混白比,
+  // 两组的区别化都不被另一组覆盖,同输入仍全确定。
+  const mixPctById = new Map<string, number>()
+  const registerMixSteps = (group: ChainWebEdge[]) => {
+    if (group.length < 3) return
+    group.forEach((e, i) => {
+      const pct = Number((MAX_MIX * i / (group.length - 1)).toFixed(2))
+      mixPctById.set(e.id, Math.max(mixPctById.get(e.id) ?? 0, pct))
+    })
+  }
   for (const n of nodes) {
     const lane = byId.get(n.id)?.type as LaneId | undefined
     if (!lane) continue
@@ -205,6 +261,8 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     const outs = [...(outBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.target, b.target))
     const ins = [...(inBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.source, b.source))
     const rins = [...(foldBy.get(n.id) ?? [])].sort((a, b) => byPeer(a, b, a.source, b.source))
+    registerMixSteps(outs.filter(e => byId.get(e.source)?.type !== byId.get(e.target)?.type))
+    registerMixSteps(ins)
     const outOff = portTops(outs.length, lane)
     const inOff = portTops(ins.length, lane)
     const rinOff = portTops(rins.length, lane)
@@ -219,15 +277,14 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     if (ports) n.data = { ...n.data, ports }
   }
 
-  // ── P3 长线零压卡路由 + hub 曲线扇(施工单 20261110 §三.A/B2)──────────────
+  // ── P3-A 长线零压卡路由(施工单 20261110 §三.A;B2 已退役)────────────────
   // 几何总纲(渲染 ≡ 模型:ChainRelEdge 直吃 route 点序列,xTurn/laneIdx 退役):
   //   span0/1(同列折返/相邻列):[sx,sy]→[缝,sy]→[缝,ty]→[tx,ty],竖缝在通道 sLane
   //   (列 sLane 右侧通道,与长线各通道缝同池分道);
   //   span≥2(长线):每个中间通道一条竖缝,相邻缝间在行间空隙 y 跳越(跳越水平腿只
   //   穿越一列的行间空隙,不碰任何卡)→ 边×卡=0 是构造保证;无空隙兜底取最小重叠
   //   y 并注入 gapFallback 显式注记(省略显式呈现纪律),进 [diag] 监督读数。
-  //   B2 曲线扇:span1 纯扇区(单节点单侧 ≥8 边且实测交叉>0,当前唯一命中=忻州 E2
-  //   出边 15)→ 三次贝塞尔,退出缝车道分配(通道容量相应收缩),端口仍走 P2a 锚点。
+  //   全图统一直角折线;span1 扇区与长线同样进入物理通道车道池,让通道容量自然撑开。
   interface EdgeEndpoints { sY: number; tY: number; sLane: number; tLane: number; tSide: 'left' | 'right' }
   const eps = new Map<string, EdgeEndpoints>()
   const laneIndexOf = (id: string): number => {
@@ -380,61 +437,13 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   }
   const colXFrom = (counts: number[]): number[] => {
     const xs = [0]
+    // 末端标签固定在箭头前 70px 带内。末腿留 78px,既容纳最宽关系词的完整矩形,
+    // 也给同目标高入度标签提供多个水平错位候选。
     for (let k = 0; k < LANES.length - 1; k++)
-      xs.push(xs[k] + Math.max(MIN_GAP, CARD_W + LANE_STEP * counts[k] + LANE_PAD * 2))
+      xs.push(xs[k] + Math.max(MIN_GAP, CARD_W + LANE_STEP * counts[k] + LANE_PAD * 12))
     return xs
   }
 
-  // P3-B2 触发测量:先用含扇区边的临时分道建 span1 扇区折线,数扇区内严格相交;
-  // 扇区 ≥FAN_CURVE_MIN 边且交叉 >0 → 全扇转曲线并退出缝分道。交叉判定只依赖扇区内
-  // 相对布局(seamX−sx=LANE_PAD+lane×12 恒成立、|tx−sx| 随容量单调),容量差不翻转
-  // 判定;命中后重分道即得容量收缩。
-  const tent = scanlineAssign(seamsByCh)
-  const tentX = colXFrom(tent.counts)
-  const curveIds = new Set<string>()
-  {
-    const fanEdges = new Map<string, string[]>()
-    for (const e of visibleFinal) {
-      const ep = eps.get(e.id)
-      if (!ep || ep.tLane - ep.sLane !== 1) continue
-      for (const key of [`out:${e.source}`, `in:${e.target}`]) {
-        const list = fanEdges.get(key) ?? []
-        list.push(e.id)
-        fanEdges.set(key, list)
-      }
-    }
-    const crossSeg = (p1: Pt, p2: Pt, p3: Pt, p4: Pt): boolean => {
-      const d1x = p2[0] - p1[0], d1y = p2[1] - p1[1]
-      const d2x = p4[0] - p3[0], d2y = p4[1] - p3[1]
-      const denom = d1x * d2y - d1y * d2x
-      if (denom === 0) return false
-      const ex = p3[0] - p1[0], ey = p3[1] - p1[1]
-      const t = (ex * d2y - ey * d2x) / denom
-      const u = (ex * d1y - ey * d1x) / denom
-      return t > 1e-9 && t < 1 - 1e-9 && u > 1e-9 && u < 1 - 1e-9
-    }
-    for (const ids of fanEdges.values()) {
-      if (ids.length < FAN_CURVE_MIN) continue
-      const polys = ids.map(id => {
-        const ep = eps.get(id)!
-        const lane = tent.idx.get(`${id}@${ep.sLane}`) ?? 0
-        const sx = tentX[ep.sLane] + NODE_PAD_X + CARD_W
-        const tx = tentX[ep.tLane] + NODE_PAD_X
-        const seamX = sx + LANE_PAD + lane * LANE_STEP
-        return [[sx, ep.sY], [seamX, ep.sY], [seamX, ep.tY], [tx, ep.tY]] as Pt[]
-      })
-      let hits = 0
-      for (let i = 0; i < polys.length && hits === 0; i++)
-        for (let j = i + 1; j < polys.length && hits === 0; j++)
-          for (let a = 1; a < 4 && hits === 0; a++)
-            for (let b = 1; b < 4; b++)
-              if (crossSeg(polys[i][a - 1], polys[i][a], polys[j][b - 1], polys[j][b])) { hits++; break }
-      if (hits > 0) ids.forEach(id => curveIds.add(id))
-    }
-    if (curveIds.size)
-      for (const [ch, list] of seamsByCh)
-        seamsByCh.set(ch, list.filter(s => !curveIds.has(s.id)))
-  }
   const final = scanlineAssign(seamsByCh)
   const laneIdx = final.idx
   const laneCounts = final.counts
@@ -461,12 +470,10 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     }))
 
   // P3 route 点序列注入:xTurn(单竖缝 x)退役,每边算好绝对点序列(chainLayout 是
-  // 唯一几何源,ChainRelEdge/labelLayout 直吃);曲线边另记 k,标签几何用采样折线
-  // (采样只在 chainLayout 一处——施工单 §四.1 单一来源防坑)。
+  // 唯一几何源,ChainRelEdge/labelLayout 直吃)。
   const seamXOf = (id: string, ch: number): number =>
     colX[ch] + CARD_RIGHT + LANE_PAD + (laneIdx.get(`${id}@${ch}`) ?? 0) * LANE_STEP
   const routeById = new Map<string, Pt[]>()
-  const curveKById = new Map<string, number>()
   for (const e of visibleFinal) {
     const ep = eps.get(e.id)
     const sNode = nodeById.get(e.source)
@@ -474,12 +481,6 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
     if (!ep || !sNode || !tNode) continue
     const sx = sNode.position.x + CARD_W
     const tx = ep.tSide === 'right' ? tNode.position.x + CARD_W : tNode.position.x
-    if (curveIds.has(e.id)) {
-      const k = fanK(sx, tx)
-      curveKById.set(e.id, k)
-      routeById.set(e.id, sampleBezier(sx, ep.sY, tx, ep.tY, k))
-      continue
-    }
     if (ep.sY === ep.tY) { routeById.set(e.id, [[sx, ep.sY], [tx, ep.tY]]); continue }
     const pts: Pt[] = [[sx, ep.sY]]
     let curY = ep.sY
@@ -505,14 +506,14 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
   }
   const labelPl = labelPlacement(visibleFinal.map(e => ({
     id: e.id,
-    relation: e.relation_type,
+    relation: e.relation_label ?? e.relation_type,
     weak: !STRONG_RELATIONS.has(e.relation_type),
     route: routeById.get(e.id),
-    // 曲线扇根部死区剔除(端口 13px < 标签 16px,根部必撞)
-    tMin: curveIds.has(e.id) ? 0.12 : undefined,
   })), nodeGeom)
   const edges: Edge[] = visibleFinal.map(e => {
     const rs = RELATION_STYLE[e.relation_type] ?? FALLBACK_RELATION_STYLE
+    const mixPct = mixPctById.get(e.id) ?? 0
+    const stroke = mixPct > 0 ? `color-mix(in srgb, ${rs.stroke} ${100 - mixPct}%, white)` : rs.stroke
     const dim = byId.get(e.source)?.collapsed || byId.get(e.target)?.collapsed
     const weak = !STRONG_RELATIONS.has(e.relation_type)
     // P3-A 长线语义翻新:泳道差 ≥2 边走通道+行间跳越,零压卡;z=1/细线/半透明三件套
@@ -532,18 +533,18 @@ export function buildChainGraph(payload: ChainWebPayload, opts: ChainViewOptions
       targetHandle: tgtHandle.get(e.id),
       type: 'chainRel' as const,
       zIndex: longHaul ? 1 : undefined,
-      style: { stroke: rs.stroke, strokeWidth: baseWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : longHaul ? 0.55 : undefined },
-      markerEnd: { type: 'arrowclosed' as const, color: rs.stroke },
+      style: { stroke, strokeWidth: baseWidth, strokeDasharray: rs.dashed ? '6 4' : rs.dotted ? '2 4' : undefined, opacity: dim ? 0.4 : longHaul ? 0.55 : undefined },
+      markerEnd: { type: 'arrowclosed' as const, color: stroke },
       data: {
-        relation: e.relation_type,
-        color: rs.stroke,
+        relation: e.relation_label ?? e.relation_type,
+        color: stroke,
+        mixPct,
         weak,
         labelPos: labelPl.pos.get(e.id),
         labelConflict: labelPl.conflicts.includes(e.id),
         labelOn: false,
         dim: !!dim,
         route: routeById.get(e.id),
-        curveK: curveKById.get(e.id),
         gapFallback: fallbackIds.has(e.id),
         longHaul,
         detailRef: e.ruling_ids[0] ? `ruling:${e.ruling_ids[0]}` : '',
@@ -621,23 +622,12 @@ export const RELATION_STYLE: Record<string, { stroke: string; strokeWidth: numbe
 
 export const FALLBACK_RELATION_STYLE = { stroke: 'var(--s2-chain-same)', strokeWidth: 1.2 }
 
-// ── 几何唯一来源(P3 收窄:buildRelPath 只做「点序列→圆角 path d」,点序列由
-//    chainLayout 构图注入 route;曲线由控制点参数生成,贝塞尔采样本层唯一——
-//    labelLayout 候选/ChainRelEdge 标签/verify-lines 几何全吃同一采样,禁止各处
-//    重新离散,施工单 §四.1)──────
+// ── 几何唯一来源(P3-A):buildRelPath 只做「点序列→圆角 path d」,点序列由
+//    chainLayout 构图注入 route;labelLayout 候选/ChainRelEdge 标签同吃该点序列。──────
 export type Pt = [number, number]
 
 /** 拐角圆角半径(px),与原 smoothstep 视觉一致 */
 const CORNER_R = 8
-
-/** P3-B2 曲线扇控制臂长:k = clamp(|tx−sx|×0.45, 8, 120)。0.45 系数保 x 单调
- *  (k ≤ |dx|/2 ⇒ 控制臂不交叉 ⇒ 贝塞尔无回绕 ⇒ 保序扇区曲线互不相交);下限取 8
- *  而非 mockup 原值 50——P3 实测坑:B2 曲线退出缝车道后通道收缩(tx−sx≈44px),
- *  k=50 下限使 2k>|dx|、c2x=tx−k 越到起点左侧,x 倒车产生回绕,保序扇区互交
- *  60+ 对(⑧ 数值实证),曲线扇目的(消梯子)落空。 */
-export function fanK(sx: number, tx: number): number {
-  return Math.min(120, Math.max(8, Math.abs(tx - sx) * 0.45))
-}
 
 /**
  * 折线几何唯一来源(职责收窄后):点序列 → 带圆角 path d。
@@ -668,32 +658,6 @@ function roundedPathD(points: Pt[]): string {
   }
   const last = points[points.length - 1]
   return `${d} L ${last[0]} ${last[1]}`
-}
-
-/** P3-B2 曲线扇 path:三次贝塞尔,起/终切线水平(断言① 对曲线边=起笔切线水平) */
-export function bezierD(sx: number, sy: number, tx: number, ty: number, k: number): string {
-  return `M ${sx} ${sy} C ${sx + k} ${sy}, ${tx - k} ${ty}, ${tx} ${ty}`
-}
-
-/** 三次贝塞尔取点 */
-function cubicAt(p0: Pt, c1: Pt, c2: Pt, p1: Pt, t: number): Pt {
-  const u = 1 - t
-  return [
-    u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p1[0],
-    u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p1[1],
-  ]
-}
-
-/** P3-B2 贝塞尔→折线采样(单一来源,固定步数):labelLayout 候选/ChainRelEdge 标签
- *  基点全部吃同一采样,与 verify-lines parsePathD 的 C 展开同式不同步数(断言精度
- *  8 段 vs 标签精度 24 段,差 ≪1px 均小于 <8px 门禁) */
-export function sampleBezier(sx: number, sy: number, tx: number, ty: number, k: number, segs = 24): Pt[] {
-  const c1: Pt = [sx + k, sy]
-  const c2: Pt = [tx - k, ty]
-  const p1: Pt = [tx, ty]
-  const out: Pt[] = [[sx, sy]]
-  for (let i = 1; i <= segs; i++) out.push(cubicAt([sx, sy], c1, c2, p1, i / segs))
-  return out
 }
 
 /** 沿折线按弧长取 t 点(与 path 同一 points,标签与线天然贴合) */

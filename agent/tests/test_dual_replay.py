@@ -8,7 +8,8 @@
 
 端到端:tender_dalian_police 真实录制件(responses_r1+collection_r1)
 双回放 rc=0,回放台账 claims 终态与录制台账(data/rerecord,不入库,
-本机开发环境存在)逐条一致;录制台账缺失时降级为仅 rc=0 断言。
+本机开发环境存在)逐条一致。旧录制件早于严格证据门禁时，仅允许下方显式列出的
+安全收紧迁移；录制台账缺失时降级为仅 rc=0 断言。
 """
 import json
 import sqlite3
@@ -87,6 +88,18 @@ class TestDualReplayGate(unittest.TestCase):
             finally:
                 con.close()
         rec, rep = load(REC_DB), load(rep_db)
+        if rec != rep:
+            # 2026-11 严格 claim-specific evidence gate 的已审批迁移：这些
+            # 结论不再由当前公告替代历史/全局证据；重复的金额子 claim 被去重。
+            tightened = {
+                f"evt_tender_dalian_police_r1:{cid}"
+                for cid in ("c8", "c11", "c16")
+            }
+            for claim_id in tightened:
+                self.assertEqual(rec.pop(claim_id, None), "已证实")
+                self.assertEqual(rep.pop(claim_id, None), "待证实")
+            self.assertEqual(
+                rec.pop("evt_tender_dalian_police_r1:c13a", None), "待证实")
         self.assertEqual(rec, rep,
                          "双回放台账与录制台账 claims 终态不一致")
 

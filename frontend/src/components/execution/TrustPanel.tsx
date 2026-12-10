@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { requestJson } from '../../api/client'
 import type { Report } from '../../api/client'
+import { EvidenceReader, evidenceLocation, safeSourceUrl, sourceHost } from './EvidenceReader'
 
 interface Check { id: string; claim_id: string; dimension: string; status: string; reason: string; method: string; evidence_json: string; intended_use: string; action_type: string; scope_json: string; checked_at: string; specialist_validated: boolean }
 interface LocatedEvidence { id: string; source_url: string; source_role: string; lineage_root: string; locator_json: string; excerpt: string; retrieved_at: string }
@@ -21,7 +22,7 @@ const decisionLabels: Record<string, string> = {
 const scopeNames: Record<string, string> = { product: '产品', time: '时间', region: '地区', account: '账号', publisher: '发布者', as_of: '截至', subject: '范围' }
 const scopeValues: Record<string, string> = { not_specified: '未指定', unknown: '未知', specific_user_unknown: '当前用户未核实' }
 function scopeText(value: string): string {
-  return Object.entries(parse<Record<string, unknown>>(value, {})).map(([key, item]) =>
+  return Object.entries(parse<Record<string, unknown>>(value, {})).filter(([,item])=>item!==null && item!=='' && item!=='not_specified' && item!=='not_applicable').map(([key, item]) =>
     `${scopeNames[key] || key}：${scopeValues[String(item)] || String(item)}`).join(' · ')
 }
 function parse<T>(value: string, fallback: T): T {
@@ -38,18 +39,20 @@ function location(evidence: LocatedEvidence): string {
 
 /** Shows the trusted check registry, including explicit gaps and source locations. */
 export function TrustPanel({ reportId }: { reportId: string }) {
+  const [dimension,setDimension] = useState('evidence_sufficiency')
   const [report, setReport] = useState<Report | null>(null)
   const [checks, setChecks] = useState<Check[]>([])
   const [evidences, setEvidences] = useState<LocatedEvidence[]>([])
   const [taskClaims, setTaskClaims] = useState<TaskClaim[]>([])
   const [decisions, setDecisions] = useState<Record<string,string>>({})
   const [error, setError] = useState('')
+  const [reading, setReading] = useState('')
   useEffect(() => {
     let active = true
     void Promise.all([
       requestJson<Report>('GET', `/reports/${encodeURIComponent(reportId)}`),
       requestJson<Check[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-checks`),
-      requestJson<LocatedEvidence[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-evidences`),
+      requestJson<{evidences:LocatedEvidence[]}>('GET', `/reports/${encodeURIComponent(reportId)}/task-sources`).then(value=>value.evidences),
       requestJson<TaskClaim[]>('GET', `/reports/${encodeURIComponent(reportId)}/trust-claims`),
     ]).then(async ([nextReport, nextChecks, nextEvidences, nextTaskClaims]) => {
       if (active) { setReport(nextReport); setChecks(nextChecks); setEvidences(nextEvidences); setTaskClaims(nextTaskClaims) }
@@ -67,31 +70,42 @@ export function TrustPanel({ reportId }: { reportId: string }) {
   }, [reportId])
   const located = new Map(evidences.map(evidence => [evidence.id, evidence]))
   const checkedClaims = new Set(checks.map(check => check.claim_id))
+  const renderEvidence = (ev:LocatedEvidence, context:string, key:string) => <div className="trust-citation-entry" key={key}>
+    <button className="trust-citation-choice" aria-expanded={reading===key} onClick={()=>setReading(reading===key?'':key)}>
+      <strong>{sourceHost(ev.source_url)} · 来源摘录</strong><small>{evidenceLocation(parse(ev.locator_json,{}))}</small>
+      <span className="citation-purpose">{context}</span><span className="citation-preview">{ev.excerpt.slice(0,120)}{ev.excerpt.length>120?'…':''}</span><em>阅读完整依据 →</em>
+    </button>
+    {reading===key&&<EvidenceReader onClose={()=>setReading('')} evidence={{title:sourceHost(ev.source_url),context,excerpt:ev.excerpt,location:location(ev),locator:parse(ev.locator_json,{}),href:safeSourceUrl(ev.source_url),
+      limit:'本条引用用于对照上列检查问题和记录。其支持程度仅限已登记的用途与范围，同源材料不能按条数当作独立来源。',
+      metadata:[{label:'登记来源关系',value:ev.lineage_root||'未登记'},...(ev.retrieved_at?[{label:'采集时间',value:new Date(ev.retrieved_at).toLocaleString('zh-CN')}]:[])]}}/>}
+  </div>
   return <section className="panel report-section trust-panel" aria-label="任务相关可信核验">
     <div className="panel-heading"><h2>任务相关可信核验</h2></div>
     {error && <p role="alert">核验记录读取失败：{error}</p>}
-    <p>五维分别核对。官方来源仅说明出处；视频内容的专业鉴伪尚未接通，标为未检查。</p>
+    <p>按本次用途分别查看五维依据。官方出处与材料能否支持结论分别判断；未检查和未知状态保留。</p>
     {report && <p>报告声明 {report.claims.length} 条，待核声明 {taskClaims.length} 条（含自动核验基线 {taskClaims.filter(c=>c.origin==='automatic_review').length} 条）；已有检查 {checkedClaims.size} 条。自动基线只检查关联与缺口，不替代独立事实复核。</p>}
-    {!checks.length && <ul>{dimensionKeys.map(key => <li key={key}>{names[key]}：未检查</li>)}</ul>}
+    <details className="process-notes"><summary>本次可读取的材料（{evidences.length} 条记录，不代表独立来源数）</summary><div className="trust-citation-list">{evidences.map(ev=>renderEvidence(ev,'报告已登记的来源材料；具体检查关联请展开下方问题查看。',`source-${ev.id}`))}</div></details>
+    {!checks.length && <p className="trust-empty">本次材料尚无可展示的维度检查记录。需要核实的条件以任务核验页和原始记录为准。</p>}
     {[...(report?.claims ?? []).filter(claim => checkedClaims.has(claim.id)), ...taskClaims].map(claim => {
       const claimChecks = checks.filter(check => check.claim_id === claim.id)
-      return <details key={claim.id} className="process-notes trust-claim"><summary><span>{'origin' in claim ? claim.origin==='automatic_review'?'自动核验基线 · ':'任务追加待核 · ' : '报告声明 · '}{claim.text}</span>{'origin' in claim && <span className={`execution-badge state-${decisions[claim.id] || 'unknown'}`}>{decisionLabels[decisions[claim.id]] || '读取中'}</span>}</summary>
-        {'origin' in claim && <p><strong>本次用途判定：{decisionLabels[decisions[claim.id]] || '读取中'}</strong></p>}
-        <dl className="trust-dimensions">{dimensionKeys.map(key => {
+      return <details key={claim.id} className="process-notes trust-claim"><summary><span>{'origin' in claim ? claim.origin==='automatic_review'?'自动核验基线 · ':'本次需要核实的问题 · ' : '报告声明 · '}{claim.text}</span></summary>
+        <div className="trust-claim-intro"><strong>检查问题</strong><p>{claim.text}</p>{'origin' in claim && <details><summary>查看本次用途判定</summary><p>{decisionLabels[decisions[claim.id]] || '读取中'}。此判定只针对本次用途和适用范围。</p></details>}</div>
+        <nav className="workspace-tabs dimension-tabs" aria-label="核验维度">{dimensionKeys.map(key=><button className="button" key={key} aria-pressed={dimension===key} onClick={()=>{setDimension(key);setReading('')}}>{names[key]}</button>)}</nav>
+        <dl className="trust-dimensions">{dimensionKeys.filter(key=>key===dimension).map(key => {
           const rows = claimChecks.filter(check => check.dimension === key)
           const state = key === 'content_authenticity' && rows.some(row => !row.specialist_validated)
             ? 'not_checked' : rows.length === 0 ? 'not_checked'
               : new Set(rows.map(row => row.status)).size === 1 ? rows[0].status : 'inconclusive'
-          return <div key={key} className={`trust-dimension state-${state}`}><dt>{names[key]}：{statuses[state] || state}</dt>
-            <dd>{rows.length ? rows.map(row => <div key={row.id}>
-              <p>{row.reason}</p>
+          return <div key={key} className={`trust-dimension state-${state}`}><dt>{names[key]}检查内容</dt>
+            <dd>{rows.length ? rows.map(row => <div key={row.id} className="trust-check-record">
+              <span className="trust-record-label">本次观察</span><p>{row.reason}</p>
               <small>用途：{row.intended_use}<br/>{scopeText(row.scope_json)}<br/>检查时间：{new Date(row.checked_at).toLocaleString('zh-CN')}</small>
               {parse<string[]>(row.evidence_json, []).map(id => {
                 const ev = located.get(id)
-                return ev ? <p key={id} className="trust-evidence"><a href={ev.source_url} target="_blank" rel="noreferrer">{location(ev)} · 打开原始来源</a><br/><small>来源：{ev.lineage_root}</small><br/>{ev.excerpt}</p>
+                return ev ? renderEvidence(ev,`检查问题：${claim.text}；${names[key]}观察：${row.reason}`,`${row.id}-${id}`)
                   : <p key={id}>证据 {id} 定位记录未读到</p>
               })}
-            </div>) : '尚无适用于当前任务的检查记录。'}</dd></div>
+            </div>) : <p>本次没有该维度的检查记录。</p>}<details className="trust-raw-status"><summary>原始记录与状态</summary><p>{names[key]}：{statuses[state] || state}</p>{key==='content_authenticity'&&rows.some(row=>!row.specialist_validated)&&<p>现有来源或媒体观察不构成专业内容真实性验证。</p>}</details></dd></div>
         })}</dl>
         <p>使用条件：仅适用上列用途和范围；用途、时间、版本、地区或账号变化时重新核对。实际操作仍需用户授权。</p>
       </details>

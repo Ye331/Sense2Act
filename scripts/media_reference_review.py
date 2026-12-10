@@ -36,8 +36,22 @@ def probe(path, ffprobe):
 
 
 def thumbnail(image):
-    output=io.BytesIO(); image.save(output,format='JPEG',quality=65)
+    output=io.BytesIO(); image.save(output,format='JPEG',quality=78,optimize=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(output.getvalue()).decode('ascii')
+
+
+def waveform(pcm, max_bins=300):
+    """Bounded peak envelope from the actual mono 8kHz little-endian samples."""
+    if pcm is None:
+        return None
+    import struct
+    samples=[value[0] for value in struct.iter_unpack('<h',pcm)]
+    if not samples:
+        return {'duration_seconds':0,'sample_rate':8000,'bin_seconds':0,'peaks':[]}
+    step=max(1,math.ceil(len(samples)/max_bins))
+    peaks=[round(max(abs(value) for value in samples[start:start+step])/32768,5)
+           for start in range(0,len(samples),step)]
+    return {'duration_seconds':len(samples)/8000,'sample_rate':8000,'bin_seconds':step/8000,'peaks':peaks}
 
 
 def decode(path, directory, ffmpeg, ffprobe):
@@ -53,11 +67,21 @@ def decode(path, directory, ffmpeg, ffprobe):
     frames=[]
     for frame in sorted(directory.glob('frame-*.png')):
         with Image.open(frame) as image: frames.append(image.convert('RGB').copy())
+    # Keep comparison at 160x90 for stable thresholds; store readable previews separately.
+    video=next(s for s in info['streams'] if s.get('codec_type')=='video')
+    preview_width=max(1,min(480,int(video.get('width') or 480)))
+    preview_height=max(1,min(270,int(video.get('height') or 270)))
+    command([ffmpeg,'-v','error','-nostdin','-max_alloc','67108864','-threads','2','-format_whitelist','mov,matroska,webm,avi','-protocol_whitelist','file,pipe','-i',str(path),
+             '-t','30','-an','-vf',f'fps=2,scale={preview_width}:{preview_height}:force_original_aspect_ratio=decrease,pad={preview_width}:{preview_height}:(ow-iw)/2:(oh-ih)/2',
+             '-frames:v','60',str(directory/'preview-%03d.jpg')])
+    preview_frames=[]
+    for frame in sorted(directory.glob('preview-*.jpg')):
+        with Image.open(frame) as image: preview_frames.append(image.convert('RGB').copy())
     audio=None
     if any(s.get('codec_type')=='audio' for s in info.get('streams',[])):
         audio=command([ffmpeg,'-v','error','-nostdin','-max_alloc','67108864','-threads','2','-format_whitelist','mov,matroska,webm,avi','-protocol_whitelist','file,pipe','-i',str(path),
                        '-t','30','-vn','-ac','1','-ar','8000','-f','s16le','pipe:1'])
-    return {'duration':duration,'frames':frames,'audio':audio,
+    return {'duration':duration,'frames':frames,'preview_frames':preview_frames,'preview_size':f'{preview_width}x{preview_height}','audio':audio,
             'metadata':{'duration_seconds':duration,'video_tracks':sum(s.get('codec_type')=='video' for s in info['streams']),
                         'audio_tracks':sum(s.get('codec_type')=='audio' for s in info['streams'])}}
 
@@ -81,19 +105,30 @@ def review(candidate: Path, reference: Path | None, ffmpeg=None, ffprobe=None):
                 if delta>0.04:
                     changed.append({'start_seconds':i/2,'end_seconds':min(i/2+0.5,max(actual['duration'],baseline['duration'])),
                                     'mean_pixel_difference':round(delta,4)})
-                    if len(previews)<3: previews.append({'seconds':i/2,'candidate':thumbnail(a) if a else None,'reference':thumbnail(b) if b else None})
             if actual['audio'] is not None and baseline['audio'] is not None:
                 import array
                 for offset in range(0,max(len(actual['audio']),len(baseline['audio'])),16000):
                     a=array.array('h',actual['audio'][offset:offset+16000]); b=array.array('h',baseline['audio'][offset:offset+16000])
                     delta=sum(abs(x-y) for x,y in zip(a,b))/(max(len(a),len(b),1)*65536) if len(a)==len(b) else 1
                     if delta>0.02: audio_changed.append({'start_seconds':offset/16000,'end_seconds':offset/16000+1})
+        # Save each bounded half-second position so scrubbing can change the visible frame.
+        count=max(len(actual['preview_frames']),len(baseline['preview_frames']) if baseline else 0)
+        for i in range(count):
+            a=actual['preview_frames'][i] if i<len(actual['preview_frames']) else None
+            b=baseline['preview_frames'][i] if baseline and i<len(baseline['preview_frames']) else None
+            previews.append({'seconds':i/2,'candidate':thumbnail(a) if a else None,'reference':thumbnail(b) if b else None})
+        # The API bounds stored result JSON to 200 kB. Keep endpoints and reduce
+        # preview density when a longer or more detailed clip exceeds its budget.
+        def preview_bytes():
+            return sum(len(item.get('candidate') or '')+len(item.get('reference') or '') for item in previews)
+        while len(previews)>2 and preview_bytes()>175000:
+            previews=[item for i,item in enumerate(previews) if i%2==0 or i==len(previews)-1]
         same=bool(reference and fingerprint(candidate)==fingerprint(reference))
         audio_missing=bool(baseline and (actual['audio'] is None)!=(baseline['audio'] is None))
         difference=bool(changed or audio_changed or audio_missing or (baseline and abs(actual['duration']-baseline['duration'])>0.1))
         # Sampling cannot certify an entire differently encoded file as equal.
         decision='reference_match' if same else 'difference_found' if difference else 'unknown'
-        return {'schema_version':'reference_media_comparison.v1','checked_at':datetime.now(timezone.utc).isoformat(),
+        result={'schema_version':'reference_media_comparison.v1','checked_at':datetime.now(timezone.utc).isoformat(),
             'candidate_sha256':fingerprint(candidate),'reference_sha256':fingerprint(reference) if reference else None,
             'candidate_metadata':actual['metadata'],'reference_metadata':baseline['metadata'] if baseline else None,
             'decision':decision,'deepfake_detection':'not_checked','reference_provenance':'requires_review',
@@ -107,8 +142,9 @@ def review(candidate: Path, reference: Path | None, ffmpeg=None, ffprobe=None):
             'usage_policy':{'intended_use':'核对给定视频是否与参考一致','decision':'eligible' if same else 'condition_not_met' if difference else 'unknown',
                 'action_types':['internal_reference_comparison'],'requires_authorization':True,'public_authenticity_claim_allowed':False},
             'frame_differences':changed,'audio_differences':audio_changed,'audio_track_presence_changed':audio_missing,
-            'previews':previews,'sample_preview':thumbnail(actual['frames'][0]) if actual['frames'] else None,
-            'method':{'frame_interval_seconds':0.5,'frame_size':'160x90','pixel_difference_threshold':0.04,
+            'audio_waveforms':{'candidate':waveform(actual['audio']), 'reference':waveform(baseline['audio']) if baseline else None},
+            'previews':previews,'sample_preview':None,
+            'method':{'frame_interval_seconds':0.5,'frame_size':'160x90','preview_size':actual['preview_size'],'pixel_difference_threshold':0.04,
                       'audio_window_seconds':1,'audio_difference_threshold':0.02,
                       'tool':'FFmpeg + Pillow reference comparison','tool_version':command([ffmpeg,'-version']).decode('utf-8','replace').splitlines()[0]},
             'scope':{'candidate_sha256':fingerprint(candidate),'reference_sha256':fingerprint(reference) if reference else None,
@@ -116,6 +152,10 @@ def review(candidate: Path, reference: Path | None, ffmpeg=None, ffprobe=None):
             'uncertainty':['参考文件原始来源未独立认证','未运行专业深伪检测','抽样可能遗漏短时差异','差异原因尚未裁定'],
             'usage_conditions':['仅比较给定参考文件；参考来源真实性需另行核实。','差异可能来自剪辑、转码或时间对齐，不等于恶意伪造。',
                                 '抽帧可能遗漏短时修改；未发现差异不证明内容真实。','换脸、合成声音及事件真实性未检查，不可据此对外承诺。']}
+        # Reserve room for the server's sample classification and JSON encoding.
+        while len(result['previews'])>2 and len(json.dumps(result,ensure_ascii=False,separators=(',',':')))>190000:
+            result['previews']=[item for i,item in enumerate(result['previews']) if i%2==0 or i==len(result['previews'])-1]
+        return result
 
 
 def main():

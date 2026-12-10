@@ -24,8 +24,9 @@ from helpers import ALIASES, ROOT, add_evidence, make_ledger, rumor_envelope  # 
 from sense2act import chain_gen as cg  # noqa: E402
 from sense2act import chain_graph as cgr  # noqa: E402
 from sense2act.chain_web_payload import (  # noqa: E402
-    SCHEMA_VERSION, ChainWebError, build_chain_web, from_graph,
+    PROJECTION_VERSION, SCHEMA_VERSION, ChainWebError, build_chain_web, from_graph,
     validate_chain_web)
+from sense2act.conclusion_present import build_conclusion_views  # noqa: E402
 from sense2act.models.base import ClaimCategory  # noqa: E402
 from sense2act.models.intel import AnalysisBlueprint, ClaimDraft  # noqa: E402
 from sense2act.store import connect  # noqa: E402
@@ -34,6 +35,7 @@ from sense2act.store.ledger import LedgerRepository  # noqa: E402
 _CONFIG = ROOT / "data" / "config"
 _AUTH = {"ccgp"}
 EV = "evt_w"
+GENERATED_AT = "2026-11-11T00:00:00+00:00"
 
 
 def _bp() -> AnalysisBlueprint:
@@ -171,7 +173,8 @@ def _graph(led, kb=None, **kw):
 
 def _web(led, kb=None, as_of_round=None):
     graph = _graph(led, kb, as_of_round=as_of_round)
-    return from_graph(graph, {EV: led}, kb, EV, as_of_round=as_of_round)
+    return from_graph(graph, {EV: led}, kb, EV, as_of_round=as_of_round,
+                      config_dir=_CONFIG, generated_at=GENERATED_AT)
 
 
 def _node(payload, nid):
@@ -189,7 +192,7 @@ class SchemaTests(unittest.TestCase):
         led = _fixture()
         p = _web(led)
         for k in ("schema_version", "event", "meta", "layers", "nodes",
-                  "edges", "evidence", "claims", "verification",
+                  "edges", "raw_edges", "edge_groups", "evidence", "claims", "verification",
                   "conclusions", "timeline", "stats", "omissions", "details"):
             self.assertIn(k, p)
         self.assertEqual(p["schema_version"], SCHEMA_VERSION)
@@ -198,6 +201,9 @@ class SchemaTests(unittest.TestCase):
                           "conclusion"])
         self.assertEqual(p["event"]["kind"], "rumor")   # 信封 kind 读回
         self.assertEqual(p["event"]["event_id"], EV)
+        self.assertEqual(p["meta"]["generated_at"], GENERATED_AT)
+        self.assertEqual(p["meta"]["projection_version"], PROJECTION_VERSION)
+        self.assertRegex(p["meta"]["generator_revision"], r"^[0-9a-f]{16}$")
         self.assertEqual(validate_chain_web(p, strict=False), [])
 
     def test_meta_web_counters(self):
@@ -243,9 +249,11 @@ class NodeMappingTests(unittest.TestCase):
         c8 = _node(p, f"cl:{EV}:C8")
         self.assertTrue(c8["collapsed"])          # 家族非代表(撞号原条)
         self.assertEqual(_claim(p, "C8")["family_rep"], f"{EV}:C8d")
-        for draft in ("C3", "C4"):                # 小区命题缺省折叠
+        for draft in ("C3", "C4"):                # 待补证命题改为显式上图
             cid = f"{EV}:{draft}"
-            self.assertTrue(_node(p, f"cl:{cid}")["collapsed"], draft)
+            self.assertFalse(_node(p, f"cl:{cid}")["collapsed"], draft)
+            self.assertIn(_node(p, f"cl:{cid}")["evidence_state"],
+                          ("unadjudicated", "no_direct"))
         # C8d(撞号后代=代表)经撞号前提边在主图,不属小区,不折叠
         self.assertFalse(_node(p, f"cl:{EV}:C8d")["collapsed"])
         self.assertIn(f"der:{EV}:C8|{EV}:C8d",
@@ -298,6 +306,9 @@ class EdgeMappingTests(unittest.TestCase):
         vf_nodes = [nid for nid, t in node_types.items() if t == "verification"]
         self.assertTrue(vf_nodes)
         for nid in vf_nodes:
+            node = _node(p, nid)
+            if node.get("sub_type") in ("gap_hint", "meta_info"):
+                continue
             cid = nid.split(":", 1)[1]
             e = by_id[f"vfc:{cid}"]
             self.assertEqual((e["source"], e["target"], e["relation_type"]),
@@ -311,6 +322,8 @@ class EdgeMappingTests(unittest.TestCase):
         touched = {e["source"] for e in p["edges"]} | {e["target"] for e in p["edges"]}
         for nid, t in node_types.items():
             if t == "verification":
+                if _node(p, nid).get("intentional_orphan"):
+                    continue
                 self.assertIn(nid, touched, f"{nid} verification 节点仍悬空")
         # 入组:论点组节点若在,每个成员命题有 cl→rg 边
         for n in p["nodes"]:
@@ -334,9 +347,16 @@ class EdgeMappingTests(unittest.TestCase):
         p = _web(led, kb)
         by_id = {e["id"]: e for e in p["edges"]}
         self.assertNotIn(f"sup:{EV}:E7|{EV}:C7", by_id)   # 种子边不画(§4-4)
-        # 但 provenance 仍反查种子件(存在性,rulings 全量口径)
+        # C7 语义归位为 meta_info，不再生成伪事实卡；但正本/
+        # provenance 仍经 claims+verification 目录可反查。
+        self.assertNotIn(f"cl:{EV}:C7", {n["id"] for n in p["nodes"]})
+        self.assertEqual(_claim(p, "C7")["interpretive"], "meta_info")
         self.assertIn(f"{EV}:E7",
-                      _node(p, f"cl:{EV}:C7")["provenance_ids"])
+                      next(v for v in p["verification"]
+                           if v["claim_id"] == f"{EV}:C7")["rep_evidence"])
+        self.assertTrue(any(n.get("sub_type") == "meta_info"
+                            and f"{EV}:C7" in n.get("member_claim_ids", [])
+                            for n in p["nodes"]))
         der = by_id[f"der:{EV}:C1|{EV}:C5"]
         self.assertEqual(der["relation_type"], "前提")
         self.assertEqual(der["claim_ids"], [f"{EV}:C1", f"{EV}:C5"])
@@ -403,17 +423,21 @@ class DeterminismTests(unittest.TestCase):
         kb = sqlite3.connect(kbp)
         kb.row_factory = sqlite3.Row
         graph = _graph(led, kb)
-        b1 = cgr.payload_to_json(from_graph(graph, {EV: led}, kb, EV))
-        b2 = cgr.payload_to_json(from_graph(graph, {EV: led}, kb, EV))
+        b1 = cgr.payload_to_json(from_graph(
+            graph, {EV: led}, kb, EV, generated_at=GENERATED_AT))
+        b2 = cgr.payload_to_json(from_graph(
+            graph, {EV: led}, kb, EV, generated_at=GENERATED_AT))
         self.assertEqual(b1, b2)
         kb.close()
 
     def test_end_to_end_bytes_identical(self):
         led = _fixture()
         j1 = cgr.payload_to_json(build_chain_web({EV: led}, None, EV,
-                                                 auth_roots=_AUTH))
+                                                 auth_roots=_AUTH,
+                                                 generated_at=GENERATED_AT))
         j2 = cgr.payload_to_json(build_chain_web({EV: led}, None, EV,
-                                                 auth_roots=_AUTH))
+                                                 auth_roots=_AUTH,
+                                                 generated_at=GENERATED_AT))
         self.assertEqual(j1, j2)
 
 
@@ -479,6 +503,70 @@ class ValidationTests(unittest.TestCase):
             validate_chain_web(p, strict=True)
         issues = validate_chain_web(p, strict=False)
         self.assertTrue(any("压净" in x for x in issues))
+
+    def test_gap_object_string_null_and_invalid_types(self):
+        base = self._payload()
+        target_id = base["claims"][0]["claim_id"]
+        for gap in (None, "旧件文本缺口", {
+                "type": "查证排除", "label": "待补证", "next": "换通道",
+                "channel": "web", "next_channel": "registry", "tries": 2,
+                "unadjudicated": 1, "channel_rationale": "优先查权威源"}):
+            p = copy.deepcopy(base)
+            p["claims"][0]["gap"] = gap
+            self.assertEqual(validate_chain_web(p, strict=False), [], gap)
+        for gap, needle in (([], "gap 必须"),
+                            ({"tries": "2"}, "gap.tries"),
+                            ({"label": 7}, "gap.label")):
+            p = copy.deepcopy(base)
+            p["claims"][0]["gap"] = gap
+            issues = validate_chain_web(p, strict=False)
+            self.assertTrue(any(needle in x and target_id in x
+                                for x in issues), issues)
+            with self.assertRaises(ChainWebError):
+                validate_chain_web(p, strict=True)
+
+    def test_conclusions_have_descriptions_and_current_state_projection(self):
+        p = self._payload()
+        status = {c["claim_id"]: c["status"] for c in p["claims"]}
+        self.assertTrue(p["conclusions"])
+        for h in p["conclusions"]:
+            self.assertTrue(h["description"])
+            self.assertTrue(h["summary"])
+            self.assertTrue(h["source_ref"].endswith(":S3"))
+            self.assertTrue(h["source_snapshot_version"])
+            self.assertTrue(all(status[cid] == "已证实"
+                                for cid in h["supporting_claim_ids"]))
+            self.assertTrue(all(status[cid] == "待证实"
+                                for cid in h["pending_claim_ids"]))
+
+    def test_tender_summary_never_promotes_pending_category_match(self):
+        claims = [
+            {"claim_id": "evt:c2", "status": "已证实", "text": "截止时间已公告", "gap": None},
+            {"claim_id": "evt:c18", "status": "待证实", "text": "采购品类与经营范围匹配", "gap": {"next": "补查"}},
+            {"claim_id": "evt:c19", "status": "待证实", "text": "投标资质与交付资源已具备", "gap": {"next": "补查"}},
+        ]
+        graph = {"inferences": [{
+            "fingerprint_verified": True,
+            "target_hypothesis_ids": ["evt:h3"],
+            "basis_claim_ids": ["evt:c2", "evt:c18", "evt:c19"],
+            "inference_text": "项目与截止时间已有公开材料支撑；业务匹配、投标资格与交付资源仍待补证，因此目前只能得出条件性的潜在机会。",
+            "condition_or_gap": "品类、资质与资源同时成立时才闭合。",
+        }]}
+        views = build_conclusion_views(
+            graph, claims, [{"hypothesis_id": "evt:h3", "label": "可投标商机",
+                             "description": "参与可行性", "state": "chosen",
+                             "score": 1, "chosen": True,
+                             "member_ids": ["evt:c18", "evt:c19"]}],
+            source_section_id="evt:S3", snapshot_version="v1")
+        h3 = views[0]
+        self.assertIn("品类匹配", h3["current_judgment"])
+        self.assertIn("仍待补证", h3["current_judgment"])
+        self.assertIn("不能表述为可执行商机", h3["current_judgment"])
+        self.assertNotIn("品类匹配已支持", h3["current_judgment"])
+        self.assertEqual(h3["pending_claim_ids"], ["evt:c18", "evt:c19"])
+        self.assertTrue(any("同类项目投标业绩" in x for x in h3["next_steps"]))
+        self.assertTrue(any("标的物资详细清单" in x for x in h3["next_steps"]))
+        self.assertTrue(any("投标资质与交付资源" in x for x in h3["next_steps"]))
 
 
 class DriftTests(unittest.TestCase):
@@ -557,6 +645,67 @@ class RulingBackrefTests(unittest.TestCase):
                    if v["claim_id"] == f"{EV}:C2")
         self.assertEqual(vf2["n_independent_roots"], 1)
         self.assertEqual(vf2["unruled_nums"], [])   # 无关票不算未裁
+
+
+class SemanticProjectionTests(unittest.TestCase):
+    """语义分层增量:直接证据状态/规则归位/家族数值规范/推理桥。"""
+
+    def test_evidence_state_uses_accepted_edges_not_provenance(self):
+        led = _fixture()
+        p = _web(led)
+        self.assertEqual(_claim(p, "C1")["evidence_state"], "supported")
+        self.assertEqual(_claim(p, "C3")["evidence_state"], "unadjudicated")
+        self.assertEqual(_claim(p, "C4")["evidence_state"], "no_direct")
+        self.assertEqual(_claim(p, "C9")["evidence_state"], "contested")
+        # C7 有信封种子 provenance，但没有被承认的独立直接边。
+        c7 = _claim(p, "C7")
+        self.assertEqual(c7["evidence_state"], "no_direct")
+        self.assertEqual(c7["interpretive"], "meta_info")
+        self.assertEqual(sum(p["stats"]["evidence_state_dist"].values()),
+                         sum(1 for c in p["claims"] if not c["interpretive"]))
+
+    def test_budget_family_normalization_does_not_merge_anomaly_predicate(self):
+        rows = [
+            {"claim_id": "evt:c22", "parent_claim_id": None,
+             "text": "本次采购的预算金额 999910.0 元与历史中位数相比无显著偏离。",
+             "reborn_from": ""},
+            {"claim_id": "evt:c22a", "parent_claim_id": "evt:c22",
+             "text": "忻州职业技术学院项目的预算金额为999,910元。",
+             "reborn_from": ""},
+            {"claim_id": "evt:c22aa", "parent_claim_id": "evt:c22",
+             "text": "本次采购的预算金额为999910.0元。",
+             "reborn_from": ""},
+        ]
+        fams = cgr.lineage_families(rows)
+        self.assertEqual(fams, [["evt:c22a", "evt:c22aa"]])
+
+    def test_manual_structured_inference_has_basis_and_targets(self):
+        led = _fixture()
+        td = tempfile.mkdtemp()
+        seeds = Path(td) / "seeds.json"
+        seeds.write_text(json.dumps([{
+            "event_id": EV, "label": "暴雷",
+            "reasoning_bridges": [{
+                "id": "risk_bridge", "label": "风险条件推理",
+                "basis": ["C1", "C2"], "context": [], "routed_claims": [],
+                "rule": "只有多项独立风险前提同时成立时才可加强结论。",
+                "inference_text": "一项前提已支持，另一项仍待补证。",
+                "condition_or_gap": "拖欠工资须经独立材料复核。",
+                "targets": [{"label": "暴雷", "polarity": "条件",
+                             "rationale": "仅作条件限制"}],
+            }],
+        }], ensure_ascii=False), encoding="utf-8")
+        graph = _graph(led, seeds_path=seeds)
+        p = from_graph(graph, {EV: led}, None, EV, config_dir=_CONFIG,
+                       generated_at=GENERATED_AT)
+        ir = _node(p, "ir:risk_bridge")
+        self.assertEqual(ir["basis_claim_ids"], [f"{EV}:C1", f"{EV}:C2"])
+        self.assertTrue(ir["fingerprint_verified"])
+        incoming = [e for e in p["edges"] if e["target"] == ir["id"]]
+        outgoing = [e for e in p["edges"] if e["source"] == ir["id"]]
+        self.assertGreaterEqual(len(incoming), 2)
+        self.assertEqual([e["target"] for e in outgoing], [f"hy:{EV}:H0"])
+        self.assertEqual(validate_chain_web(p, strict=False), [])
 
 
 class InjectionTests(unittest.TestCase):

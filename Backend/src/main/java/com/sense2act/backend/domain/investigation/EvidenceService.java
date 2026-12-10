@@ -105,10 +105,20 @@ public class EvidenceService {
             if (doc == null) {
                 throw BusinessException.unprocessable("doc_id 引用的文档不存在: " + docId);
             }
-            if (doc.getPublishDate() == null || doc.getSnapshotKey() == null) {
-                throw BusinessException.unprocessable("引用文档必须有发布时间和原文快照");
+            String snapshotKey=doc.getSnapshotKey();
+            String snapshotHash=doc.getContentHash();
+            if (snapshotKey == null) {
+                if(doc.getContentText()==null || doc.getContentText().isBlank())
+                    throw BusinessException.unprocessable("引用文档缺少快照和已采集正文");
+                // Freeze the already collected text, explicitly labelled as an
+                // extract. Never refetch or substitute today's page for it.
+                byte[] captured=capturedSnapshot("<!doctype html><meta charset=\"utf-8\"><h1>已采集正文快照（非原网页 HTML）</h1><pre>"+org.springframework.web.util.HtmlUtils.htmlEscape(doc.getContentText())+"</pre>");
+                snapshotHash=sha256Hex(captured);snapshotKey="ev_"+snapshotHash;
+                writeSnapshot(snapshotKey,captured);
             }
-            Path snapshot = snapshotDir.resolve(doc.getSnapshotKey()).normalize();
+            // Living documentation may have no publication date. Preserve null;
+            // ingestion/fetch time must never masquerade as publication time.
+            Path snapshot = snapshotDir.resolve(snapshotKey).normalize();
             if (!snapshot.startsWith(snapshotDir) || !Files.isRegularFile(snapshot)) {
                 throw BusinessException.unprocessable("引用文档的原文快照不可读取");
             }
@@ -118,8 +128,8 @@ public class EvidenceService {
             if (doc.getPublishDate() != null) {
                 ev.setPublishedAt(doc.getPublishDate().atStartOfDay(ZoneId.systemDefault()).toOffsetDateTime());
             }
-            ev.setContentHash(doc.getContentHash());
-            ev.setSnapshotKey(doc.getSnapshotKey());
+            ev.setContentHash(snapshotHash);
+            ev.setSnapshotKey(snapshotKey);
         } else {
             // 变体二:外部内容 —— url/title/published_at 缺一不可,后端抓快照算 hash
             if (url == null || url.isBlank() || title == null || title.isBlank()) {

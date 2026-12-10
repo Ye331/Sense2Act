@@ -16,13 +16,15 @@ public class PlanExecutionGuard {
         this.db=db; this.verifier=verifier;
     }
     private Map<String,Object> plan(String id) {
-        var rows=db.queryForList("SELECT p.*,e.report_id,e.requested_by FROM agent_plans p JOIN agent_executions e ON e.id=p.execution_id WHERE p.execution_id=?",id);
+        var rows=db.queryForList("SELECT p.*,e.report_id,e.requested_by,e.parent_document_id,e.base_document_hash FROM agent_plans p JOIN agent_executions e ON e.id=p.execution_id WHERE p.execution_id=?",id);
         return rows.isEmpty()?null:rows.getFirst();
     }
     private String sourceHash(Map<String,Object> p) {
         String original=p.get("report_id").toString();
         String effective=Objects.toString(p.get("followup_report_id"),original);
-        return verifier.hash(Map.of("original",verifier.sourceHash(original),"effective",verifier.sourceHash(effective)));
+        var source=new LinkedHashMap<String,Object>();source.put("original",verifier.sourceHash(original));source.put("effective",verifier.sourceHash(effective));
+        if(p.get("parent_document_id")!=null)source.put("base_document_hash",p.get("base_document_hash"));
+        return verifier.hash(source);
     }
     private JsonNode binding(Map<String,Object> p) {return verifier.parse(p.get("binding").toString());}
     public static boolean versionValid(JsonNode binding,int revision,String sourceHash,Instant now) {

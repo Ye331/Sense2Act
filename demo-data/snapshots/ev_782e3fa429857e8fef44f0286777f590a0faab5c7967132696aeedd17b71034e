@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><h1>已采集正文快照（非原网页 HTML）</h1><pre>[61s] All of this runs on-device,
+[63s] so all data going into and out of the model stays private.
+[68s] That also means it can run offline!
+[207s] It&rsquo;s not designed for world knowledge or advanced reasoning,
+[1198s] you can access the availability property on the SystemLanguageModel.
+[1209s] If it&rsquo;s unavailable, you also receive a reason</pre>

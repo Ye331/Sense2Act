@@ -22,6 +22,10 @@ public class InternalExecutionController {
     public ApiResponse<Map<String,Object>> start(@PathVariable String id) {
         return ApiResponse.ok(service.startInternal(id));
     }
+    @PostMapping("/{id}/start-local-document")
+    public ApiResponse<Map<String,Object>> startLocalDocument(@PathVariable String id) {
+        return ApiResponse.ok(service.startLocalDocumentInternal(id));
+    }
     @GetMapping("/{id}/work-items")
     public ApiResponse<List<Map<String,Object>>> workItems(@PathVariable String id) {
         return ApiResponse.ok(service.workItemsInternal(id));

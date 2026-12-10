@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
 
@@ -15,10 +16,14 @@ import java.util.*;
 public class DemoReadinessController {
     private final JdbcTemplate db;
     private final ObjectMapper json;
-    public DemoReadinessController(JdbcTemplate db,ObjectMapper json) { this.db=db;this.json=json; }
+    private final String runMode;
+    public DemoReadinessController(JdbcTemplate db,ObjectMapper json,@Value("${SENSE2ACT_RUN_MODE:cloud}") String runMode) { this.db=db;this.json=json;this.runMode=runMode; }
     @GetMapping("/api/v1/demo/readiness")
     public ApiResponse<?> readiness(@AuthenticationPrincipal Jwt jwt) {
-        return ApiResponse.ok(Map.of("workers",db.queryForList("SELECT state,updated_at,(updated_at>now()-interval '45 seconds') AS online FROM execution_workers WHERE owner_id=?",jwt.getSubject()),
+        boolean localPlannerOnline=Boolean.TRUE.equals(db.queryForObject("SELECT EXISTS(SELECT 1 FROM process_heartbeats WHERE name='planning_local' AND updated_at>now()-interval '45 seconds')",Boolean.class));
+        boolean localDocumentOnline=Boolean.TRUE.equals(db.queryForObject("SELECT EXISTS(SELECT 1 FROM process_heartbeats WHERE name='document_local' AND updated_at>now()-interval '45 seconds')",Boolean.class));
+        return ApiResponse.ok(Map.of("run_mode",runMode,"planning_available",runMode.equals("cloud") || (runMode.equals("interactive") && localPlannerOnline),"document_worker_online",localDocumentOnline,
+            "workers",db.queryForList("SELECT state,updated_at,(updated_at>now()-interval '45 seconds') AS online FROM execution_workers WHERE owner_id=?",jwt.getSubject()),
             "media_workers",db.queryForList("SELECT name,updated_at,(updated_at>now()-interval '45 seconds') AS online FROM process_heartbeats WHERE name='media_review'"),
             "tasks",db.queryForList("SELECT id,status,last_error,updated_at FROM agent_executions WHERE requested_by=? AND status IN ('queued','running','waiting_user') ORDER BY updated_at DESC LIMIT 12",jwt.getSubject()),
             "cases",db.queryForList("SELECT r.id,r.investigation_id,r.title,(SELECT count(*) FROM trust_checks t WHERE t.report_id=r.id) AS checks FROM reports r WHERE r.status='published' ORDER BY r.created_at DESC LIMIT 30")));
@@ -35,6 +40,31 @@ public class DemoReadinessController {
     @PostMapping("/api/v1/internal/media-worker/heartbeat")
     public ApiResponse<?> mediaHeartbeat() {
         db.update("INSERT INTO process_heartbeats(name) VALUES ('media_review') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
+        return ApiResponse.ok(Map.of("received",true));
+    }
+    @PostMapping("/api/v1/internal/planning-worker/heartbeat")
+    public ApiResponse<?> planningHeartbeat() {
+        db.update("INSERT INTO process_heartbeats(name) VALUES ('planning_local') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
+        return ApiResponse.ok(Map.of("received",true));
+    }
+    @PostMapping("/api/v1/internal/document-worker/heartbeat")
+    public ApiResponse<?> documentHeartbeat() {
+        db.update("INSERT INTO process_heartbeats(name) VALUES ('document_local') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
+        return ApiResponse.ok(Map.of("received",true));
+    }
+    @PostMapping("/api/v1/internal/feishu-task-worker/heartbeat")
+    public ApiResponse<?> feishuTaskHeartbeat() {
+        db.update("INSERT INTO process_heartbeats(name) VALUES ('feishu_local') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
+        return ApiResponse.ok(Map.of("received",true));
+    }
+    @PostMapping("/api/v1/internal/feishu-draft-worker/heartbeat")
+    public ApiResponse<?> feishuDraftHeartbeat() {
+        db.update("INSERT INTO process_heartbeats(name) VALUES ('feishu_draft_local') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
+        return ApiResponse.ok(Map.of("received",true));
+    }
+    @PostMapping("/api/v1/internal/task-intake-worker/heartbeat")
+    public ApiResponse<?> taskIntakeHeartbeat() {
+        db.update("INSERT INTO process_heartbeats(name) VALUES ('task_intake_local') ON CONFLICT(name) DO UPDATE SET updated_at=now()");
         return ApiResponse.ok(Map.of("received",true));
     }
     @PostMapping("/api/v1/internal/execution-workers/heartbeat")

@@ -201,12 +201,13 @@ class TestTianjinRegistrationAndRouting(unittest.TestCase):
     def test_router_r6_before_r1(self):
         router = ToolRouter(make_domain().platform_rules)
         req = router.route("查询该项目的中标结果公告", ["中标公告"], "claim")
-        # 2026-10-30 R6 扇出并入 official_website(当事方官网通道,语义反转同步断言)
-        self.assertEqual(req.platforms,
-                         ["ccgp", "tianjin_zfcg", "official_website"])
+        # 区域/机构条件源不得被通用“中标公告”泛化扇出。
+        self.assertEqual(req.platforms, ["ccgp"])
         # 回归:泛官方词仍走 R1,不被 R6 抢走(cctv 2026-10-16 起移出默认路由)
         req1 = router.route("官方公告与批复", ["公告"], "")
-        self.assertIn("official_website", req1.platforms)
+        self.assertNotIn("official_website", req1.platforms)
+        req_tj = router.route("天津项目中标公告", ["天津 中标公告"], "claim")
+        self.assertIn("tianjin_zfcg", req_tj.platforms)
         # 回归:历史基线工具路由优先于平台规则
         reqh = router.route("历史中标方与金额分布", ["历史中标"], "")
         self.assertEqual(reqh.tool, "history_baseline")

@@ -1,0 +1,14 @@
+# Isolated, read-only-history demo. Start through scripts/portable_demo.py.
+services:
+  postgres:
+    ports: !reset []
+  api:
+    environment:
+      SEED_USERS_ENABLED: "false"
+      EMBEDDING_ENDPOINT: ""
+      SENSE2ACT_RUN_MODE: archive
+    ports: !override
+      - "127.0.0.1:${PORTABLE_API_PORT:-18080}:8080"
+  frontend:
+    ports: !override
+      - "127.0.0.1:${PORTABLE_WEB_PORT:-15200}:80"

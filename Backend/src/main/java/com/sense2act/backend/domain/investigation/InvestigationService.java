@@ -112,7 +112,12 @@ public class InvestigationService {
         this.json = json;
     }
 
-    public record UserRequest(String subject, String question, String domain, String document_id) {}
+    public record UserRequest(String subject, String question, String domain, String document_id,
+                              List<String> supporting_document_ids) {
+        public UserRequest(String subject, String question, String domain, String document_id) {
+            this(subject, question, domain, document_id, List.of());
+        }
+    }
 
     /** Start from a collected document without inventing a signal or treating the user's question as evidence. */
     @Transactional
@@ -125,11 +130,19 @@ public class InvestigationService {
             throw BusinessException.badRequest("需要调查主体、问题和已采集文档 ID");
         Document document = documentMapper.selectById(request.document_id());
         if (document == null) throw BusinessException.badRequest("所选原始文档不存在");
+        List<String> supporting = request.supporting_document_ids() == null ? List.of() : request.supporting_document_ids();
+        if (supporting.size() > 12 || supporting.stream().anyMatch(x -> x == null || x.isBlank()))
+            throw BusinessException.badRequest("补充材料最多 12 份，且必须提供有效文档 ID");
+        supporting = supporting.stream().filter(x -> !x.equals(document.getId())).distinct().toList();
+        for (String documentId : supporting) {
+            if (documentMapper.selectById(documentId) == null)
+                throw BusinessException.badRequest("补充材料不存在");
+        }
         String id = IdGen.next("inv");
         InvestigationPolicy policy = policyService.policies();
         Map<String,Object> payload = Map.of("subject", request.subject().strip(),
                 "question", request.question().strip(), "domain", request.domain() == null ? "" : request.domain().strip(),
-                "document_id", document.getId());
+                "document_id", document.getId(), "supporting_document_ids", supporting);
         String serialized;
         try { serialized = json.writeValueAsString(payload); }
         catch (Exception e) { throw new IllegalStateException("Cannot encode investigation request", e); }
@@ -233,6 +246,26 @@ public class InvestigationService {
             userRequestView.put("domain", inv.getRequestDomain());
             userRequestView.put("requested_by", inv.getRequestedBy());
             userRequestView.put("source_role", "user_selected_document_not_a_signal");
+            // Preserve each collected document's own URL/date instead of making a
+            // concatenated packet appear to be a single first-party source.
+            String payload = db.queryForObject("SELECT request_payload::text FROM investigations WHERE id=?", String.class, id);
+            List<Map<String,Object>> supporting = new java.util.ArrayList<>();
+            try {
+                for (var node : json.readTree(payload).path("supporting_document_ids")) {
+                    Document extra = documentMapper.selectById(node.asText());
+                    if (extra == null) throw BusinessException.notFound("调查补充材料已不存在");
+                    Map<String,Object> view = new HashMap<>();
+                    view.put("id", extra.getId());
+                    view.put("title", extra.getTitle());
+                    view.put("url", extra.getUrl());
+                    view.put("content_text", extra.getContentText());
+                    view.put("publish_date", extra.getPublishDate());
+                    supporting.add(view);
+                }
+            } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+                throw new IllegalStateException("Cannot decode investigation materials", e);
+            }
+            userRequestView.put("supporting_documents", supporting);
         }
 
         List<QuestionView> questions = questionMapper.selectList(new LambdaQueryWrapper<Question>()
