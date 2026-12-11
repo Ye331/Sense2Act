@@ -483,7 +483,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .event-graph text { fill: var(--s2-brand); }
 .event-graph a:hover rect { fill: var(--s2-action-soft); stroke: var(--s2-action); }
 .graph-hint, .graph-legend { color: var(--s2-secondary); font-size: var(--s2-font-meta); }
-.modal { border-radius: 8px; box-shadow: var(--s2-elevation-5); }
+.modal { border-radius: 8px; box-shadow: var(--s2-elevation-5); z-index: 11; }
 .modal-footer { background: var(--s2-muted); border-color: var(--s2-line); }
 .form-error { color: var(--s2-danger); background: var(--s2-danger-soft); border-color: #ead0cd; }
 .button-danger:hover:not(:disabled) { background: #8b3c3a; border-color: #8b3c3a; }
