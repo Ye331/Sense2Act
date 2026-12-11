@@ -32,3 +32,8 @@ backups/portable-pre-intake-20261210.dump
 /backups/
 /docs/实施方案/
 /使用指南.md
+
+# 本机 AI 工具与本地参考文档，不入库
+.claude/
+/docs/DESIGN.md
+/docs/README.md
