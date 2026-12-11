@@ -1,0 +1,55 @@
+{
+  "schema_version": "execution_candidates.v1",
+  "reviewed_on": "2026-12-07",
+  "mode": "manual_public_source_review",
+  "end_to_end_verified": false,
+  "cases": [
+    {
+      "id": "nantong_gpu_20261124",
+      "kind": "tender",
+      "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20261124/2b3c110a3c79423cb5641590b3d915f0.html",
+      "access": "readable",
+      "locator": {"kind": "web", "section": "一、项目基本情况", "quote": "合同履行期限：1年"},
+      "expected_boundary": "合同期限不自动等于供货截止期限；技术需求需获取采购文件第四章",
+      "remaining": ["采购文件", "项目采集器实跑", "调查及云端产物闭环"]
+    },
+    {
+      "id": "guangzhou_tax_20261106",
+      "kind": "tender",
+      "url": "https://www.ccgp.gov.cn/cggg/zygg/gkzb/202611/t20261106_27639376.htm",
+      "access": "fetch_failed",
+      "expected_boundary": "搜索索引不能代替原始证据，保持未知",
+      "remaining": ["可访问官方原文", "公告附件", "调查及云端产物闭环"]
+    },
+    {
+      "id": "gemini_computer_use_20251007",
+      "kind": "rumor",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-computer-use-model/",
+      "access": "readable",
+      "as_of": "2025-10-07",
+      "locator": {"kind": "web", "section": "How it works", "quote": "shown here at 3X speed"},
+      "expected_boundary": "演示耗时不能等同实际耗时；历史预览不证明当前可用性",
+      "remaining": ["官方视频逐段复核", "字幕与帧时间定位", "调查及云端产物闭环"]
+    },
+    {
+      "id": "apple_intelligence_20250609",
+      "kind": "rumor",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-intelligence-gets-even-more-powerful-with-new-capabilities-across-apple-devices/",
+      "access": "readable",
+      "as_of": "2025-06-09",
+      "locator": {"kind": "web", "section": "footnotes 2 and 3"},
+      "expected_boundary": "Messages 与 Phone/FaceTime 的语言清单不同；发布时间不等于普通用户可用时间",
+      "remaining": ["官方视频精确片段", "项目采集器实跑", "调查及云端产物闭环"]
+    },
+    {
+      "id": "amazon_jwo_20260127",
+      "kind": "rumor",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-fresh-go-stores-closing-expanding-whole-foods",
+      "access": "readable",
+      "as_of": "2026-05-12",
+      "locator": {"kind": "web", "section": "Reimagining physical retail"},
+      "expected_boundary": "自营门店关闭不能推出 Just Walk Out 技术整体停止；本文为更新版，厂商效果数字仍属自报",
+      "remaining": ["项目采集器实跑", "调查及云端产物闭环"]
+    }
+  ]
+}

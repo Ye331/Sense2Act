@@ -1,0 +1,30 @@
+{
+  "case_id": "tender_nantong_gpu",
+  "title": "江苏省南通市人民检察院GPU服务器建设项目（2026-11-24 新材料）",
+  "source": {
+    "name": "江苏省公共资源交易网-南通GPU服务器采购",
+    "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20261124/2b3c110a3c79423cb5641590b3d915f0.html"
+  },
+  "envelope": "agent/eval/bench/tender_nantong_gpu/envelope.json",
+  "collection": "agent/eval/bench_staging/tender_nantong_gpu/collection_r1.json",
+  "category": "GPU服务器采购",
+  "region": "江苏省南通市",
+  "signal": {
+    "detector": "recorded-case/nantong-gpu-r1",
+    "score": 0.0,
+    "hits": [
+      {
+        "rule_type": "semantic_match",
+        "rule_id": null,
+        "rule_version": null,
+        "weight": 0.0,
+        "detail": {
+          "score": 0.0,
+          "reliable": false,
+          "profile": "",
+          "explanation": "新增官方公告人工录制并发起调查；相关性与异常分未重算，不得把0分解释为检测结论"
+        }
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 /** 当前用户信息。 */
 @RestController
@@ -24,5 +25,10 @@ public class UserController {
     public ApiResponse<AuthController.UserInfo> me(@AuthenticationPrincipal Jwt jwt) {
         User user = userService.requireById(jwt.getSubject());
         return ApiResponse.ok(AuthController.toUserInfo(user));
+    }
+
+    @GetMapping("/assignees")
+    public ApiResponse<List<UserService.AssigneeOption>> assignees() {
+        return ApiResponse.ok(userService.assignees());
     }
 }

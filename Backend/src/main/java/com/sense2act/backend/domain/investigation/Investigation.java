@@ -21,6 +21,12 @@ public class Investigation {
     private String id;
 
     private String signalId;
+    private String origin;
+    private String requestedBy;
+    private String sourceDocumentId;
+    private String requestSubject;
+    private String requestQuestion;
+    private String requestDomain;
 
     private String status;
 
@@ -59,6 +65,19 @@ public class Investigation {
     public void setSignalId(String signalId) {
         this.signalId = signalId;
     }
+
+    public String getOrigin() { return origin; }
+    public void setOrigin(String origin) { this.origin = origin; }
+    public String getRequestedBy() { return requestedBy; }
+    public void setRequestedBy(String requestedBy) { this.requestedBy = requestedBy; }
+    public String getSourceDocumentId() { return sourceDocumentId; }
+    public void setSourceDocumentId(String sourceDocumentId) { this.sourceDocumentId = sourceDocumentId; }
+    public String getRequestSubject() { return requestSubject; }
+    public void setRequestSubject(String requestSubject) { this.requestSubject = requestSubject; }
+    public String getRequestQuestion() { return requestQuestion; }
+    public void setRequestQuestion(String requestQuestion) { this.requestQuestion = requestQuestion; }
+    public String getRequestDomain() { return requestDomain; }
+    public void setRequestDomain(String requestDomain) { this.requestDomain = requestDomain; }
 
     public String getStatus() {
         return status;

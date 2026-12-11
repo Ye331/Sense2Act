@@ -6,8 +6,11 @@
 """
 from __future__ import annotations
 
-from ..models.envelope import (AmountHistory, DetectorScore, FrequencyHistory, InvestigationEnvelope,
-                               NoveltyHistory, RumorSignal, TenderSignal)
+import re
+from urllib.parse import urlsplit
+
+from ..models.envelope import (AmountHistory, ClueCard, DetectorScore, FrequencyHistory,
+                               InvestigationEnvelope, NoveltyHistory, RumorSignal, TenderSignal)
 
 # 后端 rule_type → TenderSignal 字段
 DETECTORS = {
@@ -36,10 +39,26 @@ def _float(value) -> float | None:
 
 
 NEWS_RULE = "news_event"
+_PROJECT_NO_RE = re.compile(r"项目编号\s*[:：]\s*([A-Za-z0-9][A-Za-z0-9._-]{3,80})")
+
+
+def _project_id(doc: dict, details: dict) -> str:
+    """只取业务项目编号；Backend 的 doc_* 主键绝不能冒充项目编号。"""
+    for detail in details.values():
+        value = str((detail or {}).get("project_id") or "").strip()
+        if value:
+            return value
+    text = f"{doc.get('title') or ''}\n{doc.get('content_text') or ''}"
+    match = _PROJECT_NO_RE.search(text)
+    return match.group(1).rstrip(".。,，;；") if match else ""
 
 
 def signal_kind(context: dict) -> str:
     """信号类型:带新闻事件命中的是 rumor(传闻/动态核实),其余按招投标处理。"""
+    request = context.get("user_request") or {}
+    document = (context.get("signal") or {}).get("document") or {}
+    if request.get("source_role") == "user_selected_document_not_a_signal" and document.get("doc_type") == "news":
+        return "rumor"
     hits = (context.get("signal") or {}).get("hits") or []
     return "rumor" if any(h.get("rule_type") == NEWS_RULE for h in hits) else "tender"
 
@@ -49,6 +68,31 @@ def build_envelope(context: dict, event_id: str) -> InvestigationEnvelope:
     doc = signal.get("document") or {}
     if not doc:
         raise ValueError("调查 context 缺少信号文档,无法装配信封")
+    request = context.get("user_request") or {}
+    if request.get("source_role") == "user_selected_document_not_a_signal" and doc.get("doc_type") == "news":
+        url = str(doc.get("url") or "")
+        host = urlsplit(url).hostname or "unknown_source"
+        question = str(request.get("question") or "").strip()
+        documents = [doc, *(request.get("supporting_documents") or [])]
+        clues = []
+        seen = set()
+        for material in documents:
+            if material["id"] in seen:
+                continue
+            seen.add(material["id"])
+            material_url = str(material.get("url") or "")
+            clues.append(ClueCard(
+                clue_id=str(material["id"]), source=urlsplit(material_url).hostname or "unknown_source",
+                platform="collected_web", title=str(material.get("title") or ""),
+                content=str(material.get("content_text") or ""), url=material_url,
+                published_at=str(material.get("publish_date") or ""), author_type="未核验"))
+        source = RumorSignal(
+            subject_name=str(request.get("subject") or doc.get("title") or "待核主体"),
+            summary=str(doc.get("title") or "待核公开材料"), source=host,
+            signal_time=str(doc.get("publish_date") or ""), watch_focus=question,
+            clues=clues)
+        return InvestigationEnvelope(kind="rumor", event_id=event_id, rumor=source,
+                                     request_origin="user_request", requested_question=question)
     hits = signal.get("hits") or []
     if signal_kind(context) == "rumor":
         rumor = next(h for h in hits if h.get("rule_type") == NEWS_RULE).get("detail", {}).get("rumor")
@@ -64,7 +108,7 @@ def build_envelope(context: dict, event_id: str) -> InvestigationEnvelope:
     relevance = details.get("semantic_match", {})
     summary = (doc.get("content_text") or "").strip()
     tender = TenderSignal(
-        project_id=doc["id"],
+        project_id=_project_id(doc, details),
         project_name=doc.get("title") or doc["id"],
         purchaser=doc.get("org_name") or "",
         amount_yuan=_float(doc.get("amount")),
@@ -86,4 +130,8 @@ def build_envelope(context: dict, event_id: str) -> InvestigationEnvelope:
             frequency_ratio=_float(frequency.get("ratio"))) if frequency else None,
         **detectors,
     )
-    return InvestigationEnvelope(kind="tender", event_id=event_id, tender=tender)
+    request = context.get("user_request") or {}
+    question = str(request.get("question") or "").strip() if request.get("source_role") == "user_selected_document_not_a_signal" else ""
+    return InvestigationEnvelope(kind="tender", event_id=event_id, tender=tender,
+                                 request_origin="user_request" if question else "signal",
+                                 requested_question=question)

@@ -1,0 +1,132 @@
+/* ============================================================================
+ * layout-fix.css —— 布局紧凑化覆盖层（比赛 Demo 录屏优化）
+ *
+ * 目的：修复短页面内容区下方出现大块空白的问题，同时保留长页面的自然滚动。
+ *
+ * 根因：
+ *  1) 侧栏 .main-nav 含 14 个导航项、高度约 858px，超过视口；侧栏虽为
+ *     position:sticky + height:100vh，但导航内容顶破容器，把整个文档撑到
+ *     1052px，导致所有短页面都出现全局滚动条和大块空白。
+ *  2) 三个 worklist/research/operations CSS 用 min-height:calc(100vh - 62/68px)
+ *     强制 .main-content 至少一屏高，内容少时卡片区和下方被强行撑高。
+ *
+ * 策略：只做布局覆盖，不改业务逻辑、不动接口、不动数据。以文件加载顺序
+ * （在 main.tsx 中最后 import）保证覆盖前述样式。删除 main.tsx 中的 import
+ * 即可一键回退到整合前的布局。
+ * ========================================================================= */
+
+/* --- 1. 侧栏导航在自身范围内滚动，不再顶破 sticky 侧栏 / 撑高文档 --------- */
+.app-shell .sidebar {
+  overflow: hidden;               /* 侧栏内部裁剪，防止内容溢出到文档流 */
+}
+.app-shell .main-nav {
+  flex: 1 1 auto;                 /* 占据 brand 与 footer 之间的剩余空间 */
+  min-height: 0;                  /* 关键：允许 flex 子项收缩到小于内容高度 */
+  overflow-y: auto;               /* 导航项过多时在侧栏内部滚动 */
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #3a5a75 transparent;
+}
+.app-shell .main-nav::-webkit-scrollbar { width: 6px; }
+.app-shell .main-nav::-webkit-scrollbar-thumb { background: #3a5a75; border-radius: 3px; }
+
+/* --- 2. 主内容区取消强制一屏高度：短页面自然收起，长页面照常滚动 --------- */
+main.main-content:has(> .signal-worklist),
+main.main-content:has(> .tasks-worklist),
+main.main-content:has(> .reports-worklist),
+main.main-content:has(> .documents-worklist),
+main.main-content:has(> .events-workspace),
+main.main-content:has(> .sources-workspace),
+main.main-content:has(> .admin-workspace) {
+  min-height: 0;                  /* 覆盖 calc(100vh - ...)，内容少时不撑高 */
+}
+
+/* 背景贯通：让这几类列表/管理工作区的页面背景与主内容区同色，
+   消除短页面内容区结束后浅灰→白色的突兀分界线。仅作用于这些工作区，
+   不影响演示工作台 / Agent / 核验页（它们用透明 main + 白色页面底色）。 */
+.workspace:has(> main.main-content > .signal-worklist),
+.workspace:has(> main.main-content > .tasks-worklist),
+.workspace:has(> main.main-content > .reports-worklist),
+.workspace:has(> main.main-content > .documents-worklist),
+.workspace:has(> main.main-content > .events-workspace),
+.workspace:has(> main.main-content > .sources-workspace),
+.workspace:has(> main.main-content > .admin-workspace) {
+  background: #f2f5f9;
+}
+
+/* --- 3. 空态 / 权限提示卡片紧凑化，消除卡片内部夸张留白 ----------------- */
+.admin-workspace .admin-permission,
+.operations-empty {
+  min-height: 150px;              /* 原 248px / 215px，压缩提示卡片高度 */
+}
+
+/* --- 4. 移动端侧栏本就是横向滚动条，导航区域无需纵向滚动 ---------------- */
+@media (max-width: 760px) {
+  .app-shell .sidebar { overflow: visible; }
+  .app-shell .main-nav { overflow-y: hidden; flex: none; min-height: auto; }
+}
+
+/* ============================================================================
+ * --- 5. 背景视觉统一：以「调查报告」页的浅蓝灰为全站主内容区标准 ---------
+ * 标准色取自调查报告页 main.main-content 的实际计算值 #f2f5f9。
+ * 顶栏 .topbar 自带 #fff、侧栏 shell.css 自带 #11283d，均不在此覆盖范围内；
+ * 卡片各自保留白底，形成「浅蓝灰底 + 白卡」的清晰层次（与调查报告一致）。
+ * 用统一变量集中管理，避免逐页硬编码；本层最后加载，覆盖前述透明/异色背景。
+ * ========================================================================= */
+:root {
+  --s2-page-bg: #f2f5f9;          /* 主内容区统一背景（调查报告标准色） */
+}
+
+/* 6 类原白底页面及其全部子页 / 详情 / 工作区：
+ *  - 演示工作台            .demo-page
+ *  - 我的 Agent            .independent-workspace(.agent-workspace)
+ *  - 可信核验 / 媒体核验    .independent-workspace（入口与内部工作区共用）
+ *  - 业务事项              .page.tasks-page（不含 worklist 类的那支）
+ *  - 证据链工作台          .chain-page
+ * 注：.page.tasks-page 也会命中调查报告/调查任务（它们已是同色），重复设置无害。 */
+main.main-content:has(> .demo-page),
+main.main-content:has(> .independent-workspace),
+main.main-content:has(> .chain-page),
+main.main-content:has(> .page.tasks-page) {
+  background: var(--s2-page-bg);
+}
+
+/* 背景贯通到 workspace：内容不足一屏或滚动到底时，不再露出 app-shell 的白色。
+ * 顶栏是 workspace 内的独立白底元素，不受 workspace 背景影响。 */
+.workspace:has(> main.main-content > .demo-page),
+.workspace:has(> main.main-content > .independent-workspace),
+.workspace:has(> main.main-content > .chain-page),
+.workspace:has(> main.main-content > .page.tasks-page) {
+  background: var(--s2-page-bg);
+}
+
+/* 证据链页自带 --s2-muted(#f5f7fa) 私有底色，统一覆盖为标准色 */
+.chain-page { background: var(--s2-page-bg); }
+
+/* --- 6. 与调查报告对齐的基础排版：边距 / 标题字号 / 卡片圆角边框 --------- */
+/* 调查报告(worklist/research)主边距为 27px clamp(24px,2.8vw,52px) 64px；
+ * 这 6 类页面原为 30px 34px 60px。统一到同一节奏，保持新版前端设计语言。 */
+/* 业务事项 = 纯 .tasks-page（不含 worklist / reports 等已满意列表页修饰类） */
+main.main-content:has(> .demo-page),
+main.main-content:has(> .independent-workspace),
+main.main-content:has(> .chain-page),
+main.main-content:has(> .page.tasks-page):not(:has(> .tasks-worklist)):not(:has(> .reports-worklist)) {
+  padding: 27px clamp(24px, 2.8vw, 52px) 60px;
+}
+
+/* 标题字号对齐调查报告的页面主标题（约 30px），仅作用于这 6 类页的 H1 */
+main.main-content:has(> .demo-page) .page-heading h1,
+main.main-content:has(> .independent-workspace) .page-heading h1,
+main.main-content:has(> .page.tasks-page):not(:has(> .tasks-worklist)):not(:has(> .reports-worklist)) .page-heading h1 {
+  font-size: 30px;
+}
+
+/* 移动端回退到紧凑边距，避免撑宽视口 */
+@media (max-width: 760px) {
+  main.main-content:has(> .demo-page),
+  main.main-content:has(> .independent-workspace),
+  main.main-content:has(> .chain-page),
+  main.main-content:has(> .page.tasks-page):not(:has(> .tasks-worklist)):not(:has(> .reports-worklist)) {
+    padding: 20px 15px 50px;
+  }
+}

@@ -3,6 +3,7 @@ package com.sense2act.backend.domain.investigation;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import com.sense2act.backend.common.BusinessException;
@@ -23,6 +24,7 @@ import com.sense2act.backend.domain.report.ReportMapper;
 import com.sense2act.backend.domain.signal.Signal;
 import com.sense2act.backend.domain.signal.SignalMapper;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -86,13 +88,15 @@ public class InvestigationService {
     private final ReportMapper reportMapper;
     private final AppProperties props;
     private final ApplicationEventPublisher publisher;
+    private final JdbcTemplate db;
+    private final ObjectMapper json;
 
     public InvestigationService(InvestigationMapper investigationMapper, InvestigationStepMapper stepMapper,
                                 QuestionMapper questionMapper, EvidenceMapper evidenceMapper,
                                 SignalMapper signalMapper, DocumentMapper documentMapper,
                                 OrganizationMapper organizationMapper, PolicyService policyService,
                                 ReportMapper reportMapper, AppProperties props,
-                                ApplicationEventPublisher publisher) {
+                                ApplicationEventPublisher publisher, JdbcTemplate db, ObjectMapper json) {
         this.investigationMapper = investigationMapper;
         this.stepMapper = stepMapper;
         this.questionMapper = questionMapper;
@@ -104,6 +108,49 @@ public class InvestigationService {
         this.reportMapper = reportMapper;
         this.props = props;
         this.publisher = publisher;
+        this.db = db;
+        this.json = json;
+    }
+
+    public record UserRequest(String subject, String question, String domain, String document_id,
+                              List<String> supporting_document_ids) {
+        public UserRequest(String subject, String question, String domain, String document_id) {
+            this(subject, question, domain, document_id, List.of());
+        }
+    }
+
+    /** Start from a collected document without inventing a signal or treating the user's question as evidence. */
+    @Transactional
+    public InvView createUserRequest(String user, UserRequest request) {
+        if (request == null || request.subject() == null || request.subject().isBlank()
+                || request.subject().length() > 200 || request.question() == null
+                || request.question().isBlank() || request.question().length() > 4000
+                || request.document_id() == null || request.document_id().isBlank()
+                || (request.domain() != null && request.domain().length() > 100))
+            throw BusinessException.badRequest("需要调查主体、问题和已采集文档 ID");
+        Document document = documentMapper.selectById(request.document_id());
+        if (document == null) throw BusinessException.badRequest("所选原始文档不存在");
+        List<String> supporting = request.supporting_document_ids() == null ? List.of() : request.supporting_document_ids();
+        if (supporting.size() > 12 || supporting.stream().anyMatch(x -> x == null || x.isBlank()))
+            throw BusinessException.badRequest("补充材料最多 12 份，且必须提供有效文档 ID");
+        supporting = supporting.stream().filter(x -> !x.equals(document.getId())).distinct().toList();
+        for (String documentId : supporting) {
+            if (documentMapper.selectById(documentId) == null)
+                throw BusinessException.badRequest("补充材料不存在");
+        }
+        String id = IdGen.next("inv");
+        InvestigationPolicy policy = policyService.policies();
+        Map<String,Object> payload = Map.of("subject", request.subject().strip(),
+                "question", request.question().strip(), "domain", request.domain() == null ? "" : request.domain().strip(),
+                "document_id", document.getId(), "supporting_document_ids", supporting);
+        String serialized;
+        try { serialized = json.writeValueAsString(payload); }
+        catch (Exception e) { throw new IllegalStateException("Cannot encode investigation request", e); }
+        db.update("INSERT INTO investigations(id,signal_id,origin,requested_by,source_document_id,request_subject,request_question,request_domain,request_payload,status,current_round,max_rounds,token_budget,token_used,cost_estimate) VALUES (?,NULL,'user_request',?,?,?,?,?,?::jsonb,'created',0,?,?,0,0)",
+                id, user, document.getId(), request.subject().strip(), request.question().strip(),
+                request.domain() == null ? "" : request.domain().strip(), serialized,
+                policy.getDefaultMaxRounds(), policy.getDefaultTokenBudget());
+        return InvView.from(mustGet(id));
     }
 
     // ---------- E3-1 领取 ----------
@@ -161,11 +208,13 @@ public class InvestigationService {
     @Transactional(readOnly = true)
     public ContextView context(String id) {
         Investigation inv = mustGet(id);
-        Signal signal = signalMapper.selectById(inv.getSignalId());
-        if (signal == null) {
+        boolean userRequest = "user_request".equals(inv.getOrigin());
+        Signal signal = userRequest ? null : signalMapper.selectById(inv.getSignalId());
+        if (!userRequest && signal == null) {
             throw BusinessException.notFound("调查关联的信号不存在: " + inv.getSignalId());
         }
-        Document doc = documentMapper.selectById(signal.getDocumentId());
+        Document doc = documentMapper.selectById(userRequest ? inv.getSourceDocumentId() : signal.getDocumentId());
+        if (doc == null) throw BusinessException.notFound("调查原始文档不存在");
         String orgName = null;
         if (doc != null && doc.getOrgId() != null) {
             Organization org = organizationMapper.selectById(doc.getOrgId());
@@ -186,10 +235,38 @@ public class InvestigationService {
             documentView.put("content_text", doc.getContentText());
         }
         Map<String, Object> signalView = new HashMap<>();
-        signalView.put("id", signal.getId());
-        signalView.put("hits", signal.getHits());
-        signalView.put("score", signal.getScore() == null ? null : signal.getScore().toPlainString());
+        signalView.put("id", signal == null ? null : signal.getId());
+        signalView.put("hits", signal == null ? List.of() : signal.getHits());
+        signalView.put("score", signal == null || signal.getScore() == null ? null : signal.getScore().toPlainString());
         signalView.put("document", documentView.isEmpty() ? null : documentView);
+        Map<String,Object> userRequestView = new HashMap<>();
+        if (userRequest) {
+            userRequestView.put("subject", inv.getRequestSubject());
+            userRequestView.put("question", inv.getRequestQuestion());
+            userRequestView.put("domain", inv.getRequestDomain());
+            userRequestView.put("requested_by", inv.getRequestedBy());
+            userRequestView.put("source_role", "user_selected_document_not_a_signal");
+            // Preserve each collected document's own URL/date instead of making a
+            // concatenated packet appear to be a single first-party source.
+            String payload = db.queryForObject("SELECT request_payload::text FROM investigations WHERE id=?", String.class, id);
+            List<Map<String,Object>> supporting = new java.util.ArrayList<>();
+            try {
+                for (var node : json.readTree(payload).path("supporting_document_ids")) {
+                    Document extra = documentMapper.selectById(node.asText());
+                    if (extra == null) throw BusinessException.notFound("调查补充材料已不存在");
+                    Map<String,Object> view = new HashMap<>();
+                    view.put("id", extra.getId());
+                    view.put("title", extra.getTitle());
+                    view.put("url", extra.getUrl());
+                    view.put("content_text", extra.getContentText());
+                    view.put("publish_date", extra.getPublishDate());
+                    supporting.add(view);
+                }
+            } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+                throw new IllegalStateException("Cannot decode investigation materials", e);
+            }
+            userRequestView.put("supporting_documents", supporting);
+        }
 
         List<QuestionView> questions = questionMapper.selectList(new LambdaQueryWrapper<Question>()
                         .eq(Question::getInvestigationId, id).orderByAsc(Question::getCreatedAt))
@@ -211,7 +288,7 @@ public class InvestigationService {
                     return v;
                 }).toList();
         return new ContextView(InvView.from(inv), signalView, open, evidences,
-                inv.getTokenBudget() - inv.getTokenUsed(), questions);
+                inv.getTokenBudget() - inv.getTokenUsed(), questions, userRequestView);
     }
 
     // ---------- E3-3 步骤留痕,E3-5 预算 ----------
@@ -470,7 +547,7 @@ public class InvestigationService {
         writeStep(id, inv.getCurrentRound(), InvestigationStep.TYPE_STATUS_CHANGE, "investigation_stopped", Map.of(
                 "status", Investigation.STATUS_STOPPED,
                 "last_round", inv.getCurrentRound()), 0);
-        signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
+        if (inv.getSignalId() != null) signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
                 .set(Signal::getStatus, "pending")
                 .eq(Signal::getId, inv.getSignalId())
                 .eq(Signal::getStatus, "investigating"));
@@ -502,7 +579,7 @@ public class InvestigationService {
             }
             writeStep(inv.getId(), inv.getCurrentRound(), InvestigationStep.TYPE_STATUS_CHANGE,
                     "investigation_failed", Map.of("error", message, "last_round", inv.getCurrentRound()), 0);
-            signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
+            if (inv.getSignalId() != null) signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
                     .set(Signal::getStatus, "pending")
                     .eq(Signal::getId, inv.getSignalId())
                     .eq(Signal::getStatus, "investigating"));
@@ -547,7 +624,7 @@ public class InvestigationService {
                 Map.of("status", Investigation.STATUS_COMPLETED,
                         "rounds", inv.getCurrentRound(),
                         "token_used", inv.getTokenUsed()), 0);
-        signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
+        if (inv.getSignalId() != null) signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
                 .set(Signal::getStatus, "confirmed")
                 .eq(Signal::getId, inv.getSignalId())
                 .eq(Signal::getStatus, "investigating"));
@@ -578,7 +655,7 @@ public class InvestigationService {
         }
         writeStep(id, inv.getCurrentRound(), InvestigationStep.TYPE_STATUS_CHANGE, "investigation_failed",
                 Map.of("error", error.strip(), "last_round", inv.getCurrentRound()), 0);
-        signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
+        if (inv.getSignalId() != null) signalMapper.update(null, new LambdaUpdateWrapper<Signal>()
                 .set(Signal::getStatus, "pending")
                 .eq(Signal::getId, inv.getSignalId())
                 .eq(Signal::getStatus, "investigating"));
@@ -661,13 +738,17 @@ public class InvestigationService {
     // ---------- 视图(契约 §5/§9.3) ----------
 
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
-    public record InvView(String id, String signalId, String status, Integer currentRound, Integer maxRounds,
+    public record InvView(String id, String signalId, String origin, String sourceDocumentId,
+                          String requestSubject, String requestQuestion, String requestDomain,
+                          String status, Integer currentRound, Integer maxRounds,
                           Integer tokenUsed, Integer tokenBudget,
                           @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal costEstimate,
                           String judgment, String error, OffsetDateTime startedAt, OffsetDateTime finishedAt,
                           OffsetDateTime createdAt) {
         static InvView from(Investigation inv) {
-            return new InvView(inv.getId(), inv.getSignalId(), inv.getStatus(), inv.getCurrentRound(),
+            return new InvView(inv.getId(), inv.getSignalId(), inv.getOrigin(), inv.getSourceDocumentId(),
+                    inv.getRequestSubject(), inv.getRequestQuestion(), inv.getRequestDomain(),
+                    inv.getStatus(), inv.getCurrentRound(),
                     inv.getMaxRounds(), inv.getTokenUsed(), inv.getTokenBudget(), inv.getCostEstimate(),
                     inv.getJudgment(), inv.getError(), inv.getStartedAt(), inv.getFinishedAt(), inv.getCreatedAt());
         }
@@ -700,6 +781,7 @@ public class InvestigationService {
     /** 领取后开工上下文(契约 §9.3):一次给齐信号/文档/问题/证据/预算。 */
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record ContextView(InvView investigation, Map<String, Object> signal, List<QuestionView> openQuestions,
-                              List<Map<String, Object>> evidences, Integer budgetRemaining, List<QuestionView> questions) {
+                              List<Map<String, Object>> evidences, Integer budgetRemaining, List<QuestionView> questions,
+                              Map<String,Object> userRequest) {
     }
 }

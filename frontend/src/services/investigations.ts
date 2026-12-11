@@ -66,14 +66,15 @@ export const toStage = (step: Step): StageView => ({
 })
 
 function buildTask(investigation: Investigation, signal: Signal | undefined, steps: Step[], report: Report | undefined): InvestigationTask {
+  const userRequest = investigation as Investigation & { origin?: string; request_subject?: string; request_question?: string }
   const claimCounts: Record<ClaimNature, number> = { fact: 0, inference: 0, speculation: 0 }
   for (const claim of report?.claims || []) claimCounts[claim.nature]++
   return {
     id: investigation.id,
     status: STATUS[investigation.status],
     investigation, signal, report,
-    title: signal?.document.title || '调查任务',
-    subject: signalSubject(signal),
+    title: signal?.document.title || userRequest.request_subject || '调查任务',
+    subject: signal ? signalSubject(signal) : (userRequest.request_question || '用户主动调查'),
     createdAt: investigation.created_at,
     updatedAt: investigation.finished_at || investigation.started_at || investigation.created_at,
     currentRound: investigation.current_round,
@@ -100,7 +101,7 @@ export const investigationService = {
   },
   async getTask(id: string): Promise<InvestigationTask> {
     const { investigation } = await api.investigation(id)
-    const [signal, reports] = await Promise.all([api.signal(investigation.signal_id), api.reports({ investigation_id: id })])
+    const [signal, reports] = await Promise.all([investigation.signal_id ? api.signal(investigation.signal_id) : Promise.resolve(undefined), api.reports({ investigation_id: id })])
     return this.assemble(investigation, signal, reports.items[0]?.id)
   },
   async assemble(investigation: Investigation, signal: Signal | undefined, reportId: string | undefined) {

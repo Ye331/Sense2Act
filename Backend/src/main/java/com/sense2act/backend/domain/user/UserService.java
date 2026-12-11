@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.sense2act.backend.common.BusinessException;
 import com.sense2act.backend.common.ErrorCode;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 /** 用户查询。 */
 @Service
@@ -25,5 +26,12 @@ public class UserService {
             throw new BusinessException(ErrorCode.NOT_FOUND, "用户不存在");
         }
         return user;
+    }
+
+    public record AssigneeOption(String id, String name) {}
+
+    public List<AssigneeOption> assignees() {
+        return userMapper.selectList(new LambdaQueryWrapper<User>().in(User::getRole, "admin", "analyst"))
+            .stream().map(user -> new AssigneeOption(user.getId(), user.getName())).toList();
     }
 }

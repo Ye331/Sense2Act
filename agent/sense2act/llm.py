@@ -191,6 +191,7 @@ class DeepSeekLLM:
         base_url: str | None = None,
         model: str | None = None,
         env_path: str | Path | None = None,
+        timeout_seconds: float | None = None,
     ):
         root = Path(env_path) if env_path else Path.cwd() / ".env"
         env = _load_env_file(root)
@@ -203,7 +204,8 @@ class DeepSeekLLM:
                 "离线回放模式不需要该配置)")
         from openai import OpenAI  # 延迟导入:离线环境无需安装即被触发
         self._client = OpenAI(
-            api_key=self.api_key, base_url=self.base_url, max_retries=2)
+            api_key=self.api_key, base_url=self.base_url, max_retries=2,
+            **({"timeout": timeout_seconds} if timeout_seconds is not None else {}))
 
     def generate_json(self, system_prompt: str, user_prompt: str, *,
                       stage: str = "") -> dict:
@@ -216,8 +218,6 @@ class DeepSeekLLM:
                 {"role": "user", "content": user_prompt},
             ],
         )
-        # 供调用方记账(后端调查预算按真实 token 累计)
-        self.last_total_tokens = getattr(getattr(resp, "usage", None), "total_tokens", 0) or 0
         choice = resp.choices[0]
         if choice.finish_reason == "length":
             raise ValueError(f"[{stage}] 模型输出被截断(max_tokens=8192),请精简上下文")

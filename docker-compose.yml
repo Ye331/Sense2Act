@@ -15,8 +15,15 @@ services:
       postgres: { condition: service_healthy }
     environment:
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:-local-dev-internal-key}
+      SENSE2ACT_FEISHU_ENABLED: ${SENSE2ACT_FEISHU_ENABLED:-false}
+      FEISHU_ASSIGNEE_OPEN_ID: ${FEISHU_ASSIGNEE_OPEN_ID:-}
+      FEISHU_ASSIGNEES_JSON: ${FEISHU_ASSIGNEES_JSON:-}
+      FEISHU_TASKLIST_GUID: ${FEISHU_TASKLIST_GUID:-}
+      AGENT_DATA_DIR: /app/agentdata
       # 语义检索用信号服务的同一个 bge 模型(512 维)
       EMBEDDING_ENDPOINT: ${EMBEDDING_ENDPOINT:-http://signal-api:8001/embed}
+    volumes:
+      - agentdata:/app/agentdata:ro
 
   signal-api:
     build:
@@ -68,6 +75,50 @@ services:
       DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
     volumes:
       - agentdata:/app/data/worker
+    restart: unless-stopped
+
+  feishu-worker:
+    profiles: [feishu]
+    build: agent
+    image: sense2act/agent-local
+    command: ["python", "-m", "sense2act.bridge.local_feishu_task_worker"]
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      BACKEND_URL: http://api:8080
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-local-dev-internal-key}
+      FEISHU_APP_ID: ${FEISHU_APP_ID:-}
+      FEISHU_APP_SECRET: ${FEISHU_APP_SECRET:-}
+    restart: unless-stopped
+
+  feishu-draft-worker:
+    profiles: [feishu]
+    build: agent
+    image: sense2act/agent-local
+    command: ["python", "-m", "sense2act.bridge.local_feishu_draft_worker"]
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      BACKEND_URL: http://api:8080
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-local-dev-internal-key}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+    restart: unless-stopped
+
+  task-intake-worker:
+    profiles: [intake]
+    build: agent
+    image: sense2act/agent-local
+    command: ["python", "-m", "sense2act.bridge.local_task_intake_worker"]
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      BACKEND_URL: http://api:8080
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-local-dev-internal-key}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
     restart: unless-stopped
 
   frontend:

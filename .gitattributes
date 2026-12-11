@@ -1,1 +1,3 @@
-* text=auto eol=lf
+# Evidence snapshots are hashed byte-for-byte by the portable demo manifest.
+/demo-data/snapshots/** -text
+/demo-data/*.dump -text

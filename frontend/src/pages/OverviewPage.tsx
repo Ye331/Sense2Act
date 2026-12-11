@@ -7,7 +7,7 @@ import { errorText, investigationService, listReports, listSignals, ruleNames, s
 import type { ActivityView, InvestigationTask } from '../types/domain'
 import './OverviewPage.css'
 
-export function OverviewPage({ tasks, taskLoadError }: { tasks: InvestigationTask[]; taskLoadError: string }) {
+export function OverviewPage({ tasks, taskLoadError = '' }: { tasks: InvestigationTask[]; taskLoadError?: string }) {
   const [summary, setSummary] = useState<Dashboard>()
   const [signals, setSignals] = useState<Signal[]>([])
   const [reports, setReports] = useState<Report[]>([])

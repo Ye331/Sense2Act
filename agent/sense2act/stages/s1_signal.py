@@ -18,7 +18,7 @@ from ..llm import StructuredLLM, call_structured
 from ..models.base import ClaimCategory
 from ..models.envelope import InvestigationEnvelope, TenderSignal
 from ..models.intel import AnalysisBlueprint, ClaimDraft, QualificationResult
-from ..prompts import S1A_PROMPT, s1b_prompt
+from ..prompts import S1A_PROMPT, S1B_PREDICATE_FORM_INSTRUCTION, s1b_prompt
 
 
 class SignalAnalyzer(Protocol):
@@ -31,17 +31,25 @@ class SignalAnalyzer(Protocol):
 
 
 class LLMSignalAnalyzer:
-    def __init__(self, llm: StructuredLLM, retry: int = 2, variant: str = "中"):
+    def __init__(self, llm: StructuredLLM, retry: int = 2, variant: str = "中",
+                 predicate_form_enabled: bool = False):
         self._llm = llm
         self._retry = retry
+        self._pf_enabled = predicate_form_enabled
         # S1b 粒度档位在构造时固化(未知档位此处显式报错,不延迟到首轮调用)
-        self._s1b_system = s1b_prompt(variant)
+        # 谓词形态指令(件 4)开关 on 才追加——off 时 system prompt 字节不变
+        # (旧录制件回放零扰动)
+        self._s1b_system = s1b_prompt(variant) + (
+            S1B_PREDICATE_FORM_INSTRUCTION if predicate_form_enabled else "")
 
     def analyze_light(self, envelope: InvestigationEnvelope,
                       seed_labels: list[str]) -> QualificationResult:
+        focus = ("\n\n用户调查问题（任务目标，不是事实或证据；应优先拆解需核实的前提）：\n"
+                 + envelope.requested_question) if envelope.request_origin == "user_request" else ""
         user = (
-            "信号信封:\n"
+            ("用户指定的调查材料:\n" if focus else "信号信封:\n")
             + json.dumps(envelope.model_dump(by_alias=True), ensure_ascii=False)
+            + focus
             + "\n\n可选假设种子标签(只能从中选):\n"
             + json.dumps(seed_labels, ensure_ascii=False)
         )
@@ -51,9 +59,12 @@ class LLMSignalAnalyzer:
     def analyze_deep(self, envelope: InvestigationEnvelope,
                      qualification: QualificationResult,
                      relation_vocab: list[str]) -> AnalysisBlueprint:
+        focus = ("\n\n用户调查问题（作为规划优先级；不得当作已证实的事实）：\n"
+                 + envelope.requested_question + "\n需逐项指出哪些前提未取得证据。") if envelope.request_origin == "user_request" else ""
         user = (
-            "信号信封:\n"
+            ("用户指定的调查材料:\n" if focus else "信号信封:\n")
             + json.dumps(envelope.model_dump(by_alias=True), ensure_ascii=False)
+            + focus
             + "\n\n已定性的解读:\n"
             + json.dumps(qualification.model_dump(by_alias=True), ensure_ascii=False)
             + "\n\n报告固定节(claim 的 section_index 只能取 0-3):\n"
@@ -63,9 +74,18 @@ class LLMSignalAnalyzer:
             + "\n\n关系类型词表(关系类 claim 的 relationType 须命中):\n"
             + json.dumps(relation_vocab, ensure_ascii=False)
         )
-        return call_structured(self._llm, stage="s1b", system=self._s1b_system,
-                               user=user,
-                               model_cls=AnalysisBlueprint, retry=self._retry)
+        blueprint = call_structured(self._llm, stage="s1b",
+                                    system=self._s1b_system, user=user,
+                                    model_cls=AnalysisBlueprint,
+                                    retry=self._retry)
+        if self._pf_enabled:
+            # 谓词形态验票清洗(件 4):畸形标注置 None=该条回退 blocklist
+            # (永不 fail-open;由 s6 消费侧 merge 双保险)
+            from ..predicate_form import validate as _pf_validate
+            for c in blueprint.claims:
+                if c.predicate_form is not None:
+                    c.predicate_form = _pf_validate(c.predicate_form, c.text)
+        return blueprint
 
 
 def tender_field_claims(t: TenderSignal | None) -> list[ClaimDraft]:
@@ -120,7 +140,8 @@ def envelope_evidence_seeds(envelope: InvestigationEnvelope,
     if envelope.kind == "tender" and envelope.tender:
         t = envelope.tender
         # 信封基础字段(第一方结构化事实,先于检测器入账)
-        items.append({
+        if envelope.request_origin != "user_request":
+            items.append({
             "platform": "signal_layer", "source": "signal_layer",
             "title": "信号层信封基础字段",
             "content": (
@@ -130,7 +151,7 @@ def envelope_evidence_seeds(envelope: InvestigationEnvelope,
                 f"摘要:{t.project_summary}"),
             "lineage_root": "signal_layer", "author_type": "内部检测",
             "credibility": "中", "url": "", "published_at": t.published_date,
-        })
+            })
         for name, det in (
             ("金额异常", t.amount_anomaly), ("频率异常", t.frequency_anomaly),
             ("新颖性", t.novelty_anomaly), ("相关性", t.relevance),

@@ -5,6 +5,9 @@ import com.sense2act.backend.common.PageResult;
 import com.sense2act.backend.domain.investigation.InvestigationService;
 import com.sense2act.backend.domain.investigation.InvestigationSseService;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +34,12 @@ public class InvestigationController {
                                    InvestigationSseService sseService) {
         this.investigationService = investigationService;
         this.sseService = sseService;
+    }
+
+    @PostMapping
+    public ApiResponse<InvestigationService.InvView> createUserRequest(
+            @AuthenticationPrincipal Jwt jwt, @RequestBody InvestigationService.UserRequest request) {
+        return ApiResponse.ok(investigationService.createUserRequest(jwt.getSubject(), request));
     }
 
     @GetMapping

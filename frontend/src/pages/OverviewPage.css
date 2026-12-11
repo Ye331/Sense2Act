@@ -1,4 +1,4 @@
-/* SignalX intelligence overview. All selectors stay inside this page. */
+/* Sense2Act intelligence overview. All selectors stay inside this page. */
 main.main-content:has(> .overview-page) { max-width:none; min-height:calc(100vh - 62px); padding:26px clamp(24px,2.8vw,52px) 64px; background:#f2f5f9; }
 .overview-page { --ov-ink:#172e45; --ov-muted:#65788e; --ov-blue:#2169a2; --ov-line:#e8edf2; width:100%; max-width:1480px; margin:0 auto; color:var(--ov-ink); }
 .overview-page .ov-header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin:0 0 24px; }
