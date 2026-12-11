@@ -75,7 +75,7 @@
 .chain-canvas .react-flow { position: absolute !important; inset: 0; background: var(--s2-muted); }
 .react-flow__attribution { display: none; }
 
-.chain-card { width: 256px; background: var(--s2-surface); border: 1px solid var(--s2-line-strong); border-left-width: 4px; border-radius: 6px; box-shadow: 0 1px 3px rgba(24,59,86,0.08); font-size: 12px; color: var(--s2-text); transition: box-shadow 0.15s, opacity 0.15s; }
+.chain-card { width: 256px; background: var(--s2-surface); border: 1px solid var(--s2-line-strong); border-radius: 6px; box-shadow: 0 1px 3px rgba(24,59,86,0.08); font-size: 12px; color: var(--s2-text); transition: box-shadow 0.15s, opacity 0.15s; }
 .chain-card.is-selected { box-shadow: 0 0 0 2px var(--s2-action), 0 4px 12px rgba(24,59,86,0.18); }
 .chain-card.is-dimmed { opacity: 0.28; }
 .chain-card.evidence-no_direct { border-style: dashed; border-color: var(--s2-line-strong); border-left-color: var(--s2-chain-fact); }
@@ -174,7 +174,7 @@
 .drawer-gap dt { color: var(--s2-helper); }
 .drawer-gap dd { margin: 0; overflow-wrap: anywhere; }
 .chain-empty { color: var(--s2-helper); font-style: italic; }
-.drawer-quote { margin: 6px 0; padding: 8px 10px; background: var(--s2-muted); border-left: 3px solid var(--s2-action); border-radius: 0 4px 4px 0; font-size: 12.5px; }
+.drawer-quote { margin: 6px 0; padding: 8px 10px; background: var(--s2-muted); border-radius: 0 4px 4px 0; font-size: 12.5px; }
 .drawer-note { margin: 6px 0; padding: 6px 9px; background: var(--s2-warning-soft); color: var(--s2-warning-text); border-radius: 4px; font-size: 12px; }
 .drawer-url small { display: block; margin-top: 3px; color: var(--s2-helper); }
 .drawer-url a { color: var(--s2-action); }

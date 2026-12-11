@@ -12,6 +12,7 @@
     "sync:runs": "node scripts/sync-chain-runs.mjs"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@xyflow/react": "^12.12.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

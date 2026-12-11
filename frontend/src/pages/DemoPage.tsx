@@ -1,6 +1,7 @@
 import { useEffect,useState } from 'react'
 import { requestJson } from '../api/client'
 import { PageHeading } from '../components/UI'
+import { BaseSelect } from '../components/BaseSelect'
 import '../components/execution/execution.css'
 interface Readiness { run_mode?:string;planning_available?:boolean;document_worker_online?:boolean;workers:{state:string;online:boolean;updated_at:string}[];media_workers:{online:boolean}[];cases:{id:string;investigation_id:string;title:string;checks:number}[];tasks:{id:string;status:string;last_error?:string}[] }
 export function DemoPage(){
@@ -17,7 +18,7 @@ export function DemoPage(){
     <section className="demo-hero"><div><span className="section-kicker">演示路径</span><h2>查明依据，再执行任务</h2><p>01 选择调查　→　02 查看核验过程与媒体观察　→　03 下指令并授权　→　04 打开已回读产物</p></div><div className={`demo-readiness ${ready||archive||local&&data?.planning_available?'ready':''}`}><strong>{archive?'已保存成果可查看':local?(data?.planning_available?'本机调查与规划已启动':'本机规划正在连接'):ready?'任务执行服务可用':'任务办理暂不可用'}</strong><p>{archive?'可阅读调查、核验记录与说明文档。':local?(data?.document_worker_online?'本机可从调查办理到说明文档回读；外部业务系统操作需单独配置。':'可先查看已保存成果。'):worker?.state==='needs_review'?'有任务需要复核，请在我的 Agent 查看。':ready?'已授权任务可进入执行流程。':'请稍后重试。'}</p></div></section>
     <div className="demo-cases">{catalogue.map(({report:row,title,focus})=>row&&<article className="panel" key={row.id}><span className="section-kicker">真实调查 · {row.checks} 项核验记录</span><h2>{title}</h2><p>{focus}</p><details><summary>原始报告标题</summary><p>{row.title}</p></details><a className="button button-primary" href={`#/reports/${row.investigation_id}`}>打开调查报告</a><a className="text-link" href={`#/tasks/${row.investigation_id}`}>调查过程 →</a></article>)}</div>
     {!archive&&data?.media_workers[0]?.online&&<p className="execution-notice">媒体处理可用</p>}
-    <label className="field"><span>选择演示报告</span><select value={selected} onChange={e=>setSelected(e.target.value)}>{data?.cases.map(row=><option value={row.id} key={row.id}>{row.title}</option>)}</select></label>
+    <label className="field"><span>选择演示报告</span><BaseSelect value={selected} onChange={setSelected} label="选择演示报告" options={(data?.cases ?? []).map(row=>({value:row.id,label:row.title}))} /></label>
     {selected&&<div className="workspace-tabs"><a className="button" href={`#/agent?report=${selected}`}>进入我的 Agent</a><a className="button" href={`#/trust?report=${selected}`}>进入可信核验</a><a className="button" href={`#/media?report=${selected}`}>进入媒体核验</a></div>}
   </div>
 }

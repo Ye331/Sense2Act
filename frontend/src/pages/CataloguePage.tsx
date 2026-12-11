@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Icon } from '../components/Icon'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { Dialog } from '@base-ui/react/dialog'
+import { BaseSelect } from '../components/BaseSelect'
 import { EmptyState, ErrorBar, ErrorState, PageHeading } from '../components/UI'
 import { api } from '../api/client'
 import type { DocumentDetail, DocumentItem, Evidence, Hit, Signal } from '../api/client'
@@ -51,7 +53,7 @@ export function CataloguePage({ section, id, onChange }: { section: Section; id?
   return <div className={`page tasks-page${section === 'signals' && !id ? ' signal-worklist' : section === 'documents' && !id ? ' documents-worklist' : ''}`}>{id && <a className="back-link" href={backHref}>← {section === 'evidences' ? '返回报告' : '返回列表'}</a>}
     <PageHeading eyebrow={section === 'signals' ? '研判工作 / 信号' : '资料与关联'} title={title} description={section === 'documents' ? '检索采集的公告与新闻，追溯关联信号与机构。' : section === 'signals' ? '检测服务推送的商机线索：确认、忽略或发起调查。' : '调查结论背后的原始证据与快照。'}/>
     {id && <ErrorBar message={error}/>}
-    {!id && section !== 'evidences' && <section className="panel task-table-panel"><div className="task-toolbar"><div className="search-box"><Icon name="search" size={18}/><input aria-label="搜索" placeholder="搜索项目、机构或编号" value={query} onChange={event => setQuery(event.target.value)}/></div>{section === 'signals' && <div className="select-wrap"><select aria-label="筛选信号状态" value={signalFilter} onChange={event => setSignalFilter(event.target.value)}><option value="all">全部状态</option>{Object.entries(signalStatus).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>}</div>
+    {!id && section !== 'evidences' && <section className="panel task-table-panel"><div className="task-toolbar"><div className="search-box"><Icon name="search" size={18}/><input aria-label="搜索" placeholder="搜索项目、机构或编号" value={query} onChange={event => setQuery(event.target.value)}/></div>{section === 'signals' && <div className="select-wrap"><BaseSelect label="筛选信号状态" value={signalFilter} onChange={setSignalFilter} options={[{value:'all',label:'全部状态'},...Object.entries(signalStatus).map(([value,label])=>({value,label}))]} /></div>}</div>
       {!loaded ? <div className="loading-state" role="status">正在加载{section === 'signals' ? '商机信号' : '文档'}…</div> : error ? <ErrorState message={error}/> : <>
       <div className="table-count">显示 <strong>{section === 'documents' ? visibleDocuments.length : visibleSignals.length}</strong> / {section === 'documents' ? documents.length : signals.length} 条</div>
       {section === 'signals' ? visibleSignals.length ? <div className="signal-brief-list">{visibleSignals.map(signal => <article className="signal-brief" key={signal.id}>
@@ -77,7 +79,7 @@ export function CataloguePage({ section, id, onChange }: { section: Section; id?
     {id && section === 'evidences' && detail && <EvidenceView evidence={detail} busy={busy} onSnapshot={openSnapshot}/>}
     {!id && section === 'evidences' && <EmptyState title="请选择证据" text="从调查报告的证据列表打开具体证据。"/>}
     {dismissOpen && <ConfirmDialog title="忽略此信号" description="记录忽略原因后，此信号退出待研判列表，原因将作为回测标注。" confirmLabel="确认忽略" reasonRequired busy={busy} error={error} onClose={() => setDismissOpen(false)} onConfirm={reason => act('dismissed', reason)}/>}
-    {snapshot && <div className="modal-backdrop" role="presentation"><div className="modal snapshot-modal" role="dialog" aria-modal="true" aria-label="原始快照"><div className="modal-header"><div><h2>原始快照</h2><p>隔离预览 · {snapshot.contentType}</p></div><button className="icon-button" aria-label="关闭快照" onClick={() => setSnapshot(undefined)}><Icon name="close"/></button></div><iframe title="隔离的原始快照" sandbox="" referrerPolicy="no-referrer" srcDoc={snapshot.contentType.includes('html') ? snapshot.content : `<pre style="white-space:pre-wrap">${snapshot.content.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!)}</pre>`}/></div></div>}
+    {snapshot && <Dialog.Root open onOpenChange={open => { if (!open) setSnapshot(undefined) }}><Dialog.Portal><Dialog.Backdrop className="modal-backdrop base-backdrop"/><Dialog.Popup className="modal snapshot-modal base-popup"><div className="modal-header"><div><Dialog.Title>原始快照</Dialog.Title><Dialog.Description>隔离预览 · {snapshot.contentType}</Dialog.Description></div><Dialog.Close className="icon-button" aria-label="关闭快照"><Icon name="close"/></Dialog.Close></div><iframe title="隔离的原始快照" sandbox="" referrerPolicy="no-referrer" srcDoc={snapshot.contentType.includes('html') ? snapshot.content : `<pre style="white-space:pre-wrap">${snapshot.content.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!)}</pre>`}/></Dialog.Popup></Dialog.Portal></Dialog.Root>}
   </div>
 }
 

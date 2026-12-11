@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Icon } from './components/Icon'
+import { Dialog } from '@base-ui/react/dialog'
 import { api, onUnauthorized, session, streamGlobal } from './api/client'
 import type { StreamEvent, User } from './api/client'
 import { errorText, investigationService } from './services/investigations'
@@ -117,10 +118,10 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <a className="brand" href="#/overview" aria-label="Sense2Act 首页"><span className="brand-mark"><span/></span><span><strong>Sense2Act</strong><small>招投标情报研判</small></span></a>
+      <a className="brand" href="#/overview" aria-label="Sense2Act 首页"><span className="brand-mark"><span/></span><span><strong>Sense2Act</strong><small>调查 · 核验 · 行动</small></span></a>
       <div className="workspace-label">研究工作台</div>
       <nav className="main-nav" aria-label="主导航">{nav.map(group => <div className="nav-group" key={group.label}><div className="nav-caption">{group.label}</div>{group.items.map(item => <a key={item.href} className={`nav-link ${section === item.href.slice(2).split('/')[0] ? 'active' : ''}`} href={item.href}><Icon name={item.icon} size={17}/>{item.label}</a>)}</div>)}</nav>
-      <div className="sidebar-bottom"><div className="sidebar-footer">Sense2Act · 招投标情报研判</div></div>
+      <div className="sidebar-bottom"><div className="sidebar-footer">Sense2Act · 调查 · 核验 · 行动</div></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -149,13 +150,13 @@ function LoginScreen({ onLogin }: { onLogin: (user: User) => void }) {
     try { const result = await api.login(email, password); session.save(result.token); onLogin(result.user) }
     catch (err) { setError(errorText(err)) } finally { setBusy(false) }
   }
-  return <div className="modal-backdrop" role="presentation"><form className="modal" role="dialog" aria-modal="true" aria-label="登录" onSubmit={submit}>
-    <div className="modal-header"><div><h2>登录 Sense2Act</h2><p>使用后端账号登录（首次启动的种子账号见 README）。</p></div></div>
+  return <Dialog.Root open><Dialog.Portal><Dialog.Backdrop className="modal-backdrop base-backdrop"/><Dialog.Popup className="modal base-popup"><form onSubmit={submit}>
+    <div className="modal-header"><div><Dialog.Title>登录 Sense2Act</Dialog.Title><Dialog.Description>使用后端账号登录（首次启动的种子账号见 README）。</Dialog.Description></div></div>
     <div className="form-body">
       <label className="field"><span>邮箱</span><input aria-label="邮箱" type="email" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)}/></label>
       <label className="field"><span>密码</span><input aria-label="密码" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)}/></label>
       {error && <p className="form-error" role="alert">{error}</p>}
     </div>
     <div className="modal-footer"><button className="button button-primary" disabled={busy || !email || !password}>{busy ? '登录中…' : '登录'}</button></div>
-  </form></div>
+  </form></Dialog.Popup></Dialog.Portal></Dialog.Root>
 }

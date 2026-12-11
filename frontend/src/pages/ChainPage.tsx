@@ -8,6 +8,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import './chain.css'
+import { BaseSelect } from '../components/BaseSelect'
 import type { ChainWebPayload, LaneId } from '../types/chainWeb'
 import { validateChainWeb } from '../types/chainWeb'
 import { buildChainGraph, upstreamClosure, neighborhood, edgeNeighborMap, LANES } from '../components/chain/chainLayout'
@@ -244,10 +245,7 @@ export function ChainPage() {
       <div className="chain-toolbar-id">
         <strong>{p.event.event_id}</strong>
         <span className="chip">{p.event.kind}</span>
-        {runsList.length > 1 && <select aria-label="本地出件" value={currentRunFile}
-          onChange={e => { const run = runsList.find(item => item.file === e.target.value); if (run) void loadLocalRun(run) }}>
-          {runsList.map(run => <option key={run.file} value={run.file}>{run.eventId} · {run.kind} · {run.file}</option>)}
-        </select>}
+        {runsList.length > 1 && <BaseSelect value={currentRunFile} onChange={v => { const run = runsList.find(item => item.file === v); if (run) void loadLocalRun(run) }} label="本地出件" options={runsList.map(run => ({value:run.file,label:`${run.eventId} · ${run.kind} · ${run.file}`}))} />}
         <span className="chain-asof">数据截至 {formatTimestamp(p.event.as_of)}{p.event.kb_version ? ` · KB ${p.event.kb_version}` : ''}</span>
         {oldProjection
           ? <span className="chip chip-legacy" title="该文件没有 generated_at/projection_version，可能早于当前语义投影规则">旧版出件</span>
@@ -260,10 +258,7 @@ export function ChainPage() {
             <button key={lane} className={`lane-toggle lane-${lane} ${hiddenLanes.has(lane) ? 'off' : ''}`} onClick={() => toggleLane(lane)} aria-pressed={!hiddenLanes.has(lane)}>{LANE_LABEL[lane]}</button>
           ))}
         </div>
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} aria-label="状态筛选">
-          <option value="">全部状态</option>
-          {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
+        <BaseSelect value={statusFilter} onChange={setStatusFilter} label="状态筛选" options={[{value:'',label:'全部状态'},...STATUS_OPTIONS.map(s => ({value:s,label:s}))]} />
         <input className="chain-search" placeholder="搜命题/证据/编号…" value={query} onChange={e => setQuery(e.target.value)} aria-label="搜索" />
         <label className="chain-check"><input type="checkbox" checked={!hideCollapsed} onChange={e => setHideCollapsed(!e.target.checked)} />显示折叠件</label>
         <label className="chain-check" title="显示有反证、材料待裁定或无直接证据的事实"><input type="checkbox" checked={onlyNeedsEvidence} onChange={e => setOnlyNeedsEvidence(e.target.checked)} />只看待补证</label>

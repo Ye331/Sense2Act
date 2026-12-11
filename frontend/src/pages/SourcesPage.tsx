@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { BaseSelect } from '../components/BaseSelect'
 import { ErrorBar, PageHeading } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { api } from '../api/client'
@@ -68,7 +69,7 @@ export function SourcesPage({ canEdit }: { canEdit: boolean }) {
     {canEdit && <section className="panel report-section"><div className="panel-heading"><h2>{editing ? '编辑信息源' : '新增信息源'}</h2></div><div className="management-form">
       <label className="field"><span>名称 *</span><input aria-label="信息源名称" {...field('name')}/></label>
       <label className="field"><span>地址 *</span><input aria-label="信息源地址" type="url" {...field('url')}/></label>
-      <label className="field"><span>类型</span><select aria-label="信息源类型" {...field('type')}>{Object.entries(typeNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      <label className="field"><span>类型</span><BaseSelect value={form.type} onChange={v => setForm({ ...form, type: v as Source['type'] })} label="信息源类型" options={Object.entries(typeNames).map(([value, label]) => ({value, label}))} /></label>
       <label className="field"><span>适配器</span><input aria-label="信息源适配器" list="source-adapters" {...field('adapter')}/><datalist id="source-adapters">{adapters.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</datalist></label>
       <label className="field"><span>运行计划（Spring Cron，6 段）</span><input aria-label="运行计划" {...field('schedule_cron')}/></label>
       <label className="management-check"><input type="checkbox" checked={form.enabled} onChange={event => setForm({ ...form, enabled: event.target.checked })}/>启用</label>
